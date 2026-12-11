@@ -128,7 +128,7 @@ function entete(t, sur, titres) {
 function ouverture(t) {
   // o1 : grand titre centré, puis il laisse la place à l'en-tête
   const kT = tw(t, M('o2', 'o2', 0) - 0.45, 0.6);
-  const aTitre = tw(t, 0.05, 0.6) * (1 - kT);
+  const aTitre = 1 - kT;   // visible dès la 1re image (fondu depuis la miniature)
   if (aTitre > 0) {
     const G = g({ opacity: aTitre, transform: `translate(0 ${-40 * kT})` });
     el('image', { href: 'logo_points.png', x: 900, y: 250, width: 120, height: 130 }, G);
@@ -360,7 +360,7 @@ function fin(t) {
       el('circle', { cx: 80, cy: 100, r: 40, fill: C.bleu }, P);
       txt(c.n, 80, 115, { size: 44, w: 900, fill: '#fff', anchor: 'middle' }, P);
       txt(c.titre, 150, 88, { size: 40, w: 900, fill: C.marine }, P);
-      const kE = tw(t, c.k + 0.3, 0.4);
+      const kE = tw(t, c.k - 0.35, 0.45);   // avec la carte (habiller.py fige l'image à la dernière action détectée)
       const G = g({ opacity: kE }, P);
       const w1 = largeur(c.ex[0], 24, 700);
       txt(c.ex[0], 150, 150, { size: 24, w: 700, fill: C.gris, attrs: { 'text-decoration': 'line-through' } }, G);

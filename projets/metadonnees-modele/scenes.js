@@ -197,6 +197,7 @@ module.exports = (M) => {
       await zone('fiche', page.getByText('Ouvrir la fiche').first());
       await hoverAt(W('d9', /lien|crm/, 4.5), page.getByText('Ouvrir la fiche').first(), { dur: 1.3 });
       await shot('fiche');
+      await sleep(800);   // prise en retard : sans attente réelle, l'image figée (latence de capture 0,45 s) montrerait déjà la fiche fermée
       anchor(T('d10', -0.35));
       await page.keyboard.press('Escape');
       await page.getByText('Ouvrir la fiche').first().waitFor({ state: 'hidden', timeout: 8000 }).catch(() => {});
