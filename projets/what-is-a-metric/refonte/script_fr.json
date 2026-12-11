@@ -3,239 +3,239 @@
  "repliques": [
   {
    "id": 1,
-   "t": 0.3,
+   "t": 0.6,
    "texte": "Les métriques comptent parmi les notions les plus importantes de Metabase."
   },
   {
    "id": 2,
-   "t": 6.99,
+   "t": 4.86,
    "texte": "Trois collègues calculent le chiffre d'affaires… Trois résultats différents !"
   },
   {
    "id": 3,
-   "t": 14.52,
+   "t": 10.32,
    "texte": "Chacun a fait ses choix : avec ou sans les taxes, avant ou après les remises."
   },
   {
    "id": 4,
-   "t": 21.84,
+   "t": 16.26,
    "texte": "Une métrique règle ça : un calcul officiel, défini une fois, réutilisé par tous."
   },
   {
    "id": 5,
-   "t": 29.19,
+   "t": 22.9,
    "texte": "Elle réunit trois choses : des données, une formule, et des dimensions pour l'analyser."
   },
   {
    "id": 6,
-   "t": 37.28,
+   "t": 29.26,
    "texte": "La formule peut être une simple somme, ou un ratio : un panier moyen, un taux de remise, avec sa condition intégrée."
   },
   {
    "id": 7,
-   "t": 47.61,
+   "t": 37.45,
    "texte": "Ensuite, tout le monde l'utilise de la même façon, dans ses questions et ses tableaux de bord…"
   },
   {
    "id": 8,
-   "t": 55.64,
+   "t": 42.44,
    "texte": "…et la ventile comme il veut : par mois, par catégorie, par région. Le calcul, lui, ne bouge pas.",
    "texte_oral": "Et la ventile comme il veut : par mois, par catégorie, par région. Le calcul, lui, ne bouge pas."
   },
   {
    "id": 9,
-   "t": 64.7,
+   "t": 50.79,
    "texte": "Créez-en une : ouvrez « Métriques », puis cliquez sur le plus."
   },
   {
    "id": 10,
-   "t": 71.37,
+   "t": 56.28,
    "texte": "Les données : la table « Commandes »."
   },
   {
    "id": 11,
-   "t": 76.12,
+   "t": 59.87,
    "texte": "Dans la formule, choisissez « Somme de… » la colonne « Total »."
   },
   {
    "id": 12,
-   "t": 82.86,
+   "t": 64.97,
    "texte": "Le filtre, lui, reste facultatif."
   },
   {
    "id": 13,
-   "t": 88.44,
+   "t": 70.12,
    "texte": "Sauvegardez-la sous le nom « Chiffre d'affaires », dans une collection."
   },
   {
    "id": 14,
-   "t": 95.3,
+   "t": 74.62,
    "texte": "Ajoutez une description : ce que ce chiffre compte, et ce qu'il ne compte pas."
   },
   {
    "id": 15,
-   "t": 103.9,
+   "t": 81.46,
    "texte": "Elle a sa propre page."
   },
   {
    "id": 16,
-   "t": 106.62,
+   "t": 83.89,
    "texte": "Deuxième métrique, un taux : la part des commandes qui ont une remise."
   },
   {
    "id": 17,
-   "t": 114.79,
+   "t": 90.76,
    "texte": "Même table, mais dans la formule, choisissez « Expression personnalisée »."
   },
   {
    "id": 18,
-   "t": 122.08,
+   "t": 96.33,
    "texte": "Tapez la formule : la part des commandes dont la remise est supérieure à zéro."
   },
   {
    "id": 19,
-   "t": 129.38,
+   "t": 102.09,
    "texte": "La condition fait partie de la formule : pas besoin de filtre."
   },
   {
    "id": 20,
-   "t": 136.06,
+   "t": 107.1,
    "texte": "Nommez-la « Taux de commandes remisées », et sauvegardez."
   },
   {
    "id": 21,
-   "t": 142.68,
+   "t": 113.57,
    "texte": "Un peu plus de dix pour cent des commandes."
   },
   {
    "id": 22,
-   "t": 146.99,
+   "t": 116.69,
    "texte": "Elles sont à la disposition de tous. Nouvelle question, sur « Commandes »."
   },
   {
    "id": 23,
-   "t": 155.05,
+   "t": 124.55,
    "texte": "Dans « Résumer », sous « Métriques » : la voilà !"
   },
   {
    "id": 24,
-   "t": 160.65,
+   "t": 128.49,
    "texte": "Elle s'utilise comme une fonction de base, sans réécrire le calcul."
   },
   {
    "id": 25,
-   "t": 167.01,
+   "t": 133.21,
    "texte": "Ventilons-la, c'est-à-dire découpons-la selon un axe. D'abord par mois : une courbe."
   },
   {
    "id": 26,
-   "t": 175.8,
+   "t": 141.11,
    "texte": "Par catégorie de produit ? Changez simplement le regroupement."
   },
   {
    "id": 27,
-   "t": 183.47,
+   "t": 146.72,
    "texte": "Par région : l'État du client."
   },
   {
    "id": 28,
-   "t": 188.91,
+   "t": 151.69,
    "texte": "Et deux axes à la fois : chaque mois, par catégorie."
   },
   {
    "id": 29,
-   "t": 198.32,
+   "t": 159.88,
    "texte": "Ajoutez le taux de commandes remisées : deux métriques, côte à côte, par catégorie."
   },
   {
    "id": 47,
-   "t": 208.6,
+   "t": 168.79,
    "texte": "Retenez le chiffre d'affaires de Widget : on y reviendra."
   },
   {
    "id": 30,
-   "t": 217.47,
+   "t": 175.79,
    "texte": "Sauvegardez la question : elle pointe vers les métriques, sans recopier leur calcul."
   },
   {
    "id": 31,
-   "t": 227.37,
+   "t": 184.05,
    "texte": "Autre façon de la ventiler : depuis la page de la métrique."
   },
   {
    "id": 32,
-   "t": 235.21,
+   "t": 190.51,
    "texte": "Dans « Dimensions », choisissez les axes proposés : la catégorie, l'État du client."
   },
   {
    "id": 33,
-   "t": 246.07,
+   "t": 199.73,
    "texte": "Puis cliquez sur « Explorer »."
   },
   {
    "id": 34,
-   "t": 249.86,
+   "t": 202.79,
    "texte": "Changez d'axe en un clic : par catégorie… par État…"
   },
   {
    "id": 35,
-   "t": 255.69,
+   "t": 208.13,
    "texte": "…ou ajoutez une deuxième dimension : chaque mois, par catégorie.",
    "texte_oral": "Ou ajoutez une deuxième dimension : chaque mois, par catégorie."
   },
   {
    "id": 36,
-   "t": 262.42,
+   "t": 214.02,
    "texte": "Sous tous les angles, c'est toujours le même chiffre officiel."
   },
   {
    "id": 37,
-   "t": 268.59,
+   "t": 218.7,
    "texte": "Un jour, la finance tranche : le chiffre d'affaires se compte hors taxes, avant remises, sur le « Sous-total »."
   },
   {
    "id": 38,
-   "t": 278.53,
+   "t": 226.34,
    "texte": "Onglet « Définition » : remplacez « Total » par « Sous-total », et sauvegardez."
   },
   {
    "id": 39,
-   "t": 289.96,
+   "t": 237.13,
    "texte": "Mettez aussi la description à jour."
   },
   {
    "id": 40,
-   "t": 298.73,
+   "t": 244.45,
    "texte": "Rouvrez la question : elle a déjà suivi. Une seule modification, et tout est à jour."
   },
   {
    "id": 41,
-   "t": 306.19,
+   "t": 251.77,
    "texte": "Quatre bonnes pratiques. Un nom clair, compris par tous."
   },
   {
    "id": 42,
-   "t": 311.5,
+   "t": 256.07,
    "texte": "Une description : ce qui est compté, et ce qui ne l'est pas."
   },
   {
    "id": 43,
-   "t": 317.12,
+   "t": 260.39,
    "texte": "Une collection partagée, où chacun la trouve."
   },
   {
    "id": 44,
-   "t": 321.58,
+   "t": 263.6,
    "texte": "Et une vérification avant de la diffuser : comparez-la à un chiffre que vous connaissez."
   },
   {
    "id": 45,
-   "t": 329.75,
+   "t": 270.07,
    "texte": "En résumé : une métrique, c'est un calcul officiel, défini une fois."
   },
   {
    "id": 46,
-   "t": 335.98,
+   "t": 275.61,
    "texte": "On la retrouve dans « Résumer », on la ventile dans tous les sens, et une modification suit partout."
   }
  ]
