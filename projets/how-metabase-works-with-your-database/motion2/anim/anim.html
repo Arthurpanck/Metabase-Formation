@@ -117,7 +117,7 @@ function pilule(p, x, y, s, o = {}) {
   const x0 = o.ancre === 'middle' ? -w / 2 : 0;
   const G = g({ opacity: a, transform: tr(x, y, o.sc ?? 1) }, p);
   el('rect', { x: x0, y: -h / 2, width: w, height: h, rx: h / 2, fill: o.fond || '#fff', stroke: o.bord || C.bleu, 'stroke-width': o.bw ?? 2.5 }, G);
-  if (o.icone) o.icone(G, x0 + f * 0.75 + f * 0.45, 0, f * 0.9, o.bord || C.bleu);
+  if (o.icone) o.icone(G, x0 + f * 0.75 + f * 0.45, 0, f * 0.9, o.icol || o.bord || C.bleu);
   txt(s, x0 + f * 0.75 + ic, f * 0.36, { size: f, w: o.w || 700, fill: o.fill || C.marine }, G);
   if (o.barre > 0) el('line', { x1: x0 + f * 0.6, y1: 0, x2: x0 + f * 0.6 + (w - f * 1.2) * o.barre, y2: 0, stroke: C.rouge, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, G);
   return w;
@@ -151,6 +151,10 @@ const IC = {
     el('path', { d: `M${x - s * .45} ${y - s * .12} H${x + s * .45} M${x - s * .45} ${y + s * .13} H${x + s * .45} M${x - s * .1} ${y - s * .38} V${y + s * .38}`, stroke: col, 'stroke-width': s * .08 }, p); },
   personne(p, x, y, s, col) { el('circle', { cx: x, cy: y - s * .2, r: s * .2, fill: col }, p);
     el('path', { d: `M${x - s * .36} ${y + s * .42} Q${x - s * .36} ${y + s * .04} ${x} ${y + s * .04} Q${x + s * .36} ${y + s * .04} ${x + s * .36} ${y + s * .42} Z`, fill: col }, p); },
+  oeil(p, x, y, s, col) { el('path', { d: `M${x - s * .5} ${y} Q${x} ${y - s * .45} ${x + s * .5} ${y} Q${x} ${y + s * .45} ${x - s * .5} ${y} Z`, fill: 'none', stroke: col, 'stroke-width': s * .1 }, p);
+    el('circle', { cx: x, cy: y, r: s * .16, fill: col }, p); },
+  engrenage(p, x, y, s, col) { for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; el('rect', { x: x - s * .07, y: y - s * .5, width: s * .14, height: s * .22, rx: s * .03, fill: col, transform: `rotate(${a * 180 / Math.PI} ${x} ${y})` }, p); }
+    el('circle', { cx: x, cy: y, r: s * .32, fill: col }, p); el('circle', { cx: x, cy: y, r: s * .13, fill: '#fff' }, p); },
   oeilBarre(p, x, y, s, col) { el('path', { d: `M${x - s * .5} ${y} Q${x} ${y - s * .45} ${x + s * .5} ${y} Q${x} ${y + s * .45} ${x - s * .5} ${y} Z`, fill: 'none', stroke: col, 'stroke-width': s * .1 }, p);
     el('circle', { cx: x, cy: y, r: s * .14, fill: col }, p);
     el('line', { x1: x - s * .45, y1: y + s * .4, x2: x + s * .45, y2: y - s * .4, stroke: col, 'stroke-width': s * .11, 'stroke-linecap': 'round' }, p); },
@@ -205,10 +209,10 @@ function point(d, u) {
 function miniResultats(p, x, y, o = {}) {
   const a = o.a ?? 1; if (a <= 0.001) return;
   const G = g({ opacity: a, transform: tr(x, y, o.sc ?? 1) }, p), col = o.col || C.vert;
-  el('rect', { x: -125, y: -110, width: 250, height: 220, rx: 14, fill: '#fff', stroke: col, 'stroke-width': 3 }, G);
-  el('rect', { x: -125, y: -110, width: 250, height: 46, rx: 14, fill: col }, G); el('rect', { x: -125, y: -80, width: 250, height: 16, fill: col }, G);
-  txt('Résultats', 0, -76, { size: 28, w: 900, fill: '#fff', anchor: 'middle' }, G);
-  CATS.forEach((c, i) => { txt(c, -108, -28 + i * 38, { size: 26, w: 700, fill: C.texte }, G); txt(String(NB[i]), 108, -28 + i * 38, { size: 26, w: 700, fill: C.texte, anchor: 'end' }, G); });
+  el('rect', { x: -150, y: -128, width: 300, height: 256, rx: 16, fill: '#fff', stroke: col, 'stroke-width': 3 }, G);
+  el('rect', { x: -150, y: -128, width: 300, height: 54, rx: 16, fill: col }, G); el('rect', { x: -150, y: -94, width: 300, height: 20, fill: col }, G);
+  txt('Résultats', 0, -90, { size: 32, w: 900, fill: '#fff', anchor: 'middle' }, G);
+  CATS.forEach((c, i) => { txt(c, -130, -32 + i * 44, { size: 30, w: 700, fill: C.texte }, G); txt(String(NB[i]), 130, -32 + i * 44, { size: 30, w: 700, fill: C.texte, anchor: 'end' }, G); });
 }
 // graphique en barres de la requête (dans un cadre)
 function barresCat(p, x, y, w, h, k, o = {}) {
@@ -256,9 +260,9 @@ function etape(p, x, y, w, titre, col, fondC, puces, o = {}) {
 // ------------------------------------------------------------------ fond et en-tête
 const TITRES = [
   [8.6, 'Une couche visuelle sur votre base'], [43.7, 'Deux façons de créer une requête'],
-  [68.0, 'Le SQL, une boîte noire pour Metabase'], [89.5, "L'éditeur graphique"], [124.5, "L'éditeur graphique : des fonctions utiles"],
-  [145.0, 'Tout finit en SQL'], [159.0, 'Sans stocker vos données ?'], [169.2, 'Synchronisation et analyse'],
-  [200.4, "La base de l'application"], [244.4, 'Le cache des résultats'], [306.0, 'Modèles et transformations'],
+  [68.0, 'Le SQL, une boîte noire pour Metabase'], [90.5, "L’éditeur graphique"], [124.5, "L’éditeur graphique : des fonctions utiles"],
+  [145.0, 'Tout finit en SQL'], [154.3, "L’éditeur graphique : toute sa magie"], [159.0, 'Sans stocker vos données ?'], [169.2, 'Synchronisation et analyse'],
+  [200.4, "La base de l’application"], [244.4, 'Le cache des résultats'], [306.0, 'Modèles et transformations'],
   [391.1, 'Lequel choisir ?'], [406.1, 'Les deux se combinent'], [413.9, 'En résumé']];
 function fond() {
   el('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: C.fond });
@@ -287,17 +291,18 @@ const D_SYNC = 'M838 878 C 360 900, 110 760, 120 520 C 122 440, 150 392, 196 380
 const D_SYNC0 = D_SYNC + ' C 300 362, 450 335, 630 330';                                // base → Metabase (avant la base de l'appli)
 const D_META = 'M384 352 C 470 342, 550 334, 630 330';                                   // base de l'appli → Metabase
 const D_STOCK = 'M630 440 C 540 450, 460 476, 400 498';                                  // Metabase → cache
-const TRF = { x: 1350, y: 180, w: 470, h: 270 };
-const D_TRF = 'M1282 300 L1346 300';
-const D_ECR = 'M1412 456 C 1412 620, 1372 700, 1360 784';
+const TRF = { x: 1330, y: 180, w: 470, h: 200 };
+const D_TRF = 'M1282 280 L1326 280';
+const D_ECR = 'M1400 386 C 1400 600, 1220 740, 1092 806';
 const TAB = { x: 1250, y: 792, w: 230, h: 140 };
-const D_LIT = 'M1290 788 C 1240 690, 1170 580, 1140 506';
-const LBL = { x: 470, y: 690 };                    // libellés du processus de synchronisation
+const D_LIT = D_RES;
+const D_CACHE = 'M378 516 C 460 506, 550 482, 630 470';                             // cache → Metabase
+const LBL = { x: 450, y: 690 };                    // libellés du processus de synchronisation
 
 function schema(t, e) {
   const Z = g({ opacity: e.tout ?? 1 });
   const dim = e.dim ?? 0;
-  const D = g({ opacity: 1 - 0.75 * dim }, Z);
+  const D = g({ opacity: (1 - 0.75 * dim) * (1 - (e.masque ?? 0)) }, Z);
 
   // ---- synchronisation / métadonnées
   if (e.sync0 > 0) fleche(D, D_SYNC0, e.sync0, C.app, { l: 5, a: 1 - e.syncMorph });
@@ -308,10 +313,15 @@ function schema(t, e) {
     const w = pilule(D, LBL.x, LBL.y + 66, 'Analyse', { icone: IC.barres, bord: C.app, fill: C.app, a: e.lblAna, sc: lerp(.85, 1, e.lblAna) });
     if (e.interr > 0) { const Gi = g({ opacity: e.interr }, D); IC.interrupteur(Gi, LBL.x + w + 44, LBL.y + 66, 46, C.vert, e.interrOn > 0.5); }
   }
-  if (e.pasChaque > 0) pilule(D, LBL.x, LBL.y + 132, 'Pas à chaque requête', { icone: IC.horloge, bord: C.app, fill: C.app, fond: C.appC, a: e.pasChaque, sc: lerp(.85, 1, back(e.pasChaque)) });
-  if (e.hSync > 0) surbrillance(D, LBL.x, LBL.y - 28, 300, 122, e.hSync, { rx: 30 });
+  if (e.pasChaque > 0) pilule(D, 120, 966, 'Pas à chaque requête', { icone: IC.horloge, bord: C.app, fill: C.app, fond: C.appC, a: e.pasChaque, sc: lerp(.85, 1, back(e.pasChaque)) });
+  if (e.hSync > 0) surbrillance(D, LBL.x, LBL.y - 28, largeur('Synchronisation', 30) + 82, 122, e.hSync, { rx: 30 });
 
-  // ---- requête / résultats
+  // ---- requête / résultats (libellé estompé quand un jeton passe à sa hauteur)
+  let gReq = 1, gRes = 1, gMeta = 1;
+  const pres = (d, u, lo, hi) => { if (u <= 0 || u >= 1) return 1; const y = point(d, u).y; return y > lo && y < hi ? 0.12 : 1; };
+  (e.flux || []).forEach(([d, u]) => { if (d === D_REQ) gReq = Math.min(gReq, pres(d, u, 560, 700)); if (d === D_RES) gRes = Math.min(gRes, pres(d, u, 560, 700)); });
+  if (e.reqPos > 0.25 && e.reqPos < 1) gReq = Math.min(gReq, pres(D_REQ, (e.reqPos - 0.25) / 0.75, 560, 700));
+  e.lblReq = (e.lblReq ?? 0) * lerp(1, gReq, 1); e.lblRes = (e.lblRes ?? 0) * gRes;
   fleche(D, D_REQ, e.req, C.bleu, { l: 7 });
   fleche(D, D_RES, e.res, C.vert, { l: 7 });
   if (e.lblReq > 0) txt('Requête', 846, 634, { size: 38, w: 900, fill: C.bleuF, anchor: 'end', a: e.lblReq }, D);
@@ -323,7 +333,7 @@ function schema(t, e) {
   cylindre(D, BASE.cx, BASE.ty, BASE.rx, BASE.h, { a: e.base, sc: lerp(0.9, 1, e.base), lignes: e.lignes, halo: e.hBase, bw: 5 });
   if (e.base > 0) txt('Votre base de données', BASE.cx, 1018, { size: 38, w: 900, fill: C.marine, anchor: 'middle', a: e.base }, D);
   if (e.ici > 0) pilule(D, 1112, 846, 'Vos données restent ici', { icone: IC.cadenas, bord: C.bleu, fill: C.bleuF, a: e.ici, sc: lerp(.85, 1, back(e.ici)) });
-  if (e.rienEcrit > 0) pilule(D, 1112, 846, "Rien n'est écrit ici", { icone: IC.croix, bord: C.rouge, fill: C.rouge, a: e.rienEcrit, sc: lerp(.85, 1, back(e.rienEcrit)) });
+  if (e.rienEcrit > 0) pilule(D, 1112, 846, "Rien n’est écrit ici", { icone: IC.croix, bord: C.rouge, fill: C.rouge, a: e.rienEcrit, sc: lerp(.85, 1, back(e.rienEcrit)) });
   if (e.baseGris > 0) { const Gx = g({ opacity: e.baseGris }, D);
     el('ellipse', { cx: BASE.cx, cy: BASE.ty + BASE.h / 2, rx: BASE.rx + 26, ry: BASE.h / 2 + 50, fill: C.fond, opacity: 0.65 }, Gx);
     pilule(Gx, BASE.cx, BASE.ty + BASE.h / 2, 'Pas sollicitée', { bord: C.gris, fill: C.gris, ancre: 'middle', icone: IC.croix }); }
@@ -364,7 +374,7 @@ function schema(t, e) {
     txt('posée sur votre base', MB.x - 74, MB.y + MB.h / 2 + 42, { size: 30, w: 700, fill: C.gris, anchor: 'end' }, Gc);
   }
   if (e.noStock > 0) pilule(D, 1312, 300, 'Ne stocke pas vos données', { icone: IC.croix, bord: C.rouge, fill: C.rouge, a: e.noStock, sc: lerp(.85, 1, back(e.noStock)) });
-  if (e.voitQue > 0) pilule(D, 1312, 380, 'Voit : requête + résultats', { icone: IC.oeilBarre, bord: C.bleu, fill: C.bleuF, a: e.voitQue, sc: lerp(.85, 1, back(e.voitQue)) });
+  if (e.voitQue > 0) pilule(D, 1300, 380, 'Voit : requête + résultats', { icone: IC.oeil, bord: C.bleu, fill: C.bleuF, a: e.voitQue, sc: lerp(.85, 1, back(e.voitQue)) });
   // requête qui descend
   if (e.reqPos > 0 && e.reqPill > 0) {
     const u = e.reqPos, pt = u < 0.25 ? { x: lerp(MB.x + 30 + 100, 870, u * 4), y: lerp(MB.y + 260, 502, u * 4) } : point(D_REQ, (u - 0.25) / 0.75);
@@ -372,27 +382,30 @@ function schema(t, e) {
   }
   // résultats qui montent
   if (e.resPos > 0 && e.resPos < 1) {
-    const pt = point(D_RES, e.resPos);
-    miniResultats(D, pt.x + 160, pt.y, { a: Math.min(1, e.resPos * 6, (1 - e.resPos) * 5) });
+    const pt = point(D_RES, Math.min(e.resPos, 0.5));
+    miniResultats(D, pt.x + 178, pt.y, { a: Math.min(1, e.resPos * 6, (1 - e.resPos) * 4), sc: lerp(1, 0.85, tw(e.resPos, 0.5, 0.5)) });
   }
   // flux (points lumineux ou pastilles) le long des flèches
   (e.flux || []).forEach(([d, u, col, label]) => {
     if (u <= 0 || u >= 1) return;
-    const pt = point(d, u), a = Math.min(1, u * 8, (1 - u) * 8);
+    const fin = (d === D_META || d === D_STOCK || d === D_CACHE) ? 0.62 : (d === D_REQ || d === D_RES) ? 0.8 : 0.85;
+    if (u > fin + 0.12) return;
+    const pt = point(d, u), a = Math.min(1, u * 8, (fin + 0.12 - u) * 8.3);
     if (label) pilule(D, pt.x, pt.y, label, { bord: col, fill: col, a, ancre: 'middle', icone: label === 'Résultats' ? IC.table : undefined });
     else { el('circle', { cx: pt.x, cy: pt.y, r: 20, fill: col, opacity: 0.2 * a }, D); el('circle', { cx: pt.x, cy: pt.y, r: 10, fill: col, opacity: a }, D); }
   });
 
   // ---- base de l'application
   if (e.app > 0) {
-    if (e.app > 0) txt("Base de l'application", APP.cx, APP.ty - 46, { size: 32, w: 900, fill: C.app, anchor: 'middle', a: e.app }, D);
+    if (e.app > 0) txt("Base de l’application", APP.cx, APP.ty - 46, { size: 32, w: 900, fill: C.app, anchor: 'middle', a: e.app }, D);
     cylindre(D, APP.cx, APP.ty, APP.rx, APP.h, { a: e.app, sc: lerp(0.8, 1, back(e.app)), col: C.app, fond: C.appC, bw: 4.5, halo: e.hApp });
-    if (e.distincte > 0) pilule(D, 236, 572, 'Distincte de votre base', { bord: C.app, fill: C.app, fond: '#fff', a: e.distincte * (1 - e.prod), sc: lerp(.85, 1, e.distincte) });
-    if (e.prod > 0) pilule(D, 236, 572, 'Production : PostgreSQL séparé', { icone: IC.coche, bord: C.app, fill: C.app, fond: '#fff', a: e.prod * (1 - e.prodOut), sc: lerp(.85, 1, e.prod) });
+    if (e.distincte > 0) pilule(D, 150, 572, 'Distincte de votre base', { bord: C.app, fill: C.app, fond: '#fff', a: e.distincte * (1 - e.prod), sc: lerp(.85, 1, e.distincte) });
+    if (e.prod > 0) pilule(D, 150, 572, 'Production : PostgreSQL séparé', { icone: IC.coche, bord: C.app, fill: C.app, fond: '#fff', a: e.prod * (1 - e.prodOut), sc: lerp(.85, 1, e.prod) });
   }
   if (e.cacheC > 0) {
     const plein = e.cachePlein > 0.5;
-    const w = pilule(D, APP.cx, 498, 'Cache', { icone: plein ? IC.table : IC.stock, bord: C.vertF, fill: plein ? '#fff' : C.vertF, fond: plein ? C.vertF : '#fff', ancre: 'middle', a: e.cacheC, sc: lerp(.7, 1, back(e.cacheC)) });
+    if (e.cacheLien > 0) fleche(D, D_CACHE, e.cacheLien, C.vertF, { l: 5 });
+    const w = pilule(D, APP.cx, 498, 'Cache', { icone: plein ? IC.table : IC.stock, icol: plein ? '#fff' : C.vertF, bord: C.vertF, fill: plein ? '#fff' : C.vertF, fond: plein ? C.vertF : '#fff', ancre: 'middle', a: e.cacheC, sc: lerp(.7, 1, back(e.cacheC)) });
     if (e.hCache > 0) surbrillance(D, APP.cx - w / 2, 470, w, 56, e.hCache, { rx: 30 });
   }
   if (e.lblMeta > 0) txt('Métadonnées', 530, 316, { size: 30, w: 900, fill: C.app, anchor: 'middle', a: e.lblMeta }, D);
@@ -403,30 +416,24 @@ function schema(t, e) {
     const P = panneau(D, TRF.x + lerp(30, 0, e.trf), TRF.y, TRF.w, TRF.h, { a: e.trf, bord: C.ambre, bw: 3, rx: 22 });
     IC.eclair(P, 40, 46, 40, C.ambreF);
     txt('Transformation', 70, 58, { size: 38, w: 900, fill: C.ambreF }, P);
-    txt('SQL exécuté par Metabase', 28, 108, { size: 30, w: 700, fill: C.gris }, P);
-    codeSQL(P, 28, 162, SQL_TRANSFO, { size: 24, numeros: false, k: e.trfCode * 3 });
+    txt('SQL exécuté par Metabase', 28, 112, { size: 30, w: 700, fill: C.gris }, P);
+    txt('ventes par mois', 28, 160, { size: 30, w: 900, fill: C.marine, a: clamp(e.trfCode * 2), cls: 'mono' }, P);
     if (e.hTrf > 0) surbrillance(D, TRF.x, TRF.y, TRF.w, TRF.h, e.hTrf, { rx: 26 });
     fleche(D, D_ECR, e.ecr, C.ambreF, { l: 6 });
-    if (e.lblEcr > 0) txt('écrit', 1374, 652, { size: 32, w: 900, fill: C.ambreF, anchor: 'end', a: e.lblEcr }, D);
+    if (e.lblEcr > 0) txt('écrit dans votre base', 1290, 760, { size: 30, w: 900, fill: C.ambreF, a: e.lblEcr }, D);
     [[e.oDem, 'À la demande', IC.lecture], [e.oPlan, 'Planifiée', IC.horloge], [e.oIncr, 'Incrémentale', IC.plus]].forEach(([k, s, ic], i) => {
-      if (k > 0) pilule(D, 1440, 516 + i * 66, s, { icone: ic, bord: C.ambre, fill: C.ambreF, fond: C.ambreC, a: k, sc: lerp(.8, 1, back(k)) }); });
+      if (k > 0) pilule(D, 1440, 450 + i * 66, s, { icone: ic, bord: C.ambre, fill: C.ambreF, fond: C.ambreC, a: k, sc: lerp(.8, 1, back(k)) }); });
   }
-  if (e.rapide > 0) pilule(D, 1440, 714, 'Rapide, gros volumes', { icone: IC.eclair, bord: C.ambre, fill: C.ambreF, fond: C.ambreC, a: e.rapide, sc: lerp(.85, 1, back(e.rapide)) });
-  if (e.tab > 0) {
-    const G = g({ opacity: e.tab, transform: `translate(${TAB.x} ${TAB.y + lerp(16, 0, e.tab)})` }, D);
-    el('rect', { x: 0, y: 7, width: TAB.w, height: TAB.h, rx: 12, fill: '#0B2A4A', opacity: 0.07 }, G);
-    el('rect', { x: 0, y: 0, width: TAB.w, height: TAB.h, rx: 12, fill: '#fff', stroke: C.ambre, 'stroke-width': 3 }, G);
-    el('rect', { x: 0, y: 0, width: TAB.w, height: 30, rx: 12, fill: C.ambre }, G); el('rect', { x: 0, y: 16, width: TAB.w, height: 14, fill: C.ambre }, G);
-    const nl = e.tabLignes ?? 3;
-    for (let i = 0; i < 5; i++) {
-      const k = clamp(nl - i); if (k <= 0) continue;
-      const neuve = i >= 3;
-      el('rect', { x: 8, y: 38 + i * 20, width: TAB.w - 16, height: 16, rx: 5, fill: neuve ? C.vertC : '#F3F6F9', stroke: neuve ? C.vert : 'none', 'stroke-width': 1.5, opacity: k }, G);
-      for (let j = 0; j < 3; j++) el('rect', { x: 18 + j * 72, y: 44 + i * 20, width: 44, height: 5, rx: 2, fill: neuve ? C.vertF : '#AFC0D0', opacity: k }, G);
-    }
-    if (e.hTab > 0) surbrillance(G, 0, 0, TAB.w, TAB.h, e.hTab, { rx: 16 });
-    txt('ventes_mensuelles', TAB.w / 2, TAB.h + 36, { size: 28, w: 700, fill: C.ambreF, anchor: 'middle', cls: 'mono' }, G);
-    txt('une vraie table', TAB.w / 2, TAB.h + 74, { size: 30, w: 700, fill: C.gris, anchor: 'middle' }, G);
+  if (e.rapide > 0) pilule(D, 1400, 690, 'Rapide, gros volumes', { icone: IC.eclair, bord: C.ambre, fill: C.ambreF, fond: C.ambreC, a: e.rapide, sc: lerp(.85, 1, back(e.rapide)) });
+  if (e.tab > 0) {      // la table écrite : une tranche ambre DANS le cylindre « Votre base »
+    const G = g({ opacity: e.tab }, D), y0 = BASE.ty + BASE.h * 2 / 3 + 4, nl = e.tabLignes ?? 3;
+    el('path', { d: `M${BASE.cx - BASE.rx + 3} ${y0} V${BASE.ty + BASE.h} A${BASE.rx - 3} ${BASE.rx * 0.26} 0 0 0 ${BASE.cx + BASE.rx - 3} ${BASE.ty + BASE.h} V${y0} A${BASE.rx - 3} ${BASE.rx * 0.26} 0 0 1 ${BASE.cx - BASE.rx + 3} ${y0} Z`, fill: C.ambreC, stroke: C.ambre, 'stroke-width': 3 }, G);
+    for (let i = 0; i < 5; i++) { const k = clamp(nl - i); if (k <= 0) continue; const neuve = i >= 3;
+      el('rect', { x: BASE.cx - 80 + i * 33, y: y0 + 14, width: 26, height: 26, rx: 5, fill: neuve ? C.vert : C.ambre, opacity: k }, G); }
+    if (e.hTab > 0) el('ellipse', { cx: BASE.cx, cy: y0 + 30, rx: BASE.rx + 26, ry: 52, fill: 'none', stroke: C.ambre, 'stroke-width': 4, opacity: e.hTab }, G);
+    txt('ventes_mensuelles', 1100, 878, { size: 30, w: 700, fill: C.ambreF, cls: 'mono' }, G);
+    txt('une vraie table', 1100, 918, { size: 30, w: 700, fill: C.gris, a: e.tabSous ?? 1 }, G);
+    if (e.nouv > 0) pilule(D, 1450, 898, '+ nouvelles lignes', { icone: IC.plus, bord: C.vert, fill: C.vertF, fond: C.vertC, a: e.nouv, sc: lerp(.85, 1, back(e.nouv)) });
   }
   return D;
 }
@@ -435,7 +442,7 @@ function schema(t, e) {
 function etatSchema(t) {
   const e = {};
   // plan A : construction
-  e.mb = ap(t, 9.0, 0.6);
+  e.mb = ap(t, 8.75, 0.55);
   e.base = ap(t, 10.9, 0.6);
   e.graph = tw(t, W.visualiser, 1.0);
   e.couche = win(t, W.couche - 0.1, 18.2, 0.45);
@@ -499,6 +506,7 @@ function etatSchema(t) {
   e.hTrf = pulse(t, W.transfos - 0.2, 1.4) * (t < 326 ? 1 : 0);
   e.ecr = tw(t, W.ecrire - 0.1, 0.8); e.lblEcr = ap(t, W.ecrire + 0.5);
   e.tab = ap(t, W.vraie - 0.1, 0.5); e.tabLignes = 3 * tw(t, W.vraie, 0.9) + 2 * tw(t, W.nouvelles, 0.9);
+  e.nouv = win(t, W.nouvelles - 0.1, 391.0, 0.4);
   e.hTab = pulse(t, W.vraie + 0.2, 1.4) + pulse(t, W.traitees - 0.2, 1.2);
   e.oDem = ap(t, W.demande - 0.1); e.oPlan = ap(t, W.planif - 0.1); e.oIncr = ap(t, W.incr - 0.1);
   // cache : à chaque consultation, tout recommence
@@ -511,21 +519,22 @@ function etatSchema(t) {
   e.flux.push([D_REQ, tw(t, W.executee - 0.5, 0.9, ease), C.bleu, 'Requête']);
   e.flux.push([D_RES, tw(t, W.executee + 0.6, 1.0, ease), C.vert, 'Résultats']);
   e.flux.push([D_STOCK, tw(t, W.stockes - 0.1, 1.2, ease), C.vertF, 'Résultats']);
-  e.flux.push([D_META, tw(t, W.viennent - 0.3, 1.3, ease), C.vertF, 'Résultats']);
+  e.flux.push([D_CACHE, tw(t, W.viennent - 0.3, 1.3, ease), C.vertF, 'Résultats']);
+  e.cacheLien = tw(t, W.viennent - 0.5, 0.5);
   e.hCache = Math.max(e.hCache, pulse(t, W.viennent - 0.3, 1.6));
   e.pasChaque = win(t, W.chaque198 - 0.2, 203.6, 0.4);
   // modèle : la requête repart vers votre base, tout est recalculé ; rien n'est écrit
-  e.flux.push([D_REQ, tw(t, W.repart - 0.3, 1.2, ease), C.violet, 'Requête du modèle']);
+  e.flux.push([D_REQ, tw(t, W.repart - 0.3, 1.2, ease), C.violet, 'Requête']);
   e.flux.push([D_RES, tw(t, W.recalcule - 0.1, 1.1, ease), C.vert, 'Résultats']);
   e.hBase = Math.max(e.hBase, pulse(t, W.recalcule - 0.2, 1.2));
   e.rienEcrit = win(t, W.ecrit - 0.2, 346.8, 0.35);
   // K : les questions lisent la table déjà calculée
-  e.flux.push([D_LIT, tw(t, W.lisent - 0.1, 1.3, ease), C.ambreF, 'Table déjà calculée']);
+  e.flux.push([D_LIT, tw(t, W.lisent - 0.1, 1.3, ease), C.ambreF, 'Table calculée']);
   e.flux.push([D_LIT, tw(t, W.lisent + 1.5, 1.3, ease), C.ambreF]);
   e.hTab = Math.max(e.hTab, win(t, W.lisent - 0.2, 391.0, 0.4) * 0.8);
   e.rapide = win(t, W.rapide - 0.2, 391.0, 0.4);
   // aperçu du modèle et de la transformation dès « Dernier point essentiel »
-  if (t > 305 && t < 327) { e.trf = ap(t, W.transfos - 0.1, 0.5); e.trfLien = e.trf; e.trfCode = 1; }
+  if (t > 305 && t < 320) { e.trf = ap(t, W.transfos - 0.1, 0.5); e.trfLien = e.trf; e.trfCode = 1; }
   return e;
 }
 
@@ -544,55 +553,57 @@ function ouverture(t) {
     pilule(G, x, 690, s, { icone: ic, bord: col, fill: col, size: 32, a: k, sc: lerp(.85, 1, back(k)) }); x += ws[i] + 22; });
 }
 
-// plans B et C : la requête SQL, boîte noire pour Metabase
+// plans B et C : la requête SQL, boîte noire pour Metabase (requête SQL → Metabase → votre base, telle quelle)
 function boiteNoire(t) {
   const enC = t > 86;
-  const kOut = tw(t, W.autre - 0.3, 0.8);                       // C : la composition sort entièrement à gauche
+  const kOut = tw(t, W.autre - 0.3, 0.6);                       // C : la composition sort entièrement à gauche, puis l'éditeur entre
   if (kOut < 1) {
     const G = g({ transform: `translate(${lerp(0, -1300, kOut)} 0)`, opacity: 1 - kOut });
     // éditeur SQL
-    const P = panneau(G, 120, 196, 880, 400, { rx: 22 });
-    txt('Requête SQL', 36, 58, { size: 34, w: 900, fill: C.marine }, P);
-    el('line', { x1: 0, y1: 92, x2: 880, y2: 92, stroke: C.grisT, 'stroke-width': 2 }, P);
-    codeSQL(P, 80, 168, SQL_DEMO, { size: 36 });
+    const P = panneau(G, 120, 196, 760, 400, { rx: 22 });
+    txt('Votre requête SQL', 36, 58, { size: 34, w: 900, fill: C.marine }, P);
+    el('line', { x1: 0, y1: 92, x2: 760, y2: 92, stroke: C.grisT, 'stroke-width': 2 }, P);
+    codeSQL(P, 72, 168, SQL_DEMO, { size: 32 });
     const kB = enC ? 1 : tw(t, 68.5, 0.7);
     if (kB > 0) {
-      el('rect', { x: 20, y: 108, width: 840 * kB, height: 272, rx: 16, fill: C.noir }, P);
+      el('rect', { x: 20, y: 108, width: 720 * kB, height: 272, rx: 16, fill: C.noir }, P);
       if (kB > 0.8) {
         const a = clamp((kB - 0.8) * 5);
-        txt('?', 440, 270, { size: 150, w: 900, fill: '#fff', anchor: 'middle', a: a * 0.92 }, P);
-        pilule(P, 440, 336, 'Boîte noire', { bord: '#fff', fond: C.noir, fill: '#fff', ancre: 'middle', a, bw: 2.5 });
+        txt('?', 380, 270, { size: 150, w: 900, fill: '#fff', anchor: 'middle', a: a * 0.92 }, P);
+        pilule(P, 380, 336, 'Boîte noire', { bord: '#fff', fond: C.noir, fill: '#fff', ancre: 'middle', a, bw: 2.5 });
       }
     }
+    fleche(G, 'M884 396 L966 396', 1, C.bleu, { l: 6 });
     // Metabase, qui ne lit pas le SQL
-    const Pm = panneau(G, 1300, 226, 500, 340, { rx: 22 });
-    el('image', { href: 'logo_metabase.svg', x: 145, y: 40, width: 210, height: 52 }, Pm);
+    const Pm = panneau(G, 970, 236, 400, 320, { rx: 22 });
+    el('image', { href: 'logo_metabase.svg', x: 95, y: 36, width: 210, height: 52 }, Pm);
     const kL = enC ? 1 : ap(t, W.lit - 0.3);
-    if (kL > 0) { const Gl = g({ opacity: kL }, Pm); IC.oeilBarre(Gl, 110, 210, 100, C.rouge);
-      txt('Ne lit pas', 190, 198, { size: 38, w: 900, fill: C.rouge }, Gl); txt('le code SQL', 190, 244, { size: 38, w: 900, fill: C.rouge }, Gl); }
-    fleche(G, 'M1294 396 L1006 396', 1, C.bleu, { l: 6 });
-    txt('envoyée', 1150, 352, { size: 30, w: 700, fill: C.gris, anchor: 'middle' }, G);
-    txt('telle quelle', 1150, 450, { size: 30, w: 700, fill: C.gris, anchor: 'middle' }, G);
+    if (kL > 0) { const Gl = g({ opacity: kL }, Pm); IC.oeilBarre(Gl, 84, 200, 90, C.rouge);
+      txt('Ne lit pas', 150, 188, { size: 36, w: 900, fill: C.rouge }, Gl); txt('le code SQL', 150, 232, { size: 36, w: 900, fill: C.rouge }, Gl); }
+    // envoyée telle quelle à votre base
+    fleche(G, 'M1374 396 L1576 396', 1, C.bleu, { l: 6 });
+    txt('envoyée', 1474, 354, { size: 30, w: 700, fill: C.gris, anchor: 'middle' }, G);
+    txt('telle quelle', 1474, 448, { size: 30, w: 700, fill: C.gris, anchor: 'middle' }, G);
+    cylindre(G, 1690, 322, 96, 130, { bw: 5 });
+    txt('Votre base', 1690, 548, { size: 34, w: 900, fill: C.marine, anchor: 'middle' }, G);
     // ce que Metabase ignore
     const qs = [[W.table, 'Quelle table ?'], [W.colonne, 'Quelles colonnes ?'], [W.agreg, 'Quelles agrégations ?']];
     let x = 120;
     qs.forEach(([a, s]) => { const k = enC ? 1 : ap(t, a - 0.1, 0.45);
       x += pilule(G, x, 682, s, { icone: IC.question, bord: C.ambre, fill: C.ambreF, fond: C.ambreC, size: 34, a: k, sc: lerp(.8, 1, back(k)) }) + 22; });
-    // fonctions perdues
-    const kS = enC ? 1 : ap(t, W.sans - 0.2, 0.5), kF = enC ? 1 : ap(t, W.peut - 0.3, 0.5);
-    if (kS > 0) txt('Sans comprendre la requête :', 120, 808, { size: 36, w: 900, fill: C.marine, a: kS }, G);
-    if (kF > 0) {
-      const fs = [['Ventilation', 84.26], ['Exploration détaillée', 85.64], ['Graphique automatique', W.graphauto]];
+    // fonctions perdues : annoncées dans B, énumérées et barrées dans C (au mot)
+    const kS = enC ? 1 : ap(t, W.sans - 0.2, 0.5);
+    if (kS > 0) txt('Sans comprendre la requête, pas de :', 120, 808, { size: 36, w: 900, fill: C.marine, a: kS }, G);
+    if (enC) {
+      const fs = [['Ventilation', 87.1], ['Exploration détaillée', 87.3], ['Graphique automatique', W.graphauto]];
       let fx = 120;
-      fs.forEach(([s, a]) => { const barre = enC ? tw(t, a, 0.4) : 0;
-        fx += pilule(G, fx, 892, s, { icone: barre > 0.5 ? IC.croix : IC.cadenas, bord: barre > 0.5 ? C.rouge : C.gris, fill: barre > 0.5 ? C.rouge : C.gris, size: 34, barre, a: kF }) + 22; });
+      fs.forEach(([s, a]) => { const k = ap(t, a, 0.3), barre = tw(t, a + 0.25, 0.35);
+        fx += pilule(G, fx, 892, s, { icone: barre > 0.5 ? IC.croix : IC.cadenas, bord: barre > 0.5 ? C.rouge : C.gris, fill: barre > 0.5 ? C.rouge : C.gris, size: 34, barre, a: k, sc: lerp(.85, 1, back(k)) }) + 22; });
     }
   }
-  // C : l'éditeur graphique de requête entre
-  const kE = ap(t, W.editeurG - 0.7, 0.6);
-  if (enC && kE > 0) {
-    editeurGraphique(t, 380 + lerp(120, 0, kE), 220, kE, { w: 1160 });
-  }
+  // C : l'éditeur graphique de requête entre (après la sortie)
+  const kE = ap(t, W.autre + 0.3, 0.5);
+  if (enC && kE > 0) editeurGraphique(t, 380 + lerp(120, 0, kE), 220, kE, { w: 1160 });
 }
 // éditeur graphique schématique (briques), largeur o.w
 function editeurGraphique(t, x, y, a, o) {
@@ -609,15 +620,15 @@ function editeurGraphique(t, x, y, a, o) {
 // plans D, E et G (début) : fonctions utiles de l'éditeur graphique
 function fonctions(t) {
   const cartes = [
-    ['Vous agrégez', 'Voir ces', 'enregistrements', IC.table, C.bleu, 0],
+    ['Agrégation', 'Voir ces', 'enregistrements', IC.table, C.bleu, 0],
     ['Colonne de date', 'Filtre', 'calendrier', IC.calendrier, C.violet, W.date - 0.25],
-    ['Catégories', 'Diagramme', 'en barres', IC.barres, '#3F8F2F', W.categorielle - 0.3]];
+    ['Catégorie', 'Diagramme', 'en barres', IC.barres, '#3F8F2F', W.categorielle - 0.3]];
   const magie = ap(t, W.comprend - 0.2, 0.5);
   cartes.forEach(([de, v1, v2, ic, col, a], i) => {
     const x = 120 + i * 570, y = 210, k = a ? ap(t, a, 0.5) : 1;
     if (k <= 0) { panneau(S, x, y, 540, 600, { fond: '#F4F8FB', bord: '#E1E9F0', rx: 24 }); return; }
     const P = panneau(S, x, y + lerp(24, 0, k), 540, 600, { a: k, rx: 24 });
-    txt('Si…', 40, 66, { size: 32, w: 700, fill: C.gris }, P);
+    txt('Si la requête contient…', 40, 66, { size: 30, w: 700, fill: C.gris }, P);
     txt(de, 40, 120, { size: 44, w: 900, fill: C.marine }, P);
     el('line', { x1: 270, y1: 168, x2: 270, y2: 252, stroke: C.grisC, 'stroke-width': 5, 'stroke-linecap': 'round' }, P);
     el('path', { d: 'M254 240 L270 262 L286 240', fill: 'none', stroke: C.grisC, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, P);
@@ -641,7 +652,7 @@ function traduction(t) {
   txt('SQL généré par Metabase', 36, 68, { size: 38, w: 900, fill: C.marine }, P);
   el('line', { x1: 0, y1: 104, x2: 788, y2: 104, stroke: C.grisT, 'stroke-width': 2 }, P);
   codeSQL(P, 64, 180, SQL_GENERE, { size: 28, k: tw(t, W.traduite - 0.1, 1.6, x => x) * SQL_GENERE.length });
-  const kS = ap(t, W.voyez - 0.3, 0.5);
+  const kS = ap(t, W.ceSQL - 0.1, 0.5);
   if (kS > 0) pilule(P, 36, 610, 'Afficher le SQL', { icone: (p, x, y, s, c) => txt('>_', x, y + s * 0.3, { size: s * 0.8, w: 900, fill: c, anchor: 'middle', cls: 'mono' }, p), bord: C.bleu, fill: C.bleuF, size: 34, a: kS, sc: lerp(.85, 1, back(kS)) });
   surbrillance(S, 1012, 210, 788, 680, pulse(t, W.ceSQL - 0.2, 1.6), { rx: 26 });
 }
@@ -649,15 +660,15 @@ function traduction(t) {
 // plan G : questions avant la synchronisation
 function questionsG(t) {
   const k1 = ap(t, W.date2 - 0.2), k2 = ap(t, W.categorie2 - 0.2), a = 1 - tw(t, W.reponse - 0.3, 0.5);
-  if (k1 > 0) pilule(S, 1330, 260, 'Created At : une date ?', { icone: IC.question, bord: C.ambre, fill: C.ambreF, fond: C.ambreC, a: k1 * a, sc: lerp(.8, 1, back(k1)) });
-  if (k2 > 0) pilule(S, 1330, 336, 'Category : quelles valeurs ?', { icone: IC.question, bord: C.ambre, fill: C.ambreF, fond: C.ambreC, a: k2 * a, sc: lerp(.8, 1, back(k2)) });
+  if (k1 > 0) pilule(S, 1300, 260, 'Created At : une date ?', { icone: IC.question, bord: C.ambre, fill: C.ambreF, fond: C.ambreC, a: k1 * a, sc: lerp(.8, 1, back(k1)) });
+  if (k2 > 0) pilule(S, 1300, 336, 'Quelles catégories ?', { icone: IC.question, bord: C.ambre, fill: C.ambreF, fond: C.ambreC, a: k2 * a, sc: lerp(.8, 1, back(k2)) });
   const k3 = ap(t, W.stocker2 - 0.3);
-  if (k3 > 0) pilule(S, 1330, 412, 'Sans stocker vos données', { icone: IC.croix, bord: C.rouge, fill: C.rouge, a: k3 * a, sc: lerp(.8, 1, back(k3)) });
+  if (k3 > 0) pilule(S, 1300, 412, 'Sans stocker vos données', { icone: IC.croix, bord: C.rouge, fill: C.rouge, a: k3 * a, sc: lerp(.8, 1, back(k3)) });
 }
 // plan G : la structure récupérée (fiche)
 function ficheStructure(t) {
   const k = win(t, W.structure - 0.1, 199.0, 0.5); if (k <= 0) return;
-  const P = panneau(S, 1330, 180, 510, 390, { a: k, rx: 22 });
+  const P = panneau(S, 1300, 180, 500, 380, { a: k, rx: 22 });
   IC.table(P, 46, 50, 40, C.app);
   txt('Structure de votre base', 82, 62, { size: 32, w: 900, fill: C.app }, P);
   const L = [['Tables', 'Orders, Products…'], ['Colonnes', 'Created At, Category…'], ['Types', 'date, texte, nombre…']];
@@ -667,42 +678,43 @@ function ficheStructure(t) {
 // plans H et I : l'analyse échantillonne une colonne
 function ficheAnalyse(t) {
   const k = win(t, 182.6, 199.6, 0.5); if (k <= 0) return;
-  const P = panneau(S, 1330, 600, 510, 450, { a: k, rx: 22 });
+  const P = panneau(S, 1300, 588, 500, 372, { a: k, rx: 22 });
   txt('Analyse : Category', 32, 54, { size: 32, w: 900, fill: C.app }, P);
-  const vals = ['Gizmo', 'Widget', 'Gadget', 'Gizmo', 'Doohickey', 'Widget', 'Gadget'];
-  const ech = [1, 2, 4, 6];
+  const vals = ['Gizmo', 'Widget', 'Gadget', 'Doohickey', 'Widget'];
+  const ech = [1, 2, 3];
   const kE = ap(t, W.echant - 0.1, 0.5);
   vals.forEach((v, i) => { const pris = ech.includes(i) && kE > 0;
     el('rect', { x: 28, y: 80 + i * 42, width: 196, height: 36, rx: 7, fill: pris ? C.bleuC : '#F3F6F9', stroke: pris ? C.bleu : 'none', 'stroke-width': 2.5 }, P);
     txt(v, 42, 108 + i * 42, { size: 26, w: 700, fill: pris ? C.bleuF : C.gris }, P); });
   const kJ = ap(t, 193.3, 0.4);
-  if (kE > 0 && kJ < 1) txt('échantillon', 126, 418, { size: 30, w: 900, fill: C.bleuF, anchor: 'middle', a: kE * (1 - kJ) }, P);
-  if (kJ > 0) pilule(P, 28, 410, 'Jamais la colonne entière', { icone: IC.croix, bord: C.rouge, fill: C.rouge, a: kJ });
+  if (kE > 0 && kJ < 1) txt('échantillon', 126, 336, { size: 30, w: 900, fill: C.bleuF, anchor: 'middle', a: kE * (1 - kJ) }, P);
+  if (kJ > 0) pilule(P, 28, 330, 'Jamais la colonne entière', { icone: IC.croix, bord: C.rouge, fill: C.rouge, a: kJ });
   const kL = ap(t, W.preremplir - 0.2, 0.5);
   if (kL > 0) {
-    fleche(P, 'M232 222 L268 222', kL, C.bleu, { l: 5 });
+    fleche(P, 'M230 180 L262 180', kL, C.bleu, { l: 5 });
     const Gl = g({ opacity: kL }, P);
-    el('rect', { x: 278, y: 78, width: 210, height: 290, rx: 12, fill: '#fff', stroke: C.grisT, 'stroke-width': 2 }, Gl);
-    txt('Filtre', 296, 116, { size: 30, w: 900, fill: C.marine }, Gl);
-    CATS.forEach((c, i) => { el('rect', { x: 296, y: 140 + i * 54, width: 24, height: 24, rx: 5, fill: 'none', stroke: C.bleu, 'stroke-width': 2.5 }, Gl);
-      txt(c, 330, 161 + i * 54, { size: 26, w: 700, fill: C.texte }, Gl); });
+    el('rect', { x: 268, y: 74, width: 206, height: 220, rx: 12, fill: '#fff', stroke: C.grisT, 'stroke-width': 2 }, Gl);
+    txt('Filtre', 284, 108, { size: 30, w: 900, fill: C.marine }, Gl);
+    CATS.forEach((c, i) => { el('rect', { x: 284, y: 126 + i * 40, width: 24, height: 24, rx: 5, fill: 'none', stroke: C.bleu, 'stroke-width': 2.5 }, Gl);
+      txt(c, 318, 147 + i * 40, { size: 26, w: 700, fill: C.texte }, Gl); });
   }
 }
 // plan I : contenu de la base de l'application (fiche, le reste estompé)
 function ficheApp(t) {
-  const k = win(t, W.utilisateurs - 0.5, W.production - 0.3, 0.45); if (k <= 0) return;
-  const P = panneau(S, 120, 556, 720, 480, { a: k, bord: C.app, bw: 3, rx: 22 });
-  txt("Ce que range la base de l'application", 32, 56, { size: 32, w: 900, fill: C.app }, P);
-  const items = [[W.utilisateurs, 'Utilisateurs', IC.personne], [W.parametres, 'Paramètres', IC.horloge], [W.requetes, 'Requêtes', IC.lecture],
+  const k = win(t, W.utilisateurs - 0.4, W.production - 0.55, 0.35); if (k <= 0) return;
+  const P = panneau(S, 360, 210, 1200, 760, { a: k, bord: C.app, bw: 3, rx: 26 });
+  cylindre(P, 90, 50, 40, 52, { col: C.app, fond: C.appC, bw: 3.5 });
+  txt('Ce que range la base de l\u2019application', 160, 92, { size: 40, w: 900, fill: C.app }, P);
+  const items = [[W.utilisateurs, 'Utilisateurs', IC.personne], [W.parametres, 'Paramètres', IC.engrenage], [W.requetes, 'Requêtes', IC.lecture],
                  [W.tdb, 'Tableaux de bord', IC.barres], [W.logs, 'Journaux', IC.livre]];
   items.forEach(([a, s, ic], i) => { const kk = ap(t, a - 0.15, 0.4);
-    pilule(P, 32 + (i % 2) * 330, 122 + Math.floor(i / 2) * 68, s, { icone: ic, bord: '#AFC0D0', fill: C.marine, a: kk, sc: lerp(.85, 1, back(kk)) }); });
+    pilule(P, 60 + (i % 2) * 380, 210 + Math.floor(i / 2) * 96, s, { icone: ic, bord: '#AFC0D0', fill: C.marine, size: 34, a: kk, sc: lerp(.85, 1, back(kk)) }); });
   const km = ap(t, W.metas - 0.15, 0.4);
-  pilule(P, 362, 258, 'Métadonnées', { icone: IC.table, bord: C.app, fill: C.app, fond: C.appC, a: km, sc: lerp(.85, 1, back(km)) });
+  pilule(P, 440, 402, 'Métadonnées de votre base', { icone: IC.table, bord: C.app, fill: C.app, fond: C.appC, size: 34, a: km, sc: lerp(.85, 1, back(km)) });
   [[W.types, 'Types de colonnes'], [W.valeurs, 'Valeurs des champs']].forEach(([a, s], i) => {
     const kk = ap(t, a - 0.15, 0.4);
-    if (kk > 0) { el('path', { d: `M392 ${290} V${340 + i * 66} H${416}`, fill: 'none', stroke: C.app, 'stroke-width': 3.5, opacity: kk }, P);
-      pilule(P, 300 + 126, 340 + i * 66, s, { bord: C.app, fill: C.app, a: kk, sc: lerp(.85, 1, back(kk)) }); } });
+    if (kk > 0) { el('path', { d: `M480 440 V${520 + i * 96} H520`, fill: 'none', stroke: C.app, 'stroke-width': 4, opacity: kk }, P);
+      pilule(P, 534, 520 + i * 96, s, { bord: C.app, fill: C.app, size: 34, a: kk, sc: lerp(.85, 1, back(kk)) }); } });
 }
 // plan I : cache — les utilisateurs qui consultent
 function utilisateurs(t) {
@@ -717,14 +729,14 @@ function utilisateurs(t) {
   txt('Tout le monde consulte', 1570, 372, { size: 30, w: 700, fill: C.gris, anchor: 'middle', a: k * ap(t, W.consulte, 0.4) });
   fleche(S, 'M1350 260 L1290 260', k * ap(t, W.consultation - 0.3, 0.4), C.grisC, { l: 5 });
   const kT = win(t, W.trimestriels - 0.2, W.avecCache - 0.2, 0.4);
-  if (kT > 0) pilule(S, 1330, 470, 'Trimestriels : changent peu', { icone: IC.calendrier, bord: C.bleu, fill: C.bleuF, a: kT * k, sc: lerp(.85, 1, back(kT)) });
+  if (kT > 0) pilule(S, 1300, 470, 'Change peu (trimestriel)', { icone: IC.calendrier, bord: C.bleu, fill: C.bleuF, a: kT * k, sc: lerp(.85, 1, back(kT)) });
   const kI = win(t, W.inutile - 0.2, W.avecCache - 0.2, 0.4);
-  if (kI > 0) pilule(S, 1330, 546, 'Inutile de tout relancer', { icone: IC.croix, bord: C.rouge, fill: C.rouge, a: kI * k, sc: lerp(.85, 1, back(kI)) });
+  if (kI > 0) pilule(S, 1300, 546, 'Inutile de tout relancer', { icone: IC.croix, bord: C.rouge, fill: C.rouge, a: kI * k, sc: lerp(.85, 1, back(kI)) });
 }
 // plan I : seuls les résultats sont mis en cache (fiche)
 function ficheCache(t) {
   const k = win(t, W.compte - 0.4, W.restentT - 0.1, 0.45); if (k <= 0) return;
-  const P = panneau(S, 1300, 440, 540, 420, { a: k, rx: 22 });
+  const P = panneau(S, 1300, 440, 500, 420, { a: k, rx: 22 });
   txt('« Clients ce trimestre »', 28, 58, { size: 32, w: 900, fill: C.marine }, P);
   const kN = ap(t, W.nombre - 0.3, 0.45), kD = ap(t, W.pasDonnees - 0.2, 0.45);
   const G1 = g({ opacity: kN, transform: 'translate(28 92)' }, P);
@@ -732,31 +744,31 @@ function ficheCache(t) {
   txt('1 284', 105, 100, { size: 60, w: 900, fill: C.marine, anchor: 'middle' }, G1);
   txt('le nombre', 105, 150, { size: 30, w: 700, fill: C.gris, anchor: 'middle' }, G1);
   pilule(G1, 0, 250, 'En cache', { icone: IC.coche, bord: C.vertF, fill: C.vertF });
-  const G2 = g({ opacity: kD, transform: 'translate(262 92)' }, P);
-  el('rect', { x: 0, y: 0, width: 250, height: 190, rx: 16, fill: '#F7FAFC', stroke: C.grisT, 'stroke-width': 2 }, G2);
-  for (let i = 0; i < 5; i++) { el('rect', { x: 14, y: 14 + i * 28, width: 222, height: 22, rx: 5, fill: '#EDF2F7' }, G2);
-    [0, 1, 2].forEach(j => el('rect', { x: 24 + j * 72, y: 23 + i * 28, width: 46, height: 5, rx: 2, fill: '#AFC0D0' }, G2)); }
-  txt('les clients', 125, 178, { size: 30, w: 700, fill: C.gris, anchor: 'middle' }, G2);
-  pilule(G2, 0, 250, 'Pas en cache', { icone: IC.croix, bord: C.gris, fill: C.gris });
+  const G2 = g({ opacity: kD, transform: 'translate(250 92)' }, P);
+  el('rect', { x: 0, y: 0, width: 222, height: 190, rx: 16, fill: '#F7FAFC', stroke: C.grisT, 'stroke-width': 2 }, G2);
+  for (let i = 0; i < 4; i++) { el('rect', { x: 14, y: 14 + i * 28, width: 194, height: 22, rx: 5, fill: '#EDF2F7' }, G2);
+    [0, 1, 2].forEach(j => el('rect', { x: 24 + j * 62, y: 23 + i * 28, width: 40, height: 5, rx: 2, fill: '#AFC0D0' }, G2)); }
+  txt('les clients', 111, 170, { size: 30, w: 700, fill: C.gris, anchor: 'middle' }, G2);
+  pilule(G2, 0, 250, 'Hors cache', { icone: IC.croix, bord: C.gris, fill: C.gris });
 }
 // plan J : fiche du modèle (métadonnées soignées)
 function ficheModele(t) {
   const k = win(t, W.soigne - 0.4, W.utilise - 0.3, 0.45); if (k <= 0) return;
-  const P = panneau(S, 1320, 180, 520, 470, { a: k, bord: C.violet, bw: 3, rx: 22 });
+  const P = panneau(S, 1300, 180, 500, 470, { a: k, bord: C.violet, bw: 3, rx: 22 });
   IC.table(P, 46, 50, 40, C.violet);
   txt('Modèle « Commandes »', 82, 62, { size: 32, w: 900, fill: C.violetF }, P);
   txt('Métadonnées soignées', 32, 112, { size: 30, w: 700, fill: C.gris }, P);
   [[W.nom, 'Nom', 'Commandes'], [W.description, 'Description', 'Une ligne par commande'], [W.typeCol, 'Type de colonne', 'Created At : date']].forEach(([a, l, v], i) => {
     const kk = ap(t, a - 0.15, 0.4), y = 164 + i * 100;
     txt(l, 32, y, { size: 30, w: 900, fill: C.marine, a: kk }, P);
-    el('rect', { x: 32, y: y + 14, width: 456, height: 48, rx: 10, fill: C.violetC, opacity: kk }, P);
+    el('rect', { x: 32, y: y + 14, width: 436, height: 48, rx: 10, fill: C.violetC, opacity: kk }, P);
     txt(v, 48, y + 49, { size: 30, w: 700, fill: C.violetF, a: kk }, P); });
   const kR = ap(t, W.rien - 0.2, 0.4);
-  if (kR > 0) pilule(S, 1320, 700, 'Ne stocke rien', { icone: IC.croix, bord: C.rouge, fill: C.rouge, a: kR * k, sc: lerp(.85, 1, back(kR)) });
+  if (kR > 0) pilule(S, 1300, 700, 'Ne stocke rien', { icone: IC.croix, bord: C.rouge, fill: C.rouge, a: kR * k, sc: lerp(.85, 1, back(kR)) });
 }
 // plan K : comparaison modèle / transformation
 function comparaison(t) {
-  const k = win(t, W.choisir - 0.2, W.voila - 0.4, 0.5); if (k <= 0) return;
+  const k = win(t, W.choisir + 0.1, W.voila - 0.45, 0.35); if (k <= 0) return;
   const cols = [
     { x: 120, col: C.violet, colF: C.violetF, fondC: C.violetC, ic: IC.table, titre: 'Modèle', ou: 'Dans Metabase : une vue',
       lignes: [[W.simplicite, 'Simple et souple'], [W.aJour, 'Toujours à jour'], [W.clics, 'Se modifie en quelques clics']], a: W.leModele },
@@ -764,7 +776,7 @@ function comparaison(t) {
       lignes: [[W.rapidite, 'Rapide sur de gros volumes'], [W.reutiliser, 'Table réutilisable hors de Metabase']], a: W.laTransfo }];
   const kComb = ap(t, W.combinent - 0.2, 0.6);
   cols.forEach(c => {
-    const kc = ap(t, c.a - 0.3, 0.5) * k; if (kc <= 0) return;
+    const kc = k; if (kc <= 0) return;
     const hh = lerp(560, 470, kComb);
     const P = panneau(S, c.x, 200 + lerp(20, 0, kc), 820, hh, { a: kc, bord: c.col, bw: 3, rx: 24 });
     el('rect', { x: 0, y: 0, width: 820, height: 108, rx: 24, fill: c.fondC }, P); el('rect', { x: 0, y: 80, width: 820, height: 28, fill: c.fondC }, P);
@@ -820,11 +832,14 @@ function dessiner(t) {
     entete(t, 1); fonctions(t);
   } else {                                                    // plans G (suite) à K : le schéma
     const e = etatSchema(t);
-    if (t < 160.5) e.tout = ap(t, W.maisAlors - 0.25, 0.5);
-    const kComp = win(t, W.choisir - 0.2, W.voila - 0.4, 0.5);
-    e.dim = Math.max(win(t, W.utilisateurs - 0.5, W.production - 0.3, 0.45), kComp * 1.4);
     entete(t, 1);
-    if (kComp < 0.99) schema(t, e);
+    if (t < W.maisAlors + 0.2) {                              // les cartes sortent, puis le schéma entre
+      const sv = S, Gf = g({ opacity: dis(t, W.maisAlors - 0.25, 0.3) }); S = Gf; fonctions(t); S = sv;
+    }
+    if (t < 160.5) e.tout = ap(t, W.maisAlors + 0.05, 0.4);
+    const kComp = win(t, W.choisir + 0.1, W.voila - 0.45, 0.35);
+    e.masque = Math.max(win(t, W.utilisateurs - 0.75, W.production - 0.2, 0.35), win(t, W.choisir - 0.25, W.voila - 0.1, 0.35));
+    if (e.masque < 0.999) schema(t, e);
     questionsG(t); ficheStructure(t); ficheAnalyse(t); ficheApp(t); utilisateurs(t); ficheCache(t); ficheModele(t);
     comparaison(t); finDoc(t);
   }
