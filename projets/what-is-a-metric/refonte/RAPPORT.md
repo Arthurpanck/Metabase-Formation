@@ -4,8 +4,8 @@
 
 | Fichier | Contenu |
 |---|---|
-| `Métriques Metabase - créer, réutiliser et ventiler un calcul officiel.mp4` | vidéo **habillée** : miniature 2,5 s, vidéo, carte de fin commune ; **5 min 24 s** (323,6 s), −16,3 LUFS, stéréo |
-| `Métriques Metabase - créer, réutiliser et ventiler un calcul officiel (sans habillage).mp4` | même vidéo **sans habillage** : **5 min 20 s** (320,0 s), −16,2 LUFS |
+| `Métriques Metabase - créer, réutiliser et ventiler un calcul officiel.mp4` | vidéo **habillée** : miniature 2,5 s, vidéo, carte de fin commune ; **4 min 57 s** (297,1 s), −16,2 LUFS, stéréo |
+| `Métriques Metabase - créer, réutiliser et ventiler un calcul officiel (sans habillage).mp4` | même vidéo **sans habillage** : **4 min 54 s** (293,5 s), −16,2 LUFS |
 | `Métriques Metabase - créer, réutiliser et ventiler un calcul officiel - miniature.png` | miniature YouTube 1280×720 : pastille Intermédiaire, « Les métriques dans Metabase », image réelle (deux métriques côte à côte, par catégorie) |
 | `fiche.json` | fiche prête à intégrer (titre, playlist, rang, description, hashtags, documentation, prérequis…) |
 | `RETEX_session.md` | pièges et apprentissages de la session, à reporter par la session principale dans `docs/RETEX.md` / `docs/PIEGES.md` |
@@ -22,16 +22,16 @@ Aucun personnage.
 | Instant | Partie | Contenu |
 |---|---|---|
 | 0:00 | Ouverture en motion design (51 s) | trois collègues, trois calculs du chiffre d'affaires, trois montants réels (1 510 622 ≠ 1 448 188 ≠ 1 438 233) → une métrique = un calcul officiel, défini une fois, réutilisé par tous → données + formule + dimensions → somme ou ratio : CA, panier moyen (80,52), taux de commandes remisées (10,21 %, « condition intégrée ») → utilisée partout (questions, tableaux de bord) → ventilée par mois, catégorie, région ; le calcul ne bouge pas |
-| 0:51 | Créer « Chiffre d'affaires » (38 s) | Métriques › +, table Commandes, Somme de Total, filtre facultatif, nom, description, collection, page de la métrique |
-| 1:28 | Créer un taux (37 s) | Expression personnalisée `Share([Remise] > 0)`, condition dans la formule (pas de filtre), 10,21 % |
-| 2:06 | La retrouver dans l'éditeur (17 s) | Nouvelle question › Commandes › Résumer › section « Métriques », comme une fonction de base |
-| **2:23** | **Ventiler dans une question (61 s)** | par mois (courbe) → par catégorie → par État (carte) → mois × catégorie → deux métriques côte à côte par catégorie ; Widget = 423 667,5 ; question enregistrée |
-| **3:24** | **Ventiler depuis sa page (46 s)** | onglet « Dimensions » (Catégorie, État) → « Explorer » : catégorie, État, puis « Ajouter un regroupement de série » (mois × catégorie) |
-| 4:11 | Modifier la définition une fois (40 s) | Définition : Somme de Total → Somme de Sous-total ; description mise à jour ; la question a suivi : Widget = 406 109,88 |
-| 4:50 | Quatre bonnes pratiques (18 s) | nom clair, description, collection partagée, comparaison à un chiffre connu |
-| 5:08 | Récapitulatif (12 s) | |
+| 0:51 | Créer « Chiffre d'affaires » (34 s) | Métriques › +, table Commandes, Somme de Total, filtre facultatif, nom, description, collection, page de la métrique |
+| 1:24 | Créer un taux (37 s) | Expression personnalisée `Share([Remise] > 0)`, condition dans la formule (pas de filtre), 10,21 % |
+| 2:02 | La retrouver dans l'éditeur (16 s) | Nouvelle question › Commandes › Résumer › section « Métriques », comme une fonction de base |
+| **2:18** | **Ventiler dans une question (54 s)** | par mois (courbe) → par catégorie → par État (carte) → mois × catégorie → deux métriques côte à côte par catégorie ; Widget = 423 667,5 ; question enregistrée |
+| **3:12** | **Ventiler depuis sa page (37 s)** | onglet « Dimensions » (Catégorie, État) → « Explorer » : catégorie, État, puis « Ajouter un regroupement de série » (mois × catégorie) |
+| 3:49 | Modifier la définition une fois (35 s) | Définition : Somme de Total → Somme de Sous-total ; description mise à jour ; la question a suivi : Widget = 406 109,88 |
+| 4:24 | Quatre bonnes pratiques (18 s) | nom clair, description, collection partagée, comparaison à un chiffre connu |
+| 4:42 | Récapitulatif (12 s) | |
 
-La ventilation (2:23 → 4:11, **108 s**, un tiers de la vidéo) est la partie centrale et la plus longue.
+La ventilation (2:18 → 3:49, **91 s**, près d'un tiers de la vidéo) est la partie centrale et la plus longue.
 
 ## Texte intégral
 
@@ -157,14 +157,15 @@ Aucune mention de version (voix ni écran), aucune fonction Pro/Enterprise montr
 ## Contrôles
 
 - Planches à 1 image / 2 s et planches denses autour des gestes ; transcription Whisper medium de la vidéo finale : les
-  47 répliques complètes et dans l'ordre.
-- Sonie : −16,2 LUFS (non habillée), −16,3 LUFS (habillée).
-- Calage voix → geste (passage `--debug` de contrôle) : écart mot → geste ≤ 1,43 s pour tous les gestes annoncés.
-- Lisibilité : `vitesse_curseur.py`, `proposer_ralentis.py`, `figer_ralentir.py` (≈ 35 s de gels et ralentis ajoutés).
-- Aucun silence de plus de 3 s sur une image fixe (mesure image par image dans chaque silence ; maximum 3,4 s pendant
-  des déplacements lents du curseur après « Sauvegarder », voir écarts).
-- Flash de rechargement de la page « À propos » (0,7 s : ancien montant puis page blanche) recouvert au montage par la
-  première image chargée (version v16).
+  47 répliques complètes et dans l'ordre, aucune phrase coupée par un silence.
+- Sonie : −16,2 LUFS (habillée et non habillée).
+- Calage voix → geste (passage `--debug`) : écart mot → geste ≤ 1,43 s ; puis, sur le rendu de la prise, réaction
+  visible de chaque clic mesurée image par image (médiane 0,15 s après correction de la latence de capture).
+- Lisibilité : `vitesse_curseur.py`, `proposer_ralentis.py`, puis `lisibilite_sync.py` (gels et ralentis gardés hors des
+  fenêtres mot → geste ; + 9 s) et `figer_ralentir.py`.
+- Aucun silence de plus de 3 s sur une image fixe (maximum 2,7 s).
+- Flash de rechargement de la page « À propos » (0,6 s : page blanche, puis barre latérale) recouvert au montage par la
+  première image chargée.
 
 ## Contrôle qualité indépendant (Opus, effort high, sans les conclusions de l'auteur)
 
@@ -173,7 +174,8 @@ Aucune mention de version (voix ni écran), aucune fonction Pro/Enterprise montr
 | QA 1 | v3, 4 min 48 | À CORRIGER | 10 désynchronisations voix / geste de 2,5 à 4,4 s | calage élastique des gestes, réplique 47 ajoutée |
 | QA 2 | v9, 4 min 57 | À CORRIGER | 7 désynchronisations de 2,7 à 6,1 s | calage mot par mot (`synchroniser.py`) |
 | QA 3 | v11, 5 min 31 | À CORRIGER | 1 : 7,8 s de silence au milieu de la réplique 26 ; 9 « à corriger » | voir ci-dessous |
-| QA 4 | v16, 5 min 20 | (voir ci-dessous) | | |
+| QA 4 | v16, 5 min 20 | À CORRIGER | 5 désynchronisations de 4 à 5,5 s dans la ventilation | latence de capture corrigée au rendu ; lisibilité sans gel entre mot et geste |
+| **QA 5** | **v17, 4 min 54** | **OK** | **aucun** ; 2 « à corriger » (ci-dessous) | — |
 
 Corrections après la QA 3 :
 - le silence de la réplique 26 et les coupures au milieu d'un groupe de mots (répliques 20, 22, 28, 38) venaient du calage :
@@ -186,19 +188,34 @@ Corrections après la QA 3 :
 - le flash de rechargement est recouvert ;
 - l'icône de coche de « Une vérification » est remplacée par une balance.
 
-QA 4 : RÉSULTAT_QA4
+Après la QA 4 : la prise était juste au temps du script ; la dérive venait (1) de la latence de capture (l'image de la
+page arrive ≈ 0,45 s après l'horloge du moteur, puis l'ancre suivante fige l'image d'avant), corrigée au rendu par
+`--t0` + 0,45 s, et (2) de la passe de lisibilité, dont les gels et ralentis repoussaient l'image derrière la voix,
+désormais exclus des fenêtres mot → geste (`lisibilite_sync.py`). Voir `RETEX_session.md`.
+
+QA 5 (v17, version livrée) : **OK**. Les 6 critères sont tenus ; 27 affirmations vérifiées, chiffres recalculés par
+l'API ; −16,2 LUFS ; aucun silence de plus de 3 s sur image fixe ; aucune coupure au milieu d'une phrase ; 47 répliques
+complètes. Rapport complet : `travail/metriques/qa5/RAPPORT_QA.md` (non versionné).
 
 ## Écarts connus
 
-ECARTS_QA4
+- QA 5, à corriger (non bloquant) : « D'abord par mois : une courbe » est dit 1,2 s avant l'apparition de la courbe
+  (2:23) ; « Ajoutez le taux de commandes remisées » précède de 2,1 s le choix du taux (2:47 ; le curseur passe par
+  « Fonctions de base » avant la section « Métriques »).
+- Le retrait du regroupement « Date de commande » avant d'ajouter le taux (2:42–2:46) n'est pas annoncé.
+- Quelques infobulles parasites au passage du curseur (1:03, 2:44, 2:52, 3:25), un trajet très rapide après
+  « Visualiser » (2:25) et de brefs écrans de chargement.
+- L'ancien montant reste affiché 0,25 s après la sauvegarde de la nouvelle définition (4:06).
+- Ventilation : partie la plus longue (91 s), mais de peu devant la création des deux métriques (≈ 87 s selon la QA 5).
+- « Les métriques comptent parmi les notions les plus importantes de Metabase » : reprise de la vidéo officielle
+  d'origine, pas de phrase équivalente dans `doc_fr/`.
 - « Elles sont à la disposition de tous » : simplification ; l'accès dépend des autorisations de la collection et des données.
 - Longs silences entre deux répliques pendant des actions non annoncées mais visibles (4 à 6 s) : après « Sauvegardez »
-  de la définition, puis pendant la modification de la description et le retour à la question (le curseur se déplace
-  lentement ; image fixe au plus 3,4 s).
+  de la définition, puis pendant la modification de la description et le retour à la question (le curseur se déplace ;
+  image fixe au plus 2,7 s).
 - Données de la base d'exemple et chaîne d'interface « Ctrl + enter » en anglais à l'écran (non traduisibles) ; tables
   Accounts, Invoices… non traduites dans le sélecteur.
 - Whisper transcrit « et la ventile » (réplique 8) en « et l'avent-il » : homophones ; la même voix est reconnue
   « on la ventile » dans le récapitulatif. Pas de régénération.
 - Une métrique « Nombre de commandes » (collection Exemples, livrée avec Metabase) apparaît dans les listes sans être
   expliquée.
-- Saut de curseur sur le clic « Terminé » des dimensions (dans le zoom), non annoncé.
