@@ -19,10 +19,10 @@
   {
    "playlist": "Avancé",
    "dossier": "3-avance",
-   "description": "Pour le SQL et l'équipe data : comment Metabase parle à votre base (modèles et transformations compris), l'éditeur SQL, l'ordre des clauses et les CTE, les paramètres, filtres de champ, filtres de tableau de bord et extraits, Metabot pour écrire et corriger le SQL, puis les transformations ; en bonus, passer de Power BI à Metabase.",
-   "nombre": 12,
-   "duree_s": 3232.75,
-   "duree": "53:53"
+   "description": "Pour le SQL et l'équipe data : comment Metabase parle à votre base (modèles et transformations compris), l'éditeur SQL, l'ordre des clauses et les CTE, les paramètres, filtres de champ, filtres de tableau de bord et extraits, Metabot pour écrire et corriger le SQL, puis les transformations.",
+   "nombre": 11,
+   "duree_s": 2802.18,
+   "duree": "46:42"
   }
  ],
  "videos": [
@@ -1477,7 +1477,7 @@
    "rang": 11,
    "fichier": "3-avance/11 - Transformations Metabase - créer, enchaîner, planifier, accélérer.mp4",
    "titre": "Transformations Metabase : créer, enchaîner, planifier, accélérer",
-   "description": "Les transformations Metabase de A à Z : une requête SQL que Metabase exécute pour écrire une vraie table dans votre base, puis l'enchaîner, la planifier et l'accélérer.\n\nDans cette vidéo :\n• Ce qu'est une transformation, et la différence avec une question ou un modèle\n• Créer une transformation SQL dans le Studio de données, avec une variable de type « Table »\n• L'exécuter, ouvrir la table produite et l'utiliser dans une question\n• Enchaîner deux transformations : Metabase repère la dépendance et les exécute dans le bon ordre\n• Planifier avec un tag et le « Job quotidien »\n• Accélérer : créer un index, rendre la transformation incrémentale (fenêtre de lookback, clé de fusion)\n\nÀ voir avant : « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » (Avancé, n° 04)\nVidéo suivante conseillée : « De Power BI à Metabase : retrouver vos habitudes étape par étape » (Avancé, n° 12)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/transforms/transforms-overview\n\n#Metabase #DataEngineering #SQL #ETL",
+   "description": "Les transformations Metabase de A à Z : une requête SQL que Metabase exécute pour écrire une vraie table dans votre base, puis l'enchaîner, la planifier et l'accélérer.\n\nDans cette vidéo :\n• Ce qu'est une transformation, et la différence avec une question ou un modèle\n• Créer une transformation SQL dans le Studio de données, avec une variable de type « Table »\n• L'exécuter, ouvrir la table produite et l'utiliser dans une question\n• Enchaîner deux transformations : Metabase repère la dépendance et les exécute dans le bon ordre\n• Planifier avec un tag et le « Job quotidien »\n• Accélérer : créer un index, rendre la transformation incrémentale (fenêtre de lookback, clé de fusion)\n\nÀ voir avant : « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » (Avancé, n° 04)\nDernière vidéo du parcours.\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/transforms/transforms-overview\n\n#Metabase #DataEngineering #SQL #ETL",
    "hashtags": [
     "#Metabase",
     "#DataEngineering",
@@ -1496,30 +1496,6 @@
    ],
    "pro_enterprise": false,
    "fusion": "apportée par la session « Édition » (claude/bold-curie-xuhtul)"
-  },
-  {
-   "playlist": "Avancé",
-   "rang": 12,
-   "fichier": "3-avance/12 - De Power BI à Metabase - retrouver vos habitudes étape par étape.mp4",
-   "titre": "De Power BI à Metabase : retrouver vos habitudes étape par étape",
-   "description": "Vous connaissez Power BI ? Retrouvez dans Metabase chacune de vos étapes : données, modèle, requêtes, visuels, calculs et tableaux de bord.\n\nDans cette vidéo :\n• Données : de Power Query aux métadonnées des tables dans Metabase\n• Requêtes : l'éditeur graphique (jointure, colonne personnalisée, filtre, résumé) ou le SQL\n• Visuels : changer et personnaliser une visualisation\n• Calculs : du DAX aux expressions personnalisées (Share)\n• Rapports : tableau de bord, filtre et comportement au clic\n\nÀ voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 19)\nDernière vidéo du parcours.\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/concepts\n\n#Metabase #PowerBI #BusinessIntelligence #DataViz",
-   "hashtags": [
-    "#Metabase",
-    "#PowerBI",
-    "#BusinessIntelligence",
-    "#DataViz"
-   ],
-   "duree_s": 430.57,
-   "duree": "7:11",
-   "ancien_nom": "De Power BI à Metabase - FR (doublage Clémence).mp4",
-   "slug": "from-power-bi-to-metabase",
-   "documentation": [
-    "https://www.metabase.com/docs/latest/getting-started/concepts"
-   ],
-   "prerequis": [
-    "Filtres de tableau de bord Metabase : créer, relier et configurer"
-   ],
-   "pro_enterprise": false
   }
  ]
 }
