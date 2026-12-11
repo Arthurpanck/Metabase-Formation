@@ -51,6 +51,9 @@ module.exports = (M) => {
   const bouton = (nom) => P().getByRole('button', { name: nom }).filter({ visible: true });
   const popover = () => P().locator('[data-element-id="mantine-popover"]').filter({ visible: true }).last();
   const entete = (re) => P().getByTestId('header-cell').filter({ hasText: re }).first();
+  /** centre d'une cellule de données (ligne r, 0 = 1re) de la colonne d'en-tête re : survoler les données, pas l'en-tête,
+   *  dont la fiche de colonne masquerait les valeurs (QA AC-3, PIÈGES v72) */
+  const cellule = async (re, r) => { const b = await entete(re).boundingBox(); return { x: Math.round(b.x + b.width / 2), y: Math.round(b.y + b.height / 2 + 36 * (r + 1)) }; };
   const affichage = () => P().getByText(/Affichage (de|des)/).first();
 
   const q = { dataset_query: { database: 1, type: 'query', query: { 'source-table': ids.commandes } }, display: 'table', visualization_settings: {} };
@@ -68,7 +71,7 @@ module.exports = (M) => {
       await shot('depart');
 
       // d1 : la table Commandes : des montants (Total), aucune catégorie
-      await survoler(G.survol_total, entete(/^Total$/), { min: 0.9, dur: DUR.survol_total });
+      await survoler(G.survol_total, null, { xy: await cellule(/^Total$/, 1), min: 0.9, dur: DUR.survol_total });
       await survoler(G.survol_vide, null, { xy: { x: 900, y: 138 }, min: 0.8, dur: DUR.survol_vide });
 
       // d2 : « Éditeur », « Joindre des données », Sample Database, « Produits »
@@ -87,8 +90,8 @@ module.exports = (M) => {
       // d4 : « Visualiser » : les colonnes de Produits arrivent à droite, dont la catégorie
       await cliquer(G.visualiser, bouton('Visualiser'), { min: 0.9, dur: DUR.visualiser });
       await affichage().waitFor({ timeout: 30000 }); await sleep(300); anchor(G.visualiser + 0.9);
-      await survoler(G.survol_cols, entete(/Titre/), { min: 0.9, dur: DUR.survol_cols });
-      await survoler(G.survol_cat, entete(/Catégorie/), { min: 0.6, dur: DUR.survol_cat });
+      await survoler(G.survol_cols, null, { xy: await cellule(/Titre/, 2), min: 0.9, dur: DUR.survol_cols });
+      await survoler(G.survol_cat, null, { xy: await cellule(/Catégorie/, 2), min: 0.6, dur: DUR.survol_cat });
       await shot('resultat');
 
       // d5 : retour à l'éditeur, « Résumer », « Somme de ... », « Total »
@@ -109,7 +112,13 @@ module.exports = (M) => {
       await page.getByText('Affichage de 4 lignes').waitFor({ timeout: 30000 }); await sleep(600); anchor(G.visualiser2 + 1.0);
       // barre « Widget » (la 4e) : abscisse de son libellé d'axe, à mi-hauteur de la barre
       const w = await page.getByText('Widget', { exact: true }).last().boundingBox({ timeout: 3000 }).catch(() => null);
-      await survoler(G.survol_barre, null, { xy: { x: w ? Math.round(w.x + w.width / 2) : 1394, y: 520 }, min: 1.0, dur: DUR.survol_barre });
+      // sous les barres (hors du graphique : aucune infobulle en chemin, QA AC-2), puis on monte sur Widget
+      // trajets du moteur en arc : descente droite, puis deux demi-trajets à y = 845 (l'arc reste sous les barres)
+      const xb = (w ? Math.round(w.x + w.width / 2) : 1394) - 94, yb = 845;
+      await survoler(G.barre_bas - DUR.barre_bas + 0.35, null, { xy: { x: pos.x, y: yb }, dur: 0.35 });
+      await survoler(G.barre_bas - (DUR.barre_bas - 0.35) / 2, null, { xy: { x: Math.round((pos.x + xb) / 2), y: yb }, dur: (DUR.barre_bas - 0.35) / 2 });
+      await survoler(G.barre_bas, null, { xy: { x: xb, y: yb }, dur: (DUR.barre_bas - 0.35) / 2 });
+      await survoler(G.survol_barre, null, { xy: { x: w ? Math.round(w.x + w.width / 2) : 1394, y: 520 }, min: 0.6, dur: DUR.survol_barre });
       await M.moveTo(pos.x + 2, pos.y + 1, 0.1);
       await shot('graphique');
       await at(G.fin); anchor(G.fin);

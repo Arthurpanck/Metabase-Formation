@@ -70,16 +70,19 @@ GESTES = [('survol_total', 'd1', 'montants', 0.0, 's'), ('survol_vide', 'd1', 'a
           ('editeur2', 'd5a', 'editeur', 0.0, 'c'), ('resumer', 'd5b', 'resume', 0.0, 'c'), ('somme', 'd5b', 'prend', 0.0, 'c'),
           ('total', 'd5b', 'total', 0.0, 'c'),
           ('regrouper', 'd6a', 'regroupe', 0.0, 'c'), ('section_produits', 'd6b', None, -0.4, 'c'), ('categorie', 'd6b', 'categorie', 0.0, 'c'),
-          ('visualiser2', 'd7', None, -1.2, 'c'), ('survol_barre', 'd7', 'categorie', 0.0, 's'), ('fin', 'd7', None, 6.2, 'f')]
-POS = {"depart": [1180, 640], "survol_total": [295, 138], "survol_vide": [900, 138], "editeur": [1336, 86], "joindre": [327, 305], "sample": [333, 386],
-       "produits": [349, 661], "cle_g": [895, 570], "cle_d": [1064, 500], "visualiser": [142, 517], "survol_cols": [929, 138],
-       "survol_cat": [1144, 138], "editeur2": [1336, 86], "resumer": [186, 431], "somme": [197, 172], "total": [197, 296],
+          ('visualiser2', 'd7', None, -1.2, 'c'), ('barre_bas', 'd7', 'impossible', 0.0, 's'), ('survol_barre', 'd7', 'seule', 0.0, 's'),
+          ('fin', 'd7', None, 6.2, 'f')]
+# temps de chargement à laisser avant le trajet qui suit un clic qui change d'écran (QA AC-2)
+ATTENTE = {'survol_cols': 0.9, 'barre_bas': 1.0}
+POS = {"depart": [1180, 640], "survol_total": [296, 210], "survol_vide": [900, 138], "editeur": [1336, 86], "joindre": [327, 305], "sample": [333, 386],
+       "produits": [349, 661], "cle_g": [895, 570], "cle_d": [1064, 500], "visualiser": [142, 517], "survol_cols": [929, 246],
+       "survol_cat": [1144, 246], "editeur2": [1336, 86], "resumer": [186, 431], "somme": [197, 172], "total": [197, 296],
        "regrouper": [809, 504], "section_produits": [740, 465], "categorie": [815, 300], "visualiser2": [142, 683],
-       "survol_barre": [1394, 520]}
+       "barre_bas": [1300, 838], "survol_barre": [1394, 520]}
 ARRET = 0.55
 def zooms(G):   # zooms de la démo, calés sur les gestes : éditeur de jointure, puis résumé
     return [[G['editeur'] + 0.45, G['editeur'] + 1.25, G['visualiser'] + 0.1, G['visualiser'] + 0.8, 700, 480, 1.2],
-            [G['editeur2'] + 0.45, G['editeur2'] + 1.25, G['visualiser2'] + 0.1, G['visualiser2'] + 0.8, 640, 420, 1.2]]
+            [G['editeur2'] + 0.45, G['editeur2'] + 1.25, G['visualiser2'] + 0.1, G['visualiser2'] + 0.8, 640, 385, 1.2]]   # cy 385 : menu « regrouper par » ouvert vers le haut (QA M-8)
 def facteur(t, Z):
     return max([z[6] for z in Z if z[0] <= t <= z[3]] or [1.0])
 ORDRE_B = []
@@ -99,8 +102,9 @@ for _ in range(60):
         if ty != 'f':
             p0, p1 = POS[pprev], POS[nom]
             dist = ((p1[0] - p0[0]) ** 2 + (p1[1] - p0[1]) ** 2) ** 0.5 * 1.2 * facteur(base, Z)
-            DUR[nom] = round(min(1.6, max(0.6, dist / 700)), 2) if dist > 60 else 0.4
-            ecart = DUR[nom] + (ARRET if ty == 'c' else 0) + 0.15
+            DUR[nom] = round(min(2.2, max(0.6, dist / 700)), 2) if dist > 60 else 0.4
+            if nom == 'barre_bas': DUR[nom] = 2.8   # sous l'axe, ≈ 600 px/s (QA AC-2)
+            ecart = DUR[nom] + (ARRET if ty == 'c' else 0) + 0.15 + ATTENTE.get(nom, 0)
         else: ecart = 0.5
         if prev is not None and base < prev + ecart:
             manque = prev + ecart - base
@@ -137,7 +141,7 @@ if 't1' in MV:
     (mid, de, a, mots), = morceaux('t1'); t = poser(mid, 't1', de, a, mots, t, 'E1') + 0.7
 else: T['t1'] = t; t += 6.3
 B['E1'][1] = round(t, 3)
-I0, I1 = 7.90, 38.70        # « Nouveau, puis question » (8,22) … « La jointure marche. » (fin 38,6)
+I0, I1 = 7.30, 38.70        # accueil cadré, net (le zoom flou commence à 7,9 ; son coupé jusqu'à 7,9 : fin de « Je vous montre ») … « La jointure marche. » (fin 38,6)
 B['E2'] = [B['E1'][1], round(B['E1'][1] + I1 - I0, 3)]
 for w, s, e in json.load(open(os.path.join(RAC, TR, 'mots_i6b.json'))):
     if I0 <= s < I1 - 0.05: MOTS.append([w, round(B['E2'][0] + s - I0, 3), round(B['E2'][0] + e - I0, 3)])

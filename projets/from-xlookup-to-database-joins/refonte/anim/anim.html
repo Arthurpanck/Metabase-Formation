@@ -167,7 +167,7 @@ scene({ ids: ['o1', 'o2'], build(el) {
   vis(g(el, 'h_e'), 1, 0);                 // 1re image utile (habillage : fondu depuis la miniature) : titre et entreprise déjà là
   vis(g(el, 's_hub'), 1, 0);
   SOURCES.forEach((s, i) => {
-    const a = W('o2', s.mot, 0.8 + i * 1.1) - 0.15 + (i === 3 ? 0.55 : 0);
+    const a = i === 3 ? W('o3', /outil/, 0.5) - 0.3 : W('o2', s.mot, 0.8 + i * 1.1) - 0.15;   // 4e outil : sur « Chaque outil… » (QA M-3)
     vis(g(el, 's_c' + i), P(t, a, 0.5), 40);
     const x = 50 + i * 460 + 215;
     trait(g(el, 's_l' + i), `M 960 320 C 960 380, ${x} 360, ${x} 430`, P(t, a - 0.25, 0.45), s.c, 4);
@@ -253,7 +253,7 @@ scene({ ids: ['c1', 'c2', 'c3', 'c4', 'c5'], build(el) {
   const tc4 = W('c4', /chaque/, 0.6);
   C10.forEach((c, r) => {
     const rp = c[1] - 1;
-    const a = { x: CX1 + 280, y: CY + 86 + r * CRH + CRH / 2 }, b = { x: CX2, y: CY + 86 + rp * CRH + CRH / 2 };
+    const a = { x: CX1 + 400, y: CY + 86 + r * CRH + CRH / 2 }, b = { x: CX2, y: CY + 86 + rp * CRH + CRH / 2 };   // bord du panneau (QA AC-4)
     const ta = r === 0 ? tmm : tc4 + 0.2 + (r - 1) * 0.28;
     trait(g(el, 'c_l' + r), courbe(a, b), P(t, ta, 0.4) * (r === 0 ? 1 : 0.85), '#4E8A25', r === 0 ? 3.5 : 2.5);
   });
@@ -296,7 +296,7 @@ scene({ ids: ['k1', 'k2', 'k3'], build(el) {
   <div class="abs" id="k_p1" style="left:1290px; top:330px"><span class="pill clair">${I.ok(34)} présente des deux côtés</span></div>
   <div class="abs" id="k_p2" style="left:1290px; top:410px"><span class="pill clair">${I.ok(34)} des valeurs qui se correspondent</span></div>
   <div class="abs" id="k_p3" style="left:1290px; top:490px"><span class="pill clair">${I.ok(34)} un identifiant unique</span></div>
-  <div class="abs" id="k_u" style="left:1210px; top:${KY + 70}px"><span class="pill vert petit">unique</span></div>
+  <div class="abs" id="k_u" style="left:1000px; top:${KY - 52}px"><span class="pill vert petit">unique</span></div>
   <div class="abs carte" id="k_fab" style="left:1290px; top:620px; width:520px; padding:26px 30px">
     <div style="display:flex; align-items:center; gap:16px; font-size:30px; font-weight:900; color:#103A68"><div class="source" style="position:static; width:auto; padding:0"><div class="ico" style="background:#E07B2E">${I.outil(40)}</div></div>Pas de clé ? On la fabrique</div>
     <div style="margin-top:20px; display:flex; align-items:center; gap:14px; font-size:24px; font-weight:700; color:#2E353B">
@@ -424,7 +424,10 @@ scene({ ids: ['p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'p08', 'p09'], bu
     const u = P(t, tt[cur] + 0.4, 0.8);
     const yNew = 86 + i * RRH2, yOld = 86 + (ip >= 0 ? ip : i) * RRH2;
     let op;
-    if (i >= 0 && ip >= 0) { op = 1; e.style.top = lerp(yOld, yNew, u) + 'px'; }
+    if (i >= 0 && ip >= 0) {   // même ligne, autre rang : fondu sortant puis entrant (QA M-7 : pas de lignes croisées)
+      if (i === ip) { op = 1; e.style.top = yNew + 'px'; }
+      else { op = Math.abs(1 - 2 * u); e.style.top = (u < 0.5 ? yOld : yNew) + 'px'; }
+    }
     else if (i >= 0) {   // ligne qui entre
       // gauche : cascade ligne par ligne ; ligne 11 / produits sans commande : au mot qui les nomme
       let ta = tt[cur] + 0.5 + (cur === 0 ? i * 0.12 : 0.3);
@@ -481,9 +484,11 @@ scene({ ids: ['t1'], build(el) {
   el.innerHTML = entetes('Pour aller plus loin', 'Pas d’identifiant commun ? On fabrique la clé') + `
   ${tableau('f_a', 170, 330, 'Accounts', [['First Name', 170], ['Last Name', 170]], [['Macy', 'Kub'], ['Kim', 'Cormier'], ['Princess', 'Tillman']], { rh: 52 })}
   ${tableau('f_p', 1290, 330, 'People', [['ID', 90, 1], ['Name', 370]], [[2490, 'Macy Kub'], [2461, 'Kim Cormier'], [2457, 'Princess Tillman']], { rh: 52, couleur: '#7172AD' })}
-  <div class="abs" id="f_x" style="left:560px; top:470px; width:700px; text-align:center"><span class="pill orange" style="font-size:26px">Expression personnalisée : concat(First Name, " ", Last Name)</span></div>
-  <div class="abs" id="f_eq" style="left:560px; top:560px; width:700px; text-align:center; font-size:30px; font-weight:900; color:#103A68">« Macy Kub » = « Macy Kub »</div>
-  <svg class="liens">${[0, 1, 2].map(r => `<path id="f_l${r}" fill="none" stroke-linecap="round"/>`).join('')}</svg>`;
+  <svg class="liens">${[0, 1, 2].map(r => `<path id="f_l${r}" fill="none" stroke-linecap="round"/>`).join('')}</svg>
+  <div class="abs carte" id="f_x" style="left:600px; top:520px; width:620px; padding:20px 26px; text-align:center">
+    <div style="font-size:24px; font-weight:700; color:#E07B2E">Expression personnalisée</div>
+    <div style="margin-top:10px; font-size:27px; font-weight:900; color:#103A68">concat(First Name, " ", Last Name)</div></div>
+  <div class="abs" id="f_eq" style="left:600px; top:690px; width:620px; text-align:center; font-size:30px; font-weight:900; color:#103A68">« Macy Kub » = « Macy Kub »</div>`;
 }, rendre(t, el) {
   vis(g(el, 'h_e'), P(t, T('t1') - 0.5, 0.5), 0, 0, -30);
   vis(g(el, 'f_a'), P(t, T('t1') - 0.2, 0.5), 30); vis(g(el, 'f_p'), P(t, T('t1'), 0.5), 30);
