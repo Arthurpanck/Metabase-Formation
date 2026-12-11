@@ -13,7 +13,7 @@
   {
    "id": "img02",
    "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_p1_tete.png",
-   "duree": 3.35,
+   "duree": 3.4,
    "fondu": 0.4
   },
   {
@@ -42,7 +42,7 @@
    "son": true,
    "fondu": 0.4,
    "son_avant": 0.35,
-   "geler_apres": 6.2
+   "geler_apres": 6.45
   },
   {
    "id": "d2etats07",
@@ -60,7 +60,7 @@
    "fin": 193.6,
    "son": false,
    "fondu": 0,
-   "geler_apres": 0.5400000000000009
+   "geler_apres": 0.5250210000000006
   },
   {
    "id": "img09",
@@ -99,7 +99,7 @@
   {
    "id": "img14",
    "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_bonus_tete.png",
-   "duree": 4.98,
+   "duree": 4.965,
    "fondu": 0.4
   },
   {
@@ -111,11 +111,17 @@
   {
    "id": "img16",
    "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_bonus_quand.png",
-   "duree": 7.6,
+   "duree": 3.44,
    "fondu": 0.3
   },
   {
-   "id": "d617",
+   "id": "img17",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_bonus_ou.png",
+   "duree": 4.46,
+   "fondu": 0.3
+  },
+  {
+   "id": "d618",
    "source": "travail/en_deux/livree.mp4",
    "debut": 432.35,
    "fin": 458.7,
@@ -125,33 +131,33 @@
    "geler_apres": 5.7
   },
   {
-   "id": "img18",
+   "id": "img19",
    "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_resume_0.png",
    "duree": 2.38,
    "fondu": 0.4
   },
   {
-   "id": "img19",
+   "id": "img20",
    "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_resume_1.png",
    "duree": 1.3,
    "fondu": 0.3
   },
   {
-   "id": "img20",
+   "id": "img21",
    "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_resume_2.png",
-   "duree": 4.63,
+   "duree": 3.82,
    "fondu": 0.3
   },
   {
-   "id": "img21",
+   "id": "img22",
    "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_resume_3.png",
    "duree": 3.2,
    "fondu": 0.3
   },
   {
-   "id": "img22",
+   "id": "img23",
    "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_resume_suite.png",
-   "duree": 11.15,
+   "duree": 11.135,
    "fondu": 0.3
   }
  ],
@@ -188,12 +194,12 @@
   {
    "clip": "travail/filtrage/clips/p2q.wav",
    "segment": "img02",
-   "t": 1.745
+   "t": 1.795
   },
   {
    "clip": "travail/filtrage/clips/bon2.wav",
    "segment": "d206",
-   "t": 62.65
+   "t": 62.9
   },
   {
    "clip": "travail/filtrage/clips/n_v1_etats.wav",
@@ -223,43 +229,48 @@
   {
    "clip": "travail/filtrage/clips/b6.wav",
    "segment": "img14",
-   "t": 2.53
+   "t": 2.515
   },
   {
    "clip": "travail/filtrage/clips/b6q.wav",
    "segment": "img14",
-   "t": 7.48
+   "t": 7.465
   },
   {
    "clip": "travail/filtrage/clips/bon6.wav",
-   "segment": "d617",
+   "segment": "d618",
    "t": 26.7
   },
   {
    "clip": "travail/filtrage/clips/res1a.wav",
-   "segment": "img18",
+   "segment": "img19",
    "t": 0.45
   },
   {
-   "clip": "travail/filtrage/clips/res1b.wav",
-   "segment": "img18",
+   "clip": "travail/filtrage/clips/res1b1.wav",
+   "segment": "img19",
    "t": 1.755
   },
   {
+   "clip": "travail/filtrage/clips/res1b2.wav",
+   "segment": "img19",
+   "t": 4.675
+  },
+  {
    "clip": "travail/filtrage/clips/res2.wav",
-   "segment": "img18",
-   "t": 7.06
+   "segment": "img19",
+   "t": 6.25
   },
   {
    "clip": "travail/filtrage/clips/n_suite.wav",
-   "segment": "img18",
-   "t": 10.41,
+   "segment": "img19",
+   "t": 9.6,
    "gain": 1.06
   },
   {
    "clip": "travail/filtrage/clips/fin.wav",
-   "segment": "img18",
-   "t": 17.11
+   "segment": "img19",
+   "t": 16.285
   }
  ],
  "superpositions": [
@@ -267,7 +278,7 @@
    "image": "projets/interactive-dashboards-in-depth/cartes/p2_bon.png",
    "segment": "d206",
    "debut": 62.35,
-   "fin": 68.45,
+   "fin": 68.7,
    "fondu": 0.3
   },
   {
@@ -279,7 +290,7 @@
   },
   {
    "image": "projets/interactive-dashboards-in-depth/cartes/p6_bon.png",
-   "segment": "d617",
+   "segment": "d618",
    "debut": 26.4,
    "fin": 32.0,
    "fondu": 0.3

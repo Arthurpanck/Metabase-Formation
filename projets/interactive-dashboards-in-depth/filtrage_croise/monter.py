@@ -30,7 +30,7 @@ OUV = 'travail/filtrage/ouverture.mp4'
 # ------------------------------------------------------------------ voix reprise (début, fin) dans la source
 # bornes des coupes nouvelles recalées au minimum d'énergie à ± 0,12 s (`caler`), voir extraire()
 EXTRAITS = {
-    'f1num':   (23.05, 24.23),   # « Première fonction, » (tête de l'ancienne fonction 1, pause de 0,34 s après)
+    'f1num':   (23.00, 24.23),   # « Première fonction, » (tête de l'ancienne fonction 1, pause de 0,34 s après ; 0 numérique avant 23,00 : QA M1)
     'p2q':     (106.74, 118.70), # « le filtrage croisé. Un clic sur un graphique… Le filtre doit déjà exister. »
     'bon2':    (118.70, 123.65), # « Bon à savoir : une même carte peut mettre à jour plusieurs filtres à la fois. »
     'f2num':   (105.45, 106.74), # « Deuxième fonction, » (tête de l'ancienne fonction 2, pause de 0,40 s après)
@@ -40,15 +40,18 @@ EXTRAITS = {
     'b6q':     (420.90, 427.40), # « Sur un gros tableau de bord, désactivez-la : … un clic sur « Appliquer ». »
     'bon6':    (427.45, 431.90), # « Bon à savoir : ce réglage ne concerne que ce tableau de bord. »
     'res1a':   (459.40, 460.70), # « En résumé. »
-    'res1b':   (461.81, 466.75), # « le filtrage croisé et les filtres liés, pour comprendre et piloter la page. » (sans « L'exploration, »)
+    'res1b1':  (461.81, 464.665), # « le filtrage croisé et les filtres liés, pour » (sans « L'exploration, »)
+    'res1b2':  (465.475, 466.75), # « piloter la page. » (sans « comprendre et », QA C1 : coupes dans les occlusions /k/ et /p/, −55 dB)
     'res2':    (469.95, 472.70), # « …et « Appliquer » pour les gros tableaux de bord. »
     'fin':     (472.70, 476.45), # « À vous de jouer : rendez vos tableaux de bord interactifs ! »
 }
 A_CALER = {'f1num': (False, True), 'p2q': (True, False), 'f2num': (False, True), 'p3q': (True, False),
-           'res1a': (False, True), 'res1b': (True, False)}
+           'res1a': (False, True), 'res1b1': (True, False)}
 # réplique nouvelle de ../en_deux réutilisée telle quelle (aucune génération)
 REPRISES = {'v1_etats': '../en_deux/voix/v1_etats.mp3', 'v1_bonus': '../en_deux/voix/v1_bonus.mp3'}
 NOUVELLES = ['o1', 'o2', 'o3', 'o4', 'suite']
+# « …d'un coup » : « coup » 15-20 dB sous la phrase dans la génération ; +9 dB dès l'occlusion du /k/ (5,395 s du clip rogné)
+REHAUSSE = {'o4': (5.395, 9)}
 # apparition des panneaux d'origine (temps de la source), cf. ../en_deux/monter.py
 PANNEAUX = {'p2q': (107.94, 112.14, 114.94), 'p3q': (196.62, 200.54, 203.34), 'b6': (418.40, 421.44, 424.24)}
 # démonstrations : (début image, fin image, son_avant) — identiques à ../en_deux/monter.py
@@ -110,7 +113,9 @@ def extraire():
     B = {}
     for k in EXTRAITS:
         a, b = bornes(k); B[k] = (a, b)
-        sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-i', os.path.join(RACINE, SRC), '-t', f'{b - a:.3f}', '-vn',
+        # -t AVANT -i (option d'entrée) : sinon areverse porte sur toute la fin du fichier et le fondu de sortie tombe hors
+        # du clip (QA C2)
+        sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', os.path.join(RACINE, SRC), '-vn',
            '-ac', '1', '-ar', '48000', '-af', 'afade=t=in:d=0.02,areverse,afade=t=in:d=0.02,areverse', os.path.join(CLIPS, f'{k}.wav'))
         print(f'{k:6} {a:8.3f} → {b:8.3f}  {b - a:.2f} s')
     json.dump(B, open(os.path.join(TRAV, 'bornes.json'), 'w'), indent=1)
@@ -118,9 +123,12 @@ def extraire():
     srcs.update({n: os.path.join(HERE, p) for n, p in REPRISES.items()})
     for n, src in srcs.items():
         a, b = utile(src)
-        # fin de parole + 0,04 s, fondu de sortie 20 ms (claquement de fin de fichier ElevenLabs, RETEX §94)
-        sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{max(0, a - 0.03):.3f}', '-i', src, '-t', f'{b - a + 0.07:.3f}', '-ac', '1',
-           '-ar', '48000', '-af', 'afade=t=in:d=0.01,areverse,afade=t=in:d=0.02,areverse', os.path.join(CLIPS, f'n_{n}.wav'))
+        # fin de parole + 0,025 s, fondu de sortie 20 ms DANS le clip (-t avant -i, QA C2 : claquement de fin de fichier
+        # ElevenLabs, RETEX §94) ; REHAUSSE : syllabe finale étouffée relevée à partir d'un silence d'occlusion (QA M2)
+        af = 'afade=t=in:d=0.01,areverse,afade=t=in:d=0.02,areverse'
+        if n in REHAUSSE: t_r, g_r = REHAUSSE[n]; af = f"volume=enable='gte(t,{t_r})':volume={g_r}dB," + af
+        sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{max(0, a - 0.03):.3f}', '-t', f'{b - a + 0.055:.3f}', '-i', src, '-ac', '1',
+           '-ar', '48000', '-af', af, os.path.join(CLIPS, f'n_{n}.wav'))
         print(f'nouvelle {n:8} {b - a:.2f} s')
 
 
@@ -239,7 +247,7 @@ def specs():
     for n in ['o1', 'o2', 'o3', 'o4']: M.voix(sid, 'n_' + n, T[n], GAIN_NOUV)
     # ---- fonction 1 : filtrage croisé
     bloc_partie(M, 'p2q', 'f_p1', 'f1num', B)
-    M.demo('d2', bon='bon2')
+    M.demo('d2', bon='bon2', voix_bon_apres=0.6)       # QA M3 : respiration de 0,65 s seulement avant le « Bon à savoir »
     s = M.demo('d2etats', fondu=0.3, son=False, gel=0.5)
     M.demo('d2etats_b', fondu=0, son=False, gel=max(0, 0.4 + d('n_v1_etats') + 0.9 - (2.1 + 0.5 + 3.65)))
     M.voix(s, 'n_v1_etats', 0.4)
@@ -251,18 +259,19 @@ def specs():
     fin = t0 + dn + dq + d('b6q') + 1.3
     a_src = EXTRAITS['b6'][0]
     sid = M.images([('f_bonus_tete.png', 0), ('f_bonus_aquoi.png', t0 + dn + (PANNEAUX['b6'][0] - a_src)),
-                    ('f_bonus_quand.png', t0 + dn + dq + 0.2)], fin)
+                    ('f_bonus_quand.png', t0 + dn + dq + 0.2),
+                    ('f_bonus_ou.png', t0 + dn + dq + (PANNEAUX['b6'][2] - EXTRAITS['b6q'][0]))], fin)   # QA M7 : « Où » hors mode édition
     M.voix(sid, 'n_v1_bonus', t0); M.voix(sid, 'b6', t0 + dn); M.voix(sid, 'b6q', t0 + dn + dq)
     M.demo('d6', bon='bon6')
     # ---- résumé : « En résumé : » + « le filtrage croisé et les filtres liés… » + « …et Appliquer… » + suite + fin
-    t0 = 0.45; ra = d('res1a'); rb = d('res1b'); r2 = d('res2'); su = d('n_suite'); f = d('fin')
+    t0 = 0.45; ra = d('res1a'); rb1 = d('res1b1'); rb = rb1 + d('res1b2'); r2 = d('res2'); su = d('n_suite'); f = d('fin')
     tb = t0 + ra + 0.12                      # pause « En résumé. » / « le filtrage… » ≈ 0,4 s (0,28 s dans la source)
-    b0 = B['res1b'][0]
+    b0 = B['res1b1'][0]
     t2 = tb + rb + 0.3; ts = t2 + r2 + 0.6; tf = ts + su + 0.6
     et = [('f_resume_0.png', 0), ('f_resume_1.png', tb + 462.22 - b0 - 0.15), ('f_resume_2.png', tb + 463.22 - b0 - 0.15),
           ('f_resume_3.png', t2 + 0.35), ('f_resume_suite.png', ts - 0.1)]
     sid = M.images(et, tf + f + 0.6)
-    M.voix(sid, 'res1a', t0); M.voix(sid, 'res1b', tb); M.voix(sid, 'res2', t2)
+    M.voix(sid, 'res1a', t0); M.voix(sid, 'res1b1', tb); M.voix(sid, 'res1b2', tb + rb1); M.voix(sid, 'res2', t2)
     M.voix(sid, 'n_suite', ts, GAIN_NOUV); M.voix(sid, 'fin', tf)
     M.ecrire(os.path.join(HERE, 'montage.json'))
 

@@ -5,7 +5,7 @@
  "fichier_propose": "2-intermediaire/17 - Filtrage croisé et filtres liés dans un tableau de bord Metabase.mp4",
  "playlist": "Intermédiaire",
  "rang": 17,
- "description": "Rendez un tableau de bord Metabase vraiment pratique pour ceux qui le consultent : avec le filtrage croisé, un clic sur une barre ou sur un État filtre toute la page ; avec les filtres liés, la liste des villes ne propose que celles de l'État choisi. Deux réglages faits une fois, en mode édition, par celui qui construit le tableau de bord.\n\nDans cette vidéo :\n• Pourquoi c'est utile : un graphique qui sert de sélecteur, des choix toujours cohérents\n• Filtrage croisé : « Comportement au clic » → « Mettre à jour un filtre de tableau de bord », un clic sur une barre met à jour le filtre de tout le tableau de bord\n• Filtres liés : la liste des villes suit l'État choisi (onglet « Filtres liés » du filtre)\n• Bonus : désactiver « Appliquer automatiquement les filtres » et tout lancer d'un coup avec « Appliquer »\n\nÀ voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 19) ; « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 16)\nVidéo suivante conseillée : « Naviguer entre tableaux de bord Metabase : de la liste à la fiche » (Intermédiaire, n° 18)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/interactive\n\n#Metabase #TableauDeBord #Filtres #DataViz",
+ "description": "Rendez un tableau de bord Metabase vraiment pratique pour ceux qui le consultent : avec le filtrage croisé, un clic sur une barre ou sur un État filtre toute la page ; avec les filtres liés, la liste des villes ne propose que celles de l'État choisi. Deux réglages faits une fois, en mode édition, par celui qui construit le tableau de bord.\n\nDans cette vidéo :\n• Pourquoi c'est utile : un graphique qui sert de sélecteur, des choix toujours cohérents\n• Filtrage croisé : « Comportement au clic » → « Mettre à jour un filtre de tableau de bord », un clic sur une barre met à jour le filtre de tout le tableau de bord\n• Filtres liés : la liste des villes suit l'État choisi (onglet « Filtres liés » du filtre)\n• Bonus : désactiver « Appliquer automatiquement les filtres » et tout lancer d'un coup avec « Appliquer »\n\nÀ voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 19) ; « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 16)\nVidéo suivante conseillée : « Naviguer entre tableaux de bord Metabase : de la liste à la fiche » (Intermédiaire, n° 18)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/interactive ; https://www.metabase.com/docs/latest/dashboards/linked-filters\n\n#Metabase #TableauDeBord #Filtres #DataViz",
  "hashtags": [
   "#Metabase",
   "#TableauDeBord",
@@ -27,15 +27,16 @@
  ],
  "video_suivante": "Naviguer entre tableaux de bord Metabase : de la liste à la fiche (Intermédiaire, n° 18)",
  "pourquoi_ici": "Côté construction d'un tableau de bord : deux réglages d'interactivité posés une fois en mode édition (filtrage croisé, filtres liés) et le bouton « Appliquer » ; la n° 18 utilise le même panneau « Comportement au clic » pour naviguer entre tableaux de bord. L'exploration au clic, côté lecture, est déjà dans la playlist Débutant.",
- "duree_s": 272.57,
- "duree": "4:33",
+ "duree_s": 272.07,
+ "duree": "4:32",
  "pro_enterprise": false,
- "slug": "interactive-dashboards-explorer-filtrer",
+ "slug": "interactive-dashboards-filtrage-croise",
  "remplace": "2-intermediaire/17 - Explorer et filtrer un tableau de bord Metabase - clic et filtres liés.mp4 (même rang ; ancien titre « Explorer et filtrer un tableau de bord Metabase : clic et filtres liés », 5:30)",
- "retouche": "11 décembre 2026 : recentrée sur le filtrage croisé et les filtres liés ; exploration au clic retirée ; ouverture en motion design de 31 s ; 5 répliques nouvelles (592 caractères) ; voir projets/interactive-dashboards-in-depth/filtrage_croise/RAPPORT.md",
+ "retouche": "11 décembre 2026 : recentrée sur le filtrage croisé et les filtres liés ; exploration au clic retirée ; ouverture en motion design de 31 s ; corrections de la QA indépendante sans nouvelle synthèse ; 5 répliques nouvelles (592 caractères) ; voir projets/interactive-dashboards-in-depth/filtrage_croise/RAPPORT.md",
  "a_mettre_a_jour_ailleurs": [
   "description de l'Intermédiaire 18 : « À voir avant » cite encore l'ancien titre « Explorer et filtrer un tableau de bord Metabase : clic et filtres liés »",
-  "miniature : videos_fr_entreprise/miniatures/2-intermediaire/17.png"
+  "miniature : videos_fr_entreprise/miniatures/2-intermediaire/17.png",
+  "numéros « À voir avant » (Débutant n° 19 et n° 16, Intermédiaire n° 18) : ceux des branches intégrées du 11 décembre (metriques-refonte, filtres-types, visualiser-autrement) ; à revérifier à l'intégration"
  ],
  "version_metabase": "démos : v0.65.8 (prise R2, non refilmée) ; arguments de l'ouverture vérifiés sur v0.65.9.3"
 }

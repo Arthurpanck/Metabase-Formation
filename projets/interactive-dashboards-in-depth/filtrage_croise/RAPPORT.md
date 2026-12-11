@@ -10,9 +10,9 @@ ouverture en motion design qui dit pourquoi c'est utile, un léger remontage, un
 
 | Fichier | Contenu |
 |---|---|
-| `Filtrage croisé et filtres liés dans un tableau de bord Metabase.mp4` | vidéo habillée : miniature 2,5 s, contenu, fin animée commune ; **272,6 s (4:33)**, 1920×1080, 30 i/s, **−16,1 LUFS**, crête −2,2 dBFS |
-| `video_non_habillee.mp4` | la remontée avant habillage, 267,1 s, −16,1 LUFS (pour un rehabillage, HABILLAGE.md) |
-| `Filtrage croisé et filtres liés dans un tableau de bord Metabase - miniature.png` | miniature 1280×720 : « Filtrage croisé / et filtres liés », pastille Intermédiaire, vignette = démo des filtres liés (liste des villes filtrée sur « État: TX », 175,18 s de la version non habillée) |
+| `Filtrage croisé et filtres liés dans un tableau de bord Metabase.mp4` | vidéo habillée : miniature 2,5 s, contenu, fin animée commune ; **272,1 s (4:32)**, 1920×1080, 30 i/s, **−16,0 LUFS**, crête −2,3 dBFS |
+| `video_non_habillee.mp4` | la remontée avant habillage, 266,5 s, −16,0 LUFS (pour un rehabillage, HABILLAGE.md) |
+| `Filtrage croisé et filtres liés dans un tableau de bord Metabase - miniature.png` | miniature 1280×720 : « Filtrage croisé / et filtres liés », pastille Intermédiaire, vignette = démo des filtres liés (liste des villes filtrée sur « État: TX », 175,45 s de la version non habillée) |
 | `fiche.json` | entrée prête pour `playlists.json` / `PLAYLISTS.md` (titre, titre de miniature, rang 17, description, À voir avant, vidéo suivante, hashtags, documentation, prérequis, pourquoi_ici, durée) |
 | `ouverture.mp4` | l'ouverture seule, muette (31,33 s) |
 | `anim/anim.html`, `anim/rendu.js`, `anim/timeline.json`, `anim/donnees.json` | animation SVG pilotée image par image, minutage tiré des mots de la voix, chiffres réels de la démo |
@@ -80,15 +80,15 @@ décalage de 2,5 s (la vidéo intégrée a en plus la fin animée commune). `rem
 | Sortie (non habillée) | Image | Voix |
 |---|---|---|
 | 0,00-31,33 | ouverture (`ouverture.mp4`) | **nouvelles** o1-o4 (0,90 / 9,70 / 17,54 / 24,46 s), gain ×1,06 |
-| 30,93-45,63 | diapositives `f_p1` (FONCTION 1, Filtrage croisé, fil 1-2-+) | « Première fonction, » (source 23,05-24,12, tête de l'ancienne fonction 1) + « le filtrage croisé… Le filtre doit déjà exister. » (106,64-118,70) |
-| 45,63-113,83 | démo filtrage croisé 124,15-186,45 (son dès 123,80) | son d'origine |
-| | bon à savoir 2 : image 186,45 figée + bandeau | 118,70-123,65 |
-| 113,83-120,20 | carte des États 187,00-189,10 (+0,5 s figée) puis 189,95-193,60 | réplique de `../en_deux` réutilisée (`v1_etats`, aucune génération) |
-| 120,20-133,73 | diapositives `f_p2` (FONCTION 2, Filtres liés) | « Deuxième fonction, » (105,45-106,64, tête de l'ancienne fonction 2) + « les filtres liés… combinaisons vides. » (195,67-206,40) |
-| 133,73-199,23 | démo filtres liés 212,55-271,60 (son dès 212,25) + bon à savoir 3 | son d'origine ; 206,40-212,00 |
-| 199,23-214,10 | diapositives `f_bonus` (BONUS) | `v1_bonus` de `../en_deux` (« Pour finir, un bonus : ») + 416,25-420,90 + 420,90-427,40 |
-| 214,10-245,73 | démo bonus 432,35-458,70 (son dès 432,10) + bon à savoir 6 | son d'origine ; 427,45-431,90 |
-| 245,73-267,10 | résumé `f_resume` (Filtrage croisé, Filtres liés, + Bouton « Appliquer », « À suivre : naviguer entre tableaux de bord ») | « En résumé. » (459,40-460,59) + « le filtrage croisé et les filtres liés, pour comprendre et piloter la page. » (461,75-466,75, **sans « L'exploration, »**) + « …et Appliquer pour les gros tableaux de bord. » (469,95-472,70) + **nouvelle** `suite` + « À vous de jouer… » (472,70-476,45) |
+| 30,93-45,70 | diapositives `f_p1` (FONCTION 1, Filtrage croisé, fil 1-2-+) | « Première fonction, » (source 23,00-24,12, tête de l'ancienne fonction 1) + « le filtrage croisé… Le filtre doit déjà exister. » (106,64-118,70) |
+| 45,70-114,13 | démo filtrage croisé 124,15-186,45 (son dès 123,80) | son d'origine |
+| | bon à savoir 2 : image 186,45 figée + bandeau (voix 0,6 s après la fin de la démo) | 118,70-123,65 |
+| 114,13-120,47 | carte des États 187,00-189,10 (+0,5 s figée) puis 189,95-193,60 | réplique de `../en_deux` réutilisée (`v1_etats`, aucune génération) |
+| 120,47-134,00 | diapositives `f_p2` (FONCTION 2, Filtres liés) | « Deuxième fonction, » (105,45-106,64, tête de l'ancienne fonction 2) + « les filtres liés… combinaisons vides. » (195,67-206,40) |
+| 134,00-199,50 | démo filtres liés 212,55-271,60 (son dès 212,25) + bon à savoir 3 | son d'origine ; 206,40-212,00 |
+| 199,50-214,37 | diapositives `f_bonus` (BONUS, avec « Où : Menu … › Modifier les paramètres › Appliquer automatiquement ») | `v1_bonus` de `../en_deux` (« Pour finir, un bonus : ») + 416,25-420,90 + 420,90-427,40 |
+| 214,37-246,00 | démo bonus 432,35-458,70 (son dès 432,10) + bon à savoir 6 | son d'origine ; 427,45-431,90 |
+| 246,00-266,53 | résumé `f_resume` (Filtrage croisé, Filtres liés, + Bouton « Appliquer », « À suivre : naviguer entre tableaux de bord ») | « En résumé. » (459,40-460,59) + « le filtrage croisé et les filtres liés, pour » (461,75-464,67, **sans « L'exploration, »**) + « piloter la page. » (465,48-466,75, **sans « comprendre et »**) + « …et Appliquer pour les gros tableaux de bord. » (469,95-472,70) + **nouvelle** `suite` + « À vous de jouer… » (472,70-476,45) |
 
 Coupes nouvelles calées au minimum d'énergie (fenêtres de 10 ms, ± 0,12 s) dans les pauses relevées par Whisper (0,28 à
 0,48 s) : les greffes « Première fonction, | le filtrage croisé » et « Deuxième fonction, | les filtres liés » tombent
@@ -96,7 +96,7 @@ sur la pause naturelle après « fonction, » (même voix, même prise) : **renu
 
 **Retirés** : plan « Explorer et filtrer » et réplique d'ouverture `v1_ouverture` ; diapositives de la fonction 1 et sa
 voix (22,95-35,10, sauf « Première fonction, ») ; démo d'exploration (41,25-104,70) et son « Bon à savoir » (35,20-40,75) ;
-« Troisième fonction, » (194,40-195,67) ; « L'exploration, » du résumé (460,59-461,75) ; ligne « Explorer un graphique »
+« Troisième fonction, » (194,40-195,67) ; « L'exploration, » (460,59-461,75) et « comprendre et » (464,67-465,48) du résumé ; ligne « Explorer un graphique »
 du résumé. Rien n'est recyclé ailleurs.
 
 ## Répliques nouvelles et crédits
@@ -130,23 +130,46 @@ claquement en fin de fichier (fin de parole par fenêtres de 10 ms, bruits < 40 
   après : −2,4 dB (greffe 1 ; −3,0 dans la source pour « Première fonction, | sans réglage ») et −7,7 dB (greffe 2 ;
   −7,7 dans la source pour « Deuxième fonction, | le filtrage », la même fin de mot). Pause silencieuse, sans respiration
   rapportée ; même prise, même intonation de virgule.
-- **Sonie** : −16,1 LUFS (habillée et non habillée), crête −2,2 dBFS. Par réplique : nouvelles −16,5 à −17,0 LUFS (après
+- **Sonie** : −16,0 LUFS (habillée et non habillée), crête −2,3 dBFS. Par réplique : nouvelles −16,5 à −17,0 LUFS (après
   gain ×1,06 ; −17,1 à −17,5 au calage automatique de `remonter.py`), voix reprise −16,2 à −17,5.
 - **Respirations** aux jonctions : ouverture → fonction 1 : 1,52 s ; fonction 1 → démo 0,94 ; bon à savoir → carte des
   États 1,29 ; États → fonction 2 1,30 ; fonction 2 → démo 0,98 ; bon à savoir → bonus 1,50 ; bonus → démo 1,00 ;
-  bon à savoir → résumé 1,60 ; entre répliques de l'ouverture 0,60-0,63. **Aucun blanc de plus de 4 s** (max 3,2 s,
+  bon à savoir → résumé 1,60 ; démo → « Bon à savoir » du filtrage croisé 0,90 ; entre répliques de l'ouverture 0,60-0,63. **Aucun blanc de plus de 4 s** (max 3,2 s,
   dans la démo des filtres liés, hérité).
 - **Planches** aux 8 raccords (avant / pendant / après le fondu) et images de l'ouverture : pas de saut.
 - **Fin** : dernière parole 268,8 s, carte puis fin animée commune (`habiller.py --mode contenu`, puis
   `ajouter_fin.py --depuis-carte`, même chaîne que la vidéo intégrée).
 
-## QA indépendante
+## QA indépendante (sous-agent Opus 5.5, effort high, sans connaître mes conclusions) : `qa/QA.md`
 
-(à compléter : `qa/QA.md`)
+Verdict « NON en l'état » : **0 bloquant, 2 à corriger, 11 mineurs** ; chiffres de l'ouverture recontrôlés par elle sur le
+Metabase local (exacts). Corrigé ensuite **sans nouvelle synthèse vocale**, en un seul rendu (l'animation n'est pas
+re-rendue : `timeline.json` inchangé) :
+
+| Constat | Correction |
+|---|---|
+| C1 — résumé : « pour **comprendre** et piloter la page » renvoyait à l'exploration retirée | « comprendre et » coupé dans la voix d'origine (464,665-465,475 s, deux occlusions de plosive à −55 dB) : « …les filtres liés pour piloter la page » |
+| C2 — petit claquement (≈ −28 dBFS, 4 ms) à la fin de o3 et de « suite » | cause : `-t` placé après `-i` dans `extraire()`, le fondu de sortie (`areverse`) tombait à la fin du fichier mp3, pas du clip ; `-t` passé avant `-i`, clip fini à fin de parole + 25 ms : dernière milliseconde ≤ 0,0002, décroissance continue dans le mixage |
+| M1 — attaque de « Première » rognée | `f1num` commence à 23,00 s (0 numérique avant) |
+| M2 — « …d'un coup » étouffé (15-20 dB sous la phrase dans la génération) | +9 dB sur la fin de `n_o4` à partir du silence d'occlusion du /k/ (5,395 s) |
+| M3 — 0,65 s seulement avant le « Bon à savoir » du filtrage croisé | voix 0,6 s après la fin de la démo : 0,90 s |
+| M7 — pas de « Où » sur la diapositive bonus | `f_bonus_ou.png` ajoutée quand la voix dit « désactivez-la » : « Menu … › Modifier les paramètres » lève l'ambiguïté avec le mode édition |
+| M11 — fiche : slug « …explorer… », un seul lien de doc dans la description | slug `interactive-dashboards-filtrage-croise`, lien *linked-filters* ajouté ; numéros « À voir avant » signalés à revérifier |
+
+Laissés : M4 ouverture de 31,3 s (gain possible ≈ 0,7 s, pas jugé utile) ; M5 « Ils se règlent » (pronom un peu loin
+de son antécédent, pas de correction sans synthèse) ; M6 pause de 3,2 s héritée au milieu de « Pour l'instant, dans
+Ville, je tape A » ; M8 « toute la page » (simplification : le graphique sélecteur n'est pas relié au filtre, ce que la
+démo dit) ; M9 interrupteur dessiné dans l'en-tête du tableau de bord (stylisation ; la démo et le nouveau « Où »
+montrent l'emplacement réel) ; M10 claquements de fin de parole hérités dans la voix des démos (générique, à traiter
+pour toute la série).
+
+Contrôles refaits après correction : Whisper medium sur la vidéo finale (tout le texte, dans l'ordre ; « En résumé, le
+filtrage croisé et les filtres liés pour piloter la page »), respirations 0,90-1,60 s aux jonctions, aucun blanc > 4 s
+(max 3,2 s hérité), −16,0 LUFS, fins de réplique sans pic.
 
 ## Durée
 
-5:30 → **4:33** (272,6 s) : −63 s d'exploration et de plan, +31 s d'ouverture.
+5:30 → **4:32** (272,1 s) : −64 s d'exploration et de plan, +31 s d'ouverture.
 
 ## Écarts connus
 
@@ -155,8 +178,6 @@ claquement en fin de fichier (fin de parole par fenêtres de 10 ms, bruits < 40 
 - Le tableau de bord de l'animation est un dessin (carte des États en tuiles, cartes simplifiées), pas une capture ;
   chiffres et libellés réels (« Catégorie: Gizmo », « 2 filtres modifiés », « Vous êtes en train d'éditer ce tableau de
   bord. », « Appliquer automatiquement les filtres »).
-- « Pour comprendre et piloter la page » reste dans le résumé (voix d'origine) ; « comprendre » renvoyait surtout à
-  l'exploration, mais le filtrage croisé sert aussi à comprendre un chiffre.
 - Hérités de la source (non refilmée, v0.65.8) : réglage de la carte des États dit, pas montré ; « Bon à savoir » sur
   image figée ; « Une condition : des colonnes reliées dans les données » sur un plan qui ne l'illustre pas ; données
   d'exemple en anglais, abréviation « TX ».

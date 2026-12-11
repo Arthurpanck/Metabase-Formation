@@ -4523,4 +4523,14 @@ tableau de bord Metabase » (4:33) : exploration au clic retirée (côté lectur
   non habillé (décalage 2,5 s), et refaire la même chaîne : `habiller.py --mode contenu` puis `ajouter_fin.py --depuis-carte`.
 - **Environnement** : `faster_whisper` récent plante au décodage (`av.open() … metadata_errors`) avec la version d'`av`
   installée : décoder avec ffmpeg en float32 16 kHz et passer le tableau numpy à `transcribe`.
+- **Fondu de sortie d'un extrait par `areverse,afade=t=in,areverse`** : mettre `-t` **avant** `-i` (option d'entrée). Placé
+  après `-i`, `-t` est une option de sortie : `areverse` porte sur toute la fin du fichier source et le « fondu de sortie »
+  tombe hors du clip, qui finit net, sur un échantillon non nul (claquement de −28 dBFS sur 4 ms relevé par la QA en fin de
+  deux répliques ElevenLabs). Le même défaut existe dans `../en_deux/monter.py` (sans effet visible : coupes dans du
+  silence). Contrôle simple : crête de la dernière milliseconde de chaque clip ≈ 0.
+- **Syllabe finale étouffée dans une génération** (« …d'un coup », 15-20 dB sous la phrase) : la relever (+9 dB) à
+  partir d'un silence d'occlusion (/k/), où le saut de gain est inaudible, plutôt que de régénérer.
+- **QA indépendante** (Opus, high) : 0 bloquant ; ses deux « à corriger » (un mot du résumé d'origine qui renvoyait à la
+  partie retirée, le claquement ci-dessus) et 5 mineurs corrigés en un rendu, sans synthèse, animation non re-rendue
+  (`timeline.json` gelé, clips raccourcis de 15 ms seulement).
 - Compteur ElevenLabs : +260 affichés pour 592 caractères envoyés (mise à jour différée) : compter les caractères envoyés.
