@@ -13,7 +13,7 @@ LIGNES = [  # (type, ce qu'il filtre, exemple vu dans la vidéo)
     ("Sélecteur de date", "une période", "Créé le : T2 2027"),
     ("Regroupement temporel", "l’échelle des dates", "Mois, Trimestre, Année"),
     ("Emplacement", "un pays, un État, une ville", "State : TX"),
-    ("Texte ou catégorie", "une valeur ou un mot", "Gizmo ; titre contenant « shoes »"),
+    ("Texte ou catégorie", "une valeur ou un mot", "Doohickey ; titre contenant « shoes »"),
     ("Nombre", "un seuil ou une plage", "Total : au moins 100"),
     ("Booléen", "vrai ou faux", "Active Subscription : Vrai"),
     ("ID", "un identifiant", "User ID : 2298 (un client)"),

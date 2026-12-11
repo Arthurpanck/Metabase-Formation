@@ -79,21 +79,24 @@ Choix écartés : « CA » (visible sans saisie, effet moins net), Total ≥ 80 
   pendant l'arrêt de 0,4 s : « Modifier le tableau de bord », « Ajouter un filtre ou un paramètre », « Effacer ».
 - `garderEnHaut()` à chaque entrée en édition (0.65 rouvre l'édition au défilement de l'édition précédente : vu à la 4e démo).
 
-## Répliques (`script_fr.json`, 506 caractères ; 473 envoyés à la synthèse, sans « »)
+## Répliques (version finale, `script_fr.json` ; diapositive : `recap_fr.json`)
+
+Texte relu par le traducteur voyant, puis deux changements : réplique 5 à la demande de la session parente (l'ancienne
+« … presque toutes en 2027 » aurait dérouté un débutant), réplique 6 ouverte par « Avec » (« Booléen » en tête de réplique
+entendu « D'où les uns » par Whisper : clip rejeté). Crédits : voir RAPPORT.md.
 
 | # | Texte | car. |
 |---|---|---|
 | 1 | Voyons les quatre autres types en action. | 41 |
-| 2 | « Emplacement », relié à « State », l'État du client. | 53 |
+| 2 | « Emplacement », que je relie à « State », l'État du client. | 60 |
 | 3 | Je choisis « TX » : les cartes ne montrent plus que le Texas. | 61 |
-| 4 | « Nombre », réglé sur « Supérieur ou égal à », puis relié à « Total ». | 70 |
-| 5 | Dès 100 dollars : presque tout est en 2027. | 43 |
-| 6 | « Booléen » : seule « Comptes par offre » a une colonne vrai ou faux. | 69 |
+| 4 | « Nombre », réglé sur « Supérieur ou égal à », puis je le relie à « Total ». | 76 |
+| 5 | Au moins 100 dollars : les petites commandes disparaissent des cartes. | 70 |
+| 6 | Avec « Booléen », seule la carte « Comptes par offre » a une colonne vrai ou faux. | 82 |
 | 7 | « Vrai » : il ne reste que les abonnements actifs. | 50 |
-| 8 | « ID », relié à « User ID », retrouve un client par son identifiant. (oral : « I.D. », « User I.D. ») | 68 |
+| 8 | Enfin, « ID », relié à « User ID », retrouve un client par son identifiant. (oral : Enfin, « I.D. », relié à « User I.D. », retrouve un client par son identifiant.) | 75 |
 | 9 | Son nom s'affiche, et seules ses commandes restent. | 51 |
-
-Par type : Emplacement 114, Nombre 113, Booléen 119, ID 119 (oral 123).
+| diapo | En résumé : les sept types de filtres, et ce que chacun filtre. | 63 |
 
 ## Minutage (`caler_T.py`)
 

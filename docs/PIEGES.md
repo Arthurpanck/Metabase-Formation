@@ -1018,3 +1018,14 @@ Pièges propres à chaque refonte : sections « Problèmes nouveaux / Pièges »
 | Fenêtre « Déplacer » ouverte sur la collection perso : « Équipe Ventes » invisible | depuis la page d'une question perso, le sélecteur s'ouvre sur la collection personnelle | cliquer « Collections » d'abord : prévoir ≈ 2,5 s de gestes entre « déplace » et la destination (silence inséré ou créneau) |
 | Échap puis long trajet vers la barre latérale : clic 1 s en retard | le menu « … » est ouvert | cliquer directement le lien de la barre latérale : le menu se ferme et la collection s'ouvre (0.65.9.1) |
 | Vidéo doublée 8 s plus courte que prévu | Clémence (`eleven_v4`) lit ≈ 16 car./s sur des répliques courtes | estimer à 16 car./s ; aérer les enchaînements (0 crédit) plutôt qu'allonger le texte |
+
+## Ajouts v95 (Débutant 19 allongée, 4 types de filtres démontrés, Metabase 0.65.9.3, RETEX §96)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Passages prérendus par `remonter.py` plus sombres de ≈ 2 niveaux que la vidéo d'origine | conversion YUV ↔ BGR par swscale sans arrondi exact (le filtre `scale=…:flags=lanczos` fait aussi la conversion de format) | `accurate_rnd+full_chroma_int` (corrigé dans `remonter.py`) ; contrôler l'écart moyen en YUV entre source et sortie |
+| Trajets du curseur ×1,3 à ×2,5 trop rapides dans une prise calée sur la voix | écarts entre clics mesurés en `--debug` (trajets instantanés) ; l'enregistrement prend du retard et le recalage comprime | écart ≥ trajet + 0,4 s + 0,3 s par clic dans le calage ; sinon `proposer_ralentis.py --recomposer` + `figer_ralentir.py`, voix replacées par `Carte.M` |
+| 6 premières images d'une prise : curseur ailleurs et survol d'une carte | position du curseur avant le 1er `moveTo` | entrer dans la prise à 0,2 s (`debut: 0.2`, `geler_avant: 0.2`) |
+| Squelettes 1 à 4 images après « Sauvegarder », « Ajouter un filtre », « Effacer » | rendu des cartes après l'ancre de fin de chargement | remplacer par la 1re image stable (`types/sans_squelettes.py`) ; une seule carte qui recharge passe sous le seuil : `--plages` |
+| Répliques nouvelles 1,5 LU sous la voix existante, global pourtant à −16,4 LUFS | calage `remonter.py` sur le RMS des fenêtres fortes, pas sur la sonie | mesurer la sonie par réplique (ebur128) et ajuster `gain` dans `voix` |
+| « Booléen » en tête de réplique entendu « D'où les uns » | plosive initiale molle (`eleven_v4`, Clémence) | « Avec « Booléen », … » ; contrôler le 1er mot de chaque clip avant le montage |
+| Filtre Booléen : toutes les cartes affichent « Aucun champ valide » | aucune colonne booléenne dans Orders / People / Products | carte sur Accounts (« Active Subscription ») ; la seule reliable, à montrer comme telle |

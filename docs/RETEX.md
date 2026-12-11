@@ -4852,3 +4852,45 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
 - Zooms calés sur les mots (`motion.py montage_live`, même règle `W` que `scenes.js`) : recalculés à chaque recalage de
   voix, jamais à la main. Vignette de miniature imposée (`--vignette`) : le choix automatique tombait sur une fenêtre
   modale assombrie.
+
+## 96. Débutant 19 allongée : les 4 types de filtres restants démontrés, sans rien couper (11 décembre 2026)
+
+« Filtres de tableau de bord Metabase : créer, relier et configurer » (7:04, habillée) → « … : les 7 types, créer et
+relier » (8:33). Sous-projet et rapport : `projets/filtres-tableau-de-bord-section-regroupement/types/` (`RAPPORT.md`).
+Prise nouvelle de 80 s (Emplacement, Nombre, Booléen, ID) + diapositive des 7 types, posées après la démo « Regroupement
+temporel » ; miniature d'ouverture remplacée. 10 répliques, 667 caractères envoyés (dont 70 rejetés).
+
+| Rôle | Modèle, effort | Production |
+|---|---|---|
+| Chef d'orchestre | Opus 5.5 (effort de la session) | données, diapositive, miniature, voix, prise, retouches, montage, contrôles |
+| Scénario | Opus 5.5, `xhigh` | `scenes.js` (4 démos, 40 clics), `caler_T.py` à contraintes, `PLAN.md` (≈ 58 min, 495 k tokens) |
+| Traducteur voyant | Opus 5.5, `high` | 9 répliques revues à l'écran + celle de la diapositive, 0 bloquant (4 min) |
+| QA indépendante | Opus 5.5, `high` | 0 bloquant, 2 à corriger, 6 mineurs (18 min, 278 k tokens) |
+
+- **Partir de la dernière image de la section** : données `preparer_donnees.py` = état exact de fin de section (filtre
+  relié par API, valeur « Année » passée par l'URL de départ `?regroupement_temporel=year`, compte neuf) ; écart nul au
+  raccord dès la 7ᵉ image. Les 6 premières images d'une prise montrent le curseur à sa position d'avant `moveTo` (et le
+  survol d'une carte) : entrer dans la prise à 0,2 s avec `geler_avant: 0.2` (`remonter.py`), voix inchangées.
+- **Une carte nouvelle sans toucher aux images d'avant** : la carte booléenne est posée sous les cartes visibles en fin de
+  section (rangée 28) ; on défile jusqu'à elle dans la prise.
+- **Les écarts minimaux de `caler_T.py` mesurés en `--debug` sont trop courts à l'enregistrement** : 1,15 s entre deux clics
+  ne laisse pas la place au trajet (0,6-0,8 s) + arrêt (0,4 s) + chargement réel, la prise prend du retard (20 s à la fin)
+  et le recalage comprime les trajets (×1,25 à ×2,5). Rattrapé par `proposer_ralentis.py --recomposer` +
+  `figer_ralentir.py` (+9,4 s), voix replacées par la correspondance `Carte.M` de `figer_ralentir.py` en gardant l'écart de
+  chaque réplique à son geste d'ancrage. Pour une prochaine prise : écart ≥ trajet + 0,4 + 0,3 s par clic. Une 2ᵉ passe
+  de `proposer_ralentis.py` sur la vidéo ralentie relève des fragments de 100-240 px : artefact des images répétées.
+- **`remonter.py` assombrissait les passages prérendus d'≈ 2 niveaux** (fond 239 → 237) : la conversion YUV → BGR → YUV
+  passait par les drapeaux swscale par défaut (et par ceux du filtre `scale=…:flags=lanczos`, qui fait aussi la conversion
+  de format). Corrigé de façon générique : `accurate_rnd+full_chroma_int` sur le filtre `scale` et `-sws_flags` des deux
+  côtés ; les passages repris d'une vidéo livrée restent identiques à 0,13/255 près.
+- **Images de chargement** : `sans_squelettes.py` remplace les images entre le 1er changement et la 1re image stable après
+  chaque clic qui recharge les cartes (16 images) ; le rechargement d'une seule carte (Booléen) passe sous le seuil de
+  détection : `--plages` à la main (relevé par la QA).
+- **Niveau des répliques nouvelles** : calées par `remonter.py` sur la médiane « parole » des passages gardés, elles sont
+  ressorties ≈ 1,5 LU sous les répliques existantes (−17,4 contre −15,9 LUFS par réplique) alors que le niveau global
+  restait à −16,4 LUFS : mesurer en LUFS **par réplique**, pas seulement le global ni le RMS des fenêtres fortes.
+- **Premier mot** : « Booléen » en tête de réplique entendu « D'où les uns » (Whisper medium, clip brut comme rogné) ;
+  réécrit « Avec « Booléen », … » (reconnu « Boulé 1 », comme dans la section validée) : 70 caractères perdus. Ne pas
+  ouvrir une réplique par un mot à plosive initiale (déjà vu « Pilotage », §94 « Couper une vidéo livrée en deux »).
+- `mots_clips.py` (générique pour un sous-projet) : bornes de parole par fenêtres de 10 ms en ignorant les bruits isolés
+  < 40 ms (claquements de fin de clip), clip utile rogné, mots horodatés Whisper medium avec 1 s de silence devant.
