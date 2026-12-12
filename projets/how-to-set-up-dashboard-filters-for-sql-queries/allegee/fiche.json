@@ -1,0 +1,43 @@
+{
+ "titre": "Relier un filtre de tableau de bord à une question SQL Metabase",
+ "titre_miniature": "Relier un filtre\nà une question SQL",
+ "fichier_propose": "3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4",
+ "source_video": "projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/video.mp4",
+ "playlist": "Avancé",
+ "rang_propose": 7,
+ "rang_justification": "Après « Filtres de champ + regroupement temporel » (n° 05, session C1) et « Paramètres simples + plusieurs valeurs » (n° 06, session C2), dont elle suppose la syntaxe connue ; avant « Extraits SQL » (n° 08, session B). Remplace l'actuelle Avancé 08 du même titre.",
+ "description": "Reliez les filtres d'un tableau de bord Metabase à vos questions SQL : filtres de champ, paramètres simples et regroupement temporel.\n\nDans cette vidéo :\n• Filtre de champ : liste de valeurs et sélecteur de dates complets, opérateur réglable (mois et année)\n• Paramètre simple : type à déclarer, une seule valeur à la fois\n• Quand choisir l'un ou l'autre\n• Regroupement temporel : un filtre de tableau de bord fait passer une question SQL du mois au trimestre ou à l'année\n• Pourquoi lui donner une valeur par défaut\n\nÀ voir avant : la vidéo sur les filtres de champ et le regroupement temporel (Avancé, n° 05) ; la vidéo sur les paramètres simples (Avancé, n° 06) ; « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 19)\nVidéo suivante conseillée : la vidéo sur les extraits SQL (Avancé, n° 08)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/native-editor/sql-parameters\n\n#Metabase #SQL #TableauDeBord #Filtres",
+ "_description_a_completer": "Les titres exacts des Avancé 05, 06 et 08 (sessions C1, C2, B) ne sont pas connus de cette session : remplacer « la vidéo sur … » par « « Titre » » à l'intégration, comme dans les autres fiches.",
+ "hashtags": [
+  "#Metabase",
+  "#SQL",
+  "#TableauDeBord",
+  "#Filtres"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/questions/native-editor/sql-parameters",
+  "https://www.metabase.com/docs/latest/questions/native-editor/field-filters",
+  "https://www.metabase.com/docs/latest/questions/native-editor/time-grouping-parameters"
+ ],
+ "prerequis": [
+  "Avancé 05 — filtres de champ et regroupement temporel (titre fixé par la session C1)",
+  "Avancé 06 — paramètres simples et plusieurs valeurs (titre fixé par la session C2)",
+  "Filtres de tableau de bord Metabase : créer, relier et configurer"
+ ],
+ "pourquoi_ici": "Après les deux vidéos qui posent la syntaxe des variables SQL (05, 06) : celle-ci montre le branchement côté tableau de bord, dont le regroupement temporel, avant les extraits SQL (08) qui réutilisent les mêmes paramètres.",
+ "duree_s": 391.2,
+ "duree": "6:31",
+ "pro_enterprise": false,
+ "slug": "how-to-set-up-dashboard-filters-for-sql-queries",
+ "remplace": [
+  "3-avance/08 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4"
+ ],
+ "miniature": "inchangée (titre conservé) : videos_fr_entreprise/miniatures/3-avance/08.png, à renuméroter 07 à l'intégration ; habiller.py a régénéré la même (même titre, même vignette « Sur de vraies colonnes de la base »)",
+ "ecarts_connus": [
+  "Deux versions de Metabase : démos d'origine en 0.65.6.2 (bandeau d'édition bleu, base d'exemple SQLite, « Tableau de bord des comptes »), section regroupement temporel en 0.65.9.4 (même cadre et même thème ; base d'exemple copiée dans PostgreSQL, où le regroupement renvoie une vraie date).",
+  "Démos d'origine gardées en plein cadre sans zoom (texte ≈ 12 px, audit A5) ; la section nouvelle a des zooms.",
+  "Récapitulatif animé d'origine limité aux filtres de champ et paramètres simples : le regroupement temporel y est ajouté par la voix seulement.",
+  "Nombres au format anglais dans les graphiques (1,800 ; réglage de l'instance), comme dans le reste de la playlist."
+ ],
+ "version_metabase": "0.65.6.2 (démos d'origine) + v0.65.9.4 (section regroupement temporel, prise du 12 décembre 2026)"
+}

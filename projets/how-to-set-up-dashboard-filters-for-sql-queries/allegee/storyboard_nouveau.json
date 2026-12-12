@@ -1,0 +1,80 @@
+{
+ "_doc": "Intention anglaise de chaque réplique nouvelle (pivot de glossaire.py verifier, comme le storyboard.json d'une création).",
+ "phrases": [
+  {
+   "t": 101,
+   "fin": 105.9,
+   "texte_en": "To connect a dashboard filter to a SQL question, you need a variable in the query."
+  },
+  {
+   "t": 106,
+   "fin": 119.9,
+   "texte_en": "Two kinds: field filters and basic SQL parameters, covered in the two previous videos. Let's see how each one plugs into the dashboard."
+  },
+  {
+   "t": 0.5,
+   "fin": 5.9,
+   "texte_en": "A variable can also change the time scale of a card: that's time grouping."
+  },
+  {
+   "t": 6.0,
+   "fin": 12.9,
+   "texte_en": "On this dashboard, a SQL question counts orders by month, thanks to a time grouping variable, covered in the field filters video."
+  },
+  {
+   "t": 13.0,
+   "fin": 19.4,
+   "texte_en": "In edit mode, I add a Time grouping filter."
+  },
+  {
+   "t": 19.5,
+   "fin": 24.4,
+   "texte_en": "On the SQL card, I connect it to the Période variable."
+  },
+  {
+   "t": 24.5,
+   "fin": 29.7,
+   "texte_en": "I give it Month as its default value: without a value, the card wouldn't be grouped at all."
+  },
+  {
+   "t": 29.8,
+   "fin": 31.9,
+   "texte_en": "I save."
+  },
+  {
+   "t": 32.0,
+   "fin": 36.9,
+   "texte_en": "I pick Quarter: the card groups orders by quarter."
+  },
+  {
+   "t": 37.0,
+   "fin": 43.0,
+   "texte_en": "Then Year."
+  },
+  {
+   "t": 120,
+   "fin": 130,
+   "texte_en": "And to change the time scale: a Time grouping filter, connected to a variable of the same type, with a default value. Next video: SQL snippets."
+  },
+  {
+   "t": 130,
+   "fin": 134.9,
+   "texte_en": "I save, then open the filter."
+  },
+  {
+   "t": 135,
+   "fin": 139.9,
+   "texte_en": "This change disconnects the card: I connect it again, then save."
+  },
+  {
+   "t": 140,
+   "fin": 144.9,
+   "texte_en": "The other card too: I connect it, then save."
+  },
+  {
+   "t": 125,
+   "fin": 129.9,
+   "texte_en": "Here it is in the list."
+  }
+ ]
+}

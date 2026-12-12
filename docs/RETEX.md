@@ -4852,3 +4852,41 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
 - Zooms calés sur les mots (`motion.py montage_live`, même règle `W` que `scenes.js`) : recalculés à chaque recalage de
   voix, jamais à la main. Vignette de miniature imposée (`--vignette`) : le choix automatique tombait sur une fenêtre
   modale assombrie.
+
+## 97. Avancé 07 « Relier un filtre de tableau de bord à une question SQL » allégée + section regroupement temporel (session C3, 12 décembre 2026)
+
+Numéro provisoire (sessions parallèles du bloc SQL, renumérotation à l'intégration, §92). Rapport :
+`projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/RAPPORT.md`. Remontage de la livrée (6:39 → 6:31)
+avec l'introduction remplacée par un rappel de 16 s, 7 temps morts figés retirés, et une section filmée sur Metabase
+v0.65.9.4 (même cadre que la prise d'origine en 0.65.6.2). 15 répliques nouvelles, 1 187 caractères, aucune relance.
+
+- **Filtre de tableau de bord « Regroupement temporel » relié à une variable SQL de même type, mais vide** : Metabase
+  envoie `value: null` et la variable rend la **colonne brute** (une ligne par commande ; courbe plate à 1, dates à la
+  minute) ; la valeur par défaut de la variable dans la question n'est pas appliquée (elle l'est si le paramètre est
+  absent). Donner une « Valeur par défaut » au filtre du tableau de bord. Vérifié à l'écran et par l'API
+  (`POST /api/dashboard/:id/dashcard/:dc/card/:c/query`).
+- **Remonter une vidéo livrée en gardant ses démos** : couper un temps mort seulement là où l'image est figée au pixel près
+  (écart image à image en pleine résolution, seuil 25 niveaux, ≤ 12 pixels tolérés pour le caret) ; à 96×54 ou 192×108,
+  un curseur qui glisse lentement passe pour une image fixe (4 coupes candidates sur 8 l'auraient montré sautant). Couper
+  entre deux images du même état du caret (il bascule toutes les 0,6 s).
+- **Blancs > 4 s hérités sur des gestes continus** (ralentis par un audit pour la lisibilité) : ni coupe ni accélération ;
+  une réplique courte qui dit ce qu'on voit (« Je sauvegarde, puis j'ouvre le filtre. », 38 car.). Occasion d'expliquer un
+  comportement montré mais tu (« Ce changement déconnecte la carte : je la relie… »).
+- **Ouvrir sur une carte animée d'origine dont les éléments apparaissent à des instants fixes** : la tenir (geler_apres
+  du titre seul) et poser la réplique pour que chaque nom tombe sur l'apparition de sa carte, la réplique commençant dans
+  le segment précédent. Démarrer la démo suivante **après** la transition de sortie propre à la source (sinon titre
+  dédoublé pendant le fondu).
+- **Diapositive nouvelle dans le style d'une animation d'origine** : reprendre sa feuille de style (`anim.html`), la rendre
+  à la même échelle que dans la vidéo livrée (mesurée sur les bords des cartes : 1 px CSS = 1,147 px, décalage −14 px),
+  avec le Playwright de Node (pas de module Python dans le conteneur).
+- **`habiller.py --mode contenu` figeait une image trop tôt** : la dernière « action » n'était détectée que par l'écart
+  d'une image à la suivante (> 0,4 à 96×54) ; le fondu lent d'une puce du récapitulatif passait dessous, et la fin de
+  l'animation disparaissait de l'image figée. **Correctif générique** : l'image figée ne commence pas avant la dernière
+  image qui diffère de l'image finale (> 0,25) + 0,5 s (`derniere_difference` dans l'analyse). Contrôler la planche
+  d'habillage : « dernière image utile » doit être la vraie dernière image.
+- **`moteur.js`** : `M.cur` expose la position connue du curseur (durée de trajet proportionnelle à la distance, §89,
+  calculable dans le scénario). **`remonter.py`** : correctif couleur de `claude/filtres-types` (§96) repris tel quel.
+- Infobulle d'un sélecteur portant le même texte que lui (« Aucune valeur par défaut ») : en prise réelle seulement,
+  `getByText(…).last()` visait l'infobulle. Préférer `.first()` (l'infobulle est un portail en fin de page).
+- `i18n/` : glossaire v0.65.9.4 extrait dans son dossier, lien `i18n/actuel` laissé tel quel (sessions parallèles) et
+  `--glossaire` passé explicitement à `glossaire.py`.

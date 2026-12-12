@@ -1,0 +1,195 @@
+{
+ "sortie": "travail/c3/remonte.mp4",
+ "segments": [
+  {
+   "id": "titre",
+   "source": "travail/c3/livree.mp4",
+   "debut": 43.6,
+   "fin": 46.6,
+   "geler_apres": 5.02
+  },
+  {
+   "id": "cartes",
+   "source": "travail/c3/livree.mp4",
+   "debut": 46.6,
+   "fin": 54.98
+  },
+  {
+   "id": "demo1",
+   "source": "travail/c3/livree.mp4",
+   "debut": 58.4,
+   "fin": 88.2,
+   "son": true,
+   "fondu": 0.3
+  },
+  {
+   "id": "demo2",
+   "source": "travail/c3/livree.mp4",
+   "debut": 90.65,
+   "fin": 195.8,
+   "son": true,
+   "fondu": 0
+  },
+  {
+   "id": "demo3",
+   "source": "travail/c3/livree.mp4",
+   "debut": 198.2,
+   "fin": 244.3,
+   "son": true,
+   "fondu": 0
+  },
+  {
+   "id": "demo4",
+   "source": "travail/c3/livree.mp4",
+   "debut": 246.4,
+   "fin": 257.6,
+   "son": true,
+   "fondu": 0
+  },
+  {
+   "id": "demo5",
+   "source": "travail/c3/livree.mp4",
+   "debut": 258.9,
+   "fin": 294.1,
+   "son": true,
+   "fondu": 0
+  },
+  {
+   "id": "demo6",
+   "source": "travail/c3/livree.mp4",
+   "debut": 296.9,
+   "fin": 331.0,
+   "son": true,
+   "fondu": 0
+  },
+  {
+   "id": "demo7",
+   "source": "travail/c3/livree.mp4",
+   "debut": 333.9,
+   "fin": 340.1,
+   "son": true,
+   "fondu": 0
+  },
+  {
+   "id": "demo8",
+   "source": "travail/c3/livree.mp4",
+   "debut": 342.0,
+   "fin": 352.95,
+   "son": true,
+   "fondu": 0
+  },
+  {
+   "id": "diapo_titre",
+   "image": "projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/diapos/a_titre.png",
+   "duree": 4.54,
+   "fondu": 0.4
+  },
+  {
+   "id": "diapo_carte",
+   "image": "projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/diapos/b_carte.png",
+   "duree": 2.36,
+   "fondu": 0.35
+  },
+  {
+   "id": "section",
+   "source": "travail/c3/section.mp4",
+   "debut": 0.0,
+   "fin": 39.5,
+   "fondu": 0.4
+  },
+  {
+   "id": "recap",
+   "source": "travail/c3/livree.mp4",
+   "debut": 355.62,
+   "fin": 390.9,
+   "son": true,
+   "son_avant": 1.1,
+   "fondu": 0.4,
+   "geler_apres": 11.08
+  },
+  {
+   "id": "bientot",
+   "source": "travail/c3/livree.mp4",
+   "debut": 393.9,
+   "fin": 395.4,
+   "son": true
+  }
+ ],
+ "voix": [
+  {
+   "clip": "travail/c3/prets/i1.wav",
+   "segment": "titre",
+   "t": 0.5
+  },
+  {
+   "clip": "travail/c3/prets/i2.wav",
+   "segment": "titre",
+   "t": 6.82
+  },
+  {
+   "clip": "travail/c3/prets/g4.wav",
+   "segment": "demo2",
+   "t": 16.85
+  },
+  {
+   "clip": "travail/c3/prets/g1.wav",
+   "segment": "demo2",
+   "t": 71.3
+  },
+  {
+   "clip": "travail/c3/prets/g2.wav",
+   "segment": "demo2",
+   "t": 88.3
+  },
+  {
+   "clip": "travail/c3/prets/g3.wav",
+   "segment": "demo6",
+   "t": 19.1
+  },
+  {
+   "clip": "travail/c3/prets/s1.wav",
+   "segment": "diapo_titre",
+   "t": 0.55
+  },
+  {
+   "clip": "travail/c3/prets/s2.wav",
+   "segment": "section",
+   "t": 0.8
+  },
+  {
+   "clip": "travail/c3/prets/s3.wav",
+   "segment": "section",
+   "t": 11.34
+  },
+  {
+   "clip": "travail/c3/prets/s4.wav",
+   "segment": "section",
+   "t": 16.0
+  },
+  {
+   "clip": "travail/c3/prets/s5.wav",
+   "segment": "section",
+   "t": 20.8
+  },
+  {
+   "clip": "travail/c3/prets/s6.wav",
+   "segment": "section",
+   "t": 27.0
+  },
+  {
+   "clip": "travail/c3/prets/s7.wav",
+   "segment": "section",
+   "t": 30.2
+  },
+  {
+   "clip": "travail/c3/prets/s8.wav",
+   "segment": "section",
+   "t": 36.0
+  },
+  {
+   "clip": "travail/c3/prets/e1.wav",
+   "segment": "recap",
+   "t": 35.32
+  }
+ ]
+}
