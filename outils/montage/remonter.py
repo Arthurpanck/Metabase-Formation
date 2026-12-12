@@ -252,7 +252,10 @@ def main():
     for j, o in enumerate(S.get('superpositions', [])):
         a = ids[o['segment']]['_t'] + o['debut']; b = ids[o['segment']]['_t'] + o['fin']; fo = o.get('fondu', 0.3)
         entrees += ['-loop', '1', '-framerate', str(FPS), '-t', f'{total + 1:.3f}', '-i', chemin(o['image'])]
-        fl = f'[{n_in + j}:v]format=rgba,fade=t=in:st={a:.3f}:d={fo}:alpha=1,fade=t=out:st={b - fo:.3f}:d={fo}:alpha=1[o{j}]'
+        # pas de fondu d'entrée pour une superposition posée dès la 1re image de la sortie : sinon l'image 0 (celle que
+        # habiller.py fige pendant son fondu d'ouverture) montrerait encore ce qu'elle doit cacher (RETEX §96)
+        fi = f'fade=t=in:st={a:.3f}:d={fo}:alpha=1,' if a > 0 else ''
+        fl = f'[{n_in + j}:v]format=rgba,{fi}fade=t=out:st={b - fo:.3f}:d={fo}:alpha=1[o{j}]'
         filtres += [fl, f'[{courant}][o{j}]overlay=0:0:enable=\'between(t,{a:.3f},{b:.3f})\'[y{j}]']
         courant = f'y{j}'
     filtres.append(f'[{courant}]trim=duration={total:.4f},format=yuv420p[v]')

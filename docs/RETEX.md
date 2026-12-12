@@ -5128,3 +5128,41 @@ démos réelles de l'éditeur SQL calées sur les mots (chaîne de `what-is-a-me
 - QA indépendante (Opus, `high`, 14 min, 311 k jetons) : 0 bloquant, 3 à corriger (infobulle de colonne, « IN » lu
   « un », pointeur sur le code tapé), 12 mineurs ; corrigés par une régénération (77 caractères) et une prise de plus.
 - Aucun fichier de `outils/` modifié ; `i18n/metabase-v0.65.9.4/` ajouté (lien `i18n/actuel` laissé en place).
+## 96. Fusion de deux vidéos livrées par remontage : Avancé 05 « Filtres de champ et regroupement temporel » (12 décembre 2026)
+
+Session C1 du chantier « bloc SQL de la playlist Avancé » : ex-06 (filtres de champ, 7:05) + ex-07 (regroupement temporel,
+1:05) → une vidéo de 8:24, **sans nouvelle prise** ; détail dans
+[`projets/field-filters-smart-filters-for-sql-questions/fusion/RAPPORT.md`](../projets/field-filters-smart-filters-for-sql-questions/fusion/RAPPORT.md).
+8 répliques nouvelles (1 077 caractères, dont une régénération à texte changé et une correction d'erreur de fait), 4 cartes
+et un encadré faits de captures réelles.
+
+- **Repartir des vidéos livrées** (habillées) : contenu de 2,50 s au début du fondu de fin (écart image à image) ; la carte
+  de titre brûlée dans l'image est remplacée par une **superposition** au même cadrage (zone de texte repeinte par
+  interpolation ligne par ligne entre les fonds gauche et droit : une colonne copiée laissait un rectangle visible sous
+  fort contraste, à cause de l'ombre de la capture).
+- **Superposition à l'image 0** : `remonter.py` faisait apparaître toute superposition en fondu à partir de son début ; à 0,
+  la 1re image (celle que `habiller.py` fige pendant son fondu d'entrée de 0,4 s) montrait encore l'ancien titre. Un début
+  négatif est refusé par ffmpeg (« Numerical result out of range »). Correctif générique : pas de fondu d'entrée quand la
+  superposition commence à 0. Et enchaîner rendu et finition par `&&` : la finition avait tourné sur l'ancien rendu.
+- **Deux vidéos filmées sur des fonds différents** (bleu uni #58A2E1 contre dégradé clair) : `recolorer.py` du projet remplace
+  le fond image par image (pixels bleutés **reliés au bord**, ombre reportée par le facteur d'assombrissement b/221, bords
+  anticrénelés par la part de bleu (b − r)/136) ; l'interface n'est jamais touchée parce qu'elle ne touche pas le bord.
+  Résultat indiscernable d'une prise sur fond clair (contrôle : planche à 1 i/s, gros plans des coins de fenêtre).
+- **Blancs hérités > 4 s** : coupes franches uniquement là où la voix se tait ET l'image est strictement fixe. Mesurer la
+  fixité sur l'écart **maximal** entre deux images à 640×360 (< 8 niveaux), pas sur l'écart moyen à 192×108 : la moyenne
+  ne voit ni la frappe de quelques lettres ni un curseur qui bouge (2 coupes ainsi « validées » sont tombées pendant une
+  frappe et sur un saut de curseur de 600 px, relevés par la QA). Quand un blanc n'a aucune image fixe (frappe puis
+  navigation), l'**accélérer** (image seule, ×1,75) plutôt que le couper.
+- **Relire le fond des voix d'origine reprises** : l'ex-06 disait « Metabase insère une sous-requête… category =
+  sous-requête », faux (`/api/dataset/native` montre une condition complète `("PRODUCTS"."CATEGORY" = 'Gizmo')`), et la
+  fusion le rendait contradictoire avec une carte nouvelle. Remplacé par une réplique (dépassement de plafond accordé par le
+  chef d'orchestre), image raccourcie sur l'écran d'erreur fixe.
+- **Vérifier un fait d'interface par l'API** plutôt qu'à l'œil : `POST /api/dataset/native` rend le SQL que Metabase
+  exécute (alias de table : `"PRODUCTS"."CATEGORY"` sans alias, `p.CATEGORY` avec ; regroupement temporel : la même date
+  arrondie dans le SELECT et le GROUP BY). Le champ du template tag est `"alias"`.
+- **Texte d'erreur trop petit dans une capture** : garder la capture (preuve) pour le titre, recopier le message réel en
+  grand (≥ 30 px) dessous ; idem pour un tableau de résultat.
+- **Une homophonie se détecte à plusieurs modèles** : « lignes » entendu « limes » par small et medium, « lignes » par
+  large-v3. Plutôt que de relancer à l'identique, changer le texte (« fait un groupe par période », comme la carte).
+- Piège de shell déjà noté (§94) et retombé dedans : `cd X && (…) &` ne change pas le dossier des commandes suivantes.
+- `outils/montage/remonter.py` : correctif couleur générique de `claude/filtres-types` repris (conversions YUV ↔ BGR exactes).

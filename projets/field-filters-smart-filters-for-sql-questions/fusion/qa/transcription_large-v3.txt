@@ -1,0 +1,102 @@
+   2.14-   7.80  Bonjour à tous ! Voyons les filtres de champs, des filtres intelligents qui connaissent vos
+   7.80-  13.88  données pour vos questions SQL. En fin de vidéo, on verra aussi le regroupement temporel.
+  15.20-  22.42  Une question SQL filtrée par catégorie de produit. Le menu ne liste que les catégories
+  22.42-  28.04  présentes dans la table. Et pour la date, Plages de date propose des choix pratiques
+  28.04-  29.16  pour limiter la période.
+  32.48-  36.62  Deux filtres de champs. C'est d'ailleurs ce type de filtre qu'il
+  36.62-  40.38  faut pour relier une question SQL à des filtres de tableaux de bord.
+  43.22-  46.44  Dans le constructeur de requêtes, ils sont automatiques.
+  48.14-  53.12  Mais prenons une question SQL. Celle-ci compte les produits créés chaque
+  53.12-  55.72  semaine dans la base Sample Database.
+  58.72-  62.26  Elle est livrée avec Metabase. Vous pouvez reproduire la démo.
+  64.38-  67.26  Pour ne garder qu'une catégorie, je peux écrire
+  70.60-  72.74  where catégorie égale gizmo
+  76.14-  77.60  puis exécuter la requête.
+  78.88-  81.52  Mais si ce graphique figure sur un tableau de bord,
+  81.72-  85.48  mon public ne va pas modifier le SQL à chaque fois qu'il veut filtrer.
+  88.86-  92.64  Metabase a donc une syntaxe spéciale pour les filtres en SQL.
+  96.16- 101.26  Au lieu d'écrire la catégorie en dur, je tape des doubles accolades et un nom.
+ 101.54- 103.52  Category underscore filter.
+ 104.70- 106.26  Ce n'est qu'un nom, il est libre.
+ 107.58- 110.12  Ce bloc entre doubles accolades, c'est une variable.
+ 111.22- 113.94  Dès la saisie, deux choses se sont passées.
+ 116.36- 123.10  Un champ de saisie en haut. Je peux y taper du texte, mais pour l'instant, ça ne fait rien.
+ 124.76- 131.16  Et à droite, variables et paramètres. Avec peu de catégories, inutile d'obliger mes
+ 131.16- 133.84  utilisateurs à les connaître toutes par cœur pour les taper.
+ 136.86- 141.44  Elles doivent venir du champ lui-même. Voici la clé.
+ 141.44- 144.48  Type de variable, filtre de champ
+ 146.22- 148.74  Metabase demande, quel champ ?
+ 149.26- 153.30  Products, Category, c'est la source de ma liste déroulante
+ 154.68- 157.56  Le champ de saisie est devenu une liste
+ 158.24- 161.36  Je coche Gizmo, ajouter un filtre
+ 161.36- 164.92  J'exécute, et je ne vois que les gizmos
+ 166.80- 170.86  Je peux aussi cocher Gadget, mettre à jour le filtre
+ 170.86- 179.36  ou tout retirer et retrouver toutes les catégories.
+ 183.38- 185.86  Notez la syntaxe spéciale du filtre de champ.
+ 188.52- 194.62  Par réflexe, vous écririez sans doute « category » égale devant les accolades.
+ 196.50- 199.12  Avec un filtre de champ, cela provoque une erreur.
+ 200.86- 205.10  En effet, pour ce filtrage intelligent, qui tire les valeurs d'un vrai champ,
+ 205.34- 209.20  Metabase insère une sous-requête à la place du bloc en tracolade.
+ 212.60- 217.88  D'où l'erreur de syntaxe, on obtient category égale sous-requête.
+ 218.40- 224.80  Avec un filtre de champ, donc, pas d'égalité, rien, juste where, et le bloc du filtre.
+ 226.70- 231.58  J'exécute, et voici la liste déroulante, avec les valeurs du champ.
+ 233.48- 237.10  Ça marche aussi avec d'autres champs, par exemple une date.
+ 239.18- 243.56  J'ajoute une condition, date underscore filter, en tracolade.
+ 244.98- 249.02  Un autre champ de saisie apparaît, et dans le panneau, une deuxième variable.
+ 252.18- 258.18  Je choisis encore « Filtres de champs » avec « Products » « Created at » comme source.
+ 259.66- 262.48  Le champ de saisie devient un sélecteur de date.
+ 263.80- 269.68  Metabase a lu le champ « Created at » et propose un filtre adapté.
+ 272.46- 275.28  Mais ce filtre de date ne me plaît pas trop.
+ 276.50- 279.90  Mon type de filtre préféré propose bien plus de choix.
+ 283.42- 289.74  Dans « Type de widget de filtre », je remplace « mois » et « année » par
+ 289.74- 293.28  toutes les options, toutes les façons de filtrer une date.
+ 295.06- 300.36  Par exemple, plage de date relative, actuelle, puis année.
+ 300.36- 305.08  J'exécute. Voici les données de cette année, 2026.
+ 306.94- 314.42  Là encore, aucune égalité. Juste un bloc de filtre entre doubles accolades, là où Metabase insère sa magie SQL.
+ 317.92- 320.96  Dernière chose à vous montrer, les valeurs par défaut.
+ 322.56- 329.78  Si je rouvre la question, les filtres sont vides. J'ai toutes les données. Toutes dates et catégories confondues.
+ 332.06- 337.04  Pas toujours idéal. Je voudrais peut-être montrer par défaut les trois derniers mois,
+ 337.14- 340.82  tout en laissant mes utilisateurs réduire ou élargir la période.
+ 344.20- 350.48  Dans le panneau, sous « Valeurs par défaut du widget de filtre », je choisis « Trois derniers mois ».
+ 351.42- 353.32  La valeur s'affiche en haut.
+ 354.68- 355.68  J'exécute la question.
+ 355.68- 363.14  Je clique sur « Sauvegarder » en tant que nouvelle question, nommée « Valeurs par défaut ».
+ 365.92- 371.16  Je la rouvre depuis nos analyses. Trois mois précédents s'affichent bien par défaut.
+ 374.32- 380.16  Bref, les filtres de champs ajoutent à vos questions SQL des filtres liés à un champ.
+ 380.88- 382.90  Ils connaissent donc les types de données.
+ 382.90- 389.16  pour proposer le bon widget de filtre et les valeurs du champ pour offrir par exemple une liste déroulante.
+ 391.92- 393.74  Ils ont toutefois des limites.
+ 394.42- 398.66  Ils gèrent les catégories et les dates, mais pas tous les types de données.
+ 399.54- 402.00  Le piège le plus courant, l'alias de table.
+ 402.26- 405.90  Avec from products as p, la requête échoue.
+ 406.32- 411.04  Indiquez alors p.category dans alias de table et de champ.
+ 411.04- 413.98  La documentation détaille toutes ces limites.
+ 414.80- 421.60  Et comme je le disais, c'est ce type de filtre qu'il faut pour relier une question SQL à un filtre de tableau de bord.
+ 422.10- 426.44  Autre type de variable reliée à une colonne, le regroupement temporel.
+ 427.20- 432.30  Il ne filtre pas, il change l'échelle, jour, mois, trimestre ou année.
+ 433.70- 437.10  Dans Nouveau, je choisis requête SQL.
+ 437.50- 438.78  Je colle une requête.
+ 438.78- 443.80  Un simple count étoile sur product, avec deux fois la variable date.
+ 444.74- 445.80  Pourquoi deux fois ?
+ 445.80- 449.04  Metabase remplace la variable par la date arrondie.
+ 449.18- 453.22  Le select l'affiche, le group by fait un groupe par période.
+ 455.46- 460.90  À droite, le nom de variable est date, et le type de variable, texte.
+ 461.00- 463.32  Je choisis regroupement temporel.
+ 464.08- 465.96  Puis, le champ à associer.
+ 466.04- 467.46  On veut product.
+ 467.46- 471.26  Je clique dessus, puis sur « Created at ».
+ 472.04- 474.30  Dans « Date », on a les regroupements.
+ 474.60- 476.62  Année, trimestre, mois.
+ 476.86- 478.36  Je prends « Année ».
+ 478.92- 479.70  J'exécute.
+ 480.34- 483.52  Pour un plus joli rendu, j'ouvre « Visualisation ».
+ 484.66- 486.28  Disons, une courbe.
+ 486.44- 487.02  Parfait.
+ 487.38- 489.52  Maintenant, je passe à « Trimestre ».
+ 490.06- 491.08  J'exécute.
+ 491.68- 492.92  Puis « Mois ».
+ 492.92- 494.02  Et j'exécute.
+ 494.32- 496.30  Voilà pour le regroupement temporel.
+ 497.76- 504.18  Quand le filtre ne porte pas sur une vraie colonne, une colonne calculée par exemple, on prend un paramètre simple.
+ 504.38- 505.90  C'est la vidéo suivante.
+ 506.12- 509.56  Puis, on reliera ces variables à un filtre de tableau de bord.
