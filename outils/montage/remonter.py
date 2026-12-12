@@ -35,6 +35,9 @@ import json, os, subprocess, sys, tempfile
 import numpy as np
 
 SR, FPS, W, H = 48000, 30, 1920, 1080
+# conversions YUV <-> BGR exactes : avec les drapeaux swscale par défaut, l'aller-retour du prérendu assombrissait
+# l'image d'≈ 2 niveaux (fond 239 -> 237) par rapport aux passages non retouchés (RETEX, ajout de 4 démos de filtres)
+SWS = ['-sws_flags', 'accurate_rnd+full_chroma_int']
 RACINE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 
 
@@ -146,11 +149,11 @@ def prerendre(seg, dst):
                          'csv=p=0', src).stdout.decode().strip().split(','))
     if 'recadrage' in seg: iw, ih = seg['recadrage'][2], seg['recadrage'][3]
     sw, sh_ = (iw, ih) if (seg.get('zooms') and iw > W) else (W, H)
-    vf.append(f'scale={sw}:{sh_}:flags=lanczos')
+    vf.append(f'scale={sw}:{sh_}:flags=lanczos+accurate_rnd+full_chroma_int')
     dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{d0:.3f}', '-i', src, '-t', f'{d1 - d0:.3f}', '-an', '-vf', ','.join(vf),
-                            '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
+                            *SWS, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', dst], stdin=subprocess.PIPE)
+                            *SWS, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', dst], stdin=subprocess.PIPE)
     n = sw * sh_ * 3; i = 0; der = None
     etat = None
     if seg.get('bulle_url'):
@@ -296,7 +299,7 @@ def main():
         w.writeframes((mix * 32767).astype('<i2').tobytes())
 
     sortie = chemin(S['sortie']); os.makedirs(os.path.dirname(sortie), exist_ok=True)
-    cmd = ['ffmpeg', '-v', 'error', '-y', *entrees, '-i', wav, '-filter_complex', ';'.join(filtres),
+    cmd = ['ffmpeg', '-v', 'error', '-y', *entrees, '-i', wav, *SWS, '-filter_complex', ';'.join(filtres),
            '-map', '[v]', '-map', f'{len(entrees) // 2 if False else n_in + len(S.get("superpositions", []))}:a',
            '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-r', str(FPS), '-c:a', 'aac', '-b:a', '192k', '-shortest',
            '-movflags', '+faststart', sortie]

@@ -4852,3 +4852,29 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
 - Zooms calés sur les mots (`motion.py montage_live`, même règle `W` que `scenes.js`) : recalculés à chaque recalage de
   voix, jamais à la main. Vignette de miniature imposée (`--vignette`) : le choix automatique tombait sur une fenêtre
   modale assombrie.
+
+## 97. Correctifs du bloc SQL Avancé par remontage : carte de droits, renvoi, coupes de doublon (session D, 12 décembre 2026)
+
+Avancé 02 « Éditeur SQL » (1:08 → 1:22) et ex-03 « Requêtes SQL / CTE » (6:57 → 6:28, rang final 04), **sans nouvelle
+prise**, à partir des vidéos livrées (déjà habillées) : `projets/sql-ordre-cte-decoupage/correctifs/RAPPORT.md`. 6 répliques,
+480 caractères ElevenLabs.
+
+- **Remonter une vidéo déjà habillée sans la rehabiller** : quand le titre ne change pas, garder la miniature (le 1er
+  segment part de 0) et, si la fin ne change pas, la fin animée (le dernier segment va jusqu'au bout) ; sinon finir sur la
+  dernière carte et appeler `ajouter_fin.py`. Pas de double habillage, pas de passage par `habiller.py`.
+- **`remonter.py` assombrissait les prérendus de ≈ 2,4 niveaux** (mesure image à image contre la source, moyenne RGB) :
+  correctif de `claude/filtres-types` (7bb2161, drapeaux swscale `accurate_rnd+full_chroma_int`) repris tel quel ;
+  écart ≤ 0,03 ensuite. À vérifier sur toute vidéo remontée avant ce correctif.
+- **Les répliques nouvelles calées sur la voix d'origine dépassent la crête** (−0,2 dBFS mesuré : l'ancienne voix avait
+  −4,5 dBFS de crête pour la même sonie) : passe finale `volume` + `alimiter` (limite 0,84) sur la piste, vidéo copiée.
+- **Couper une construction pas à pas** (code tapé ligne par ligne) : figer la 1re image où la requête complète est écrite
+  et pas encore exécutée, y poser une réplique « pont » (« J'ajoute… puis j'exécute »), rendre muette la fin de la phrase
+  d'origine qui déborde (`muet`), puis laisser jouer l'exécution : la coupe tombe sur du code fixe, pas au milieu d'une frappe.
+- **Couper la liste d'une diapositive cumulative** : fondu de la diapositive vide (titre seul) vers la diapositive complète ;
+  les éléments apparaissent ensemble, aucun saut.
+- **Glossaire sur des cartes nouvelles sans prise** : `--ecran` lit des `*.aria.yml` ; un script Playwright qui ouvre les
+  écrans cités et écrit `page.locator('body').ariaSnapshot()` suffit. Un titre de vidéo cité entre « » est pris pour un
+  libellé d'interface (bloquant « introuvable à l'écran ») : l'écrire sans guillemets dans la réplique.
+- **Faits** : en 0.65.9.4 le niveau SQL s'appelle « Constructeur de requêtes et natif » (la consigne disait « Éditeur de
+  requêtes et SQL natif ») ; le piège « une table Bloquée cache toutes les questions SQL de la base » est documenté mais
+  « Bloqué » n'existe qu'en Pro et Enterprise (l'édition libre n'a pas la colonne « Voir les données ») : le dire.

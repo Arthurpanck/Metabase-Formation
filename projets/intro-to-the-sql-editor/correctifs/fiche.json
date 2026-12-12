@@ -1,0 +1,37 @@
+{
+ "titre": "Éditeur SQL de Metabase : écrire et visualiser sa première requête",
+ "titre_miniature": "L'éditeur SQL",
+ "fichier_propose": "3-avance/02 - Éditeur SQL de Metabase - écrire et visualiser sa première requête.mp4",
+ "playlist": "Avancé",
+ "rang_propose": 2,
+ "rang_justification": "Inchangé : 2e vidéo du bloc SQL, après « Metabase et votre base » (n° 01) et avant « Les briques du SQL » (n° 03, nouvelle).",
+ "description": "Écrivez votre première requête SQL dans Metabase : explorer les tables, autocomplétion, exécution, puis graphique et enregistrement. Et savoir qui a le droit d'écrire du SQL.\n\nDans cette vidéo :\n• Ouvrir « Nouveau » puis « Requête SQL »\n• Consulter les tables et leurs colonnes\n• Écrire la requête avec l'autocomplétion, l'exécuter (Ctrl + Entrée)\n• Visualiser le résultat en barres\n• Enregistrer la question dans une collection\n• Qui a le droit d'écrire du SQL : « Créer des requêtes » sur « Constructeur de requêtes et natif », et le piège du réglage « Bloqué » (Pro et Enterprise)\n\nÀ voir avant : « Metabase et votre base : SQL, cache, modèles et transformations » (Avancé, n° 01)\nVidéo suivante conseillée : « Les briques du SQL » (Avancé, n° 03)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/native-editor/writing-sql\nAutorisations sur les données : https://www.metabase.com/docs/latest/permissions/data\n\n#Metabase #SQL #AnalyseDeDonnées",
+ "hashtags": [
+  "#Metabase",
+  "#SQL",
+  "#AnalyseDeDonnées"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/questions/native-editor/writing-sql",
+  "https://www.metabase.com/docs/latest/permissions/data"
+ ],
+ "prerequis": [
+  "Metabase et votre base : SQL, cache, modèles et transformations"
+ ],
+ "duree_s": 82.23,
+ "duree": "1:22",
+ "pro_enterprise": false,
+ "slug": "intro-to-the-sql-editor",
+ "source": "projets/intro-to-the-sql-editor/correctifs/ (remontage de la vidéo livrée, voir RAPPORT.md)",
+ "remplace": [
+  "3-avance/02 - Éditeur SQL de Metabase - écrire et visualiser sa première requête.mp4"
+ ],
+ "a_completer_a_l_integration": "Titre complet de la n° 03 « Les briques du SQL » (session A) dans « Vidéo suivante conseillée ».",
+ "version_metabase": "prise d'origine 0.65.6.3 (non refilmée) ; carte des autorisations : capture réelle de Metabase 0.65.9.4 édition libre",
+ "miniature": "inchangée : videos_fr_entreprise/miniatures/3-avance/02.png (titre inchangé)",
+ "ecarts_connus": [
+  "Démonstration d'origine (Metabase 0.65.6.3, base d'exemple SQLite) non refilmée ; seule la carte des autorisations montre Metabase 0.65.9.4.",
+  "Le réglage « Bloqué » n'existe qu'en Pro et Enterprise : dit à l'oral et sur la carte (pastille) ; il n'est pas montré à l'écran (instance en édition libre).",
+  "La carte « À suivre » garde la vignette et le logo de la vidéo livrée ; seul le cartouche a été remplacé."
+ ]
+}
