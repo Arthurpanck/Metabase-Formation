@@ -1,0 +1,256 @@
+{
+ "phrases": [
+  {
+   "id": 1,
+   "partie": "ouverture",
+   "image": "anim:titre",
+   "pause": 0.5,
+   "t": 0.6,
+   "fin": 4.52,
+   "texte": "Une requête SQL, c'est une question posée à votre base de données."
+  },
+  {
+   "id": 2,
+   "partie": "ouverture",
+   "image": "anim:table",
+   "pause": 0.5,
+   "t": 5.02,
+   "fin": 12.13,
+   "texte": "La base range ses données en tables : une ligne par commande, une colonne par information, comme le total ou la remise."
+  },
+  {
+   "id": 3,
+   "partie": "ouverture",
+   "image": "anim:briques",
+   "pause": 0.6,
+   "t": 12.63,
+   "fin": 18.46,
+   "texte": "Une requête s'assemble avec quelques briques : filtrer, résumer, joindre et catégoriser."
+  },
+  {
+   "id": 4,
+   "partie": "filtrer",
+   "image": "demo:produits",
+   "pause": 0.6,
+   "t": 19.66,
+   "fin": 23.39,
+   "texte": "Commençons par filtrer. Voici les produits : 200 lignes."
+  },
+  {
+   "id": 5,
+   "partie": "filtrer",
+   "image": "demo:where",
+   "pause": 1.6,
+   "t": 23.99,
+   "fin": 29.39,
+   "texte": "WHERE garde les lignes qui remplissent une condition. Les Gizmo : 51 lignes."
+  },
+  {
+   "id": 6,
+   "partie": "filtrer",
+   "image": "demo:and",
+   "pause": 1.2,
+   "t": 30.99,
+   "fin": 37.34,
+   "texte": "AND ajoute une condition : les deux doivent être vraies. Gizmo à moins de 30 : 9 lignes."
+  },
+  {
+   "id": 7,
+   "partie": "filtrer",
+   "image": "demo:or",
+   "pause": 0.8,
+   "t": 38.54,
+   "fin": 46.09,
+   "texte": "Avec OR, une seule suffit. J'ajoute les Widget : 56 lignes ? Des Gizmo à plus de 30 sont revenus."
+  },
+  {
+   "id": 8,
+   "partie": "filtrer",
+   "image": "demo:parentheses",
+   "pause": 1.0,
+   "t": 46.89,
+   "fin": 52.73,
+   "texte": "Car AND passe avant OR. Des parenthèses imposent l'ordre voulu : 14 lignes."
+  },
+  {
+   "id": 9,
+   "partie": "filtrer",
+   "image": "demo:in",
+   "pause": 1.0,
+   "t": 53.73,
+   "fin": 58.87,
+   "texte": "Plus court : IN et une liste de valeurs remplacent ces OR. Même résultat."
+  },
+  {
+   "id": 10,
+   "partie": "filtrer",
+   "image": "demo:like",
+   "pause": 1.0,
+   "t": 59.87,
+   "fin": 67.88,
+   "texte": "LIKE cherche un motif : le signe pour cent remplace n'importe quels caractères. Ici, les titres contenant Wallet."
+  },
+  {
+   "id": 11,
+   "partie": "filtrer",
+   "image": "demo:null",
+   "pause": 0.8,
+   "t": 68.88,
+   "fin": 77.32,
+   "texte": "Dernier piège : les valeurs vides, NULL. DISCOUNT est vide quand il n'y a pas de remise. Égal NULL ne renvoie rien !"
+  },
+  {
+   "id": 12,
+   "partie": "filtrer",
+   "image": "demo:isnull",
+   "pause": 1.0,
+   "t": 78.12,
+   "fin": 87.34,
+   "texte": "Une valeur vide n'est égale à rien, même pas à une autre valeur vide. Il faut IS NULL, ou IS NOT NULL pour l'inverse."
+  },
+  {
+   "id": 13,
+   "partie": "resumer",
+   "image": "anim:groupes",
+   "pause": 0.4,
+   "t": 89.74,
+   "fin": 96.1,
+   "texte": "Deuxième brique : résumer. GROUP BY range les lignes en groupes, et rend une ligne par groupe."
+  },
+  {
+   "id": 14,
+   "partie": "resumer",
+   "image": "anim:groupes",
+   "pause": 0.6,
+   "t": 96.5,
+   "fin": 102.36,
+   "texte": "Dans chaque groupe, COUNT compte, SUM additionne, AVG fait la moyenne."
+  },
+  {
+   "id": 15,
+   "partie": "resumer",
+   "image": "demo:group",
+   "pause": 0.8,
+   "t": 102.96,
+   "fin": 110.91,
+   "texte": "Par client : nombre de commandes, total dépensé, panier moyen. Une ligne par client, 1 746 au total."
+  },
+  {
+   "id": 16,
+   "partie": "resumer",
+   "image": "demo:group",
+   "pause": 0.6,
+   "t": 111.71,
+   "fin": 117.0,
+   "texte": "À retenir : chaque colonne du SELECT est soit dans le GROUP BY, soit dans un calcul."
+  },
+  {
+   "id": 17,
+   "partie": "joindre",
+   "image": "anim:jointure",
+   "pause": 0.4,
+   "t": 118.2,
+   "fin": 124.85,
+   "texte": "Troisième brique : joindre. JOIN relie deux tables par une colonne commune, comme le produit d'un avis."
+  },
+  {
+   "id": 18,
+   "partie": "joindre",
+   "image": "anim:jointure",
+   "pause": 0.4,
+   "t": 125.25,
+   "fin": 133.32,
+   "texte": "INNER JOIN garde les lignes qui se correspondent. LEFT JOIN garde toute la table de gauche, avec NULL quand rien ne correspond."
+  },
+  {
+   "id": 19,
+   "partie": "joindre",
+   "image": "anim:jointure",
+   "pause": 0.6,
+   "t": 133.72,
+   "fin": 137.68,
+   "texte": "Tout est détaillé dans la vidéo sur les jointures, playlist Intermédiaire."
+  },
+  {
+   "id": 20,
+   "partie": "joindre",
+   "image": "demo:inner",
+   "pause": 1.0,
+   "t": 138.28,
+   "fin": 141.93,
+   "texte": "Produits et avis en INNER JOIN : 1 112 lignes."
+  },
+  {
+   "id": 21,
+   "partie": "joindre",
+   "image": "demo:left",
+   "pause": 0.8,
+   "t": 142.93,
+   "fin": 149.21,
+   "texte": "En LEFT JOIN : 1 136. Les 24 de plus sont des produits sans aucun avis."
+  },
+  {
+   "id": 22,
+   "partie": "joindre",
+   "image": "demo:leftnull",
+   "pause": 1.0,
+   "t": 150.01,
+   "fin": 153.85,
+   "texte": "Pour les isoler : WHERE REVIEWS.ID IS NULL."
+  },
+  {
+   "id": 23,
+   "partie": "categoriser",
+   "image": "anim:case",
+   "pause": 0.6,
+   "t": 156.05,
+   "fin": 166.48,
+   "texte": "Dernière brique : catégoriser. CASE WHEN crée une catégorie à la volée : la première condition vraie donne la valeur, ELSE le reste, END termine."
+  },
+  {
+   "id": 24,
+   "partie": "categoriser",
+   "image": "demo:case",
+   "pause": 1.0,
+   "t": 167.08,
+   "fin": 173.87,
+   "texte": "Chaque commande reçoit une taille selon son total : grande dès 100, moyenne dès 50, sinon petite."
+  },
+  {
+   "id": 25,
+   "partie": "categoriser",
+   "image": "demo:casegroup",
+   "pause": 1.0,
+   "t": 174.87,
+   "fin": 179.94,
+   "texte": "Et la nouvelle colonne se regroupe comme une autre : trois tailles, trois lignes."
+  },
+  {
+   "id": 26,
+   "partie": "pont",
+   "image": "anim:pont",
+   "pause": 0.6,
+   "t": 181.54,
+   "fin": 196.37,
+   "texte": "L'éditeur graphique utilise les mêmes briques. Filtre, c'est WHERE. Résumer, GROUP BY avec COUNT, SUM ou AVG. Joindre des données, JOIN. Et une colonne personnalisée avec case, CASE WHEN."
+  },
+  {
+   "id": 27,
+   "partie": "pont",
+   "image": "demo:pont",
+   "pause": 1.0,
+   "t": 196.97,
+   "fin": 206.99,
+   "texte": "« Afficher le SQL » le prouve : Taille devient CASE WHEN, est vide devient IS NULL, et le résumé, COUNT et GROUP BY."
+  },
+  {
+   "id": 28,
+   "partie": "fin",
+   "image": "anim:fin",
+   "pause": 0.8,
+   "t": 208.59,
+   "fin": 219.64,
+   "texte": "Ces quatre briques répondent déjà à beaucoup de questions. Vidéo suivante, Requêtes SQL dans Metabase : l'ordre d'exécution des clauses, et le découpage d'une longue requête."
+  }
+ ]
+}
