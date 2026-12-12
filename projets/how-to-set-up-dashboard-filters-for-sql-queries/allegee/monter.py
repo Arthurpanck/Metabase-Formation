@@ -76,7 +76,9 @@ def dur(k):
 DEMO = [(101.55, 195.8), (198.2, 210.6), (259.5, 294.1), (296.9, 331.0), (333.9, 340.1), (342.0, 352.95)]
 # raccords : n° de passage -> (réplique, début de la parole d'origine qui suit, en s de la source). La 1re image du passage
 # (requête terminée) est tenue pendant la réplique ; la parole d'origine reprend 0,55 s après sa fin.
-RACCORDS = {0: ('r1', 102.0, 0.3), 2: ('r2', 261.75, 0.85)}   # + instant de la réplique dans le passage
+RACCORDS = {0: ('r1', 102.0, 0.3, 0.55), 2: ('r2', 261.75, 0.85, 2.5)}
+# + instant de la réplique dans le passage, délai avant la reprise de la parole d'origine (r2 : 2,5 s, sinon le curseur
+# partait vers « Sauvegarder » pendant la réplique : le geste commence 2,25 s avant « Je la sauvegarde », QA3)
 
 
 def specs():
@@ -105,8 +107,8 @@ def specs():
         segs.append({"id": f"demo{j + 1}", "source": SRC, "debut": a, "fin": b, "son": True,
                      "fondu": 0.3 if j in RACCORDS else 0})
         if j in RACCORDS:
-            k, reprise, t_r = RACCORDS[j]
-            gel[j] = round(t_r + dur(k) + 0.55 - (reprise - a), 3)
+            k, reprise, t_r, delai = RACCORDS[j]
+            gel[j] = round(t_r + dur(k) + delai - (reprise - a), 3)
             segs[-1]["geler_avant"] = gel[j]
             voix.append({"clip": REL(os.path.join(PRETS, f'{k}.wav')), "segment": f"demo{j + 1}", "t": t_r})
         # « Par exemple sur une CTE ou une union. » : « sur une CTE ou une union » retiré (203,83-205,95, creux à −56 dB

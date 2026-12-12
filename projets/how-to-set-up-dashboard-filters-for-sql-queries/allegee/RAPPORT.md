@@ -1,7 +1,7 @@
 # « Relier un filtre de tableau de bord à une question SQL » allégée + regroupement temporel (session C3, 12 décembre 2026)
 
 Rang final proposé : **Avancé 07** (remplace l'Avancé 08 actuelle du même titre). Titre conservé, miniature inchangée.
-Livrable : `video.mp4` (habillée, **5:15**, 315,9 s ; avant 6:39) ; `video_non_habillee.mp4` (311,9 s, pour un
+Livrable : `video.mp4` (habillée, **5:17**, 317,9 s ; avant 6:39) ; `video_non_habillee.mp4` (313,9 s, pour un
 rehabillage) ; `fiche.json`.
 
 ## Ce qui a changé
@@ -84,7 +84,7 @@ ressemble le plus (corrélation spectrale 0,84) au « Deux » initial de i2. Une
 (de f1) a été essayée et rejetée (entendue « De toute façon »).
 
 ## Contrôles (vidéo finale)
-- Sonie −16,1 LUFS, crête −1,4 dBFS (vidéo de 5:15) (gain +0,45 dB et limiteur avant habillage) ; stéréo, 1920×1080, 30 i/s.
+- Sonie −16,1 LUFS, crête −1,4 dBFS (vidéo de 5:17) (gain +0,45 dB et limiteur avant habillage) ; stéréo, 1920×1080, 30 i/s.
 - `silencedetect` −40 dB : aucun blanc ≥ 3,7 s.
 - Whisper medium par fenêtres : tout le texte, dans l'ordre (la transcription d'un seul bloc saute des phrases).
 - Jonctions : planches autour de chacune ; coupes de resserrage entre images identiques (différences limitées au caret).
@@ -115,14 +115,18 @@ affirmation contredite par l'écran, incrustation invisible, greffes au même ni
 | m. 30 ms de « variables » après « Deux façons : » | silence prolongé jusqu'à 364,45 s |
 | m. « De façon » entendu dans 2 passes Whisper sur 4 ; « Par exemple : » suivi de 3,7 s ; « Mois » cliqué 1,5 s après le mot ; titre seul 8 s ; fond vide hérité | laissés (en contexte, Whisper medium et small entendent « Deux façons » aux deux endroits sur la vidéo finale) |
 
-**3ᵉ passe**, ciblée sur les jonctions après la coupe des requêtes : `qa/QA3.md`.
+**3ᵉ passe**, ciblée sur les jonctions après la coupe des requêtes (`qa/QA3.md`) : livrable, 0 bloquant, 1 à corriger,
+6 mineurs. Corrigé : au raccord r2, le curseur partait vers « Sauvegarder » et la fenêtre s'ouvrait pendant la réplique
+→ image tenue jusqu'à la fin de r2 (reprise 2,5 s après, le geste part 0,25 s après la réplique). Mineurs laissés :
+« paramètres simples » deux fois en 4 s, type de « plan » lisible seulement par l'icône, fondu du gros plan sur l'UNION.
+La suite reste compréhensible sans les passages coupés (« colonne Plan », « déclaré en texte » préparés par r1 et r2).
 
 ## Écarts connus
 - Deux versions de Metabase dans la même vidéo : démos d'origine 0.65.6.2 (« Tableau de bord des comptes », base
   SQLite), section 0.65.9.4 (base d'exemple copiée dans PostgreSQL). Même cadre et même thème.
 - Démos d'origine sans zoom (audit A5) ; la section nouvelle en a.
-- Images tenues 5,4 et 3,9 s sur les requêtes terminées pendant r1 et r2 (le curseur reprend ensuite vers
-  « Sauvegarder »).
+- Images tenues 5,4 et 6,5 s sur les requêtes terminées pendant r1 et r2 (le curseur reprend ensuite vers
+  « Sauvegarder » ; pour r2, après la fin de la réplique).
 - « Par exemple : » suivi de 3,6 s de l'UNION montrée sans être nommée (ancienne mention « CTE ou union » retirée).
 
 ## Refaire

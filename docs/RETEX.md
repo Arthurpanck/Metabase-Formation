@@ -4856,7 +4856,7 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
 ## 97. Avancé 07 « Relier un filtre de tableau de bord à une question SQL » allégée + section regroupement temporel (session C3, 12 décembre 2026)
 
 Numéro provisoire (sessions parallèles du bloc SQL, renumérotation à l'intégration, §92). Rapport :
-`projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/RAPPORT.md`. Remontage de la livrée (6:39 → 5:15)
+`projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/RAPPORT.md`. Remontage de la livrée (6:39 → 5:17)
 avec l’introduction remplacée par un rappel de 16 s, 7 temps morts figés retirés, et une section filmée sur Metabase
 v0.65.9.4 (même cadre que la prise d’origine en 0.65.6.2). 18 répliques nouvelles, 1 350 caractères (plafond relevé en cours de route), aucune relance ; QA indépendante en trois passes.
 
@@ -4905,6 +4905,7 @@ v0.65.9.4 (même cadre que la prise d’origine en 0.65.6.2). 18 répliques nouv
   réglées, juste avant « Je sauvegarde… »), tenir cette image (`geler_avant`) pendant une réplique de raccord qui rappelle
   ce que la suite utilise (« reliés à leurs colonnes », « plan en texte »), puis laisser la voix d'origine reprendre.
   Les répliques posées dans un passage à `geler_avant` doivent en tenir compte (décalage ajouté dans `monter.py`).
-  Finir un passage avant un dézoom de la source (sinon image floue dans le fondu).
+  Finir un passage avant un dézoom de la source (sinon image floue dans le fondu). Tenir l'image jusqu'à la fin du
+  raccord : si le geste suivant (vers « Sauvegarder ») part pendant la réplique, la fenêtre s'ouvre sur ses derniers mots.
 - `i18n/` : glossaire v0.65.9.4 extrait dans son dossier, lien `i18n/actuel` laissé tel quel (sessions parallèles) et
   `--glossaire` passé explicitement à `glossaire.py`.
