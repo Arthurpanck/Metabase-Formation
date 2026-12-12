@@ -29,7 +29,7 @@ quatre briques par leur mot-clé. La description reprend « filtrer, résumer, j
 | 0:22-1:31 | Metabase | PRODUCTS 200 lignes → `WHERE CATEGORY = 'Gizmo'` 51 → `AND PRICE < 30` 9 → `OR CATEGORY = 'Widget'` sans parenthèses **56** (des Gizmo à plus de 30 reviennent) → parenthèses **14** → `IN ('Gizmo', 'Widget')` 14 → `LIKE '%Wallet%'` 11 → ORDERS `DISCOUNT = NULL` « Aucun résultat » → `IS NULL` (colonne DISCOUNT vide) → `IS NOT NULL` 1 915 |
 | 1:31-1:44 | motion | GROUP BY : des commandes rangées par client, une ligne par groupe ; COUNT, SUM, AVG |
 | 1:44-2:00 | Metabase | `SELECT USER_ID, COUNT(*), SUM(TOTAL), AVG(TOTAL) … GROUP BY USER_ID` : 1 746 lignes ; règle « soit dans le GROUP BY, soit dans un calcul » |
-| 2:00-2:20 | motion | JOIN : PRODUCTS et REVIEWS reliés par l'identifiant ; INNER (correspondances) / LEFT (toute la table de gauche, NULL) ; renvoi « Comprendre ce qu'est une jointure », playlist Intermédiaire |
+| 2:00-2:20 | motion | JOIN : PRODUCTS et REVIEWS reliés par l'identifiant ; INNER (correspondances) / LEFT (toute la table de gauche, NULL) ; renvoi « Jointures Metabase : relier plusieurs tables et choisir le bon type », playlist Intermédiaire |
 | 2:20-2:38 | Metabase | PRODUCTS / REVIEWS : INNER JOIN 1 112 → LEFT JOIN 1 136 → `WHERE REVIEWS.ID IS NULL` 24 produits sans avis |
 | 2:38-2:49 | motion | CASE WHEN : première condition vraie, ELSE, END ; trois commandes réelles classées |
 | 2:49-3:04 | Metabase | colonne `TAILLE` (Grande ≥ 100, Moyenne ≥ 50, Petite), puis `GROUP BY TAILLE` : 3 lignes (5 755 / 8 603 / 4 402) |
