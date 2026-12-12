@@ -35,5 +35,6 @@ cp "videos_fr_entreprise/3-avance/09 - Extraits SQL Metabase avec paramètres - 
 python3 $P/monter.py                                                   # -> $W/video.mp4 (sans habillage)
 python3 outils/montage/habiller.py $W/video.mp4 --titre $'Extraits SQL :\nécrire une fois' --playlist Avancé --mode contenu \
   --vignette 50.2 --sortie $W/habillee_carte.mp4 --png "$P/<titre> - miniature.png"
-python3 outils/montage/ajouter_fin.py $W/habillee_carte.mp4 "$P/<titre>.mp4" --depuis-carte
+python3 outils/montage/ajouter_fin.py $W/habillee_carte.mp4 $W/habillee_fin.mp4 --depuis-carte
+ffmpeg -i $W/habillee_fin.mp4 -c:v copy -af "alimiter=limit=0.8:level=disabled:attack=2:release=50" -c:a aac -b:a 192k "$P/<titre>.mp4"   # crête ≤ −1 dBFS après réencodage
 ```

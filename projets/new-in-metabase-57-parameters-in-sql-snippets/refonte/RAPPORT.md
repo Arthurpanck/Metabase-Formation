@@ -5,7 +5,7 @@
 | Fichier | Contenu |
 |---|---|
 | `Extraits SQL Metabase - écrire une fois, réutiliser partout.mp4` | vidéo **habillée** : miniature 2,5 s, vidéo, fin animée commune ; **2:54** (173,8 s), −16,2 LUFS, crête −1,8 dBFS, stéréo |
-| `… (sans habillage).mp4` | même vidéo sans habillage : **2:48** (168,4 s), −16,1 LUFS, crête −1,1 dBFS |
+| `… (sans habillage).mp4` | même vidéo sans habillage : **2:48** (168,4 s), −16,1 LUFS, crête −1,8 dBFS |
 | `… - miniature.png` | miniature 1280×720 : pastille Avancé, « Extraits SQL : écrire une fois », image réelle (la fenêtre « Créez votre nouvel extrait de code » préremplie) |
 | `fiche.json` | titre, description, hashtags, documentation, durée, rang proposé (08), prérequis, fichier proposé |
 | `voix/` | les 23 clips ElevenLabs bruts (réutilisables sans nouvelle génération) |
@@ -94,10 +94,11 @@ premier mot, 1 s de silence devant) et nettoyé du claquement de fin.
 
 ## Contrôles
 
-- Sonie −16,2 LUFS (habillée), −16,1 (sans habillage) ; crête −1,8 / −1,1 dBFS (gain fixe calculé par `monter.py`, limiteur doux
-  sur le son de la version habillée). Par partie : motion −16,3, démo −16,3, reprise −15,6, renvois −16,3 LUFS.
+- Sonie −16,2 LUFS (habillée), −16,1 (sans habillage) ; crête −1,8 dBFS (gain fixe et limiteur doux, `monter.py` ; limiteur reposé
+  sur la version habillée). Par partie : motion −16,2, démo −16,2, reprise −15,9, réplique q1 −16,5, renvois −16,2 LUFS
+  (son conservé de la reprise à −0,9 dB, répliques posées à +1,6 dB).
 - Whisper medium sur la vidéo finale : toutes les répliques, nouvelles et reprises, complètes et dans l'ordre.
-- `silencedetect` (−45 dB) : plus long silence 3,9 s (dans la reprise) ; aucun trou > 4 s.
+- `silencedetect` (−45 dB) : plus long silence 3,85 s (dans la reprise) ; aucun trou > 4 s.
 - Planches à 1 image / 2 s et images pleine résolution du motion design (titres 54 px, code 34-80 px, légendes ≥ 38 px)
   et de la démo (zooms ×1,9 sur la condition, la balise et le tableau final).
 - Prise unique après passages `--debug` : retards des gestes ≤ 0,7 s (`retards.json`), réaction des clics calée sur les mots.
@@ -124,6 +125,32 @@ premier mot, 1 s de silence devant) et nettoyé du claquement de fin.
   de l'extrait ne sélectionne pas la période). Refaire cette partie sur 0.65.9.4 corrigerait ces trois points.
 - Dossiers et droits d'extraits non montrés (Pro/Enterprise).
 
-## Contrôle qualité indépendant
+## Contrôle qualité indépendant (Opus, effort high, sans les conclusions du monteur)
 
-(voir ci-dessous)
+| Passe | Vidéo | Verdict | Constats | Suite |
+|---|---|---|---|---|
+| QA 1 | 2:51 | À CORRIGER | **1 bloquant** : icônes Metabot visibles pendant toute la reprise (le RAPPORT disait le contraire) ; 8 à corriger ; 12 mineurs | voir ci-dessous |
+| QA 2 | 2:54 | À CORRIGER | 13 corrections sur 14 vérifiées ; 0 bloquant ; 2 à corriger (balise coupée par le panoramique du zoom de l'insertion ; reprise +0,9 LU) ; 2 mineurs | corrigés (zoom ×1,5 recadré, gain par segment, q1 avancée, infobulle masquée) |
+
+Corrections après la QA 1 :
+- **Bloquant** : icônes Metabot de la reprise (barre du haut, barre de l'éditeur) masquées, plages relevées à 10 i/s
+  (l'icône change de place selon que l'œil est affiché) ; QA 2 : aucune icône à 10 et 30 i/s, masques uniformes.
+- Dernière réplique de la reprise (« L'extrait et ses paramètres se réutilisent dans d'autres requêtes. ») **fausse** :
+  les réglages des paramètres sont propres à chaque requête (doc) → q1, 86 caractères, glossaire à 0 bloquant.
+- Carte de renvois : « 05 Filtres de champ, regroupement temporel », « 06 Paramètres simples, plusieurs valeurs ».
+- Zooms : sortie du 1er décalée après le clic ; trois zooms ajoutés (aperçu, frappe + insertion avec panoramique,
+  fenêtre de modification) ; centres recalés pour ne plus couper la barre du haut.
+- « Démarré depuis Question test » masqué ; respiration démo → reprise de 1,15 à 2,0 s ; nouvelle prise (3) avec la
+  recherche ouverte après « 3 326 ».
+- Voix d'origine « La catégorie en filtre de champ » avancée de 1,2 s et « La période… » de 0,5 s (limite des 4 s).
+- Mineurs : SQL du motion valide (`GROUP BY`, « Par client »), apostrophes typographiques, étiquette « Playlist Avancé »,
+  miniature plus lisible.
+
+Corrections après la QA 2 : zoom de l'insertion ×1,5 avec panoramique vers x = 716 (balise entière) ; `gain` 0,9 sur le
+son conservé de la reprise (nouvelle option générique de `remonter.py`) ; q1 posée 0,25 s plus tôt (silence 3,7 s) ;
+infobulle « Exécuter la requête » masquée sous q1. Contrôlés après correction : image de l'insertion, sonie par partie,
+`silencedetect`, Whisper (texte complet, dans l'ordre), crête. Pas de 3ᵉ passe de QA.
+
+Non corrigés (mineurs, assumés) : « il » de m6 peut se rattacher un instant à « Metabase » ; titres « Nouvelle question »
+non commentés ; faute d'interface « C''est ici… » (écran vide de l'éditeur, texte de Metabase) ; « snippet » transcrit
+« Snepet » par Whisper (intelligible à l'écoute, test validé avant génération) ; scènes C et D du motion en bande centrale.
