@@ -299,8 +299,14 @@ def analyser(video, avec_whisper=True):
     t_fixe = float(tv[min(loin[-1] + 1, len(tv) - 1)]) if len(loin) else float(t0)
     bouge = np.where(diff > 0.4)[0]
     t_action = float(tv[bouge[-1]]) if len(bouge) else float(t0)
+    # dernière image qui diffère encore de l'image finale : un fondu d'apparition lent (puce d'une carte animée,
+    # < 0,4 d'une image à l'autre) échappe à `bouge` ; sans ce garde-fou, le mode « contenu » figeait une image
+    # antérieure et la fin de l'animation disparaissait (RETEX, Avancé 07 allégée)
+    ecart = np.where(dfin[:k + 1] > 0.25)[0]
+    t_diff = float(tv[ecart[-1]]) if len(ecart) else float(t0)
     return dict(duree=round(D, 3), parole=round(float(t_parole), 2) if t_parole else None,
                 fin_origine=round(t_fin_origine, 2), fin_fixe=round(t_fixe, 2), derniere_action=round(t_action, 2),
+                derniere_difference=round(t_diff, 2),
                 detail_derniere_image=round(float(detail), 2), silences=silences,
                 mouvements=sorted({round(float(t), 1) for t in tv[bouge]}),
                 derniers_mots=' '.join(m[2] for m in mots[-14:]), mots=mots[-30:])
@@ -346,7 +352,9 @@ def plan(an, coupe=None, parole=None, mode=None):
         tv = round((fo - MARGE_CARTE) * FPS) / FPS
     elif mode == 'contenu':
         mv = [m for m in an.get('mouvements', []) if m < c]
-        tv = min(c, round(((mv[-1] if mv else an['derniere_action']) + 0.2) * FPS) / FPS)   # sans mouvement : fixe depuis le début de l'analyse
+        # fondu lent : + 0,5 s après la dernière différence (analyse à 10 i/s, fin du fondu entre deux échantillons)
+        base = max((mv[-1] if mv else an['derniere_action']) + 0.2, an.get('derniere_difference', 0) + 0.5)
+        tv = min(c, round(base * FPS) / FPS)   # sans mouvement : fixe depuis le début de l'analyse
     else:
         tv = c
     tv = min(tv, D - 1 / FPS)

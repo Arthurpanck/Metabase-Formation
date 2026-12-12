@@ -1,0 +1,98 @@
+{
+ "_doc": "Répliques NOUVELLES de la version allégée (Clémence i21CEl4V2LyRfaESBSjO, eleven_v4, une génération chacune). Le reste de la voix vient de la vidéo livrée (voir RAPPORT.md). t : instant de la réplique dans la section filmée (s1-s8, temps de la section regroupement/) ou repère d'ordre (i1, i2, e1 : 100+), pour glossaire.py verifier avec les captures de la section. g1-g4 : ajoutées après les contrôles pour combler 4 blancs de 5 à 6 s hérités de la vidéo livrée (gestes continus, sans voix).",
+ "repliques": [
+  {
+   "id": "i1",
+   "t": 101,
+   "texte": "Pour relier un filtre de tableau de bord à une question SQL, il faut une variable dans la requête."
+  },
+  {
+   "id": "i2",
+   "t": 106,
+   "texte": "Deux types : le filtre de champ et le paramètre simple, vus dans les deux vidéos précédentes. Voyons comment chacun se branche sur le tableau de bord."
+  },
+  {
+   "id": "s1",
+   "t": 0.5,
+   "texte": "Une variable peut aussi changer l'échelle de temps d'une carte : c'est le regroupement temporel."
+  },
+  {
+   "id": "s2",
+   "t": 6.0,
+   "texte": "Sur ce tableau de bord, une question SQL compte les commandes par mois, grâce à une variable de regroupement temporel, vue dans la vidéo sur les filtres de champ."
+  },
+  {
+   "id": "s3",
+   "t": 13.0,
+   "texte": "En mode édition, j'ajoute un filtre « Regroupement temporel »."
+  },
+  {
+   "id": "s4",
+   "t": 19.5,
+   "texte": "Sur la carte SQL, je le connecte à la variable « Période »."
+  },
+  {
+   "id": "s5",
+   "t": 24.5,
+   "texte": "Je lui donne « Mois » comme valeur par défaut : sans valeur, la carte ne serait plus regroupée du tout."
+  },
+  {
+   "id": "s6",
+   "t": 29.8,
+   "texte": "Je sauvegarde."
+  },
+  {
+   "id": "s7",
+   "t": 32.0,
+   "texte": "Je choisis « Trimestre » : la carte regroupe les commandes par trimestre."
+  },
+  {
+   "id": "s8",
+   "t": 37.0,
+   "texte": "Puis « Année »."
+  },
+  {
+   "id": "e1",
+   "t": 120,
+   "texte": "Et pour changer l'échelle de temps : un filtre « Regroupement temporel », relié à une variable du même type, avec une valeur par défaut. Prochaine vidéo : les extraits SQL."
+  },
+  {
+   "id": "g1",
+   "t": 130,
+   "texte": "Je sauvegarde, puis j'ouvre le filtre."
+  },
+  {
+   "id": "g2",
+   "t": 135,
+   "texte": "Ce changement déconnecte la carte : je la relie, puis je sauvegarde."
+  },
+  {
+   "id": "g3",
+   "t": 140,
+   "texte": "L'autre carte aussi : je la relie, puis je sauvegarde."
+  },
+  {
+   "id": "g4",
+   "t": 125,
+   "texte": "Le voici dans la liste."
+  },
+  {
+   "id": "f1",
+   "t": 145,
+   "texte": "Deux façons :",
+   "_note": "greffée à la place de « Deux types : » (début de i2) et de « Deux types de variables. » (récapitulatif d'origine) : la vidéo montre aussi le regroupement temporel, et Metabase a d'autres types de variables (alerte de cohérence des sessions C1/C2)"
+  },
+  {
+   "id": "r1",
+   "t": 150,
+   "texte": "D'abord, une question SQL à deux filtres de champ, reliés à leurs colonnes.",
+   "_note": "raccord après la coupe de l'écriture des requêtes (plafond relevé de 150 caractères par la session parente)"
+  },
+  {
+   "id": "r2",
+   "t": 155,
+   "texte": "Puis la même avec deux paramètres simples : plan en texte, created en date.",
+   "_note": "raccord après la coupe de l'écriture des requêtes (plafond relevé de 150 caractères par la session parente)"
+  }
+ ]
+}

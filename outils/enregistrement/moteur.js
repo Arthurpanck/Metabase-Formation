@@ -242,7 +242,7 @@ async function main() {
     fs.writeFileSync(RECORD + '.t0', String(t0cap));
   }
 
-  const M = { get page() { return page; }, at, anchor, recaler, shot, moveTo, box, clickAt, hoverAt, dragAt, typeLines, vis, dump, sleep, log, DEBUG, cfg };
+  const M = { get page() { return page; }, get cur() { return { ...cur }; }, at, anchor, recaler, shot, moveTo, box, clickAt, hoverAt, dragAt, typeLines, vis, dump, sleep, log, DEBUG, cfg };
   const SCENES = require(path.join(projet, 'scenes.js'))(M);
   T0 = Date.now();
   let ok = false;

@@ -27,6 +27,7 @@ montage.json = {
   ],
   "voix": [ {"clip": "travail/x/clips/01.mp3", "segment": "plan", "t": 0.3} ],   # t local au segment
   "superpositions": [ {"image": "p.png", "segment": "a", "debut": 1.0, "fin": 3.0, "fondu": 0.3} ]  # PNG RGBA 1920x1080
+                                       # (debut ≤ 0 sur le 1er segment : opaque dès la 1re image, sans fondu d'entrée)
 }
 Niveau des nouvelles répliques : calé sur la parole conservée (moyenne des fenêtres de 20 ms les plus fortes), sinon -16 LUFS.
 Sortie : 1920x1080, 30 i/s, libx264 crf 17 (comme composer.py), AAC 192 k.
@@ -252,10 +253,11 @@ def main():
     for j, o in enumerate(S.get('superpositions', [])):
         a = ids[o['segment']]['_t'] + o['debut']; b = ids[o['segment']]['_t'] + o['fin']; fo = o.get('fondu', 0.3)
         entrees += ['-loop', '1', '-framerate', str(FPS), '-t', f'{total + 1:.3f}', '-i', chemin(o['image'])]
-        # pas de fondu d'entrée pour une superposition posée dès la 1re image de la sortie : sinon l'image 0 (celle que
-        # habiller.py fige pendant son fondu d'ouverture) montrerait encore ce qu'elle doit cacher (RETEX §96)
-        fi = f'fade=t=in:st={a:.3f}:d={fo}:alpha=1,' if a > 0 else ''
-        fl = f'[{n_in + j}:v]format=rgba,{fi}fade=t=out:st={b - fo:.3f}:d={fo}:alpha=1[o{j}]'
+        # superposition qui commence à 0 (ou avant) : opaque dès la 1re image, sans fondu d'entrée ; sinon l'image 0
+        # (celle que habiller.py fige pendant le fondu de la miniature) montrerait encore ce qu'elle doit cacher (RETEX §96)
+        a = max(a, 0.0)
+        entree = f'fade=t=in:st={a:.3f}:d={fo}:alpha=1,' if a > 0 else ''
+        fl = f'[{n_in + j}:v]format=rgba,{entree}fade=t=out:st={b - fo:.3f}:d={fo}:alpha=1[o{j}]'
         filtres += [fl, f'[{courant}][o{j}]overlay=0:0:enable=\'between(t,{a:.3f},{b:.3f})\'[y{j}]']
         courant = f'y{j}'
     filtres.append(f'[{courant}]trim=duration={total:.4f},format=yuv420p[v]')

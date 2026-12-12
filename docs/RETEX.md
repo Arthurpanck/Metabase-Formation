@@ -5199,3 +5199,59 @@ nouvelle prise. Rapport : [`projets/sql-parameters-and-filters/fusion/RAPPORT.md
   n'existe pas dans l'interface v0.65.9.4 (calendrier à date fixe seulement). Capture gardée dans `fusion/preuves/`.
 - **Écran pour le glossaire sans scénario** : `fusion/ecran.js` (question SQL ad hoc ouverte par URL `#base64`, clic sur
   l'icône `variable icon`, `ariaSnapshot()`), sur une instance neuve : 155 libellés, assez pour `--ecran`.
+## 97. Avancé 07 « Relier un filtre de tableau de bord à une question SQL » allégée + section regroupement temporel (session C3, 12 décembre 2026)
+
+Numéro provisoire (sessions parallèles du bloc SQL, renumérotation à l'intégration, §92). Rapport :
+`projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/RAPPORT.md`. Remontage de la livrée (6:39 → 5:17)
+avec l’introduction remplacée par un rappel de 16 s, 7 temps morts figés retirés, et une section filmée sur Metabase
+v0.65.9.4 (même cadre que la prise d’origine en 0.65.6.2). 18 répliques nouvelles, 1 350 caractères (plafond relevé en cours de route), aucune relance ; QA indépendante en trois passes.
+
+- **Filtre de tableau de bord « Regroupement temporel » relié à une variable SQL de même type, mais vide** : Metabase
+  envoie `value: null` et la variable rend la **colonne brute** (une ligne par commande ; courbe plate à 1, dates à la
+  minute) ; la valeur par défaut de la variable dans la question n'est pas appliquée (elle l'est si le paramètre est
+  absent). Donner une « Valeur par défaut » au filtre du tableau de bord. Vérifié à l'écran et par l'API
+  (`POST /api/dashboard/:id/dashcard/:dc/card/:c/query`).
+- **Remonter une vidéo livrée en gardant ses démos** : couper un temps mort seulement là où l'image est figée au pixel près
+  (écart image à image en pleine résolution, seuil 25 niveaux, ≤ 12 pixels tolérés pour le caret) ; à 96×54 ou 192×108,
+  un curseur qui glisse lentement passe pour une image fixe (4 coupes candidates sur 8 l'auraient montré sautant). Couper
+  entre deux images du même état du caret (il bascule toutes les 0,6 s).
+- **Blancs > 4 s hérités sur des gestes continus** (ralentis par un audit pour la lisibilité) : ni coupe ni accélération ;
+  une réplique courte qui dit ce qu'on voit (« Je sauvegarde, puis j'ouvre le filtre. », 38 car.). Occasion d'expliquer un
+  comportement montré mais tu (« Ce changement déconnecte la carte : je la relie… »).
+- **Ouvrir sur une carte animée d'origine dont les éléments apparaissent à des instants fixes** : la tenir (geler_apres
+  du titre seul) et poser la réplique pour que chaque nom tombe sur l'apparition de sa carte, la réplique commençant dans
+  le segment précédent. Démarrer la démo suivante **après** la transition de sortie propre à la source (sinon titre
+  dédoublé pendant le fondu).
+- **Diapositive nouvelle dans le style d'une animation d'origine** : reprendre sa feuille de style (`anim.html`), la rendre
+  à la même échelle que dans la vidéo livrée (mesurée sur les bords des cartes : 1 px CSS = 1,147 px, décalage −14 px),
+  avec le Playwright de Node (pas de module Python dans le conteneur).
+- **`habiller.py --mode contenu` figeait une image trop tôt** : la dernière « action » n'était détectée que par l'écart
+  d'une image à la suivante (> 0,4 à 96×54) ; le fondu lent d'une puce du récapitulatif passait dessous, et la fin de
+  l'animation disparaissait de l'image figée. **Correctif générique** : l'image figée ne commence pas avant la dernière
+  image qui diffère de l'image finale (> 0,25) + 0,5 s (`derniere_difference` dans l'analyse). Contrôler la planche
+  d'habillage : « dernière image utile » doit être la vraie dernière image.
+- **`moteur.js`** : `M.cur` expose la position connue du curseur (durée de trajet proportionnelle à la distance, §89,
+  calculable dans le scénario). **`remonter.py`** : correctif couleur de `claude/filtres-types` (§96) repris tel quel ;
+  superposition qui commence à 0 désormais opaque dès la 1re image (un fondu d'entrée à un instant négatif faisait échouer
+  ffmpeg : « Numerical result out of range ») — utile pour corriger un texte incrusté d'une vidéo livrée dès son ouverture.
+- **Corriger un titre incrusté d'une animation d'origine sans la refaire** : rendre le même titre avec la même feuille de
+  style, n'en garder qu'une bande RGBA (fondue sur 12 px) et compenser l'écart de couleur de la vidéo livrée (ici
+  −1,7 niveau, ancienne conversion YUV) : bande invisible (écart résiduel 0,8 niveau).
+- **Corriger un mot de la voix d'origine avec 13 caractères** : « Deux types » → « Deux façons : », une génération
+  greffée à deux endroits (intro et récapitulatif) entre deux silences. Un mot initial à plosive peut être mal reconnu
+  isolé (« De façon ») et juste en contexte : juger en contexte, et comparer le spectre de la voyelle à un mot connu de la
+  même voix. Une greffe « Deux » d'un clip + « façons » d'un autre a été entendue « De toute façon » : à éviter.
+- **Cohérence entre sessions parallèles** : deux alertes reçues (C1 : un filtre de champ marche aussi dans une CTE avec
+  « Alias de table et de champ » ; C2 : « deux types de variables » est faux). Toutes deux portaient sur des phrases de la
+  voix d'origine **gardées sans les relire comme du contenu neuf** : en remontage, relire chaque affirmation conservée
+  à la lumière des vidéos voisines refaites.
+- Infobulle d'un sélecteur portant le même texte que lui (« Aucune valeur par défaut ») : en prise réelle seulement,
+  `getByText(…).last()` visait l'infobulle. Préférer `.first()` (l'infobulle est un portail en fin de page).
+- **Couper l'écriture d'une requête déjà vue ailleurs** : reprendre au moment où la requête est terminée (variables
+  réglées, juste avant « Je sauvegarde… »), tenir cette image (`geler_avant`) pendant une réplique de raccord qui rappelle
+  ce que la suite utilise (« reliés à leurs colonnes », « plan en texte »), puis laisser la voix d'origine reprendre.
+  Les répliques posées dans un passage à `geler_avant` doivent en tenir compte (décalage ajouté dans `monter.py`).
+  Finir un passage avant un dézoom de la source (sinon image floue dans le fondu). Tenir l'image jusqu'à la fin du
+  raccord : si le geste suivant (vers « Sauvegarder ») part pendant la réplique, la fenêtre s'ouvre sur ses derniers mots.
+- `i18n/` : glossaire v0.65.9.4 extrait dans son dossier, lien `i18n/actuel` laissé tel quel (sessions parallèles) et
+  `--glossaire` passé explicitement à `glossaire.py`.
