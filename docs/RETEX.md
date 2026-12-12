@@ -4852,3 +4852,32 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
 - Zooms calés sur les mots (`motion.py montage_live`, même règle `W` que `scenes.js`) : recalculés à chaque recalage de
   voix, jamais à la main. Vignette de miniature imposée (`--vignette`) : le choix automatique tombait sur une fenêtre
   modale assombrie.
+
+## 96. Ouverture en motion design ajoutée à une vidéo livrée : « Visualiser autrement » (Débutant 18, 11 décembre 2026)
+
+**Demande** : on ne comprenait pas l'intérêt de « Visualiser autrement ». Ouverture motion de 24 s (une question,
+plusieurs publics ; seule la carte change ; une seule source) + léger remontage, sans nouvelle prise :
+`projets/une-question-plusieurs-vues/motion/` (`RAPPORT.md`). 6 répliques, 382 caractères, vidéo 1:03 → 1:23.
+
+- **Vérifier chaque argument dans l'interface avant de l'écrire** (`motion/verif/`) : la doc ne dit que « les réglages
+  de visualisation d'une carte n'affectent que cette carte ». Prouvé par l'API après un vrai passage dans l'interface :
+  question identique (`display`, requête, réglages), nombre de questions inchangé (y compris après « Dupliquer » une
+  carte : nouvelle carte, même question), carte de l'autre tableau de bord intacte (`visualization: null`), et la carte
+  « Visualiser autrement » **suit la question** (filtre posé sur la question → la carte n'affiche plus qu'une catégorie).
+  En 0.65.9, `/api/card/:id` rend la requête en MBQL 5 (`stages`) : pour la modifier par l'API, renvoyer une requête
+  au format classique (`type: query`, `query: {source-table, breakout, filter}`), acceptée telle quelle.
+- **Cible à vérifier sur la branche parente à jour** : la consigne visait l'Intermédiaire 15, retirée entre-temps (sa
+  1re partie était devenue Débutant 18). Question posée au parent avant toute génération ; les répliques de l'ouverture,
+  écrites sans référence à une vidéo précise, ont servi telles quelles.
+- **Pas de version non habillée dans git** (livraison habillée directement depuis `travail/`) : prendre le contenu de
+  la vidéo habillée entre 2,50 s (RETEX §93) et le début de la fin animée (coupe d'habillage + 2,5 s), comme source
+  de `remonter.py`, puis rehabiller la remontée (`habiller.py --mode remplacer --coupe`, `ajouter_fin.py --depuis-carte`).
+- **Animation sans fondu de sortie interne** : `remonter.py` fait le fondu enchaîné vers la démonstration ; un fondu
+  vers un fond vide avant le raccord donnait un « trou ». Rendu image par image (`window.render(t)` dans un SVG,
+  capture Playwright → `ffmpeg image2pipe`) : 24 s en ≈ 1 min, minutage injecté depuis `timeline.json` (débuts des
+  répliques + mots-clés Whisper).
+- **Niveau des répliques nouvelles** : le calage automatique de `remonter.py` (sur la parole conservée) laissait
+  l'ouverture à −17,8 LUFS contre −16,4 pour la démo (clips ElevenLabs plus dynamiques) : mesurer par section
+  (`ebur128` sur `-ss/-to`) et corriger par `gain` dans `montage.json` (×1,17 ; ×1,15 pour la transition).
+- **Compteur ElevenLabs partagé** : une autre session puisait dans le même compte ; l'écart du compteur (+1 320) ne
+  mesure pas la consommation de la tâche : compter les caractères envoyés.
