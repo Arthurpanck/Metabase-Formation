@@ -192,9 +192,19 @@ QA indépendante faite ; script [`integration/integrer_productions_2026-12-10.py
   (interactifs) + ≈ 2 140 (types de colonnes) + ≈ 2 290 (collections et droits) ; compteur à ≈ 125 000 / 131 000,
   réinitialisation le 17 décembre 2026.
 
+## Retrait du 11 décembre 2026 (Avancé : « De Power BI à Metabase »)
+
+- **Supprimée** : « De Power BI à Metabase : retrouver vos habitudes étape par étape » (Avancé 12, 7:11), **jugée
+  inutile par l'utilisateur, 11 déc. 2026**. C'était la dernière vidéo de la playlist : aucune autre n'est renumérotée.
+- **Avancé, 11 vidéos** (46:42) ; la 11 « Transformations Metabase » devient la dernière vidéo du parcours ; la
+  description de la playlist ne cite plus le bonus Power BI ; `pourquoi.json` et `renommages.json` mis à jour
+  ([`integration/retrait_avance12.py`](integration/retrait_avance12.py)). Aucun rendu, aucun crédit ElevenLabs.
+- La traduction d'origine reste dans `videos_fr/` et le projet dans
+  [`projets/from-power-bi-to-metabase/`](../projets/from-power-bi-to-metabase/) : rien n'est perdu si on veut la remettre.
+
 ## Playlists
 
-Les 61 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
+Les 60 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
 `NN - Titre YouTube.mp4` (NN = rang dans la playlist). Le classement, les titres et les descriptions prêtes à coller
 sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 
@@ -202,7 +212,7 @@ sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 | --- | --- | --- | --- |
 | [1-debutant/](1-debutant/) | Débutant | 29 | 99:16 |
 | [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 80:54 |
-| [3-avance/](3-avance/) | Avancé | 12 | 53:53 |
+| [3-avance/](3-avance/) | Avancé | 11 | 46:42 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
 renvoie chaque vidéo retouchée vers son fichier actuel.

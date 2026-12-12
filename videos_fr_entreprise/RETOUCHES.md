@@ -41,7 +41,7 @@ Une ligne par passage retouché. Les vidéos sont rangées par playlist dans `1-
 |  |  | « Depuis Metabase 53, on peut sauvegarder une question dans un tableau de bord. » | remplacé par « On peut sauvegarder une question directement dans un tableau de bord. » |  |
 |  |  | « Avec Metabase 53, c'est dans ce tableau de bord qu'on peut la sauvegarder. » | remplacé par « Autant la sauvegarder directement dans ce tableau de bord. » |  |
 |  |  | « Désormais, » | son retiré |  |
-| 040 | [De Power BI à Metabase](3-avance/12%20-%20De%20Power%20BI%20%C3%A0%20Metabase%20-%20retrouver%20vos%20habitudes%20%C3%A9tape%20par%20%C3%A9tape.mp4) | « Importez aussi un CSV, et avec Metabase Cloud, même une feuille Google Sheets. » | remplacé par « Vous pouvez aussi importer un fichier CSV, et l'analyser comme une table. » (pause resserrée) | 446.0 → 445.43 |
+| 040 | De Power BI à Metabase (supprimée de la playlist Avancé le 11 décembre 2026) | « Importez aussi un CSV, et avec Metabase Cloud, même une feuille Google Sheets. » | remplacé par « Vous pouvez aussi importer un fichier CSV, et l'analyser comme une table. » (pause resserrée) | 446.0 → 445.43 |
 | 054 | Le Studio de données (supprimée le 3 décembre 2026) | « Chez Metabase, nous sommes ravis de vous présenter le « Studio de données ». » | remplacé par « Voici le « Studio de données ». » (pause resserrée) | 317.27 → 315.23 |
 |  |  | « On nous le dit souvent : » | son retiré |  |
 |  |  | « Notre réponse : » | son retiré |  |

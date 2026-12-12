@@ -1,6 +1,6 @@
 # Contrôles de l'intégration (refonte de décembre 2026)
 
-Produit par [`controles.py`](controles.py) sur les 61 vidéos de `playlists.json`. Mesures brutes : [`controles.json`](controles.json).
+Produit par [`controles.py`](controles.py) sur les 60 vidéos de `playlists.json`. Mesures brutes : [`controles.json`](controles.json).
 
 | Contrôle | Résultat |
 | --- | --- |
@@ -16,7 +16,7 @@ Produit par [`controles.py`](controles.py) sur les 61 vidéos de `playlists.json
 | prérequis | OK |
 | renvois | OK |
 
-Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 29/29/29, `2-intermediaire` 20/20/20, `3-avance` 12/12/12. Liens Markdown vérifiés : 243.
+Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 29/29/29, `2-intermediaire` 20/20/20, `3-avance` 11/11/11. Liens Markdown vérifiés : 243.
 
 ## Mesures par vidéo
 
@@ -82,4 +82,3 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 29/29/29, `
 | 3-avance/09 - Extraits SQL Metabase avec paramètres - des filtres réutilisables.mp4 | 53.57 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.62 | 1.15 | 0.0 / 0.14, 2.8 s |
 | 3-avance/10 - Metabot et SQL dans Metabase - générer, corriger, expliquer.mp4 | 214.50 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.62 | 1.09 | 0.0 / 0.0, 2.8 s |
 | 3-avance/11 - Transformations Metabase - créer, enchaîner, planifier, accélérer.mp4 | 214.83 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.76 | 0.94 | 0.0 / 0.0, 2.8 s |
-| 3-avance/12 - De Power BI à Metabase - retrouver vos habitudes étape par étape.mp4 | 430.57 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 3.74 | 1.56 | 0.0 / 0.14, 2.8 s |

@@ -1,6 +1,6 @@
 # Playlists YouTube « formation en entreprise »
 
-Les 61 vidéos de ce dossier, rangées en trois playlists dans l'ordre d'apprentissage : chaque vidéo ne suppose que
+Les 60 vidéos de ce dossier, rangées en trois playlists dans l'ordre d'apprentissage : chaque vidéo ne suppose que
 ce qui a été vu avant elle, dans sa playlist ou dans les précédentes. Les fichiers sont dans `1-debutant/`,
 `2-intermediaire/` et `3-avance/`, nommés `NN - Titre.mp4` (NN = rang dans la playlist ; « : » du titre YouTube
 devient « - » dans le nom de fichier). Les mêmes données, descriptions comprises, sont dans
@@ -17,8 +17,8 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | --- | --- | --- |
 | [Débutant](#debutant) | 29 | 99:16 |
 | [Intermédiaire](#intermediaire) | 20 | 80:54 |
-| [Avancé](#avance) | 12 | 53:53 |
-| **Total** | 61 | 234:04 |
+| [Avancé](#avance) | 11 | 46:42 |
+| **Total** | 60 | 226:53 |
 
 ## Débutant
 
@@ -89,9 +89,9 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 
 ## Avancé
 
-**Description de la playlist** : Pour le SQL et l'équipe data : comment Metabase parle à votre base (modèles et transformations compris), l'éditeur SQL, l'ordre des clauses et les CTE, les paramètres, filtres de champ, filtres de tableau de bord et extraits, Metabot pour écrire et corriger le SQL, puis les transformations ; en bonus, passer de Power BI à Metabase.
+**Description de la playlist** : Pour le SQL et l'équipe data : comment Metabase parle à votre base (modèles et transformations compris), l'éditeur SQL, l'ordre des clauses et les CTE, les paramètres, filtres de champ, filtres de tableau de bord et extraits, Metabot pour écrire et corriger le SQL, puis les transformations.
 
-12 vidéos, 53:53.
+11 vidéos, 46:42.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -105,8 +105,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 08 | [Relier un filtre de tableau de bord à une question SQL Metabase](3-avance/08%20-%20Relier%20un%20filtre%20de%20tableau%20de%20bord%20%C3%A0%20une%20question%20SQL%20Metabase.mp4) | 6:39 | Filtres de tableau de bord pour les questions SQL | Met en œuvre les deux types de variables sur un tableau de bord. |
 | 09 | [Extraits SQL Metabase avec paramètres : des filtres réutilisables](3-avance/09%20-%20Extraits%20SQL%20Metabase%20avec%20param%C3%A8tres%20-%20des%20filtres%20r%C3%A9utilisables.mp4) | 0:54 | Paramètres dans les extraits SQL | Clôt le SQL : filtre de champ et regroupement temporel dans un extrait. |
 | 10 | [Metabot et SQL dans Metabase : générer, corriger, expliquer](3-avance/10%20-%20Metabot%20et%20SQL%20dans%20Metabase%20-%20g%C3%A9n%C3%A9rer,%20corriger,%20expliquer.mp4) | 3:34 | Metabot, votre assistant IA pour vos données + Générer du SQL avec l'IA | Après tout le bloc SQL : Metabot génère, modifie, explique et corrige les requêtes (fusion des anciennes « Metabot » et « Générer du SQL avec l'IA »). |
-| 11 | [Transformations Metabase : créer, enchaîner, planifier, accélérer](3-avance/11%20-%20Transformations%20Metabase%20-%20cr%C3%A9er,%20encha%C3%AEner,%20planifier,%20acc%C3%A9l%C3%A9rer.mp4) | 3:35 | Les transformations + Index et fenêtre de lookback des transformations | Écrire de vraies tables dans la base, les enchaîner, les planifier et les accélérer (fusion des deux anciennes vidéos), avant le bonus Power BI. |
-| 12 | [De Power BI à Metabase : retrouver vos habitudes étape par étape](3-avance/12%20-%20De%20Power%20BI%20%C3%A0%20Metabase%20-%20retrouver%20vos%20habitudes%20%C3%A9tape%20par%20%C3%A9tape.mp4) | 7:11 | De Power BI à Metabase | Bonus de fin : pour les analystes venus de Power BI, chaque étape retrouvée dans Metabase, une fois tout le parcours vu. |
+| 11 | [Transformations Metabase : créer, enchaîner, planifier, accélérer](3-avance/11%20-%20Transformations%20Metabase%20-%20cr%C3%A9er,%20encha%C3%AEner,%20planifier,%20acc%C3%A9l%C3%A9rer.mp4) | 3:35 | Les transformations + Index et fenêtre de lookback des transformations | Écrire de vraies tables dans la base, les enchaîner, les planifier et les accélérer (fusion des deux anciennes vidéos) ; clôt la playlist. |
 
 ## Descriptions YouTube
 
@@ -1336,29 +1335,9 @@ Dans cette vidéo :
 • Accélérer : créer un index, rendre la transformation incrémentale (fenêtre de lookback, clé de fusion)
 
 À voir avant : « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » (Avancé, n° 04)
-Vidéo suivante conseillée : « De Power BI à Metabase : retrouver vos habitudes étape par étape » (Avancé, n° 12)
+Dernière vidéo du parcours.
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/transforms/transforms-overview
 
 #Metabase #DataEngineering #SQL #ETL
-```
-
-### Avancé 12 - De Power BI à Metabase : retrouver vos habitudes étape par étape
-
-```text
-Vous connaissez Power BI ? Retrouvez dans Metabase chacune de vos étapes : données, modèle, requêtes, visuels, calculs et tableaux de bord.
-
-Dans cette vidéo :
-• Données : de Power Query aux métadonnées des tables dans Metabase
-• Requêtes : l'éditeur graphique (jointure, colonne personnalisée, filtre, résumé) ou le SQL
-• Visuels : changer et personnaliser une visualisation
-• Calculs : du DAX aux expressions personnalisées (Share)
-• Rapports : tableau de bord, filtre et comportement au clic
-
-À voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 19)
-Dernière vidéo du parcours.
-
-Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/concepts
-
-#Metabase #PowerBI #BusinessIntelligence #DataViz
 ```
