@@ -18,6 +18,7 @@ T = os.path.join(RACINE, 'travail/c3')
 SRC = 'travail/c3/livree.mp4'
 CLIPS = os.path.join(HERE, 'voix')          # répliques nouvelles ElevenLabs (01.mp3 … 15.mp3, ordre de script_nouveau.json)
 PRETS = os.path.join(T, 'prets')
+CARTE = 'travail/c3/carte_titre.mp4'          # source 43,6-55,6 avec l'incrustation du titre (monter.py extraire)
 REL = lambda p: os.path.relpath(p, RACINE)
 sh = lambda *a: subprocess.run(a, check=True, capture_output=True).stdout
 
@@ -42,6 +43,10 @@ IDS = [r['id'] for r in json.load(open(os.path.join(HERE, 'script_nouveau.json')
 
 def extraire():
     os.makedirs(PRETS, exist_ok=True); bords = {}
+    # carte animée d'origine (43,6-55,6) avec le titre « Deux façons de filtrer en SQL » incrusté (diapos.py)
+    sh('ffmpeg', '-v', 'error', '-y', '-ss', '43.6', '-i', os.path.join(RACINE, SRC), '-t', '12.0', '-loop', '1', '-i',
+       os.path.join(HERE, 'diapos/c_titre_ouverture_incrust.png'), '-filter_complex', '[0:v][1:v]overlay=0:0:shortest=1,format=yuv420p[v]',
+       '-map', '[v]', '-an', '-c:v', 'libx264', '-crf', '12', '-preset', 'veryfast', '-r', '30', os.path.join(RACINE, CARTE))
     for i, k in enumerate(IDS, 1):
         src = os.path.join(CLIPS, f'{i:02d}.mp3'); a, b = utile(src)
         a = max(0.0, a - 0.03); b = b + 0.04
@@ -79,16 +84,17 @@ def specs():
     t_i1 = 0.5; fin_i1 = t_i1 + dur('i1'); t_i2 = fin_i1 + 0.55
     av = 1.2 - 0.0   # avance de i2 sur le début du segment des cartes
     len_a = t_i2 + av
-    segs.append({"id": "titre", "source": SRC, "debut": 43.6, "fin": 46.6, "geler_apres": round(len_a - 3.0, 3)})
+    # source : carte d'origine avec le titre « Deux façons de filtrer en SQL » déjà incrusté (carte_titre.mp4, voir
+    # extraire) ; une superposition posée après le fondu vers la démo laissait voir l'ancien titre en fantôme (QA2)
+    segs.append({"id": "titre", "source": CARTE, "debut": 0.0, "fin": 3.0, "geler_apres": round(len_a - 3.0, 3)})
     # « Deux types : » est faux (la vidéo montre aussi le regroupement temporel ; Metabase a d'autres types de variables) :
     # f1 « Deux façons : » à la place, puis i2 à partir de « Le filtre de champ » (i2b) ; titre de la carte remplacé de même
     voix += [{"clip": REL(os.path.join(PRETS, 'i1.wav')), "segment": "titre", "t": t_i1},
              {"clip": REL(os.path.join(PRETS, 'f1.wav')), "segment": "titre", "t": round(t_i2, 3)},
              {"clip": REL(os.path.join(PRETS, 'i2b.wav')), "segment": "titre", "t": round(t_i2 + dur('f1') + 0.25, 3)}]
     fin_i2_local = -av + dur('f1') + 0.25 + dur('i2b')
-    segs.append({"id": "cartes", "source": SRC, "debut": 46.6, "fin": round(46.6 + fin_i2_local + 0.75, 3)})
-    sup = [{"image": REL(os.path.join(HERE, 'diapos/c_titre_ouverture_incrust.png')), "segment": "titre", "debut": 0.0,
-            "fin": round(len_a + fin_i2_local + 0.75, 3), "fondu": 0.3}]   # « Deux façons de filtrer en SQL » ; fondu de sortie = fondu vers la démo
+    segs.append({"id": "cartes", "source": CARTE, "debut": 3.0, "fin": round(3.0 + fin_i2_local + 0.75, 3)})
+    sup = []
     # 2. démonstrations d'origine, avec leur son
     for j, (a, b) in enumerate(DEMO):
         segs.append({"id": f"demo{j + 1}", "source": SRC, "debut": a, "fin": b, "son": True, "fondu": 0.3 if j == 0 else 0})
@@ -138,7 +144,7 @@ def specs():
     sup.append({"image": REL(os.path.join(HERE, 'diapos/b_carte.png')), "segment": "recap", "debut": round(t_e1 - 0.45, 3),
                 "fin": round(len_r + 30, 3), "fondu": 0.4})
     # « Deux types de variables. » (source 363,15-364,32, entre deux silences) remplacé par f1 « Deux façons : »
-    segs[-1]["muet"] = [[round(363.12 - 355.62, 2), round(364.37 - 355.62, 2)]]
+    segs[-1]["muet"] = [[round(363.12 - 355.62, 2), round(364.45 - 355.62, 2)]]   # 364,45 : plus rien de « variables » (QA2)
     voix.append({"clip": REL(os.path.join(PRETS, 'f1.wav')), "segment": "recap", "t": round(363.15 - 355.62, 3)})
     # 6. « À bientôt ! » d'origine, sur la même carte (image identique : coupe invisible)
     segs.append({"id": "bientot", "source": SRC, "debut": 393.9, "fin": 395.4, "son": True})

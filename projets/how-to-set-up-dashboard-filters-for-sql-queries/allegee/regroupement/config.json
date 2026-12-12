@@ -42,7 +42,7 @@
       [
        20.3,
        20.95,
-       1508,
+       1290,
        560
       ]
      ]
@@ -72,7 +72,7 @@
    1000
   ],
   "_geometrie": "même cadre que la prise d'origine (viewport 1700×940 à dpr 1,4, fenêtre 1518 px à y = 119 sur #EEF4FC) : la section se raccorde à la vidéo livrée sans saut",
-  "_zooms": "[entrée début, fin, sortie début, fin, x, y CSS du point fixe, facteur, {pan}] : menu des types ; « Connecter à » puis glissement vers le panneau « Valeur par défaut » sans dézoomer (QA mineur 5) ; menu du filtre (Trimestre, Année) ; texte de 12 px en plein cadre sinon (audit A5)"
+  "_zooms": "[entrée début, fin, sortie début, fin, x, y CSS du point fixe, facteur, {pan}] : menu des types ; « Connecter à » puis glissement vers le panneau « Valeur par défaut » sans dézoomer (QA mineur 5) ; menu du filtre (Trimestre, Année) ; texte de 12 px en plein cadre sinon (audit A5) ; point d'arrivée du panoramique à x = 1290 (1508 laissait 106 px de fond hors fenêtre, QA2)"
  },
  "voix": {
   "fournisseur": "ElevenLabs",

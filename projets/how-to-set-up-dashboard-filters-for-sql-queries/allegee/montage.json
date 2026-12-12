@@ -3,16 +3,16 @@
  "segments": [
   {
    "id": "titre",
-   "source": "travail/c3/livree.mp4",
-   "debut": 43.6,
-   "fin": 46.6,
+   "source": "travail/c3/carte_titre.mp4",
+   "debut": 0.0,
+   "fin": 3.0,
    "geler_apres": 5.02
   },
   {
    "id": "cartes",
-   "source": "travail/c3/livree.mp4",
-   "debut": 46.6,
-   "fin": 54.86
+   "source": "travail/c3/carte_titre.mp4",
+   "debut": 3.0,
+   "fin": 11.26
   },
   {
    "id": "demo1",
@@ -122,7 +122,7 @@
    "muet": [
     [
      7.5,
-     8.75
+     8.83
     ]
    ]
   },
@@ -227,13 +227,6 @@
   }
  ],
  "superpositions": [
-  {
-   "image": "projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/diapos/c_titre_ouverture_incrust.png",
-   "segment": "titre",
-   "debut": 0.0,
-   "fin": 16.28,
-   "fondu": 0.3
-  },
   {
    "image": "projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/diapos/b_carte.png",
    "segment": "recap",

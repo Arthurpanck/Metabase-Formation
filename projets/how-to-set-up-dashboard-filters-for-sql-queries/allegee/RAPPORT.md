@@ -82,7 +82,7 @@ ressemble le plus (corrélation spectrale 0,84) au « Deux » initial de i2. Une
 
 ## Contrôles (vidéo finale)
 - Sonie −16,1 LUFS, crête −1,4 dBFS (gain +0,45 dB et limiteur avant habillage) ; stéréo, 1920×1080, 30 i/s.
-- `silencedetect` −40 dB : aucun blanc ≥ 3,7 s.
+- `silencedetect` −40 dB : aucun blanc ≥ 3,7 s (le plus long : 3,67 s, après « par exemple : »).
 - Whisper medium par fenêtres : tout le texte, dans l'ordre (la transcription d'un seul bloc saute des phrases).
 - Jonctions : planches autour de chacune ; coupes de resserrage entre images identiques (différences limitées au caret).
 - Section : cadre identique au pixel près à la prise d'origine (même viewport, dpr, fenêtre, fond).
@@ -102,7 +102,15 @@ ressemble le plus (corrélation spectrale 0,84) au « Deux » initial de i2. Une
 | 8. Résultat « Année » visible ≈ 1 s | `geler_apres` 0,7 s sur la section |
 | 6, 7, 9-13 (titre seul 8 s, débit des répliques nouvelles, fond vide hérité du récapitulatif, libellés « Colonne à filtrer » / « Connecter à » selon la version, formulation des cartes, infobulle, « je le relie » d'origine 1,6 s avant le geste) | laissés (mineurs ou hérités) |
 
-**2ᵉ passe** sur la vidéo corrigée : `qa/QA2.md` (voir la section « Suites de la 2ᵉ passe » si elle existe).
+**2ᵉ passe** sur la vidéo corrigée (`qa/QA2.md`) : 0 bloquant, 2 à corriger, 6 mineurs ; aucune régression, aucune
+affirmation contredite par l'écran, incrustation invisible, greffes au même niveau (±1,4 dB).
+
+| Constat | Suite |
+|---|---|
+| A1. L'ancien titre réapparaît en fantôme pendant le fondu vers la démo (superposition posée après le fondu) | titre incrusté dans un extrait prérendu de la carte (`travail/c3/carte_titre.mp4`, `monter.py extraire`) : plus de superposition |
+| A2. Bande de fond de 106 px à droite en fin de panoramique | point d'arrivée du panoramique 1508 → 1290, section rendue à nouveau |
+| m. 30 ms de « variables » après « Deux façons : » | silence prolongé jusqu'à 364,45 s |
+| m. « De façon » entendu dans 2 passes Whisper sur 4 ; « Par exemple : » suivi de 3,7 s ; « Mois » cliqué 1,5 s après le mot ; titre seul 8 s ; fond vide hérité | laissés (en contexte, Whisper medium et small entendent « Deux façons » aux deux endroits sur la vidéo finale) |
 
 ## Écarts connus
 - Deux versions de Metabase dans la même vidéo : démos d'origine 0.65.6.2 (« Tableau de bord des comptes », base
