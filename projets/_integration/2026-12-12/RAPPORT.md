@@ -6,12 +6,12 @@ script : [`videos_fr_entreprise/integration/integrer_productions_2026-12-12.py`]
 (méthode RETEX §92 ; synthèse : RETEX §118). **Aucun rendu, aucune génération ElevenLabs** : chaque vidéo est prise telle
 que livrée (fichier et miniature copiés depuis le dossier de livraison du projet).
 
-**Total : 29 + 20 + 10 = 59 vidéos (236:37).** `controles.py` : tout est OK sauf **5 vidéos livrées sans la fin animée
-commune** (15 lignes d'écart, une seule cause : voir « Contrôles »).
+**Total : 29 + 20 + 10 = 59 vidéos (236:47).** `controles.py` : **0 écart** (après pose de la fin animée commune sur 5
+livraisons qui ne l'avaient pas, validée par la session parente : voir « Contrôles »).
 
 ## Branches intégrées
 
-| Branche | Commit | Livraison | Effet |
+| Branche | Commit | Livraison | Effet (durée livrée) |
 |---|---|---|---|
 | `claude/visualiser-autrement` | 139769d | `projets/une-question-plusieurs-vues/motion/` | Débutant 18, ouverture motion (1:23) |
 | `claude/filtres-types` | 75ce6e9 | `projets/filtres-tableau-de-bord-section-regroupement/types/` | Débutant 19, version longue, nouveau titre et miniature (8:33) ; correctif couleur de `remonter.py` |
@@ -68,7 +68,7 @@ Hors périmètre : `claude/trusting-mendel-mvp52g` (banc d'essai LDAP) ; `claude
 | 28 | Trouver ses données dans Metabase : recherche, palette et collections | 4:41 | → | 28 | (inchangé) | 4:41 |
 | 29 | Raccourcis clavier Metabase : aller plus vite partout | 0:43 | → | 29 | (inchangé) | 0:43 |
 
-### Intermédiaire : 20 vidéos (80:54) → 20 vidéos (84:46)
+### Intermédiaire : 20 vidéos (80:54) → 20 vidéos (84:52)
 
 | Avant | Titre avant | Durée | → | Après | Titre après (« inchangé » = même titre, contenu livré) | Durée |
 |---|---|---|---|---|---|---|
@@ -76,10 +76,10 @@ Hors périmètre : `claude/trusting-mendel-mvp52g` (banc d'essai LDAP) ; `claude
 | 02 | Éditeur de colonne calculée Metabase : fonctions et autocomplétion | 1:03 | → | 02 | (inchangé) | 1:03 |
 | 03 | Fonction if dans Metabase : conditions, case et le raccourci | 2:36 | → | 03 | (inchangé) | 2:36 |
 | 04 | Réutiliser ses agrégations dans Metabase : meilleur mois par année | 1:39 | → | 04 | (inchangé) | 1:39 |
-| 05 | Comprendre ce qu'est une jointure : de RECHERCHEX à la base de données | 5:38 | → | 05 | Jointures Metabase : relier plusieurs tables et choisir le bon type | 4:56 |
+| 05 | Comprendre ce qu'est une jointure : de RECHERCHEX à la base de données | 5:38 | → | 05 | Jointures Metabase : relier plusieurs tables et choisir le bon type | 4:58 |
 | 06 | Jointure sur une expression personnalisée dans Metabase | 0:46 | → | — | **retirée (reprise dans Inter 05)** | |
 | 07 | Modèles Metabase : une source unique de vérité pour vos questions | 10:38 | → | 06 | (inchangé) | 10:38 |
-| 08 | Métriques Metabase : un calcul officiel, défini une fois pour tous | 1:26 | → | 08 | Métriques Metabase : créer, réutiliser et ventiler un calcul officiel | 4:57 |
+| 08 | Métriques Metabase : un calcul officiel, défini une fois pour tous | 1:26 | → | 08 | Métriques Metabase : créer, réutiliser et ventiler un calcul officiel | 4:59 |
 | 09 | Infobulles personnalisées dans Metabase : ajouter du contexte | 3:19 | → | 09 | (inchangé) | 3:19 |
 | 10 | Mettre en valeur une seule barre dans un graphique Metabase | 3:39 | → | 10 | (inchangé) | 3:39 |
 | 11 | Graphique d'une année sur l'autre dans Metabase avec Offset | 4:36 | → | 11 | (inchangé) | 4:36 |
@@ -92,26 +92,25 @@ Hors périmètre : `claude/trusting-mendel-mvp52g` (banc d'essai LDAP) ; `claude
 | 18 | Naviguer entre tableaux de bord Metabase : de la liste à la fiche | 3:03 | → | 18 | (inchangé) | 3:03 |
 | 19 | Événements Metabase : expliquer un pic ou un creux sur vos graphiques | 4:31 | → | 19 | (inchangé) | 4:31 |
 | 20 | Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase | 9:18 | → | 20 | (inchangé) | 9:18 |
-| — | (nouvelle) | | → | 07 | **NOUVELLE** Métadonnées d'un modèle Metabase : noms, descriptions et types | 2:19 |
+| — | (nouvelle) | | → | 07 | **NOUVELLE** Métadonnées d'un modèle Metabase : noms, descriptions et types | 2:21 |
 
-### Avancé : 12 vidéos (53:53) → 10 vidéos (50:46)
+### Avancé : 12 vidéos (53:53) → 10 vidéos (50:50)
 
 | Avant | Titre avant | Durée | → | Après | Titre après (« inchangé » = même titre, contenu livré) | Durée |
 |---|---|---|---|---|---|---|
 | 01 | Metabase et votre base : SQL, cache, modèles et transformations | 7:07 | → | 01 | (inchangé) | 7:07 |
 | 02 | Éditeur SQL de Metabase : écrire et visualiser sa première requête | 1:08 | → | 02 | (inchangé) | 1:22 |
 | 03 | Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage | 6:57 | → | 04 | (inchangé) | 6:19 |
-| 04 | Paramètres SQL dans Metabase : variables, listes, filtres facultatifs | 7:28 | → | 06 | Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN | 7:53 |
+| 04 | Paramètres SQL dans Metabase : variables, listes, filtres facultatifs | 7:28 | → | 06 | Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN | 7:55 |
 | 05 | Variable SQL à plusieurs valeurs dans Metabase avec IN | 1:10 | → | — | **retirée (fondue dans Avancé 06)** | |
 | 06 | Filtres de champ Metabase : des filtres intelligents pour le SQL | 7:05 | → | 05 | Filtres de champ et regroupement temporel en SQL dans Metabase | 8:24 |
 | 07 | Regroupement temporel en SQL dans Metabase : année, trimestre, mois | 1:05 | → | — | **retirée (fondue dans Avancé 05)** | |
-| 08 | Relier un filtre de tableau de bord à une question SQL Metabase | 6:39 | → | 07 | (inchangé) | 5:18 |
+| 08 | Relier un filtre de tableau de bord à une question SQL Metabase | 6:39 | → | 07 | (inchangé) | 5:20 |
 | 09 | Extraits SQL Metabase avec paramètres : des filtres réutilisables | 0:54 | → | 08 | Extraits SQL Metabase : écrire une fois, réutiliser partout | 2:54 |
 | 10 | Metabot et SQL dans Metabase : générer, corriger, expliquer | 3:34 | → | 09 | (inchangé) | 3:34 |
 | 11 | Transformations Metabase : créer, enchaîner, planifier, accélérer | 3:35 | → | 10 | (inchangé) | 4:06 |
 | 12 | De Power BI à Metabase : retrouver vos habitudes étape par étape | 7:11 | → | — | **retirée le 11 décembre (avance-sans-powerbi)** | |
 | — | (nouvelle) | | → | 03 | **NOUVELLE** Les briques du SQL dans Metabase : WHERE, GROUP BY, JOIN, CASE WHEN | 3:48 |
-
 
 ## Vidéos retirées (5)
 
@@ -186,26 +185,25 @@ numérotation) :
 | fichiers (29/29/29, 20/20/20, 10/10/10 : .mp4 / entrées / miniatures ; aucun orphelin ; noms = rang + titre) | OK |
 | doublons, titres (≤ 70 car.), format (1080p 30 i/s, AAC stéréo 48 kHz), sonie (−16 ± 1 LUFS), miniature | OK |
 | liens Markdown (253), prérequis, renvois des descriptions (« À voir avant », « Vidéo suivante », « (Playlist, n° NN) ») | OK |
-| **fin animée** | **5 écarts** |
-| **fin** (parole → fin du fichier, parole finie avant le fondu vers le clip de fin) | **10 écarts (les mêmes 5 vidéos)** |
+| fin animée, fin | OK (après correctif ci-dessous) |
 
-**Les 5 écarts ont une seule cause, dans les livraisons** : Inter 05 Jointures, Inter 07 Métadonnées, Inter 08
-Métriques, Avancé 06 Paramètres SQL simples, Avancé 07 Relier un filtre finissent sur l'**ancienne carte fixe** « Merci
-d'avoir regardé ! » posée par `habiller.py` (1,7 s après la dernière parole), sans le passage
-`outils/montage/ajouter_fin.py --depuis-carte` qui la remplace par la fin animée commune (clip
-`outils/montage/fin/fin_logo_metabase.mp4`, 3,2 s). Vérifié à l'image (dernière image = carte « Merci d'avoir regardé ! »).
-Leurs rapports disent pourtant « carte de fin commune » ou « fin animée commune (habillage) ». Conformément à la
-consigne (fichiers pris tels que livrés, pas de nouveau rendu), **non corrigé : signalé à la session parente**.
-Correction proposée (locale, sans crédit, ≈ 1 min par vidéo) : `python3 outils/montage/ajouter_fin.py --depuis-carte`
-sur chacune des 5 vidéos, puis `maj_durees.py` (+≈ 1,5 s chacune), `generer_docs.py`, `controles.py`.
+**Correctif appliqué (validé par la session parente)** : au premier passage, 5 écarts « fin animée » et 10 « fin », une
+seule cause : Inter 05 Jointures, Inter 07 Métadonnées, Inter 08 Métriques, Avancé 06 Paramètres SQL simples et
+Avancé 07 Relier un filtre avaient été livrées avec l'**ancienne carte fixe** « Merci d'avoir regardé ! » posée par
+`habiller.py`, sans le passage `outils/montage/ajouter_fin.py --depuis-carte` (leurs rapports disent pourtant « fin
+animée commune »). `ajouter_fin.py --depuis-carte` appliqué aux 5 fichiers de `videos_fr_entreprise/` (aucun crédit,
+aucune autre modification : la dernière image de contenu est tenue pendant le fondu vers le clip commun) ; +2,0 s
+chacune (295,9 → 297,9 ; 139,4 → 141,37 ; 297,1 → 299,1 ; 473,05 → 475,01 ; 317,9 → 319,87 s). Jonctions regardées
+image par image (planche des 4,6 dernières secondes : contenu tenu, fondu vers le fond uni, logo animé, plus aucune
+carte « Merci d'avoir regardé ! »). `--verifier` : `deja_clip_de_fin: true` pour les 5. Les fichiers des dossiers de
+livraison (`projets/…`) sont restés tels que livrés : la version de référence est celle de `videos_fr_entreprise/`.
+Puis `maj_durees.py`, `generer_docs.py`, `controles.py` : **0 écart**.
 
 Durées de `playlists.json` = ffprobe (`maj_durees.py`) ; chaque vidéo a sa miniature (contrôle « miniature » : image à
 1,0 s ≈ PNG, écart < 12).
 
 ## Écarts connus et reste à faire
 
-- **Fin animée absente** de 5 livraisons (Inter 05, 07, 08 ; Avancé 06, 07) : à corriger par `ajouter_fin.py --depuis-carte`
-  si la session parente le valide (voir « Contrôles »).
 - Carte de l'Avancé 03 avec l'ancien titre de l'Inter 05 (voir « Renvois »).
 - Écarts propres à chaque vidéo : voir le `RAPPORT.md` de chaque livraison (libellés de la base d'exemple en anglais,
   images de chargement à certaines coupes, etc.) ; aucun n'a été traité ici.

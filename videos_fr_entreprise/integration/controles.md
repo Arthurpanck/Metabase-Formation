@@ -10,33 +10,13 @@ Produit par [`controles.py`](controles.py) sur les 59 vidéos de `playlists.json
 | format | OK |
 | sonie | OK |
 | miniature | OK |
-| fin animée | **5 écart(s)** |
-| fin | **10 écart(s)** |
+| fin animée | OK |
+| fin | OK |
 | liens | OK |
 | prérequis | OK |
 | renvois | OK |
 
 Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 29/29/29, `2-intermediaire` 20/20/20, `3-avance` 10/10/10. Liens Markdown vérifiés : 253.
-
-## Écarts
-
-| Contrôle | Où | Détail |
-| --- | --- | --- |
-| fin animée | 2-intermediaire/05 - Jointures Metabase - relier plusieurs tables et choisir le bon type.mp4 | écart dernière image 11.8, max 11.8 (0 s conformes au clip sur 2,8) |
-| fin | 2-intermediaire/05 - Jointures Metabase - relier plusieurs tables et choisir le bon type.mp4 | 1.72 s après la dernière parole |
-| fin | 2-intermediaire/05 - Jointures Metabase - relier plusieurs tables et choisir le bon type.mp4 | parole finie -1.48 s avant le fondu vers le clip de fin |
-| fin animée | 2-intermediaire/07 - Métadonnées d'un modèle Metabase - noms, descriptions et types.mp4 | écart dernière image 11.8, max 11.8 (0 s conformes au clip sur 2,8) |
-| fin | 2-intermediaire/07 - Métadonnées d'un modèle Metabase - noms, descriptions et types.mp4 | 1.74 s après la dernière parole |
-| fin | 2-intermediaire/07 - Métadonnées d'un modèle Metabase - noms, descriptions et types.mp4 | parole finie -1.46 s avant le fondu vers le clip de fin |
-| fin animée | 2-intermediaire/08 - Métriques Metabase - créer, réutiliser et ventiler un calcul officiel.mp4 | écart dernière image 11.8, max 11.8 (0 s conformes au clip sur 2,8) |
-| fin | 2-intermediaire/08 - Métriques Metabase - créer, réutiliser et ventiler un calcul officiel.mp4 | 1.7 s après la dernière parole |
-| fin | 2-intermediaire/08 - Métriques Metabase - créer, réutiliser et ventiler un calcul officiel.mp4 | parole finie -1.5 s avant le fondu vers le clip de fin |
-| fin animée | 3-avance/06 - Paramètres SQL simples dans Metabase - listes, filtres facultatifs, IN.mp4 | écart dernière image 11.8, max 11.8 (0 s conformes au clip sur 2,8) |
-| fin | 3-avance/06 - Paramètres SQL simples dans Metabase - listes, filtres facultatifs, IN.mp4 | 1.7 s après la dernière parole |
-| fin | 3-avance/06 - Paramètres SQL simples dans Metabase - listes, filtres facultatifs, IN.mp4 | parole finie -1.5 s avant le fondu vers le clip de fin |
-| fin animée | 3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4 | écart dernière image 11.8, max 11.8 (0.1 s conformes au clip sur 2,8) |
-| fin | 3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4 | 1.74 s après la dernière parole |
-| fin | 3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4 | parole finie -1.46 s avant le fondu vers le clip de fin |
 
 ## Mesures par vidéo
 
@@ -75,10 +55,10 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 29/29/29, `
 | 2-intermediaire/02 - Éditeur de colonne calculée Metabase - fonctions et autocomplétion.mp4 | 63.03 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.7 | 1.27 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/03 - Fonction if dans Metabase - conditions, case et le raccourci.mp4 | 155.80 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 3.74 | 1.22 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/04 - Réutiliser ses agrégations dans Metabase - meilleur mois par année.mp4 | 98.63 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.68 | 1.45 | 0.0 / 0.0, 2.8 s |
-| 2-intermediaire/05 - Jointures Metabase - relier plusieurs tables et choisir le bon type.mp4 | 295.90 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 1.72 | 1.35 | 11.8 / 11.8, 0 s |
+| 2-intermediaire/05 - Jointures Metabase - relier plusieurs tables et choisir le bon type.mp4 | 297.90 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.72 | 1.36 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/06 - Modèles Metabase - une source unique de vérité pour vos questions.mp4 | 638.45 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.76 | 1.29 | 0.0 / 0.14, 2.8 s |
-| 2-intermediaire/07 - Métadonnées d'un modèle Metabase - noms, descriptions et types.mp4 | 139.40 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 1.74 | 1.41 | 11.8 / 11.8, 0 s |
-| 2-intermediaire/08 - Métriques Metabase - créer, réutiliser et ventiler un calcul officiel.mp4 | 297.10 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 1.7 | 1.76 | 11.8 / 11.8, 0 s |
+| 2-intermediaire/07 - Métadonnées d'un modèle Metabase - noms, descriptions et types.mp4 | 141.37 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.72 | 1.42 | 0.0 / 0.14, 2.8 s |
+| 2-intermediaire/08 - Métriques Metabase - créer, réutiliser et ventiler un calcul officiel.mp4 | 299.10 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.7 | 1.76 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/09 - Infobulles personnalisées dans Metabase - ajouter du contexte.mp4 | 199.00 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.74 | 1.37 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/10 - Mettre en valeur une seule barre dans un graphique Metabase.mp4 | 218.87 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.68 | 1.14 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/11 - Graphique d'une année sur l'autre dans Metabase avec Offset.mp4 | 276.50 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.54 | 1.52 | 0.0 / 0.0, 2.8 s |
@@ -96,8 +76,8 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 29/29/29, `
 | 3-avance/03 - Les briques du SQL dans Metabase - WHERE, GROUP BY, JOIN, CASE WHEN.mp4 | 228.30 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.66 | 1.54 | 0.0 / 0.0, 2.8 s |
 | 3-avance/04 - Requêtes SQL dans Metabase - ordre des clauses, CTE, découpage.mp4 | 378.64 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.7 | 1.33 | 0.0 / 0.14, 2.8 s |
 | 3-avance/05 - Filtres de champ et regroupement temporel en SQL dans Metabase.mp4 | 504.37 | 1920×1080 30 i/s | aac 2 can. | -15.9 | 3.72 | 1.43 | 0.0 / 0.14, 2.8 s |
-| 3-avance/06 - Paramètres SQL simples dans Metabase - listes, filtres facultatifs, IN.mp4 | 473.05 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 1.7 | 1.2 | 11.8 / 11.8, 0 s |
-| 3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4 | 317.90 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 1.74 | 1.1 | 11.8 / 11.8, 0.1 s |
+| 3-avance/06 - Paramètres SQL simples dans Metabase - listes, filtres facultatifs, IN.mp4 | 475.01 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.66 | 1.19 | 0.0 / 0.14, 2.8 s |
+| 3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4 | 319.87 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.7 | 1.1 | 0.0 / 0.14, 2.8 s |
 | 3-avance/08 - Extraits SQL Metabase - écrire une fois, réutiliser partout.mp4 | 173.78 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.72 | 1.81 | 0.0 / 0.14, 2.8 s |
 | 3-avance/09 - Metabot et SQL dans Metabase - générer, corriger, expliquer.mp4 | 214.50 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.62 | 1.09 | 0.0 / 0.0, 2.8 s |
 | 3-avance/10 - Transformations Metabase - créer, enchaîner, planifier, accélérer.mp4 | 246.40 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.74 | 0.94 | 0.0 / 1.04, 2.8 s |

@@ -5404,4 +5404,6 @@ Seize branches (10, 11 et 12 décembre) intégrées d'un coup sur `claude/integr
   ont écrit « carte de fin commune » / « fin animée commune » dans leur rapport sans le vérifier ; seul `controles.py`
   (contrôle « fin animée ») l'a vu. **Piège** : après `habiller.py`, toujours enchaîner `ajouter_fin.py --depuis-carte`
   et regarder la dernière image (logo animé sur fond uni, pas de texte « Merci d'avoir regardé ! ») ; lancer
-  `controles.py` (ou son contrôle « fin animée ») sur la vidéo livrée avant de la déclarer prête.
+  `controles.py` (ou son contrôle « fin animée ») sur la vidéo livrée avant de la déclarer prête. Corrigé à
+  l'intégration (validé par la session parente) : `ajouter_fin.py --depuis-carte` sur les 5, +2,0 s chacune, jonctions
+  regardées image par image, puis `controles.py` à 0 écart.

@@ -213,17 +213,19 @@ Rapport : [`../projets/_integration/2026-12-12/RAPPORT.md`](../projets/_integrat
 - **Débutant (29)** : 18 « Visualiser autrement » ouverture en motion design (1:03 → 1:23) ; 19 **« Filtres de
   tableau de bord Metabase : les 7 types, créer et relier »** (version longue, 7:04 → 8:33, nouvelle miniature).
 - **Intermédiaire (20)** : 05 **« Jointures Metabase : relier plusieurs tables et choisir le bon type »** (refonte,
-  4:56) absorbe « Jointure sur une expression personnalisée dans Metabase », **retirée** ; Modèles 07 → 06 ;
-  07 **nouvelle** « Métadonnées d'un modèle Metabase : noms, descriptions et types » (2:19) ; 08 **« Métriques
-  Metabase : créer, réutiliser et ventiler un calcul officiel »** (refonte, 4:57) ; 16 **« Graphique complexe dans
+  4:58) absorbe « Jointure sur une expression personnalisée dans Metabase », **retirée** ; Modèles 07 → 06 ;
+  07 **nouvelle** « Métadonnées d'un modèle Metabase : noms, descriptions et types » (2:21) ; 08 **« Métriques
+  Metabase : créer, réutiliser et ventiler un calcul officiel »** (refonte, 4:59) ; 16 **« Graphique complexe dans
   Metabase : au-delà du graphique combiné »** (ouverture refaite, 4:33) ; 17 **« Filtrage croisé et filtres liés dans
   un tableau de bord Metabase »** (4:32) **remplace** « Explorer et filtrer un tableau de bord Metabase ».
+- Fin animée commune posée à l'intégration (`ajouter_fin.py --depuis-carte`) sur Intermédiaire 05, 07, 08 et Avancé 06, 07,
+  livrées avec l'ancienne carte fixe.
 - **Avancé (10)** : 01 motion design refait (même durée) ; 02 Éditeur SQL corrigé (1:22) ; 03 **nouvelle** « Les
   briques du SQL dans Metabase : WHERE, GROUP BY, JOIN, CASE WHEN » (3:48) ; 04 Requêtes SQL allégée (6:19) ;
   05 **« Filtres de champ et regroupement temporel en SQL dans Metabase »** (8:24, fusion : « Regroupement temporel en
-  SQL » **retirée**) ; 06 **« Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN »** (7:53, fusion :
+  SQL » **retirée**) ; 06 **« Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN »** (7:55, fusion :
   « Variable SQL à plusieurs valeurs avec IN » **retirée**) ; 07 Relier un filtre de tableau de bord (allégée +
-  regroupement temporel, 5:17) ; 08 **« Extraits SQL Metabase : écrire une fois, réutiliser partout »** (refaite, 2:54) ;
+  regroupement temporel, 5:20) ; 08 **« Extraits SQL Metabase : écrire une fois, réutiliser partout »** (refaite, 2:54) ;
   09 Metabot et SQL ; 10 Transformations (ouverture enrichie, 4:06).
 
 ## Playlists
@@ -235,8 +237,8 @@ sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
 | [1-debutant/](1-debutant/) | Débutant | 29 | 101:06 |
-| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 84:46 |
-| [3-avance/](3-avance/) | Avancé | 10 | 50:46 |
+| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 84:52 |
+| [3-avance/](3-avance/) | Avancé | 10 | 50:50 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
 renvoie chaque vidéo retouchée vers son fichier actuel.
@@ -290,10 +292,9 @@ Six vidéos ont été **renommées** lors de la retouche (titre sans version), p
 
 ## Écarts connus
 
-- **Fin animée commune absente** (intégration du 12 décembre 2026) : Intermédiaire 05, 07, 08 et Avancé 06, 07
-  finissent sur l'ancienne carte fixe « Merci d'avoir regardé ! » (livrées ainsi, sans `ajouter_fin.py --depuis-carte`) ;
-  la carte « Pour le principe des jointures » de l'Avancé 03 affiche l'ancien titre de l'Intermédiaire 05
-  (« Comprendre ce qu'est une jointure »). Voir [`../projets/_integration/2026-12-12/RAPPORT.md`](../projets/_integration/2026-12-12/RAPPORT.md).
+- La carte « Pour le principe des jointures » de l'Avancé 03 affiche l'ancien titre de l'Intermédiaire 05
+  (« Comprendre ce qu'est une jointure ») : correction demandée à la session de production (intégration du 12 décembre
+  2026, [`../projets/_integration/2026-12-12/RAPPORT.md`](../projets/_integration/2026-12-12/RAPPORT.md)).
 - Là où l'image bougeait, la voix est retirée mais l'image reste : court silence de 0,7 à 3 s (001, 007, 027, 033, 036,
   054, 077, 082).
 - Les mentions « Pro / Enterprise » sont volontairement conservées dans les playlists Intermédiaire et Avancé ; la playlist

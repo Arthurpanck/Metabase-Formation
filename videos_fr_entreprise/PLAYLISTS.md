@@ -16,9 +16,9 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | Playlist | Vidéos | Durée totale |
 | --- | --- | --- |
 | [Débutant](#debutant) | 29 | 101:06 |
-| [Intermédiaire](#intermediaire) | 20 | 84:46 |
-| [Avancé](#avance) | 10 | 50:46 |
-| **Total** | 59 | 236:37 |
+| [Intermédiaire](#intermediaire) | 20 | 84:52 |
+| [Avancé](#avance) | 10 | 50:50 |
+| **Total** | 59 | 236:47 |
 
 ## Débutant
 
@@ -62,7 +62,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 
 **Description de la playlist** : Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et leurs métadonnées, métriques, réglages et visualisations avancées, graphique complexe, filtrage croisé et filtres liés, navigation entre tableaux de bord, événements, et esprit critique sur les graphiques.
 
-20 vidéos, 84:46.
+20 vidéos, 84:52.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -70,10 +70,10 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 02 | [Éditeur de colonne calculée Metabase : fonctions et autocomplétion](2-intermediaire/02%20-%20%C3%89diteur%20de%20colonne%20calcul%C3%A9e%20Metabase%20-%20fonctions%20et%20autocompl%C3%A9tion.mp4) | 1:03 | L'éditeur d'expressions et ses fonctions | L'éditeur lui-même (fonctions, autocomplétion), une fois la syntaxe comprise. |
 | 03 | [Fonction if dans Metabase : conditions, case et le raccourci](2-intermediaire/03%20-%20Fonction%20if%20dans%20Metabase%20-%20conditions,%20case%20et%20le%20raccourci.mp4) | 2:36 | (refonte de « Expressions conditionnelles avec if ») | Les conditions : if, raccourci de case, plusieurs conditions dans une seule formule. |
 | 04 | [Réutiliser ses agrégations dans Metabase : meilleur mois par année](2-intermediaire/04%20-%20R%C3%A9utiliser%20ses%20agr%C3%A9gations%20dans%20Metabase%20-%20meilleur%20mois%20par%20ann%C3%A9e.mp4) | 1:39 | Référencer des agrégations déjà définies | Combine Résumer et une condition (if) sur un résultat agrégé. |
-| 05 | [Jointures Metabase : relier plusieurs tables et choisir le bon type](2-intermediaire/05%20-%20Jointures%20Metabase%20-%20relier%20plusieurs%20tables%20et%20choisir%20le%20bon%20type.mp4) | 4:56 | De RECHERCHEX aux jointures | Après les calculs sur une seule table (01-04), on apprend à réunir plusieurs tables : la notion de base pour croiser ventes, clients et produits, que les modèles (vidéo suivante) industrialisent. |
+| 05 | [Jointures Metabase : relier plusieurs tables et choisir le bon type](2-intermediaire/05%20-%20Jointures%20Metabase%20-%20relier%20plusieurs%20tables%20et%20choisir%20le%20bon%20type.mp4) | 4:58 | De RECHERCHEX aux jointures | Après les calculs sur une seule table (01-04), on apprend à réunir plusieurs tables : la notion de base pour croiser ventes, clients et produits, que les modèles (vidéo suivante) industrialisent. |
 | 06 | [Modèles Metabase : une source unique de vérité pour vos questions](2-intermediaire/06%20-%20Mod%C3%A8les%20Metabase%20-%20une%20source%20unique%20de%20v%C3%A9rit%C3%A9%20pour%20vos%20questions.mp4) | 10:38 | (refonte de « Utiliser les modèles dans Metabase ») | Réunit jointures, calculs et logique métier en une source unique de vérité ; vient après les jointures, dont il se sert. |
-| 07 | [Métadonnées d'un modèle Metabase : noms, descriptions et types](2-intermediaire/07%20-%20M%C3%A9tadonn%C3%A9es%20d'un%20mod%C3%A8le%20Metabase%20-%20noms,%20descriptions%20et%20types.mp4) | 2:19 | (nouvelle vidéo) | Approfondit les métadonnées des modèles, juste après la vidéo qui crée les modèles et avant les métriques. |
-| 08 | [Métriques Metabase : créer, réutiliser et ventiler un calcul officiel](2-intermediaire/08%20-%20M%C3%A9triques%20Metabase%20-%20cr%C3%A9er,%20r%C3%A9utiliser%20et%20ventiler%20un%20calcul%20officiel.mp4) | 4:57 | Les métriques dans Metabase | Après les modèles (une source de données officielle), la métrique est le second pilier de la couche sémantique : un calcul officiel, défini une fois, que chacun ventile dans ses questions au lieu de le refaire. |
+| 07 | [Métadonnées d'un modèle Metabase : noms, descriptions et types](2-intermediaire/07%20-%20M%C3%A9tadonn%C3%A9es%20d'un%20mod%C3%A8le%20Metabase%20-%20noms,%20descriptions%20et%20types.mp4) | 2:21 | (nouvelle vidéo) | Approfondit les métadonnées des modèles, juste après la vidéo qui crée les modèles et avant les métriques. |
+| 08 | [Métriques Metabase : créer, réutiliser et ventiler un calcul officiel](2-intermediaire/08%20-%20M%C3%A9triques%20Metabase%20-%20cr%C3%A9er,%20r%C3%A9utiliser%20et%20ventiler%20un%20calcul%20officiel.mp4) | 4:59 | Les métriques dans Metabase | Après les modèles (une source de données officielle), la métrique est le second pilier de la couche sémantique : un calcul officiel, défini une fois, que chacun ventile dans ses questions au lieu de le refaire. |
 | 09 | [Infobulles personnalisées dans Metabase : ajouter du contexte](2-intermediaire/09%20-%20Infobulles%20personnalis%C3%A9es%20dans%20Metabase%20-%20ajouter%20du%20contexte.mp4) | 3:19 | Plus de contexte dans les infobulles | Ouvre le bloc des réglages de graphiques : du contexte dans les infobulles, sans nouvelle question. |
 | 10 | [Mettre en valeur une seule barre dans un graphique Metabase](2-intermediaire/10%20-%20Mettre%20en%20valeur%20une%20seule%20barre%20dans%20un%20graphique%20Metabase.mp4) | 3:39 | Faire ressortir une seule barre | Astuce de visualisation qui repose sur CountIf (expressions). |
 | 11 | [Graphique d'une année sur l'autre dans Metabase avec Offset](2-intermediaire/11%20-%20Graphique%20d'une%20ann%C3%A9e%20sur%20l'autre%20dans%20Metabase%20avec%20Offset.mp4) | 4:36 | Graphiques d'une année sur l'autre | Comparer deux périodes : expression Offset et filtre après Résumer. |
@@ -91,7 +91,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 
 **Description de la playlist** : Pour le SQL et l'équipe data : comment Metabase parle à votre base (modèles et transformations compris), l'éditeur SQL, les briques du SQL (WHERE, GROUP BY, JOIN, CASE WHEN), l'ordre des clauses et les CTE, les filtres de champ et le regroupement temporel, les paramètres simples, les filtres de tableau de bord et les extraits, Metabot pour écrire et corriger le SQL, puis les transformations.
 
-10 vidéos, 50:46.
+10 vidéos, 50:50.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -100,8 +100,8 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 03 | [Les briques du SQL dans Metabase : WHERE, GROUP BY, JOIN, CASE WHEN](3-avance/03%20-%20Les%20briques%20du%20SQL%20dans%20Metabase%20-%20WHERE,%20GROUP%20BY,%20JOIN,%20CASE%20WHEN.mp4) | 3:48 | (nouvelle vidéo) | Le public de l'Avancé écrit déjà un peu de SQL ou sort de l'Intermédiaire (éditeur graphique, jointures) : avant l'ordre d'exécution et les CTE, il lui faut les briques de base, rapprochées des blocs de l'éditeur graphique qu'il connaît. |
 | 04 | [Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage](3-avance/04%20-%20Requ%C3%AAtes%20SQL%20dans%20Metabase%20-%20ordre%20des%20clauses,%20CTE,%20d%C3%A9coupage.mp4) | 6:19 | — (création) | Après la première requête : comprendre l'ordre d'exécution, les CTE et la méthode pour découper une requête, avant les variables. |
 | 05 | [Filtres de champ et regroupement temporel en SQL dans Metabase](3-avance/05%20-%20Filtres%20de%20champ%20et%20regroupement%20temporel%20en%20SQL%20dans%20Metabase.mp4) | 8:24 | Filtres de champ - des filtres malins pour le SQL | Premier contact avec les variables SQL : les deux types reliés à une vraie colonne (filtre de champ, regroupement temporel). Les paramètres simples (sans colonne) suivent en n° 06, le branchement sur un filtre de tableau de bord en n° 07. |
-| 06 | [Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN](3-avance/06%20-%20Param%C3%A8tres%20SQL%20simples%20dans%20Metabase%20-%20listes,%20filtres%20facultatifs,%20IN.mp4) | 7:53 | Paramètres et filtres SQL | Variables simples : substitution, valeur obligatoire, doubles crochets. |
-| 07 | [Relier un filtre de tableau de bord à une question SQL Metabase](3-avance/07%20-%20Relier%20un%20filtre%20de%20tableau%20de%20bord%20%C3%A0%20une%20question%20SQL%20Metabase.mp4) | 5:18 | Filtres de tableau de bord pour les questions SQL | Après les deux vidéos qui posent la syntaxe des variables SQL (05, 06) : celle-ci montre le branchement côté tableau de bord, dont le regroupement temporel, avant les extraits SQL (08) qui réutilisent les mêmes paramètres. |
+| 06 | [Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN](3-avance/06%20-%20Param%C3%A8tres%20SQL%20simples%20dans%20Metabase%20-%20listes,%20filtres%20facultatifs,%20IN.mp4) | 7:55 | Paramètres et filtres SQL | Variables simples : substitution, valeur obligatoire, doubles crochets. |
+| 07 | [Relier un filtre de tableau de bord à une question SQL Metabase](3-avance/07%20-%20Relier%20un%20filtre%20de%20tableau%20de%20bord%20%C3%A0%20une%20question%20SQL%20Metabase.mp4) | 5:20 | Filtres de tableau de bord pour les questions SQL | Après les deux vidéos qui posent la syntaxe des variables SQL (05, 06) : celle-ci montre le branchement côté tableau de bord, dont le regroupement temporel, avant les extraits SQL (08) qui réutilisent les mêmes paramètres. |
 | 08 | [Extraits SQL Metabase : écrire une fois, réutiliser partout](3-avance/08%20-%20Extraits%20SQL%20Metabase%20-%20%C3%A9crire%20une%20fois,%20r%C3%A9utiliser%20partout.mp4) | 2:54 | Paramètres dans les extraits SQL | Une fois les paramètres et filtres connus, l'extrait apprend à ne plus recopier le même SQL : il se corrige à un seul endroit, et peut porter lui-même des paramètres (filtre réutilisable). |
 | 09 | [Metabot et SQL dans Metabase : générer, corriger, expliquer](3-avance/09%20-%20Metabot%20et%20SQL%20dans%20Metabase%20-%20g%C3%A9n%C3%A9rer,%20corriger,%20expliquer.mp4) | 3:34 | Metabot, votre assistant IA pour vos données + Générer du SQL avec l'IA | Après tout le bloc SQL : Metabot génère, modifie, explique et corrige les requêtes (fusion des anciennes « Metabot » et « Générer du SQL avec l'IA »). |
 | 10 | [Transformations Metabase : créer, enchaîner, planifier, accélérer](3-avance/10%20-%20Transformations%20Metabase%20-%20cr%C3%A9er,%20encha%C3%AEner,%20planifier,%20acc%C3%A9l%C3%A9rer.mp4) | 4:06 | Les transformations + Index et fenêtre de lookback des transformations | Écrire de vraies tables dans la base, les enchaîner, les planifier et les accélérer (fusion des deux anciennes vidéos) ; clôt la playlist. |
