@@ -94,11 +94,43 @@ et après « comme une autre. » (1,0 s, le temps de taper `GROUP BY TAILLE`).
 
 ## QA indépendante
 
-(à compléter)
+Sous-agent Opus 5.5, effort `high`, sans accès au raisonnement de la session (14 min, 98 outils, 311 k jetons) :
+rapport complet et preuves dans [`../qa/QA.md`](../qa/QA.md). Verdict : **livrable après corrections**, 0 bloquant ;
+tous les chiffres dits sont à l'écran au même moment, gestes à moins de 1 s de leur mot, rien de la 04 n'est enseigné.
+
+| Constat | Gravité | Correction |
+|---|---|---|
+| Infobulle « Aucune description / Aucun type spécial » à 0:25 (pointeur posé sur l'en-tête CATEGORY) | à corriger | survol déplacé dans la zone vide des résultats |
+| « IN » lu « un » (Whisper medium « un », large-v3 « 1 ») | à corriger | réplique 9 régénérée avec `texte_oral` « inne, » (77 caractères) : reconnue « IN » par les deux modèles |
+| Pointeur sur `, COUNT(*)` puis `GROUP BY TAILLE` (3:00) | à corriger | le pointeur s'écarte du code après chaque clic ; pause de 1,3 s ajoutée après la 25 pour garder le résultat « 3 lignes » à l'écran |
+| En-têtes de tableaux 28 px, pastilles A/B/C 26 px (motion) | mineur | 30 px |
+| Cartes qui se chevauchent pendant le regroupement GROUP BY | mineur | trajectoires en arc décalées par client |
+| Résultat « 24 lignes » visible 1,3 s | mineur | pause après la 22 portée à 1,4 s |
+| Main sur la croix de la pastille « Taille » ; infobulle « Masquer le SQL » après le clic | mineur | survol à gauche de la pastille ; le pointeur quitte le bouton après le clic |
+| `fiche.json` sans durée ; lien vers `RAPPORT.md` absent | mineur | complétés |
+| « IS » de la réplique 22 entendu « est » ; « est vide » un peu avalé (27) | mineur | **laissé** (le code est tapé ou affiché au même moment ; pas de crédit dépensé) |
+| `>=` affiché « ⩾ » dans l'éditeur (ligature de la police de Metabase) | mineur | **laissé** (affichage réel de Metabase, comme dans l'Avancé 04) |
+| Rayures pâles dans `fond.png` (fond partagé avec la refonte des métriques) | mineur | **laissé** (fond commun des refontes) |
+| « (Ctrl + enter) » non traduit dans l'aide de l'éditeur vide | mineur | **laissé** (chaîne officielle de Metabase) |
+
+Après corrections : nouvelle prise (6ᵉ), rendu, habillage, puis contrôle des passages corrigés image par image.
 
 ## Temps et coûts
 
-(à compléter)
+| Phase | Qui (modèle, effort) | Durée (horloge) |
+|---|---|---|
+| Lecture des consignes et des § récents du RETEX, choix de la branche de départ, installation, Metabase 0.65.9.4 | principal (Opus 5.5, effort de la session) | ≈ 25 min |
+| Requêtes testées par l'API, sondes de l'interface, texte (28 répliques, 3 passes pour tenir sous 2 800 caractères) | principal | ≈ 35 min |
+| `scenes.js`, 3 `--debug --explore` (TERMINÉ), glossaire 0 bloquant, point d'étape | principal | ≈ 25 min |
+| Voix (1 test + 27), nettoyage, timeline, Whisper, calage | principal | ≈ 20 min |
+| Motion design (`anim.html`, aperçus, rendu) | principal | ≈ 30 min |
+| Prises 1 à 4 et rendus (cadrage 1280×720 → 1024×576, pointeur, pont), habillage | principal | ≈ 65 min |
+| QA indépendante | sous-agent QA (Opus 5.5, `high`) | 14 min |
+| Corrections, 1 régénération, prises 5 et 6, rendus, contrôles, livraison | principal | ≈ 50 min |
+
+Pas de sous-agent Analyse ni Traducteur (pas de vidéo d'origine ; texte écrit par le principal en voyant l'écran réel),
+ni Voix (garder la main sur les crédits). Rendus : ≈ 5 min 30 par version (4 cœurs), prise ≈ 6 min 15.
+**ElevenLabs : 2 835 caractères** (28 répliques, 2 758, + la 9 régénérée après la QA, 77) ; aucune autre génération.
 
 ## Outils communs
 

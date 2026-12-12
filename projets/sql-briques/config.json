@@ -25,7 +25,7 @@
   "nom": "Clémence"
  },
  "montage": {
-  "duree": 222.55,
+  "duree": 223.85,
   "fenetre_largeur": 1920,
   "fenetre_haut": 0,
   "sortie": [
@@ -70,8 +70,8 @@
    [
     166.74,
     167.34,
-    182.75,
-    183.35,
+    184.05,
+    184.65,
     80,
     576,
     1.13
@@ -111,18 +111,18 @@
     "fondu": 0.4
    },
    {
-    "debut": 182.3,
-    "fin": 197.63,
+    "debut": 183.6,
+    "fin": 198.93,
     "source": "travail/sql-briques/anim/seg_4.mp4",
-    "decalage": -182.3,
+    "decalage": -183.6,
     "fondu_entree": 0.4,
     "fondu": 0.4
    },
    {
-    "debut": 209.35,
-    "fin": 222.55,
+    "debut": 210.65,
+    "fin": 223.85,
     "source": "travail/sql-briques/anim/seg_5.mp4",
-    "decalage": -209.35,
+    "decalage": -210.65,
     "fondu_entree": 0.4,
     "fondu": 0.4
    }

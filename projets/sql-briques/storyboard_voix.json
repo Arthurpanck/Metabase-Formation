@@ -230,8 +230,8 @@
    "partie": "pont",
    "image": "anim:pont",
    "pause": 0.6,
-   "t": 182.65,
-   "fin": 197.48,
+   "t": 183.95,
+   "fin": 198.78,
    "texte": "L'éditeur graphique utilise les mêmes briques. Filtre, c'est WHERE. Résumer, GROUP BY avec COUNT, SUM ou AVG. Joindre des données, JOIN. Et une colonne personnalisée avec case, CASE WHEN."
   },
   {
@@ -239,8 +239,8 @@
    "partie": "pont",
    "image": "demo:pont",
    "pause": 1.0,
-   "t": 198.08,
-   "fin": 208.1,
+   "t": 199.38,
+   "fin": 209.4,
    "texte": "« Afficher le SQL » le prouve : Taille devient CASE WHEN, est vide devient IS NULL, et le résumé, COUNT et GROUP BY."
   },
   {
@@ -248,8 +248,8 @@
    "partie": "fin",
    "image": "anim:fin",
    "pause": 0.8,
-   "t": 209.7,
-   "fin": 220.75,
+   "t": 211.0,
+   "fin": 222.05,
    "texte": "Ces quatre briques répondent déjà à beaucoup de questions. Vidéo suivante, Requêtes SQL dans Metabase : l'ordre d'exécution des clauses, et le découpage d'une longue requête."
   }
  ]
