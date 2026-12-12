@@ -1,0 +1,6 @@
+# fichiers propres à une prise (ne pas versionner, CLAUDE.md) : le .gitignore racine ne couvre que projets/*/
+ids.json
+fresh_user.txt
+anchors.json
+anchors.debug.json
+debug/
