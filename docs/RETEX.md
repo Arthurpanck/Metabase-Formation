@@ -5396,9 +5396,10 @@ Seize branches (10, 11 et 12 décembre) intégrées d'un coup sur `claude/integr
 - **Glossaire** : `i18n/metabase-v0.65.9.4/` arrivait par trois branches (blob identique) ; `i18n/actuel` → v0.65.9.4
   (version filmée des dernières prises ; contenu identique à la v0.65.9.3 au numéro de version près).
 - **Renvois dits ou affichés dans les vidéos** (non modifiables sans rendu) : vérifiés sur les scripts et cartes des
-  livraisons ; tous vrais dans l'ordre final, sauf la carte de l'Avancé 03 « Les briques du SQL » qui affiche l'ancien
-  titre « Comprendre ce qu'est une jointure » (la voix dit seulement « la vidéo sur les jointures, playlist
-  Intermédiaire », toujours vrai).
+  livraisons ; tous vrais dans l'ordre final, sauf la carte de l'Avancé 03 « Les briques du SQL » qui affichait l'ancien
+  titre « Comprendre ce qu'est une jointure » : corrigée par sa session de production (carte rerendue, sans crédit) puis
+  refusionnée. Une carte qui cite un titre de vidéo vieillit avec les refontes : préférer « la vidéo sur les jointures,
+  playlist Intermédiaire » (comme la voix), ou ne mettre le titre qu'à l'intégration.
 - **Cinq livraisons sans la fin animée commune** (Inter 05, 07, 08 ; Avancé 06, 07) : `habiller.py` pose la carte
   fixe « Merci d'avoir regardé ! » ; la fin animée commune exige ensuite `ajouter_fin.py --depuis-carte`. Les sessions
   ont écrit « carte de fin commune » / « fin animée commune » dans leur rapport sans le vérifier ; seul `controles.py`

@@ -16,7 +16,7 @@ Produit par [`controles.py`](controles.py) sur les 59 vidéos de `playlists.json
 | prérequis | OK |
 | renvois | OK |
 
-Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 29/29/29, `2-intermediaire` 20/20/20, `3-avance` 10/10/10. Liens Markdown vérifiés : 253.
+Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 29/29/29, `2-intermediaire` 20/20/20, `3-avance` 10/10/10. Liens Markdown vérifiés : 252.
 
 ## Mesures par vidéo
 

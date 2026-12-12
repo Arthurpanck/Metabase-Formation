@@ -23,7 +23,7 @@ livraisons qui ne l'avaient pas, validée par la session parente : voir « Contr
 | `claude/avance-sans-powerbi` | c29af65 | `videos_fr_entreprise/` (retrait) | Avancé 12 Power BI retirée |
 | `claude/avance-01-motion` | 7037c54 | `projets/how-metabase-works-with-your-database/motion2/` | Avancé 01, motion refait (7:07) |
 | `claude/sql-correctifs` | 2b69128 | `projets/intro-to-the-sql-editor/correctifs/`, `projets/sql-ordre-cte-decoupage/correctifs/` | Avancé 02 (1:22) et 04 (6:19) |
-| `claude/sql-briques` | 79f7bb5 | `projets/sql-briques/livraison/` | Avancé 03 nouvelle (3:48) |
+| `claude/sql-briques` | 79f7bb5, puis 6bba4ef (carte corrigée) | `projets/sql-briques/livraison/` | Avancé 03 nouvelle (3:48) |
 | `claude/sql-filtres-champ` | a250ca6 | `projets/field-filters-smart-filters-for-sql-questions/fusion/` | Avancé 05 = ex-06 + ex-07 (8:24) |
 | `claude/sql-parametres` | 0967e09 | `projets/sql-parameters-and-filters/fusion/` | Avancé 06 = ex-04 + ex-05 (7:53) |
 | `claude/sql-filtre-tdb` | b29149b | `projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/` | Avancé 07 allégée + regroupement temporel (5:18) |
@@ -168,11 +168,12 @@ numérotation) :
   relie ces questions SQL à un filtre de tableau de bord » (→ 05, 07) ; 07 « vus dans les deux vidéos précédentes »,
   « Prochaine vidéo : les extraits SQL » (→ 05-06, 08) ; 08 carte de renvois 05 / 06 / 07 / « à suivre : 09 Metabot et
   SQL » ; Inter 16 « (playlist Débutant) » ; Inter 17 « naviguer entre tableaux de bord : c'est la vidéo suivante » (→ 18).
-- **Écart (affiché)** : Avancé 03 « Les briques du SQL », carte « Pour le principe des jointures » : titre affiché
-  « Comprendre ce qu'est une jointure » = **ancien titre** de l'Inter 05 (aujourd'hui « Jointures Metabase : relier
-  plusieurs tables et choisir le bon type »). La voix dit seulement « la vidéo sur les jointures, playlist
-  Intermédiaire », toujours vrai. Non corrigé (rendu exclu de l'intégration) ; correction possible par une
-  superposition `remonter.py` sur la carte, sans crédit.
+- **Corrigé après coup** : la carte « Pour le principe des jointures » de l'Avancé 03 « Les briques du SQL » affichait
+  l'ancien titre de l'Inter 05 (« Comprendre ce qu'est une jointure »). À la demande de la session parente, la session
+  de production l'a corrigée (`claude/sql-briques` @ 6bba4ef, carte rerendue, sans nouvelle voix ni nouvelle prise,
+  durée inchangée 3:48) ; branche refusionnée, vidéo 03 reportée dans `videos_fr_entreprise/3-avance/`, carte
+  vérifiée à l'image (« Jointures Metabase : relier plusieurs tables et choisir le bon type »), fin animée présente
+  (`ajouter_fin.py --verifier`), miniature identique.
 - Vidéos inchangées : aucun renvoi numéroté ni titre d'une vidéo retirée dans leurs transcriptions.
 
 ## Contrôles
@@ -184,7 +185,7 @@ numérotation) :
 |---|---|
 | fichiers (29/29/29, 20/20/20, 10/10/10 : .mp4 / entrées / miniatures ; aucun orphelin ; noms = rang + titre) | OK |
 | doublons, titres (≤ 70 car.), format (1080p 30 i/s, AAC stéréo 48 kHz), sonie (−16 ± 1 LUFS), miniature | OK |
-| liens Markdown (253), prérequis, renvois des descriptions (« À voir avant », « Vidéo suivante », « (Playlist, n° NN) ») | OK |
+| liens Markdown (252), prérequis, renvois des descriptions (« À voir avant », « Vidéo suivante », « (Playlist, n° NN) ») | OK |
 | fin animée, fin | OK (après correctif ci-dessous) |
 
 **Correctif appliqué (validé par la session parente)** : au premier passage, 5 écarts « fin animée » et 10 « fin », une
@@ -204,7 +205,6 @@ Durées de `playlists.json` = ffprobe (`maj_durees.py`) ; chaque vidéo a sa min
 
 ## Écarts connus et reste à faire
 
-- Carte de l'Avancé 03 avec l'ancien titre de l'Inter 05 (voir « Renvois »).
 - Écarts propres à chaque vidéo : voir le `RAPPORT.md` de chaque livraison (libellés de la base d'exemple en anglais,
   images de chargement à certaines coupes, etc.) ; aucun n'a été traité ici.
 - `videos_fr_entreprise/integration/transcriptions/` n'est plus à jour (numérotation de la première intégration) :

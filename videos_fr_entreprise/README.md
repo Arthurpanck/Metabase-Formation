@@ -292,9 +292,6 @@ Six vidéos ont été **renommées** lors de la retouche (titre sans version), p
 
 ## Écarts connus
 
-- La carte « Pour le principe des jointures » de l'Avancé 03 affiche l'ancien titre de l'Intermédiaire 05
-  (« Comprendre ce qu'est une jointure ») : correction demandée à la session de production (intégration du 12 décembre
-  2026, [`../projets/_integration/2026-12-12/RAPPORT.md`](../projets/_integration/2026-12-12/RAPPORT.md)).
 - Là où l'image bougeait, la voix est retirée mais l'image reste : court silence de 0,7 à 3 s (001, 007, 027, 033, 036,
   054, 077, 082).
 - Les mentions « Pro / Enterprise » sont volontairement conservées dans les playlists Intermédiaire et Avancé ; la playlist
