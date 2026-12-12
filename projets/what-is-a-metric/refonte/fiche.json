@@ -1,0 +1,35 @@
+{
+ "titre": "Métriques Metabase : créer, réutiliser et ventiler un calcul officiel",
+ "titre_miniature": "Les métriques\ndans Metabase",
+ "playlist": "Intermédiaire",
+ "rang_actuel": 8,
+ "rang_propose": 8,
+ "rang_justification": "Rang inchangé : juste après « Modèles Metabase » (07), qui prépare une source de données une fois pour toutes ; la métrique fait de même pour un calcul. Elle réutilise l'expression personnalisée de l'Intermédiaire 01 (taux avec Share) et prépare les tableaux de bord et l'exploration des vidéos suivantes.",
+ "description": "Une métrique, dans Metabase, ce n'est pas juste un calcul : c'est la définition officielle d'un chiffre, partagée par toute l'équipe. Créez-la une fois, puis réutilisez-la et ventilez-la dans tous les sens.\n\nDans cette vidéo :\n• Le problème : trois collègues, trois calculs, trois chiffres d'affaires différents\n• Une métrique = des données, une formule, des dimensions\n• Créer « Chiffre d'affaires » : formule, filtre facultatif, nom, description, collection\n• Créer un taux en expression personnalisée, condition intégrée : Share([Remise] > 0)\n• La retrouver dans « Résumer », sous « Métriques »\n• La ventiler : par mois, par catégorie, par État, mois × catégorie, deux métriques côte à côte\n• Depuis sa page : « Dimensions » et « Explorer »\n• Modifier la définition une fois : les questions suivent\n• Quatre bonnes pratiques : nommer, décrire, ranger, comparer à un chiffre connu\n\nÀ voir avant : « Modèles Metabase : une source unique de vérité pour vos questions » (Intermédiaire, n° 07) ; « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)\nVidéo suivante conseillée : « Infobulles personnalisées dans Metabase : ajouter du contexte » (Intermédiaire, n° 09)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/semantic-layer/metrics\nExplorateur de métriques : https://www.metabase.com/docs/latest/questions/metrics-explorer\n\n#Metabase #Métriques #KPI",
+ "hashtags": [
+  "#Metabase",
+  "#Métriques",
+  "#KPI"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/data-modeling/semantic-layer/metrics",
+  "https://www.metabase.com/docs/latest/questions/metrics-explorer"
+ ],
+ "prerequis": [
+  "Modèles Metabase : une source unique de vérité pour vos questions",
+  "Expressions personnalisées Metabase : colonnes, filtres, agrégations"
+ ],
+ "pourquoi_ici": "Après les modèles (une source de données officielle), la métrique est le second pilier de la couche sémantique : un calcul officiel, défini une fois, que chacun ventile dans ses questions au lieu de le refaire.",
+ "version_metabase": "0.65.9.3 (fr, édition libre)",
+ "pro_enterprise": false,
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/08 - Métriques Metabase - un calcul officiel, défini une fois pour tous.mp4"
+ ],
+ "fichier_propose": "2-intermediaire/08 - Métriques Metabase - créer, réutiliser et ventiler un calcul officiel.mp4",
+ "duree": "4:57",
+ "duree_s": 297.1,
+ "duree_sans_habillage_s": 293.5,
+ "fichier_livre": "Métriques Metabase - créer, réutiliser et ventiler un calcul officiel.mp4",
+ "fichier_sans_habillage": "Métriques Metabase - créer, réutiliser et ventiler un calcul officiel (sans habillage).mp4",
+ "miniature": "Métriques Metabase - créer, réutiliser et ventiler un calcul officiel - miniature.png"
+}
