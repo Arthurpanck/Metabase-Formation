@@ -1,0 +1,35 @@
+{
+ "_doc": "Intention anglaise de chaque réplique nouvelle (pivot de glossaire.py verifier, comme storyboard.json d'une création).",
+ "phrases": [
+  {
+   "t": 10,
+   "fin": 19,
+   "texte_en": "In the previous video, field filters linked a SQL variable to a real column in the database. Now let's look at the other family: basic parameters."
+  },
+  {
+   "t": 20,
+   "fin": 29,
+   "texte_en": "Basic parameters are for when there's no real column behind the filter, a calculated column for example, or when you just want to substitute a value."
+  },
+  {
+   "t": 30,
+   "fin": 39,
+   "texte_en": "Here a field filter would also work, since plan is a real column. But to show the principle, a basic parameter is enough."
+  },
+  {
+   "t": 40,
+   "fin": 49,
+   "texte_en": "Let's sum up."
+  },
+  {
+   "t": 50,
+   "fin": 59,
+   "texte_en": "And to let people pick several values, set the variable to Multiple values, and replace equals with IN."
+  },
+  {
+   "t": 60,
+   "fin": 69,
+   "texte_en": "In the next video, we connect these SQL questions to a dashboard filter."
+  }
+ ]
+}

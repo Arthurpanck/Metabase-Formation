@@ -1,0 +1,136 @@
+{
+ "_doc": "Fusion ex-04 (paramètres simples) + ex-05 (IN) par remontage des vidéos livrées (sans habillage : la 04 commence à 2,5 s après sa miniature). Instants des sources en s. Voir RAPPORT.md.",
+ "sortie": "travail/sqlp_fusion/remonte.mp4",
+ "segments": [
+  {
+   "id": "ouv",
+   "source": "videos_fr_entreprise/3-avance/04 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
+   "debut": 2.5,
+   "fin": 32.4,
+   "son": true,
+   "muet": [
+    [
+     0,
+     13.55
+    ]
+   ]
+  },
+  {
+   "id": "quand",
+   "source": "videos_fr_entreprise/3-avance/04 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
+   "debut": 34.4,
+   "fin": 45.0,
+   "son": false
+  },
+  {
+   "id": "pourquoi",
+   "source": "videos_fr_entreprise/3-avance/04 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
+   "debut": 47.5,
+   "fin": 116.2,
+   "son": true,
+   "muet": [
+    [
+     66.3,
+     68.7
+    ]
+   ]
+  },
+  {
+   "id": "aparte",
+   "source": "videos_fr_entreprise/3-avance/04 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
+   "debut": 119.6,
+   "fin": 127.6,
+   "son": false
+  },
+  {
+   "id": "demo",
+   "source": "videos_fr_entreprise/3-avance/04 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
+   "debut": 129.5,
+   "fin": 139.6,
+   "son": true
+  },
+  {
+   "id": "demo2",
+   "source": "videos_fr_entreprise/3-avance/04 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
+   "debut": 141.0,
+   "fin": 289.6,
+   "son": true
+  },
+  {
+   "id": "demo3",
+   "source": "videos_fr_entreprise/3-avance/04 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
+   "debut": 290.6,
+   "fin": 342.5,
+   "son": true
+  },
+  {
+   "id": "demo4",
+   "source": "videos_fr_entreprise/3-avance/04 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
+   "debut": 343.8,
+   "fin": 383.85,
+   "son": true,
+   "geler_apres": 0.6
+  },
+  {
+   "id": "in",
+   "source": "travail/sqlp_fusion/in_clair.mp4",
+   "debut": 0.4,
+   "fin": 55.45,
+   "son": true,
+   "geler_avant": 5.0,
+   "geler_apres": 0.5,
+   "fondu": 0.5
+  },
+  {
+   "id": "recap",
+   "source": "travail/sqlp_fusion/recap5.mp4",
+   "debut": 0,
+   "fin": 54.2,
+   "son": false,
+   "fondu": 0.5
+  }
+ ],
+ "voix": [
+  {
+   "clip": "projets/sql-parameters-and-filters/fusion/voix/01.mp3",
+   "segment": "ouv",
+   "t": 0.3
+  },
+  {
+   "clip": "projets/sql-parameters-and-filters/fusion/voix/02.mp3",
+   "segment": "quand",
+   "t": 0.5
+  },
+  {
+   "clip": "projets/sql-parameters-and-filters/fusion/voix/03.mp3",
+   "segment": "pourquoi",
+   "t": 67.1
+  },
+  {
+   "clip": "travail/sqlp_fusion/voyons.wav",
+   "segment": "in",
+   "t": 0.9
+  },
+  {
+   "clip": "projets/sql-parameters-and-filters/fusion/voix/04.mp3",
+   "segment": "recap",
+   "t": 0.5
+  },
+  {
+   "clip": "travail/sqlp_fusion/recap_voix.wav",
+   "segment": "recap",
+   "t": 1.7
+  },
+  {
+   "clip": "projets/sql-parameters-and-filters/fusion/voix/05.mp3",
+   "segment": "recap",
+   "t": 41.0
+  },
+  {
+   "clip": "projets/sql-parameters-and-filters/fusion/voix/06.mp3",
+   "segment": "recap",
+   "t": 48.6
+  }
+ ],
+ "_coupes_blancs": "Blancs > 4 s de la 04 (images fixes) raccourcis : 139,6-141,0 ; 289,6-290,6 ; 342,5-343,8 (instants de la 04 livrée)."
+}

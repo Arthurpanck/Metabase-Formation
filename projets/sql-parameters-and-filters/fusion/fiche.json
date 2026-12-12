@@ -1,0 +1,33 @@
+{
+ "titre": "Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN",
+ "titre_miniature": "Paramètres SQL\nsimples et IN",
+ "playlist": "Avancé",
+ "rang_final_propose": 6,
+ "fichier_propose": "3-avance/06 - Paramètres SQL simples dans Metabase - listes, filtres facultatifs, IN.mp4",
+ "remplace": [
+  "3-avance/04 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
+  "3-avance/05 - Variable SQL à plusieurs valeurs dans Metabase avec IN.mp4"
+ ],
+ "slugs_fusionnes": [
+  "sql-parameters-and-filters",
+  "new-in-metabase-56-select-multiple-values-in-sql-variables"
+ ],
+ "slug": "sql-parameters-and-filters",
+ "description": "Les paramètres SQL simples de Metabase substituent une valeur dans votre requête : pour filtrer quand aucune vraie colonne n'est derrière le filtre, ou simplement pour insérer une valeur.\n\nDans cette vidéo :\n• Filtres de champ ou paramètres simples : quand prendre les paramètres simples\n• Créer une variable entre doubles accolades, de type « Texte »\n• Proposer une liste déroulante personnalisée\n• Exiger une valeur, ou rendre la clause facultative avec les doubles crochets\n• Filtrer sur une date : le piège des horodatages\n• Laisser choisir plusieurs valeurs : « Plusieurs valeurs » et IN\n\nÀ voir avant : « Filtres de champ Metabase : des filtres intelligents pour le SQL » (Avancé, n° 05)\nVidéo suivante conseillée : « Relier un filtre de tableau de bord à une question SQL Metabase » (Avancé, n° 07)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/native-editor/basic-sql-parameters\n\n#Metabase #SQL #Filtres",
+ "hashtags": [
+  "#Metabase",
+  "#SQL",
+  "#Filtres"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/questions/native-editor/basic-sql-parameters"
+ ],
+ "prerequis": [
+  "Filtres de champ Metabase : des filtres intelligents pour le SQL"
+ ],
+ "video_suivante": "Relier un filtre de tableau de bord à une question SQL Metabase",
+ "pro_enterprise": false,
+ "duree_s": 485.83,
+ "duree": "8:06",
+ "retire_de_la_playlist": "3-avance/05 - Variable SQL à plusieurs valeurs dans Metabase avec IN.mp4 (fusionnée ici, section finale avant le résumé)"
+}
