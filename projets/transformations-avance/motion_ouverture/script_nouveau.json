@@ -1,0 +1,35 @@
+{
+ "_doc": "Répliques nouvelles de l'ouverture (ordre = ordre de génération). Reprises de l'ancienne voix : r1 « Une transformation, c'est une requête SQL que Metabase exécute pour remplir une vraie table. » et r3 « Voyons comment en créer une. »",
+ "repliques": [
+  {
+   "id": "n1",
+   "t": 0.0,
+   "texte": "Un modèle ne stocke rien : à chaque affichage d'une question ou d'un tableau de bord, sa requête repart vers la base et tout est recalculé."
+  },
+  {
+   "id": "n2",
+   "t": 7.0,
+   "texte": "Sur un gros modèle, avec jointures et calculs, le tableau de bord se fait attendre, pour chacun, à chaque ouverture."
+  },
+  {
+   "id": "n3",
+   "t": 14.0,
+   "texte": "Elle s'exécute une fois, à la demande ou planifiée."
+  },
+  {
+   "id": "n4",
+   "t": 21.0,
+   "texte": "Metabase lit cette table déjà calculée : les tableaux de bord s'affichent bien plus vite."
+  },
+  {
+   "id": "n5",
+   "t": 28.0,
+   "texte": "Un modèle trop lent ? Refaites-le en transformation."
+  },
+  {
+   "id": "n6",
+   "t": 35.0,
+   "texte": "En contrepartie, la table date de sa dernière exécution : d'où la planification et l'incrémental."
+  }
+ ]
+}

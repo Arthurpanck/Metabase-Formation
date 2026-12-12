@@ -1,0 +1,28 @@
+{
+ "playlist": "Avancé",
+ "rang": 11,
+ "fichier": "3-avance/11 - Transformations Metabase - créer, enchaîner, planifier, accélérer.mp4",
+ "titre": "Transformations Metabase : créer, enchaîner, planifier, accélérer",
+ "description": "Pourquoi transformer ? Un modèle ne stocke rien : à chaque affichage d'un tableau de bord, sa requête repart vers la base et tout est recalculé. Une transformation exécute la requête une fois et écrit une vraie table dans votre base, que les tableaux de bord lisent directement. Voici comment la créer, l'enchaîner, la planifier et l'accélérer.\n\nDans cette vidéo :\n• Pourquoi transformer, en animation : un gros modèle recalculé à chaque ouverture, ou une table déjà calculée lue directement\n• La contrepartie : la table date de sa dernière exécution (d'où la planification et l'incrémental)\n• Créer une transformation SQL dans le Studio de données, avec une variable de type « Table »\n• L'exécuter, ouvrir la table produite et l'utiliser dans une question\n• Enchaîner deux transformations : Metabase repère la dépendance et les exécute dans le bon ordre\n• Planifier avec un tag et le « Job quotidien »\n• Accélérer : créer un index, rendre la transformation incrémentale (fenêtre de lookback, clé de fusion)\n\nÀ voir avant : « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » (Avancé, n° 04)\nVidéo suivante conseillée : « De Power BI à Metabase : retrouver vos habitudes étape par étape » (Avancé, n° 12)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/transforms/transforms-overview\n\n#Metabase #DataEngineering #SQL #ETL",
+ "hashtags": [
+  "#Metabase",
+  "#DataEngineering",
+  "#SQL",
+  "#ETL"
+ ],
+ "duree_s": 246.4,
+ "duree": "4:06",
+ "ancien_nom": "Les transformations + Index et fenêtre de lookback des transformations",
+ "slug": "transformations-avance",
+ "documentation": [
+  "https://www.metabase.com/docs/latest/data-modeling/transforms/transforms-overview",
+  "https://www.metabase.com/docs/latest/data-modeling/models"
+ ],
+ "prerequis": [
+  "Paramètres SQL dans Metabase : variables, listes, filtres facultatifs"
+ ],
+ "pro_enterprise": false,
+ "titre_miniature": "Les transformations",
+ "ouverture": "Ouverture motion design de 47,1 s (11 décembre 2026, projets/transformations-avance/motion_ouverture/) à la place de l'ancienne carte de titre (16 s) ; reste de la vidéo inchangé ; miniature et fin animée identiques.",
+ "voix": "Clémence (ElevenLabs eleven_v4) ; ouverture : 6 répliques nouvelles (544 caractères) + 2 répliques reprises de la voix existante"
+}
