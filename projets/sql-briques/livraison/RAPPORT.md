@@ -6,8 +6,8 @@ Session A du chantier « bloc SQL de la playlist Avancé » (12 décembre 2026),
 
 | Fichier | Contenu |
 |---|---|
-| `Les briques du SQL dans Metabase - WHERE, GROUP BY, JOIN, CASE WHEN.mp4` | vidéo habillée, **3:46** (225,9 s), 1920×1080, 30 i/s, −16,3 LUFS, crête −4,2 dBFS |
-| `… (sans habillage).mp4` | même contenu sans miniature d'ouverture ni fin animée (221,4 s) |
+| `Les briques du SQL dans Metabase - WHERE, GROUP BY, JOIN, CASE WHEN.mp4` | vidéo habillée, **3:48** (228,3 s), 1920×1080, 30 i/s, −16,3 LUFS, crête −3,9 dBFS |
+| `… (sans habillage).mp4` | même contenu sans miniature d'ouverture ni fin animée (223,8 s) |
 | `… - miniature.png` | 1280×720, pastille **Avancé**, titre « Les briques du SQL » |
 | `fiche.json` | titre, description, hashtags, durée, rang proposé (**03**), prérequis, renvois |
 
@@ -74,8 +74,8 @@ et après « comme une autre. » (1,0 s, le temps de taper `GROUP BY TAILLE`).
 | Contrôle | Résultat |
 |---|---|
 | Glossaire (`glossaire.py verifier … --ecran`, v0.65.9.4) avant la voix | **0 bloquant** |
-| Sonie / crête (vidéo habillée) | −16,3 LUFS / −4,2 dBFS |
-| Silences (`silencedetect` −40 dB, 2,5 s) | aucun hors miniature d'ouverture et fin animée |
+| Sonie / crête (vidéo habillée) | −16,3 LUFS / −3,9 dBFS |
+| Silences (`silencedetect` −40 dB, 2,5 s) | 2 de 2,9 s (passages démo → animation), aucun trou > 4 s |
 | Whisper medium sur la voix finale | 461 mots ; la fin de la 22 était sautée sur le fichier long, retrouvée en transcrivant le clip seul |
 | Retards des gestes sur leur mot (`retards.json`) | ≤ 0,8 s |
 | Planches pleine résolution | v1 à v4 relues (corrections : cadrage, curseur qui cachait le code, survols, pont) |
