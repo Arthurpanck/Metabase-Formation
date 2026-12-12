@@ -27,11 +27,11 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 .b-base { background: #4C5773; } .b-where { background: var(--violet); } .b-group { background: var(--vert-f); }
 .b-join { background: var(--bleu-f); } .b-case { background: var(--orange); }
 table.t { border-collapse: separate; border-spacing: 0; font-size: 32px; }
-table.t th { font-family: var(--code); font-size: 28px; color: var(--bleu-f); font-weight: 700; padding: 14px 26px; text-align: right; border-bottom: 3px solid var(--pale); }
+table.t th { font-family: var(--code); font-size: 30px; color: var(--bleu-f); font-weight: 700; padding: 14px 26px; text-align: right; border-bottom: 3px solid var(--pale); }
 table.t td { padding: 12px 26px; text-align: right; font-variant-numeric: tabular-nums; border-bottom: 1px solid #E6EEF6; color: var(--texte); }
 table.t th:first-child, table.t td:first-child { text-align: left; }
 .etiq { font-size: 30px; font-weight: 700; color: var(--gris); }
-.null { color: var(--rouge); font-family: var(--code); font-weight: 700; font-size: 28px; }
+.null { color: var(--rouge); font-family: var(--code); font-weight: 700; font-size: 30px; }
 .halo { position: absolute; border: 5px solid var(--orange); border-radius: 14px; background: rgba(232,135,58,.10); }
 svg.liens { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
 .bloc { display: inline-flex; align-items: center; justify-content: center; gap: 14px; height: 96px; width: 470px; border-radius: 14px; font-size: 36px; font-weight: 700; }
@@ -147,7 +147,7 @@ const CMD = [[0, 40], [1, 117], [0, 49], [2, 115], [1, 135], [0, 31], [2, 101]];
 const AGG = CLI.map((k, i) => { const v = CMD.filter(c => c[0] === i).map(c => c[1]); const s = v.reduce((a, b) => a + b, 0); return { n: v.length, s, m: s / v.length }; });
 const frn = (x, d = 0) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/[  ]/g, ' ');
 const ROW = (cli, tot) => `<div style="display:flex; align-items:center; gap:22px; height:64px; width:440px; padding:0 24px; background:#fff; border-radius:12px; box-shadow:0 4px 14px rgba(16,58,104,.10)">
-  <span style="width:40px; height:40px; border-radius:20px; background:${CLI[cli].c}; color:#fff; font-weight:900; font-size:26px; display:flex; align-items:center; justify-content:center">${CLI[cli].n}</span>
+  <span style="width:46px; height:46px; border-radius:23px; background:${CLI[cli].c}; color:#fff; font-weight:900; font-size:30px; display:flex; align-items:center; justify-content:center">${CLI[cli].n}</span>
   <span style="font-size:30px; color:var(--gris)">commande</span><span style="margin-left:auto; font-size:32px; font-weight:700; font-variant-numeric:tabular-nums">${tot}</span></div>`;
 scene({ ids: [13, 14], build(el) {
   el.innerHTML = `
@@ -172,7 +172,7 @@ scene({ ids: [13, 14], build(el) {
     const x0 = 220, y0 = 230 + i * 80;
     const k = rang[c[0]]++; const x1 = 220, y1 = 250 + [0, 3, 5][c[0]] * 78 + c[0] * 30 + k * 78;
     const p = P(t, tg + i * 0.06, 0.7);
-    e.style.left = `${x0 + (x1 - x0) * p}px`; e.style.top = `${y0 + (y1 - y0) * p}px`;
+    e.style.left = `${x0 + (x1 - x0) * p + [0, 280, 560][c[0]] * Math.sin(Math.PI * p)}px`; e.style.top = `${y0 + (y1 - y0) * p}px`;   // arc latéral par client : pas de chevauchement (QA M5)
     vis(e, P(t, T(13, 0.2) + i * 0.07, 0.4), 0);
   });
   g(el, 'g_fl').style.opacity = P(t, tl, 0.4);

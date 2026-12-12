@@ -263,7 +263,7 @@ module.exports = (M) => {
     async filtrer() {
       await zone('editeur', P().locator('.cm-editor').filter({ visible: true }).first());
       await zone('pied', P().getByLabel('Nombre de lignes').filter({ visible: true }).first());
-      await hoverAt(W(4, /produits/, 0.1), null, { xy: { x: 300, y: 320 } });
+      await hoverAt(W(4, /produits/, 0.1), null, { xy: { x: 640, y: 470 } });   // zone vide des résultats (pas d'en-tête : infobulle de colonne, QA A1)
       // 5 : WHERE CATEGORY = 'Gizmo'
       await finLigne(W(5, /where/, -0.6), 2);
       await nouvelleLigne();
@@ -360,9 +360,9 @@ module.exports = (M) => {
       // 25 : SELECT CASE … END AS TAILLE, COUNT(*) … GROUP BY TAILLE
       await selection(T(25, -0.9), 1, ' ID', 1, null);
       await P().keyboard.press('Backspace');
-      await finLigne(W(25, /colonne/, -0.1), 5, false);
+      await finLigne(W(25, /colonne/, -0.1), 5);
       await taper(W(25, /colonne/, 0.3), W(25, /regroupe/, 0.2), ', COUNT(*)');
-      await finLigne(W(25, /comme/, 0), 6, false); await nouvelleLigne();
+      await finLigne(W(25, /comme/, 0), 6); await nouvelleLigne();
       await taper(W(25, /comme/, 0.4), W(25, /trois/, -0.1), 'GROUP BY TAILLE');
       await verifier(Q_CASE.replace('SELECT ID, TOTAL,', 'SELECT').replace('END AS TAILLE', 'END AS TAILLE, COUNT(*)') + '\nGROUP BY TAILLE');
       await executer(W(25, /tailles/, 0.3), /3 lignes/); await shot('casegroup');
@@ -388,6 +388,7 @@ module.exports = (M) => {
       await shot('notebook');
       const sw = page.getByRole('switch', { name: 'Afficher le SQL' });
       await clickAt(W(27, /sql/, 0.2), sw);
+      await hoverAt(W(27, /sql/, 0.75), null, { xy: { x: VW * 0.45, y: 86 }, dur: 0.35, nom: 'après clic' });   // pas d'infobulle « Masquer le SQL » (QA M9)
       await page.getByText('SQL pour cette question').waitFor({ timeout: 10000 });
       await page.locator('.cm-content').filter({ visible: true }).last().waitFor({ timeout: 10000 });
       await sleep(300); await peint(); anchor(W(27, /sql/, 0.7)); await shot('sql');
@@ -395,7 +396,7 @@ module.exports = (M) => {
       const ligne = (re) => page.locator('.cm-line').filter({ visible: true }).filter({ hasText: re }).first();
       /** pointe juste à droite du texte d'une ligne du panneau SQL (les .cm-line font toute la largeur, PIÈGES) */
       const finTexte = (re) => ligne(re).evaluate(l => { const r = document.createRange(); r.selectNodeContents(l); const b = r.getBoundingClientRect(); return { x: b.right + 5, y: b.top + b.height / 2 }; });
-      await hoverAt(W(27, /taille/, -0.1), page.getByText('Taille', { exact: true }).filter({ visible: true }).first(), { ox: 0.35, nom: 'Taille' });
+      await hoverAt(W(27, /taille/, -0.1), page.getByText('Taille', { exact: true }).filter({ visible: true }).first(), { ox: 0.2, nom: 'Taille' });
       await hoverAt(W(27, /case/, 0), null, { xy: await finTexte(/^\s*CASE\s*$/), nom: 'CASE' });
       await hoverAt(W(27, /vide/, -0.1), page.getByText('Discount est vide').first(), { ox: 0.3, nom: 'est vide' });
       await hoverAt(W(27, /^is$/, 0), null, { xy: await finTexte(/IS NULL/), nom: 'IS NULL' });

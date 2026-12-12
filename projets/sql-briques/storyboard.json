@@ -78,7 +78,7 @@
    "image": "demo:in",
    "pause": 1.0,
    "t": 54.9,
-   "fin": 60.11,
+   "fin": 60.4,
    "texte": "Plus court : IN et une liste de valeurs remplacent ces OR. Même résultat."
   },
   {
@@ -86,8 +86,8 @@
    "partie": "filtrer",
    "image": "demo:like",
    "pause": 1.0,
-   "t": 61.11,
-   "fin": 69.19,
+   "t": 61.4,
+   "fin": 69.47,
    "texte": "LIKE cherche un motif : le signe pour cent remplace n'importe quels caractères. Ici, les titres contenant Wallet."
   },
   {
@@ -95,8 +95,8 @@
    "partie": "filtrer",
    "image": "demo:null",
    "pause": 0.8,
-   "t": 70.19,
-   "fin": 78.47,
+   "t": 70.47,
+   "fin": 78.76,
    "texte": "Dernier piège : les valeurs vides, NULL. DISCOUNT est vide quand il n'y a pas de remise. Égal NULL ne renvoie rien !"
   },
   {
@@ -104,8 +104,8 @@
    "partie": "filtrer",
    "image": "demo:isnull",
    "pause": 1.0,
-   "t": 79.27,
-   "fin": 87.63,
+   "t": 79.56,
+   "fin": 87.91,
    "texte": "Une valeur vide n'est égale à rien, même pas à une autre valeur vide. Il faut IS NULL, ou IS NOT NULL pour l'inverse."
   },
   {
@@ -113,8 +113,8 @@
    "partie": "resumer",
    "image": "anim:groupes",
    "pause": 0.4,
-   "t": 88.63,
-   "fin": 95.34,
+   "t": 88.91,
+   "fin": 95.63,
    "texte": "Deuxième brique : résumer. GROUP BY range les lignes en groupes, et rend une ligne par groupe."
   },
   {
@@ -122,8 +122,8 @@
    "partie": "resumer",
    "image": "anim:groupes",
    "pause": 0.6,
-   "t": 95.74,
-   "fin": 100.74,
+   "t": 96.03,
+   "fin": 101.03,
    "texte": "Dans chaque groupe, COUNT compte, SUM additionne, AVG fait la moyenne."
   },
   {
@@ -131,8 +131,8 @@
    "partie": "resumer",
    "image": "demo:group",
    "pause": 0.8,
-   "t": 101.34,
-   "fin": 110.13,
+   "t": 101.63,
+   "fin": 110.41,
    "texte": "Par client : nombre de commandes, total dépensé, panier moyen. Une ligne par client, 1 746 au total."
   },
   {
@@ -140,8 +140,8 @@
    "partie": "resumer",
    "image": "demo:group",
    "pause": 0.6,
-   "t": 110.93,
-   "fin": 116.93,
+   "t": 111.21,
+   "fin": 117.21,
    "texte": "À retenir : chaque colonne du SELECT est soit dans le GROUP BY, soit dans un calcul."
   },
   {
@@ -149,8 +149,8 @@
    "partie": "joindre",
    "image": "anim:jointure",
    "pause": 0.4,
-   "t": 117.53,
-   "fin": 124.89,
+   "t": 117.81,
+   "fin": 125.17,
    "texte": "Troisième brique : joindre. JOIN relie deux tables par une colonne commune, comme le produit d'un avis."
   },
   {
@@ -158,8 +158,8 @@
    "partie": "joindre",
    "image": "anim:jointure",
    "pause": 0.4,
-   "t": 125.29,
-   "fin": 134.36,
+   "t": 125.57,
+   "fin": 134.64,
    "texte": "INNER JOIN garde les lignes qui se correspondent. LEFT JOIN garde toute la table de gauche, avec NULL quand rien ne correspond."
   },
   {
@@ -167,8 +167,8 @@
    "partie": "joindre",
    "image": "anim:jointure",
    "pause": 0.6,
-   "t": 134.76,
-   "fin": 140.04,
+   "t": 135.04,
+   "fin": 140.33,
    "texte": "Tout est détaillé dans la vidéo sur les jointures, playlist Intermédiaire."
   },
   {
@@ -176,8 +176,8 @@
    "partie": "joindre",
    "image": "demo:inner",
    "pause": 1.0,
-   "t": 140.64,
-   "fin": 144.71,
+   "t": 140.93,
+   "fin": 145.0,
    "texte": "Produits et avis en INNER JOIN : 1 112 lignes."
   },
   {
@@ -185,8 +185,8 @@
    "partie": "joindre",
    "image": "demo:left",
    "pause": 0.8,
-   "t": 145.71,
-   "fin": 152.64,
+   "t": 146.0,
+   "fin": 152.93,
    "texte": "En LEFT JOIN : 1 136. Les 24 de plus sont des produits sans aucun avis."
   },
   {
@@ -194,8 +194,8 @@
    "partie": "joindre",
    "image": "demo:leftnull",
    "pause": 1.0,
-   "t": 153.44,
-   "fin": 156.94,
+   "t": 153.73,
+   "fin": 157.23,
    "texte": "Pour les isoler : WHERE REVIEWS.ID IS NULL."
   },
   {
@@ -203,8 +203,8 @@
    "partie": "categoriser",
    "image": "anim:case",
    "pause": 0.6,
-   "t": 157.94,
-   "fin": 168.3,
+   "t": 158.23,
+   "fin": 168.59,
    "texte": "Dernière brique : catégoriser. CASE WHEN crée une catégorie à la volée : la première condition vraie donne la valeur, ELSE le reste, END termine."
   },
   {
@@ -212,8 +212,8 @@
    "partie": "categoriser",
    "image": "demo:case",
    "pause": 1.0,
-   "t": 168.9,
-   "fin": 175.83,
+   "t": 169.19,
+   "fin": 176.11,
    "texte": "Chaque commande reçoit une taille selon son total : grande dès 100, moyenne dès 50, sinon petite."
   },
   {
@@ -221,8 +221,8 @@
    "partie": "categoriser",
    "image": "demo:casegroup",
    "pause": 1.0,
-   "t": 176.83,
-   "fin": 182.61,
+   "t": 177.11,
+   "fin": 182.9,
    "texte": "Et la nouvelle colonne se regroupe comme une autre : trois tailles, trois lignes."
   },
   {
@@ -230,8 +230,8 @@
    "partie": "pont",
    "image": "anim:pont",
    "pause": 0.6,
-   "t": 183.61,
-   "fin": 196.97,
+   "t": 183.9,
+   "fin": 197.26,
    "texte": "L'éditeur graphique utilise les mêmes briques. Filtre, c'est WHERE. Résumer, GROUP BY avec COUNT, SUM ou AVG. Joindre des données, JOIN. Et une colonne personnalisée avec case, CASE WHEN."
   },
   {
@@ -239,8 +239,8 @@
    "partie": "pont",
    "image": "demo:pont",
    "pause": 1.0,
-   "t": 197.57,
-   "fin": 205.86,
+   "t": 197.86,
+   "fin": 206.14,
    "texte": "« Afficher le SQL » le prouve : Taille devient CASE WHEN, est vide devient IS NULL, et le résumé, COUNT et GROUP BY."
   },
   {
@@ -248,8 +248,8 @@
    "partie": "fin",
    "image": "anim:fin",
    "pause": 0.8,
-   "t": 206.86,
-   "fin": 219.29,
+   "t": 207.14,
+   "fin": 219.57,
    "texte": "Ces quatre briques répondent déjà à beaucoup de questions. Vidéo suivante, Requêtes SQL dans Metabase : l'ordre d'exécution des clauses, et le découpage d'une longue requête."
   }
  ]

@@ -15,7 +15,7 @@ PH = [
  (6, 'filtrer', 'demo:and', 1.2, 'AND ajoute une condition : les deux doivent être vraies. Gizmo à moins de 30 : 9 lignes.', None),
  (7, 'filtrer', 'demo:or', 0.8, "Avec OR, une seule suffit. J'ajoute les Widget : 56 lignes ? Des Gizmo à plus de 30 sont revenus.", None),
  (8, 'filtrer', 'demo:parentheses', 1.0, "Car AND passe avant OR. Des parenthèses imposent l'ordre voulu : 14 lignes.", None),
- (9, 'filtrer', 'demo:in', 1.0, 'Plus court : IN et une liste de valeurs remplacent ces OR. Même résultat.', None),
+ (9, 'filtrer', 'demo:in', 1.0, 'Plus court : IN et une liste de valeurs remplacent ces OR. Même résultat.', 'Plus court : inne, et une liste de valeurs, remplacent ces OR. Même résultat.'),
  (10, 'filtrer', 'demo:like', 1.0, "LIKE cherche un motif : le signe pour cent remplace n'importe quels caractères. Ici, les titres contenant Wallet.", None),
  (11, 'filtrer', 'demo:null', 0.8, "Dernier piège : les valeurs vides, NULL. DISCOUNT est vide quand il n'y a pas de remise. Égal NULL ne renvoie rien !", None),
  (12, 'filtrer', 'demo:isnull', 1.0, "Une valeur vide n'est égale à rien, même pas à une autre valeur vide. Il faut IS NULL, ou IS NOT NULL pour l'inverse.", None),

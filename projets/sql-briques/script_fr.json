@@ -44,105 +44,106 @@
   {
    "id": 9,
    "t": 53.73,
-   "texte": "Plus court : IN et une liste de valeurs remplacent ces OR. Même résultat."
+   "texte": "Plus court : IN et une liste de valeurs remplacent ces OR. Même résultat.",
+   "texte_oral": "Plus court : inne, et une liste de valeurs, remplacent ces OR. Même résultat."
   },
   {
    "id": 10,
-   "t": 59.87,
+   "t": 60.18,
    "texte": "LIKE cherche un motif : le signe pour cent remplace n'importe quels caractères. Ici, les titres contenant Wallet."
   },
   {
    "id": 11,
-   "t": 68.88,
+   "t": 69.19,
    "texte": "Dernier piège : les valeurs vides, NULL. DISCOUNT est vide quand il n'y a pas de remise. Égal NULL ne renvoie rien !"
   },
   {
    "id": 12,
-   "t": 78.12,
+   "t": 78.43,
    "texte": "Une valeur vide n'est égale à rien, même pas à une autre valeur vide. Il faut IS NULL, ou IS NOT NULL pour l'inverse."
   },
   {
    "id": 13,
-   "t": 89.74,
+   "t": 90.05,
    "texte": "Deuxième brique : résumer. GROUP BY range les lignes en groupes, et rend une ligne par groupe."
   },
   {
    "id": 14,
-   "t": 96.5,
+   "t": 96.81,
    "texte": "Dans chaque groupe, COUNT compte, SUM additionne, AVG fait la moyenne."
   },
   {
    "id": 15,
-   "t": 102.96,
+   "t": 103.27,
    "texte": "Par client : nombre de commandes, total dépensé, panier moyen. Une ligne par client, 1 746 au total.",
    "texte_oral": "Par client : nombre de commandes, total dépensé, panier moyen. Une ligne par client, mille sept cent quarante-six au total."
   },
   {
    "id": 16,
-   "t": 111.71,
+   "t": 112.02,
    "texte": "À retenir : chaque colonne du SELECT est soit dans le GROUP BY, soit dans un calcul."
   },
   {
    "id": 17,
-   "t": 118.2,
+   "t": 118.51,
    "texte": "Troisième brique : joindre. JOIN relie deux tables par une colonne commune, comme le produit d'un avis."
   },
   {
    "id": 18,
-   "t": 125.25,
+   "t": 125.56,
    "texte": "INNER JOIN garde les lignes qui se correspondent. LEFT JOIN garde toute la table de gauche, avec NULL quand rien ne correspond."
   },
   {
    "id": 19,
-   "t": 133.72,
+   "t": 134.03,
    "texte": "Tout est détaillé dans la vidéo sur les jointures, playlist Intermédiaire."
   },
   {
    "id": 20,
-   "t": 138.28,
+   "t": 138.59,
    "texte": "Produits et avis en INNER JOIN : 1 112 lignes.",
    "texte_oral": "Produits et avis en INNER JOIN : mille cent douze lignes."
   },
   {
    "id": 21,
-   "t": 142.93,
+   "t": 143.24,
    "texte": "En LEFT JOIN : 1 136. Les 24 de plus sont des produits sans aucun avis.",
    "texte_oral": "En LEFT JOIN : mille cent trente-six. Les vingt-quatre de plus sont des produits sans aucun avis."
   },
   {
    "id": 22,
-   "t": 150.01,
+   "t": 150.32,
    "texte": "Pour les isoler : WHERE REVIEWS.ID IS NULL.",
    "texte_oral": "Pour les isoler : WHERE REVIEWS point ID IS NULL."
   },
   {
    "id": 23,
-   "t": 156.05,
+   "t": 157.16,
    "texte": "Dernière brique : catégoriser. CASE WHEN crée une catégorie à la volée : la première condition vraie donne la valeur, ELSE le reste, END termine."
   },
   {
    "id": 24,
-   "t": 167.08,
+   "t": 168.19,
    "texte": "Chaque commande reçoit une taille selon son total : grande dès 100, moyenne dès 50, sinon petite."
   },
   {
    "id": 25,
-   "t": 174.87,
+   "t": 175.98,
    "texte": "Et la nouvelle colonne se regroupe comme une autre : trois tailles, trois lignes."
   },
   {
    "id": 26,
-   "t": 181.54,
+   "t": 182.65,
    "texte": "L'éditeur graphique utilise les mêmes briques. Filtre, c'est WHERE. Résumer, GROUP BY avec COUNT, SUM ou AVG. Joindre des données, JOIN. Et une colonne personnalisée avec case, CASE WHEN."
   },
   {
    "id": 27,
-   "t": 196.97,
+   "t": 198.08,
    "texte": "« Afficher le SQL » le prouve : Taille devient CASE WHEN, est vide devient IS NULL, et le résumé, COUNT et GROUP BY."
   },
   {
    "id": 28,
-   "t": 208.59,
+   "t": 209.7,
    "texte": "Ces quatre briques répondent déjà à beaucoup de questions. Vidéo suivante, Requêtes SQL dans Metabase : l'ordre d'exécution des clauses, et le découpage d'une longue requête."
   }
  ]
