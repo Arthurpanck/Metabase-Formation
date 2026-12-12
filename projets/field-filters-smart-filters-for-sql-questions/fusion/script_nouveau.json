@@ -1,0 +1,43 @@
+{
+ "_doc": "Répliques NOUVELLES de la fusion ex-06 (filtres de champ) + ex-07 (regroupement temporel). Clémence i21CEl4V2LyRfaESBSjO, eleven_v4, une génération chacune. t = rang (le montage place chaque clip, voir monter.py) ; storyboard_nouveau.json donne l'intention anglaise (pivot glossaire). Le reste de la voix est repris des vidéos livrées.",
+ "repliques": [
+  {
+   "id": "n_plan",
+   "t": 10,
+   "texte": "En fin de vidéo, on verra aussi le regroupement temporel."
+  },
+  {
+   "id": "n_reflexe",
+   "t": 20,
+   "texte": "Par réflexe,"
+  },
+  {
+   "id": "n_variable",
+   "t": 30,
+   "texte": "Ce bloc entre doubles accolades, c'est une variable."
+  },
+  {
+   "id": "n_alias",
+   "t": 40,
+   "texte": "Le piège le plus courant : l'alias de table. Avec FROM products AS p, la requête échoue. Indiquez alors p.category dans « Alias de table et de champ ».",
+   "texte_oral": "Le piège le plus courant : l'alias de table. Avec from products as p, la requête échoue. Indiquez alors p point category, dans Alias de table et de champ."
+  },
+  {
+   "id": "n_section",
+   "t": 50,
+   "texte": "Autre type de variable relié à une colonne : le regroupement temporel. Il ne filtre pas : il change l'échelle, jour, mois, trimestre ou année."
+  },
+  {
+   "id": "n_deux_fois",
+   "t": 60,
+   "texte": "Pourquoi deux fois ? Metabase remplace la variable par la date arrondie : le SELECT l'affiche, le GROUP BY fait un groupe par période.",
+   "texte_oral": "Pourquoi deux fois ? Metabase remplace la variable par la date arrondie : le select l'affiche, le group by fait un groupe par période.",
+   "_version": "2 (la 1re, « …regroupe les lignes par période », était entendue « limes » par Whisper small et medium)"
+  },
+  {
+   "id": "n_fin",
+   "t": 70,
+   "texte": "Quand le filtre ne porte pas sur une vraie colonne, une colonne calculée par exemple, on prend un paramètre simple : c'est la vidéo suivante. Puis on reliera ces variables à un filtre de tableau de bord."
+  }
+ ]
+}

@@ -4852,3 +4852,34 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
 - Zooms calés sur les mots (`motion.py montage_live`, même règle `W` que `scenes.js`) : recalculés à chaque recalage de
   voix, jamais à la main. Vignette de miniature imposée (`--vignette`) : le choix automatique tombait sur une fenêtre
   modale assombrie.
+
+## 96. Fusion de deux vidéos livrées par remontage : Avancé 05 « Filtres de champ et regroupement temporel » (12 décembre 2026)
+
+Session C1 du chantier « bloc SQL de la playlist Avancé » : ex-06 (filtres de champ, 7:05) + ex-07 (regroupement temporel,
+1:05) → une vidéo de 8:34, **sans nouvelle prise** ; détail dans
+[`projets/field-filters-smart-filters-for-sql-questions/fusion/RAPPORT.md`](../projets/field-filters-smart-filters-for-sql-questions/fusion/RAPPORT.md).
+7 répliques nouvelles (893 caractères avec une régénération à texte changé), 4 cartes faites de captures réelles.
+
+- **Repartir des vidéos livrées** (habillées) : contenu de 2,50 s au début du fondu de fin (écart image à image) ; la carte
+  de titre brûlée dans l'image est remplacée par une **superposition** au même cadrage (zone de texte repeinte par
+  interpolation ligne par ligne entre les fonds gauche et droit : une colonne copiée laissait un rectangle visible sous
+  fort contraste, à cause de l'ombre de la capture).
+- **Superposition à l'image 0** : `remonter.py` faisait apparaître toute superposition en fondu à partir de son début ; à 0,
+  la 1re image (celle que `habiller.py` fige pendant son fondu d'entrée de 0,4 s) montrait encore l'ancien titre. Un début
+  négatif est refusé par ffmpeg (« Numerical result out of range »). Correctif générique : pas de fondu d'entrée quand la
+  superposition commence à 0. Et enchaîner rendu et finition par `&&` : la finition avait tourné sur l'ancien rendu.
+- **Deux vidéos filmées sur des fonds différents** (bleu uni #58A2E1 contre dégradé clair) : `recolorer.py` du projet remplace
+  le fond image par image (pixels bleutés **reliés au bord**, ombre reportée par le facteur d'assombrissement b/221, bords
+  anticrénelés par la part de bleu (b − r)/136) ; l'interface n'est jamais touchée parce qu'elle ne touche pas le bord.
+  Résultat indiscernable d'une prise sur fond clair (contrôle : planche à 1 i/s, gros plans des coins de fenêtre).
+- **Blancs hérités > 4 s** : coupes franches uniquement là où la voix se tait ET l'image est strictement fixe (écart < 0,05
+  niveau à 10 i/s) ; écart mesuré à la coupe ≤ 0,07 : invisible. 9 blancs de 4,2-6,5 s ramenés sous 3,9 s, gestes intacts.
+- **Vérifier un fait d'interface par l'API** plutôt qu'à l'œil : `POST /api/dataset/native` rend le SQL que Metabase
+  exécute (alias de table : `"PRODUCTS"."CATEGORY"` sans alias, `p.CATEGORY` avec ; regroupement temporel : la même date
+  arrondie dans le SELECT et le GROUP BY). Le champ du template tag est `"alias"`.
+- **Texte d'erreur trop petit dans une capture** : garder la capture (preuve) pour le titre, recopier le message réel en
+  grand (≥ 30 px) dessous ; idem pour un tableau de résultat.
+- **Une homophonie se détecte à plusieurs modèles** : « lignes » entendu « limes » par small et medium, « lignes » par
+  large-v3. Plutôt que de relancer à l'identique, changer le texte (« fait un groupe par période », comme la carte).
+- Piège de shell déjà noté (§94) et retombé dedans : `cd X && (…) &` ne change pas le dossier des commandes suivantes.
+- `outils/montage/remonter.py` : correctif couleur générique de `claude/filtres-types` repris (conversions YUV ↔ BGR exactes).
