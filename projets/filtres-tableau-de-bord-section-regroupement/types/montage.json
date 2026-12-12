@@ -1,0 +1,103 @@
+{
+ "_doc": "Montage de la version longue (4 types démontrés + diapositive) : miniature d'ouverture remplacée (RETEX « Remplacer seulement l'ouverture »), vidéo habillée jusqu'à 310,867 s (fin de la section regroupement temporel, image fixe), prise « types » (prise_nette.mp4 = rendu sans images de chargement), diapositive récapitulative, puis la suite de la vidéo inchangée (« Revenons à notre tableau de bord », fin animée). Prise ralentie (ralentis.json, figer_ralentir.py : gestes trop rapides, proposer_ralentis.py) ; chaque réplique garde son écart à son geste d'ancrage (caler_T.py) sur la nouvelle échelle de temps. QA : +1,5 dB sur les répliques nouvelles (−17,4 LUFS contre −15,9 pour la voix existante) ; 4 images de chargement de « Comptes par offre » remplacées (prise_lente2.mp4, sans_squelettes.py --plages 1693-1696:1697).",
+ "sortie": "projets/filtres-tableau-de-bord-section-regroupement/types/Filtres de tableau de bord Metabase - les 7 types, créer et relier.mp4",
+ "segments": [
+  {
+   "id": "mini",
+   "image": "projets/filtres-tableau-de-bord-section-regroupement/types/cartes/miniature_1920.png",
+   "duree": 2.5
+  },
+  {
+   "id": "avant",
+   "source": "videos_fr_entreprise/1-debutant/19 - Filtres de tableau de bord Metabase - créer, relier et configurer.mp4",
+   "debut": 2.5,
+   "fin": 310.8666666666667,
+   "son": true,
+   "fondu": 0.4,
+   "geler_avant": 0.4
+  },
+  {
+   "id": "prise",
+   "source": "travail/types/prise_lente2.mp4",
+   "debut": 0.2,
+   "fin": 80.0252,
+   "geler_avant": 0.2
+  },
+  {
+   "id": "recap",
+   "image": "projets/filtres-tableau-de-bord-section-regroupement/types/cartes/recap.png",
+   "duree": 10.0,
+   "fondu": 0.4
+  },
+  {
+   "id": "apres",
+   "source": "videos_fr_entreprise/1-debutant/19 - Filtres de tableau de bord Metabase - créer, relier et configurer.mp4",
+   "debut": 310.8666666666667,
+   "fin": 424.121,
+   "son": true,
+   "fondu": 0.4
+  }
+ ],
+ "voix": [
+  {
+   "clip": "travail/types/clips_utiles/01.wav",
+   "segment": "prise",
+   "t": 0.3,
+   "gain": 1.1885
+  },
+  {
+   "clip": "travail/types/clips_utiles/02.wav",
+   "segment": "prise",
+   "t": 4.64,
+   "gain": 1.1885
+  },
+  {
+   "clip": "travail/types/clips_utiles/03.wav",
+   "segment": "prise",
+   "t": 14.59,
+   "gain": 1.1885
+  },
+  {
+   "clip": "travail/types/clips_utiles/04.wav",
+   "segment": "prise",
+   "t": 22.77,
+   "gain": 1.1885
+  },
+  {
+   "clip": "travail/types/clips_utiles/05.wav",
+   "segment": "prise",
+   "t": 36.19,
+   "gain": 1.1885
+  },
+  {
+   "clip": "travail/types/clips_utiles/06.wav",
+   "segment": "prise",
+   "t": 44.17,
+   "gain": 1.1885
+  },
+  {
+   "clip": "travail/types/clips_utiles/07.wav",
+   "segment": "prise",
+   "t": 55.25,
+   "gain": 1.1885
+  },
+  {
+   "clip": "travail/types/clips_utiles/08.wav",
+   "segment": "prise",
+   "t": 64.88,
+   "gain": 1.1885
+  },
+  {
+   "clip": "travail/types/clips_utiles/09.wav",
+   "segment": "prise",
+   "t": 76.06,
+   "gain": 1.1885
+  },
+  {
+   "clip": "travail/types/clips_utiles/10.wav",
+   "segment": "recap",
+   "t": 0.6,
+   "gain": 1.1885
+  }
+ ]
+}

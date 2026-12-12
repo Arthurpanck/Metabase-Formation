@@ -25,3 +25,9 @@ DISPLAY=:99 node outils/enregistrement/moteur.js projets/filtres-tableau-de-bord
 python3 outils/montage/rendu_parallele.py --projet projets/filtres-tableau-de-bord-section-regroupement --raw travail/rg15/raw.mkv --audio travail/rg15/voix.wav --sortie travail/rg15/section.mp4
 ```
 Insertion dans la 15 : voir le rapport (commande ffmpeg `concat`).
+
+## Sous-projet `types/` (11 décembre 2026)
+
+Démonstration des 4 autres types (Emplacement, Nombre, Booléen, ID), filmée en Metabase 0.65.9.3 à partir de la dernière
+image de cette section, puis diapositive « Les 7 types de filtres » : version longue « Filtres de tableau de bord Metabase :
+les 7 types, créer et relier » (8:33). Tout est dans `types/` (`RAPPORT.md`, `PLAN.md`, `montage.json`, `fiche.json`).

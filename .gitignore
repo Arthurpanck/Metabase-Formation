@@ -17,3 +17,9 @@ videos_en/rendu_*/
 .habillage_*
 projets/*/recherche/ids.json
 projets/*/motion/verif/ids.json
+# sous-projets (projets/<slug>/<sous-dossier>/) : mêmes fichiers générés que les projets
+projets/*/*/fresh_user.txt
+projets/*/*/ids.json
+projets/*/*/anchors.debug.json
+projets/*/*/ecarts.debug.json
+projets/*/*/anchors.json
