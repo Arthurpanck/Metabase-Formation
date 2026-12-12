@@ -78,7 +78,7 @@ def main(menu, meta):
     im.convert('RGB').save(os.path.join(OUT, 'modele_1.png'))
     # cartouche vers la vidéo Intermédiaire
     fb = F('Lato-Bold.ttf', 34)
-    txt = "Intermédiaire : « Métadonnées d'un modèle Metabase : noms, descriptions et types »"
+    txt = "Intermédiaire : « Métadonnées d’un modèle Metabase : noms, descriptions et types »"
     tw = d.textlength(txt, font=fb)
     bx = (W / 2 - tw / 2 - 64, 950, W / 2 + tw / 2 + 32, 1018)
     im = ombre(im, bx, 34, flou=12, alpha=45, dy=5); d = ImageDraw.Draw(im)

@@ -46,7 +46,7 @@ def carte_permissions(capture):
     im = fond.copy(); d = ImageDraw.Draw(im)
     # titre
     ft = F('Lato-Black.ttf', 56)
-    titre = "Qui a le droit d'écrire du SQL ?"
+    titre = "Qui a le droit d’écrire du SQL ?"
     d.text((W / 2 - d.textlength(titre, font=ft) / 2, 70), titre, font=ft, fill=MARINE)
     # chemin dans l'administration (libellés réels)
     fc = F('Lato-Bold.ttf', 34)
