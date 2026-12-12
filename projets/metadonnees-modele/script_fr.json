@@ -1,0 +1,109 @@
+{
+ "repliques": [
+  {
+   "id": "o1",
+   "t": 0.5,
+   "texte": "Une métadonnée, c'est une donnée sur la donnée."
+  },
+  {
+   "id": "o2",
+   "t": 4.17,
+   "texte": "Prenez cust_seg_cd : des codes, mais lesquels ?",
+   "texte_oral": "Prenez cust seg CD : des codes, mais lesquels ?"
+  },
+  {
+   "id": "o3",
+   "t": 8.63,
+   "texte": "Ses métadonnées le disent : un nom, « Segment client », une description des codes, un type, « Catégorie »."
+  },
+  {
+   "id": "o4",
+   "t": 16.66,
+   "texte": "Sans oublier sa mise en forme et sa visibilité."
+  },
+  {
+   "id": "p1",
+   "t": 20.53,
+   "texte": "Pourquoi les renseigner ? D'abord, vos collègues comprennent chaque colonne."
+  },
+  {
+   "id": "p2",
+   "t": 26.03,
+   "texte": "Ensuite, Metabase sait quoi en faire : des dollars, la fiche d'un compte en un clic, un lien au texte lisible."
+  },
+  {
+   "id": "p3",
+   "t": 34.98,
+   "texte": "Pour un modèle SQL, c'est vital : Metabase y voit du texte et des nombres, pas leur sens."
+  },
+  {
+   "id": "p4",
+   "t": 43.43,
+   "texte": "Et chaque question construite sur le modèle en hérite."
+  },
+  {
+   "id": "d1",
+   "t": 47.45,
+   "texte": "Voici « Comptes clients », un modèle SQL aux noms bien techniques."
+  },
+  {
+   "id": "d2",
+   "t": 52.24,
+   "texte": "Menu à trois points, puis « Modifier les métadonnées »."
+  },
+  {
+   "id": "d3",
+   "t": 56.58,
+   "texte": "acct_id identifie le compte : je l'associe à « Accounts », « ID ». Metabase reprend son nom et le type « Clé d’entité ».",
+   "texte_oral": "D'abord, l'identifiant du compte : je l'associe à Accounts, ID. Metabase reprend son nom et le type Clé d’entité."
+  },
+  {
+   "id": "d4",
+   "t": 65.63,
+   "texte": "cust_seg_cd devient « Segment client », je décris ses codes, et je choisis « Catégorie ».",
+   "texte_oral": "La colonne des codes devient Segment client, je décris ses codes, et je choisis Catégorie."
+  },
+  {
+   "id": "d5",
+   "t": 76.13,
+   "texte": "rev_tot devient « Chiffre d'affaires », type « Devise » : place aux dollars.",
+   "texte_oral": "Le total devient Chiffre d'affaires, type Devise : place aux dollars."
+  },
+  {
+   "id": "d6",
+   "t": 83.01,
+   "texte": "crm_lnk devient « Fiche CRM », type « URL », texte de lien « Ouvrir la fiche ». Et « Vues détaillées uniquement ».",
+   "texte_oral": "Le lien du CRM devient Fiche CRM, type URL, texte de lien Ouvrir la fiche. Et Vues détaillées uniquement."
+  },
+  {
+   "id": "d7",
+   "t": 94.01,
+   "texte": "J'enregistre."
+  },
+  {
+   "id": "d8",
+   "t": 96.61,
+   "texte": "Le modèle parle enfin votre langue. Et au survol, la description apparaît."
+  },
+  {
+   "id": "d9",
+   "t": 102.06,
+   "texte": "Un clic sur un ID ouvre la vue détaillée… avec la « Fiche CRM », absente du tableau."
+  },
+  {
+   "id": "d10",
+   "t": 108.42,
+   "texte": "Et une nouvelle question, via « Filtre », reprend noms et descriptions."
+  },
+  {
+   "id": "r1",
+   "t": 113.63,
+   "texte": "Qui peut le faire ? Pas besoin d'être administrateur : il faut « Gérer » sur la collection et, pour un modèle SQL, « Créer des requêtes » en SQL natif. Les « Métadonnées des tables » restent aux administrateurs."
+  },
+  {
+   "id": "k1",
+   "t": 127.09,
+   "texte": "À retenir : nommez pour un humain, décrivez ce que la colonne contient vraiment, typez chaque colonne d'un modèle SQL."
+  }
+ ]
+}

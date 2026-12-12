@@ -1,0 +1,11 @@
+p.on('response', async r => { if (r.request().method() === 'PUT' && r.url().includes('/api/card')) console.log('PUT', r.status(), (await r.text()).slice(0, 200)); });
+await p.goto(B + '/model/' + ID); await p.waitForTimeout(3000);
+const s = p.getByRole('button', { name: 'Commencer à explorer' }); if (await s.isVisible().catch(() => false)) await s.click();
+await p.getByRole('button', { name: 'Déplacer, mettre à la corbeille, et plus…' }).click();
+await p.getByText('Modifier les métadonnées').click(); await p.waitForTimeout(2500);
+const f = p.getByRole('textbox', { name: 'Nom d’affichage' }); await f.click(); await f.press('End'); await f.pressSequentially(' (test)', { delay: 60 }); await p.waitForTimeout(400);
+await p.getByText('Description', { exact: true }).click(); await p.waitForTimeout(1200); await shot('apres_saisie');
+console.log('bouton actif ?', await p.getByRole('button', { name: 'Enregistrer les modifications' }).isEnabled());
+await p.getByRole('button', { name: 'Enregistrer les modifications' }).click({ timeout: 5000 }); await p.waitForTimeout(3000); await shot('enregistre');
+console.log('url', p.url());
+await p.goto(B + '/admin/datamodel'); await p.waitForTimeout(2500); await shot('admin_datamodel'); console.log('url admin', p.url());

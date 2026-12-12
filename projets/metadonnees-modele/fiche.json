@@ -1,0 +1,47 @@
+{
+ "titre": "Métadonnées d'un modèle Metabase : noms, descriptions et types",
+ "titre_miniature": "Métadonnées\nd'un modèle",
+ "playlist": "Intermédiaire",
+ "rang_propose": 8,
+ "rang_justification": "Rang 8, juste après « Modèles Metabase : une source unique de vérité pour vos questions » (Intermédiaire 07, ordre de origin/claude/cool-keller-y1bf76). Ce que la vidéo suppose connu : ce qu'est un modèle et comment en créer un (07), l'éditeur de requête et ses filtres (Débutant), un peu de SQL pour lire la requête du modèle (survolée, jamais écrite). 07 ne fait qu'effleurer les métadonnées (un renommage, une description, le type Devise) : cette vidéo les approfondit tant que le modèle est frais (modèle SQL, colonne associée, texte du lien, visibilité, droits). Aucune des vidéos 08 à 18 ne la suppose ; elle n'a besoin ni des métriques (08), ni des réglages de graphiques (09 et suivantes). Placée après « Métriques », elle couperait le fil modèle → métadonnées du modèle ; plus loin, elle arriverait trop tard. Les vidéos 08 à 18 descendent d'un cran (09 à 19) ; la vidéo suivante conseillée devient « Métriques » (n° 09).",
+ "statut": "production : voix Clémence (ElevenLabs eleven_v4), motion design + démonstration réelle, habillée (miniature + carte de fin commune), QA indépendante",
+ "description": "Un modèle SQL aux colonnes acct_id, cust_seg_cd, rev_tot ? Metabase en connaît le type de données, pas le sens. Ses métadonnées (nom d'affichage, description, type de colonne) le rendent lisible pour vos collègues et utile pour Metabase.\n\nDans cette vidéo :\n• Une métadonnée, c'est une donnée sur la donnée : nom, description, type, mise en forme, visibilité\n• Pourquoi les renseigner : des colonnes comprises, des montants en dollars, la fiche d'un compte en un clic, des questions qui en héritent\n• Indispensable pour un modèle écrit en SQL\n• « Modifier les métadonnées » : colonne de la base de données associée, nom d'affichage, description, type de colonne (Clé d'entité, Catégorie, Devise, URL), texte du lien, vues détaillées uniquement\n• L'effet : en-têtes clairs, description au survol, vue détaillée, nouvelle question à partir du modèle\n• Qui peut les modifier : accès « Gérer » sur la collection et, pour un modèle SQL, « Créer des requêtes » en natif ; les métadonnées des tables restent aux administrateurs\n\nÀ voir avant : « Modèles Metabase : une source unique de vérité pour vos questions » (Intermédiaire, n° 07)\nVidéo suivante conseillée : « Métriques Metabase : un calcul officiel, défini une fois pour tous » (Intermédiaire, n° 09)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/models#add-metadata-to-columns-in-a-model\n\n#Metabase #Métadonnées #Modèles #AnalyseDeDonnées",
+ "hashtags": [
+  "#Metabase",
+  "#Métadonnées",
+  "#Modèles",
+  "#AnalyseDeDonnées"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/data-modeling/models#add-metadata-to-columns-in-a-model",
+  "https://www.metabase.com/docs/latest/data-modeling/semantic-types",
+  "https://www.metabase.com/docs/latest/permissions/collections"
+ ],
+ "prerequis": [
+  "Modèles Metabase : une source unique de vérité pour vos questions"
+ ],
+ "video_suivante": "Métriques Metabase : un calcul officiel, défini une fois pour tous",
+ "pourquoi_ici": "Approfondit les métadonnées des modèles, juste après la vidéo qui crée les modèles et avant les métriques.",
+ "duree_s": 139.4,
+ "version_metabase": "0.65.9.3 (fr, édition libre)",
+ "pro_enterprise": false,
+ "fichiers": {
+  "video": "Métadonnées d'un modèle Metabase - noms, descriptions et types.mp4",
+  "video_non_habillee": "Métadonnées d'un modèle Metabase - noms, descriptions et types (sans habillage).mp4",
+  "miniature": "Métadonnées d'un modèle Metabase - noms, descriptions et types - miniature.png"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence"
+ },
+ "duree": "2:19",
+ "plan": [
+  "Motion design : une donnée sur la donnée ; la colonne brute cust_seg_cd et sa fiche de métadonnées (nom d'affichage, description, type, Afficher comme, visibilité)",
+  "Pourquoi : collègues (infobulle), Metabase (Devise, Clé d'entité, texte du lien), indispensable pour un modèle SQL, héritage par les questions",
+  "Démo : « … » > « Modifier les métadonnées » sur le modèle SQL « Comptes clients » : colonne associée Accounts > ID, Segment client (description, Catégorie), Chiffre d'affaires (Devise), Fiche CRM (URL, Texte du lien, Vues détaillées uniquement) ; effets : en-têtes, infobulle, vue détaillée, Filtre",
+  "Qui peut les modifier : Gérer sur la collection + Créer des requêtes natif pour un modèle SQL ; métadonnées des tables : administrateurs",
+  "À retenir : nommer pour un humain, décrire, typer chaque colonne d'un modèle SQL"
+ ]
+}
