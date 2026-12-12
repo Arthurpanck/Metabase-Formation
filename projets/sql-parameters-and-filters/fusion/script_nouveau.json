@@ -1,0 +1,40 @@
+{
+ "_doc": "Répliques NOUVELLES de la fusion ex-04 + ex-05 (Clémence i21CEl4V2LyRfaESBSjO, eleven_v4, une génération chacune). t = rang (le montage place chaque clip : montage.json) ; storyboard_nouveau.json donne l'intention anglaise (pivot glossaire). Tout le reste de la voix est découpé dans les vidéos livrées (voir RAPPORT.md). Réplique 7 ajoutée après la QA (remplace « Metabase a deux types de variables SQL… », faux : 7 types à l'écran) ; la réplique 1 est raccourcie au montage après « …de la base. » (voix/01_court.wav).",
+ "repliques": [
+  {
+   "id": "ouverture",
+   "t": 10,
+   "texte": "Dans la vidéo précédente, les filtres de champ reliaient une variable SQL à une vraie colonne de la base. Voyons maintenant l'autre famille : les paramètres simples."
+  },
+  {
+   "id": "deux_panneaux",
+   "t": 15,
+   "texte": "À côté des filtres de champ, voici les paramètres SQL simples."
+  },
+  {
+   "id": "quand",
+   "t": 20,
+   "texte": "Les paramètres simples servent quand aucune vraie colonne n'est derrière le filtre, une colonne calculée par exemple, ou quand on veut juste substituer une valeur."
+  },
+  {
+   "id": "aparte",
+   "t": 30,
+   "texte": "Ici, un filtre de champ irait aussi, puisque plan est une vraie colonne. Mais pour montrer le principe, un paramètre simple suffit."
+  },
+  {
+   "id": "resumons",
+   "t": 40,
+   "texte": "Résumons."
+  },
+  {
+   "id": "resume_in",
+   "t": 50,
+   "texte": "Et pour laisser choisir plusieurs valeurs, on passe la variable en « Plusieurs valeurs », et on remplace égal par IN."
+  },
+  {
+   "id": "suivante",
+   "t": 60,
+   "texte": "Dans la vidéo suivante, on relie ces questions SQL à un filtre de tableau de bord."
+  }
+ ]
+}

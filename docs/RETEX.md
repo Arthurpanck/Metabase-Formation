@@ -5166,3 +5166,36 @@ et un encadré faits de captures réelles.
   large-v3. Plutôt que de relancer à l'identique, changer le texte (« fait un groupe par période », comme la carte).
 - Piège de shell déjà noté (§94) et retombé dedans : `cd X && (…) &` ne change pas le dossier des commandes suivantes.
 - `outils/montage/remonter.py` : correctif couleur générique de `claude/filtres-types` repris (conversions YUV ↔ BGR exactes).
+## 97. Fusion de deux vidéos livrées par remontage, fond recoloré et carte récapitulative re-rendue (Avancé 06, 12 décembre 2026)
+
+Session C2 du chantier « bloc SQL de l'Avancé » : ex-04 « Paramètres SQL » (7:28) + ex-05 « Variable à plusieurs
+valeurs avec IN » (1:10) → « Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN » (7:53), sans
+nouvelle prise. Rapport : [`projets/sql-parameters-and-filters/fusion/RAPPORT.md`](../projets/sql-parameters-and-filters/fusion/RAPPORT.md).
+7 répliques nouvelles, 726 caractères (dont 62 après la QA : « Metabase a deux types de variables SQL » de la 04 était faux, 7 types dans la liste). (Numéro provisoire : renuméroter à la fusion, §92.)
+
+- **`outils/montage/remonter.py` repris de `claude/filtres-types`** (générique, déjà décrit au §94 de cette branche) :
+  option `son_avant` et conversions YUV ↔ BGR exactes (`accurate_rnd+full_chroma_int`), sans quoi les passages
+  prérendus sortent ≈ 2 niveaux plus sombres que les autres.
+- **Partir des vidéos livrées habillées** : contenu à partir de 2,5 s (miniature 2,1 s + fondu 0,4 s), et s'arrêter
+  avant la carte de fin ; `habiller.py --mode contenu` à la fin. Les retouches d'audit (trajets recomposés, gels) restent.
+- **Remplacer une phrase sans toucher à l'image** : segment avec `son: true` + `muet` sur la phrase d'origine + `voix` à
+  l'instant voulu. Quand la phrase nouvelle est plus courte, retirer des secondes d'**image fixe** (écart d'image ≤ 0,2
+  niveau entre les deux bords, mesuré à 10 i/s en 192×108) plutôt que laisser un blanc de plus de 4 s ; même méthode
+  pour les blancs hérités.
+- **Vidéo d'une autre série au fond différent** (bleu uni des « New in Metabase ») : `fusion/recolorer.py`. Fond = pixels
+  bleus **connectés au bord** en composantes de plus de 20 000 px : le bleu des boutons Metabase (#509EE3) est presque
+  celui du fond (#4C99E1), mais un bouton coupé par le bord d'une vue zoomée fait moins de 20 000 px. Anneau de 3 px :
+  part de bleu par projection sur le segment bleu → blanc du cadre, et pixel « encore nettement bleu » (B − R > 60 :
+  ombre bleue foncée sous la fenêtre, sous-échantillonnage 4:2:0) traité comme fond, sinon liseré beige. Ombre portée
+  reproduite d'après `composer.py` (rectangle flou σ 36 px, décalé de 14 px, 16 %). Contrôle : chercher dans la sortie
+  les images où du bleu touche encore le bord et les regarder (ici 124, toutes des boutons).
+- **Ajouter une ligne à une carte d'animation d'origine** : reprendre son HTML (mêmes styles), rendre **chaque couche**
+  en PNG transparent avec Playwright (`omitBackground` ne suffit pas : le dégradé est posé sur `html` ET `body`, il faut
+  le retirer des deux, sinon chaque couche est opaque et seule la dernière se voit), composer les apparitions image par
+  image en Python (opacité + montée, mêmes courbes que le CSS), images fixes mises en cache (9 min → 40 s). Échelle,
+  cadrage et couleur calés sur l'image d'origine : recherche du rognage au pixel, puis correction par canal ajustée sur
+  les aplats **et** l'intérieur du texte (les aplats seuls couvrent 225-255 et donnent une pente absurde de 0,49).
+- **Fait Metabase invérifiable = phrase coupée** : « la date du jour comme valeur par défaut » d'une variable Date simple
+  n'existe pas dans l'interface v0.65.9.4 (calendrier à date fixe seulement). Capture gardée dans `fusion/preuves/`.
+- **Écran pour le glossaire sans scénario** : `fusion/ecran.js` (question SQL ad hoc ouverte par URL `#base64`, clic sur
+  l'icône `variable icon`, `ariaSnapshot()`), sur une instance neuve : 155 libellés, assez pour `--ecran`.
