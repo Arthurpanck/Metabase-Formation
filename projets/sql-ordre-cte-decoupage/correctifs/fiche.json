@@ -1,0 +1,37 @@
+{
+ "titre": "Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage",
+ "titre_miniature": "Comprendre\nune requête SQL",
+ "fichier_propose": "3-avance/04 - Requêtes SQL dans Metabase - ordre des clauses, CTE, découpage.mp4",
+ "playlist": "Avancé",
+ "rang_propose": 4,
+ "rang_justification": "Après « Les briques du SQL » (n° 03, nouvelle) qui présente WHERE, GROUP BY, les jointures et CASE ; cette vidéo s'appuie dessus (ordre d'exécution, HAVING, CTE, découpage). Avant les filtres de champ (n° 05).",
+ "description": "Comprenez comment une requête SQL est écrite et exécutée, puis découpez vos requêtes complexes en étapes nommées (CTE) dans l'éditeur SQL de Metabase.\n\nDans cette vidéo :\n• Du bloc de l'éditeur graphique à sa clause SQL : « Afficher le SQL »\n• L'ordre d'écriture, puis l'ordre d'exécution : pourquoi un alias n'existe pas encore dans WHERE\n• WHERE filtre les lignes, HAVING filtre les groupes (avec la vraie erreur)\n• Les CTE (WITH … AS) face aux sous-requêtes imbriquées\n• La méthode : question métier, étapes, une CTE par étape, tester chaque étape\n• Réutiliser une question enregistrée comme étape avec {{#…}}\n• Rendre une question SQL explorable : la transformer en modèle et typer ses colonnes\n\nÀ voir avant : « Les briques du SQL » (Avancé, n° 03)\nVidéo suivante conseillée : « [titre de la n° 05 : filtres de champ et regroupement temporel, session C1] » (Avancé, n° 05)\nPour aller plus loin : « Métadonnées d'un modèle Metabase : noms, descriptions et types » (Intermédiaire)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/learn/sql/working-with-sql/sql-cte\nModèles et métadonnées : https://www.metabase.com/docs/latest/data-modeling/models\n\n#Metabase #SQL #AnalyseDeDonnées",
+ "hashtags": [
+  "#Metabase",
+  "#SQL",
+  "#AnalyseDeDonnées"
+ ],
+ "documentation": [
+  "https://www.metabase.com/learn/sql/working-with-sql/sql-cte",
+  "https://www.metabase.com/docs/latest/data-modeling/models"
+ ],
+ "prerequis": [
+  "Les briques du SQL"
+ ],
+ "duree_s": 378.65,
+ "duree": "6:19",
+ "pro_enterprise": false,
+ "slug": "sql-ordre-cte-decoupage",
+ "source": "projets/sql-ordre-cte-decoupage/correctifs/ (remontage de la vidéo livrée, voir RAPPORT.md)",
+ "remplace": [
+  "3-avance/03 - Requêtes SQL dans Metabase - ordre des clauses, CTE, découpage.mp4"
+ ],
+ "a_completer_a_l_integration": "Remplacer « [titre de la n° 05 …] » par le titre définitif de la session C1 ; titre complet de la n° 03 (« Les briques du SQL », session A) ; rang de « Métadonnées d'un modèle Metabase : noms, descriptions et types » (Intermédiaire, pas encore dans la playlist au 12 décembre).",
+ "version_metabase": "prise d'origine 0.65.8 (non refilmée) ; carte « modèle » : captures réelles de Metabase 0.65.9.4 édition libre",
+ "miniature": "inchangée : videos_fr_entreprise/miniatures/3-avance/03.png (titre inchangé, pas de numéro sur la miniature) ; à renommer 04.png à l'intégration",
+ "ecarts_connus": [
+  "Démonstrations d'origine (Metabase 0.65.8, copie PostgreSQL de la base d'exemple) non refilmées ; seule la carte « modèle » montre Metabase 0.65.9.4.",
+  "La requête complète (JOIN, WHERE, GROUP BY) apparaît d'un coup après SELECT * : image figée 6 s pendant la réplique « pont » (panneau de résultats de SELECT * gardé jusqu'à l'exécution).",
+  "Hérités de la livraison : ORDER BY sans changement d'ordre visible, infobulle « Auto-format », bandes de fond brèves aux entrées de zoom."
+ ]
+}
