@@ -5,7 +5,7 @@
  "rang_actuel": 9,
  "rang_propose": 8,
  "rang_justification": "Ordre final du bloc SQL (chantier de décembre 2026) : après les filtres de champ (05), les paramètres simples (06) et le filtre de tableau de bord (07), dont la partie finale réutilise les notions ; avant « Metabot et SQL » (09).",
- "description": "Un extrait SQL, c'est un morceau de requête enregistré une fois dans Metabase, sous un nom : une jointure, un jeu de filtres, une définition métier. Insérez-le dans n'importe quelle requête, corrigez-le à un seul endroit, et toutes les requêtes qui l'utilisent suivent.\n\nDans cette vidéo :\n• Pourquoi recopier le même SQL pose problème quand la règle change\n• Un extrait = du SQL enregistré une fois, appelé par la balise {{snippet: nom}}\n• Créer un extrait depuis une sélection : clic droit, « Enregistrer comme extrait de code »\n• Voir la requête complète envoyée à la base (aperçu, icône en forme d'œil)\n• Insérer l'extrait dans une deuxième requête depuis le panneau « Extraits de code »\n• Modifier l'extrait une fois : les deux questions suivent\n• Prudence : une erreur dans un extrait casse toutes les requêtes qui l'utilisent\n• Un extrait avec paramètres : filtre de champ et regroupement temporel réutilisables\n\nÀ voir avant : la vidéo sur les filtres de champ (Avancé, n° 05) et celle sur les paramètres simples (Avancé, n° 06)\nVidéo suivante conseillée : « Metabot et SQL dans Metabase : générer, corriger, expliquer » (Avancé, n° 09)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/native-editor/snippets\n\n#Metabase #SQL #ExtraitsSQL",
+ "description": "Un extrait SQL, c'est un morceau de requête enregistré une fois dans Metabase, sous un nom : une jointure, un jeu de filtres, une définition métier. Insérez-le dans n'importe quelle requête, corrigez-le à un seul endroit, et toutes les requêtes qui l'utilisent suivent.\n\nDans cette vidéo :\n• Pourquoi recopier le même SQL pose problème quand la règle change\n• Un extrait = du SQL enregistré une fois, appelé par la balise {{snippet: nom}}\n• Créer un extrait depuis une sélection : clic droit, « Enregistrer comme extrait de code »\n• Voir la requête complète envoyée à la base (aperçu, icône en forme d'œil)\n• Insérer l'extrait dans une deuxième requête depuis le panneau « Extraits de code »\n• Modifier l'extrait une fois : les deux questions suivent\n• Prudence : une erreur dans un extrait casse toutes les requêtes qui l'utilisent\n• Un extrait avec paramètres : filtre de champ et regroupement temporel ; chaque requête règle ses propres widgets\n\nÀ voir avant : la vidéo sur les filtres de champ (Avancé, n° 05) et celle sur les paramètres simples (Avancé, n° 06)\nVidéo suivante conseillée : « Metabot et SQL dans Metabase : générer, corriger, expliquer » (Avancé, n° 09)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/native-editor/snippets\n\n#Metabase #SQL #ExtraitsSQL",
  "hashtags": [
   "#Metabase",
   "#SQL",
@@ -26,12 +26,12 @@
   "videos_fr_entreprise/3-avance/09 - Extraits SQL Metabase avec paramètres - des filtres réutilisables.mp4"
  ],
  "fichier_propose": "3-avance/08 - Extraits SQL Metabase - écrire une fois, réutiliser partout.mp4",
- "duree": "2:51",
- "duree_s": 170.8,
- "duree_sans_habillage_s": 165.6,
+ "duree": "2:54",
+ "duree_s": 173.8,
+ "duree_sans_habillage_s": 168.4,
  "fichier_livre": "Extraits SQL Metabase - écrire une fois, réutiliser partout.mp4",
  "fichier_sans_habillage": "Extraits SQL Metabase - écrire une fois, réutiliser partout (sans habillage).mp4",
  "miniature": "Extraits SQL Metabase - écrire une fois, réutiliser partout - miniature.png",
- "vignette_miniature_s": 56.5,
+ "vignette_miniature_s": 50.2,
  "habillage": "habiller.py --mode contenu (miniature 2,5 s + carte), puis ajouter_fin.py --depuis-carte (fin animée commune)"
 }

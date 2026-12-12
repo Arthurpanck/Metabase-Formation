@@ -24,10 +24,10 @@
    [
     1.4,
     2.0,
-    9.0,
-    9.6,
+    9.85,
+    10.45,
     230,
-    215,
+    197,
     1.9
    ],
    [
@@ -36,16 +36,53 @@
     18.91,
     19.51,
     230,
-    215,
+    197,
     1.9
    ],
    [
-    63.03,
-    63.63,
+    22.4,
+    23.0,
+    25.3,
+    25.9,
+    644,
+    362,
+    1.6
+   ],
+   [
+    34.2,
+    34.8,
+    40.5,
+    41.1,
+    400,
+    230,
+    1.6,
+    {
+     "pan": [
+      [
+       37.6,
+       38.1,
+       760,
+       230
+      ]
+     ]
+    }
+   ],
+   [
+    54.9,
+    55.5,
+    57.6,
+    58.2,
+    666,
+    340,
+    1.5
+   ],
+   [
+    64.13,
+    64.73,
     76.0,
     76.6,
     230,
-    220,
+    200,
     1.9
    ]
   ],
@@ -53,7 +90,7 @@
    999,
    1000
   ],
-  "_zooms": "px CSS du viewport 1333×750 ; 1) condition, sélection et clic droit (d1-d2) ; 2) la balise (d4) ; 3) tableau de la 1re question après la modification (d13-d14)"
+  "_zooms": "px CSS du viewport 1333×750 : condition + clic droit (d1-d2) ; balise (d4) ; aperçu de la requête (d5) ; frappe de la 2e requête puis panoramique vers le panneau pour l'insertion (d7-d8) ; fenêtre de modification 100 -> 120 (d11) ; tableau de la 1re question (d13-d14)"
  },
  "voix": {
   "fournisseur": "ElevenLabs",

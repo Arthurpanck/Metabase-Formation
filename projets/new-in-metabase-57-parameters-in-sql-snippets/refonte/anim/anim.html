@@ -61,20 +61,20 @@ if (DATA.partie === 'motion') {
   // ---------------- scène A : le même SQL recopié (m1, m2) ----------------
   const titreA = el(`<div class="titre">Le même SQL, recopié partout</div>`);
   const REQ = [
-    { nom: 'Par catégorie', l1: `${kw('SELECT')} CATEGORY, COUNT(*)`, l2: `${kw('FROM')} ORDERS ${kw('JOIN')} PRODUCTS` },
-    { nom: 'Nombre total', l1: `${kw('SELECT')} COUNT(*)`, l2: `${kw('FROM')} ORDERS` },
-    { nom: 'Par mois', l1: `${kw('SELECT')} MOIS, COUNT(*)`, l2: `${kw('FROM')} ORDERS` },
+    { nom: 'Par catégorie', l1: `${kw('SELECT')} CATEGORY, COUNT(*)`, l2: `${kw('FROM')} ORDERS ${kw('JOIN')} PRODUCTS…`, l4: `${kw('GROUP BY')} CATEGORY` },
+    { nom: 'Nombre total', l1: `${kw('SELECT')} COUNT(*)`, l2: `${kw('FROM')} ORDERS`, l4: '' },
+    { nom: 'Par client', l1: `${kw('SELECT')} USER_ID, COUNT(*)`, l2: `${kw('FROM')} ORDERS`, l4: `${kw('GROUP BY')} USER_ID` },
   ];
   const XA = [45, 660, 1275], YA = 300, LA = 600;
   const cartesA = REQ.map((r, i) => {
     const c = el(`<div class="carte" style="width:${LA}px"><div class="nom">${r.nom}</div>
-      <div class="code">${r.l1}\n${r.l2}\n${kw('WHERE')} <span class="surl">ORDERS.TOTAL &gt;= <span class="v">100</span></span></div></div>`);
+      <div class="code">${r.l1}\n${r.l2}\n${kw('WHERE')} <span class="surl">ORDERS.TOTAL &gt;= <span class="v">100</span></span>\n${r.l4 || ' '}</div></div>`);
     pos(c, XA[i], YA); return c;
   });
   const chips = ['Une jointure', 'Des filtres', 'Une définition métier'].map((s, i) => { const p = el(`<div class="pill clair">${s}</div>`); return p; });
   const CHX = [390, 770, 1110]; chips.forEach((c, i) => pos(c, CHX[i], 175));
-  const regle = el(`<div class="pill marine" style="font-size:44px;padding:18px 40px">La règle change : 100 → 120</div>`); pos(regle, 610, 840);
-  const etats = cartesA.map((c, i) => { const p = el(`<div class="pill ${i < 2 ? 'vert' : 'rouge'}">${i < 2 ? COCHE + ' corrigée' : 'oubliée !'}</div>`); pos(p, XA[i] + (i < 2 ? 160 : 175), YA + 375); return p; });
+  const regle = el(`<div class="pill marine" style="font-size:44px;padding:18px 40px">La règle change : 100 → 120</div>`); pos(regle, 610, 880);
+  const etats = cartesA.map((c, i) => { const p = el(`<div class="pill ${i < 2 ? 'vert' : 'rouge'}">${i < 2 ? COCHE + ' corrigée' : 'oubliée !'}</div>`); pos(p, XA[i] + (i < 2 ? 160 : 175), YA + 430); return p; });
 
   // ---------------- scène B : l'extrait (m3) ----------------
   const extrait = el(`<div class="carte" style="width:1100px">
@@ -91,7 +91,7 @@ if (DATA.partie === 'motion') {
   const accolades = el(`<div class="sous" style="top:720px">entre doubles accolades</div>`);
 
   // ---------------- scène D : à l'exécution (m5) ----------------
-  const titreD = el(`<div class="titre">À l'exécution</div>`);
+  const titreD = el(`<div class="titre">À l’exécution</div>`);
   const qD = el(`<div class="carte" style="width:880px"><div class="nom">Votre requête</div>
      <div class="code">${kw('SELECT')} COUNT(*)\n${kw('FROM')} ORDERS\n${kw('WHERE')} <span class="balise">{{snippet: grosses commandes}}</span></div></div>`);
   pos(qD, 30, 280);
@@ -99,7 +99,7 @@ if (DATA.partie === 'motion') {
      <div class="code">${kw('SELECT')} COUNT(*)\n${kw('FROM')} ORDERS\n${kw('WHERE')} <span class="surl">ORDERS.TOTAL &gt;= 100</span></div></div>`);
   pos(bD, 1110, 280);
   const flD = el(`<svg class="liens"><defs><marker id="pt" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2370C4"/></marker></defs><path d="M 925 480 L 1090 480" stroke="#2370C4" stroke-width="6" fill="none" marker-end="url(#pt)"/></svg>`);
-  const legD = el(`<div class="sous" style="top:740px">Metabase remplace la balise par le SQL de l'extrait</div>`);
+  const legD = el(`<div class="sous" style="top:740px">Metabase remplace la balise par le SQL de l’extrait</div>`);
 
   // ---------------- scène E : corrigé une fois, tout suit (m6) ----------------
   const titreE = el(`<div class="titre">Corrigé une fois, à jour partout</div>`);
@@ -107,7 +107,7 @@ if (DATA.partie === 'motion') {
      <div class="nom" style="display:flex;align-items:center;gap:16px;font-size:42px">${ICONE_EXTRAIT(52)}<span>grosses commandes</span></div>
      <div class="code" style="text-align:center;font-size:46px;line-height:84px">ORDERS.TOTAL &gt;= <span class="vE">100</span></div></div>`);
   pos(extE, 550, 170);
-  const qE = ['Par catégorie', 'Nombre total', 'Par mois'].map((s, i) => {
+  const qE = ['Par catégorie', 'Nombre total', 'Par client'].map((s, i) => {
     const c = el(`<div class="carte" style="width:580px"><div class="nom">${s}</div><div class="code" style="font-size:31px">${kw('WHERE')} <span class="balise">{{snippet: grosses…}}</span></div></div>`);
     pos(c, [50, 670, 1290][i], 600); return c;
   });
@@ -165,12 +165,12 @@ if (DATA.partie === 'motion') {
 } else {
   // ---------------- carte de renvois (r1, r2) ----------------
   const titre = el(`<div class="titre" style="top:110px">Pour aller plus loin</div>`);
-  const L = [['05', 'Filtres de champ', /filtres/, 0], ['06', 'Paramètres simples', /parametres/, 0], ['07', 'Filtre de tableau de bord', /filtre/, 1]];
+  const L = [['05', 'Filtres de champ, regroupement temporel', /filtres/, 0], ['06', 'Paramètres simples, plusieurs valeurs', /parametres/, 0], ['07', 'Filtre de tableau de bord', /filtre/, 1]];
   const lignes = L.map(([n, s], i) => { const e = el(`<div class="abs carte ligne-num"><div class="num">${n}</div><span>${s}</span></div>`); pos(e, 310, 240 + i * 160); return e; });
   const pl = el(`<div class="abs" style="left:0;right:0;top:250px;text-align:right;padding-right:330px;font-size:30px;color:#69788C;font-weight:700"></div>`);
   const suite = el(`<div class="abs carte ligne-num" style="background:#103A68;color:#fff"><div class="num" style="background:#fff;color:#103A68">09</div><span>À suivre : Metabot et SQL</span></div>`);
   pos(suite, 310, 800);
-  const etiq = el(`<div class="abs" style="left:310px;top:735px;font-size:34px;font-weight:700;color:#69788C">Playlist Avancé</div>`);
+  const etiq = el(`<div class="abs" style="left:0;right:0;text-align:center;top:185px;font-size:34px;font-weight:700;color:#69788C">Playlist Avancé</div>`);
   window.rendre = (t) => {
     vis(titre, P(t, 0.1));
     L.forEach((l, i) => vis(lignes[i], P(t, W('r1', l[2], -0.15, l[3]), 0.4), 20));

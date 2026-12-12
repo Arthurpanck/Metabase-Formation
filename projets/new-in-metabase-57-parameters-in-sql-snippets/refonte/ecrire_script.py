@@ -40,6 +40,9 @@ R = [
  # ---- renvois ----
  ("r1", "renvoi", "anim:renvois", 0.5, "Filtres de champ, paramètres simples, filtre de tableau de bord : chacun a sa vidéo dans cette playlist.", None),
  ("r2", "renvoi", "anim:renvois", 1.0, "Prochaine vidéo : Metabot et SQL.", None),
+ # ---- après la QA : remplace la dernière réplique d'origine de la reprise (« L'extrait et ses paramètres se réutilisent
+ #      dans d'autres requêtes. ») : d'après la doc, les réglages des paramètres d'un extrait sont propres à chaque requête ----
+ ("q1", "reprise2", "reprise:fin", 0.5, "Réutilisé ailleurs, l'extrait apporte ses paramètres ; chaque requête règle les siens.", None),
 ]
 
 phrases, repl, t, total = [], [], 0.0, 0

@@ -4,11 +4,11 @@
 
 | Fichier | Contenu |
 |---|---|
-| `Extraits SQL Metabase - écrire une fois, réutiliser partout.mp4` | vidéo **habillée** : miniature 2,5 s, vidéo, fin animée commune ; **2:51** (170,8 s), −16,2 LUFS, crête −1,1 dBFS, stéréo |
-| `… (sans habillage).mp4` | même vidéo sans habillage : **2:46** (165,6 s), −16,1 LUFS, crête −1,1 dBFS |
-| `… - miniature.png` | miniature 1280×720 : pastille Avancé, « Extraits SQL : écrire une fois », image réelle (la balise dans l'éditeur, l'extrait dans le panneau) |
+| `Extraits SQL Metabase - écrire une fois, réutiliser partout.mp4` | vidéo **habillée** : miniature 2,5 s, vidéo, fin animée commune ; **2:54** (173,8 s), −16,2 LUFS, crête −1,8 dBFS, stéréo |
+| `… (sans habillage).mp4` | même vidéo sans habillage : **2:48** (168,4 s), −16,1 LUFS, crête −1,1 dBFS |
+| `… - miniature.png` | miniature 1280×720 : pastille Avancé, « Extraits SQL : écrire une fois », image réelle (la fenêtre « Créez votre nouvel extrait de code » préremplie) |
 | `fiche.json` | titre, description, hashtags, documentation, durée, rang proposé (08), prérequis, fichier proposé |
-| `voix/` | les 22 clips ElevenLabs bruts (réutilisables sans nouvelle génération) |
+| `voix/` | les 23 clips ElevenLabs bruts (réutilisables sans nouvelle génération) |
 
 Rien n'a été modifié dans `videos_fr_entreprise/`, `playlists.json` ni `PLAYLISTS.md` ; aucun numéro de playlist dans les
 noms de fichiers. La vidéo remplace `videos_fr_entreprise/3-avance/09 - Extraits SQL Metabase avec paramètres - des filtres réutilisables.mp4` (0:54).
@@ -25,10 +25,10 @@ Titre : « Extraits SQL Metabase : écrire une fois, réutiliser partout » (cel
 | 1:07 | Démo, 2ᵉ requête (16 s) | Nouveau › Requête SQL ; `SELECT COUNT(*) FROM ORDERS WHERE ` ; un clic sur le nom de l'extrait l'insère ; 5 755 ; enregistrée « Nombre de grosses commandes » |
 | 1:23 | Démo, modifier (17 s) | la règle passe à un total d'au moins 120 ; déplier l'extrait, « Modifier », 100 → 120, « Sauvegarder » ; exécuter : 3 326 |
 | 1:40 | Démo, suivi (13 s) | « Récents » de la recherche → « Grosses commandes par catégorie » : Doohickey 291, Gadget 1 067, Gizmo 832, Widget 1 136 (avant : 1 036, 1 510, 1 557, 1 652) ; prudence : une erreur dans l'extrait casse toutes ces requêtes, tester avant de sauvegarder |
-| 1:53 | Reprise de la vidéo livrée (41 s) | « Un extrait SQL peut contenir des paramètres. » → extrait à deux paramètres, `{{category_name}}` en « Filtre de champ », `{{time_grouping}}` en « Regroupement temporel » avec valeur par défaut, widgets, réutilisation (voix d'origine, Metabase 0.65.6.2 ; passage muet du choix des valeurs accéléré ×1,3) |
-| 2:34 | Carte de renvois (12 s) | Playlist Avancé : 05 Filtres de champ, 06 Paramètres simples, 07 Filtre de tableau de bord ; à suivre : 09 Metabot et SQL |
+| 1:54 | Reprise de la vidéo livrée (43 s) | « Un extrait SQL peut contenir des paramètres. » → extrait à deux paramètres, `{{category_name}}` en « Filtre de champ », `{{time_grouping}}` en « Regroupement temporel » avec valeur par défaut, widgets (voix d'origine, Metabase 0.65.6.2) ; nouvelle réplique finale : chaque requête règle ses propres paramètres |
+| 2:37 | Carte de renvois (12 s) | Playlist Avancé : 05 Filtres de champ, regroupement temporel ; 06 Paramètres simples, plusieurs valeurs ; 07 Filtre de tableau de bord ; à suivre : 09 Metabot et SQL |
 
-## Texte des répliques nouvelles (22)
+## Texte des répliques nouvelles (23)
 
 **Motion design** — m1 Une jointure, des filtres, une définition métier : on recopie souvent les mêmes lignes de SQL
 d'une requête à l'autre. · m2 Si la règle change, il faut corriger chaque copie, sans en oublier une. · m3 Un extrait SQL
@@ -49,13 +49,17 @@ toutes ces requêtes. Testez avant de sauvegarder.
 **Renvois** — r1 Filtres de champ, paramètres simples, filtre de tableau de bord : chacun a sa vidéo dans cette playlist.
 · r2 Prochaine vidéo : Metabot et SQL.
 
-**Reprise (voix d'origine, non générée)** : de « Un extrait SQL peut contenir des paramètres. » à « L'extrait et ses
-paramètres se réutilisent dans d'autres requêtes. » (6 répliques de la vidéo livrée). Les deux premières répliques
+**Fin de la reprise (après la QA)** — q1 Réutilisé ailleurs, l'extrait apporte ses paramètres ; chaque requête règle les
+siens. (Remplace « L'extrait et ses paramètres se réutilisent dans d'autres requêtes. », trompeuse : d'après la doc, les
+réglages des paramètres d'un extrait sont propres à chaque requête.)
+
+**Reprise (voix d'origine, non générée)** : de « Un extrait SQL peut contenir des paramètres. » à « Chacun devient un widget
+où mes utilisateurs choisissent leur valeur. » (5 répliques de la vidéo livrée). Les deux premières répliques
 d'origine (« Metabase propose des paramètres SQL et des extraits SQL, et les deux se combinent. ») sont retirées :
 l'extrait est désormais présenté par la nouvelle partie.
 
 Glossaire officiel 0.65.9.4 + libellés capturés à l'écran (`glossaire.py verifier … --ecran`) : **0 bloquant** avant la
-génération (y compris après la reformulation de d10). Libellés cités = libellés réels : « Enregistrer comme extrait de
+génération (y compris après la reformulation de d10 et pour q1). Libellés cités = libellés réels : « Enregistrer comme extrait de
 code », « Extraits de code », « Modifier » ; l'infobulle du bouton est « Extraits SQL ».
 
 ## Affirmations vérifiées
@@ -75,6 +79,7 @@ Sources : **[D]** `doc_fr/questions/native-editor/snippets.html` ; **[P]** `doc_
 | L'œil montre la requête complète envoyée à la base | « en cliquant sur l'icône en forme d'œil » | [D], [UI] |
 | 5 755 commandes ≥ 100 ; 3 326 ≥ 120 ; par catégorie 1 036 / 1 510 / 1 557 / 1 652 → 291 / 1 067 / 832 / 1 136 | requêtes sur la base d'exemple | [BD], [UI] |
 | Une erreur dans l'extrait casse toutes les requêtes qui l'utilisent | « vous cassez toutes les questions qui utilisent cet extrait. Veillez à tester votre code avant de le sauvegarder » | [D] |
+| Chaque requête règle les paramètres de l'extrait (q1) | « Les réglages des paramètres d'extrait sont définis par la requête, et non par l'extrait : ils ne sont donc pas partagés » | [D] |
 | Dossiers / droits d'extraits : non montrés | offres Pro et Enterprise seulement ; absents de l'édition libre filmée | [P], [UI] |
 
 Aucune mention de version (voix ni écran), aucune fonction Pro/Enterprise, aucune IA visible (boutons Metabot,
@@ -82,16 +87,17 @@ Aucune mention de version (voix ni écran), aucune fonction Pro/Enterprise, aucu
 
 ## Crédits ElevenLabs
 
-Plafond de la session : 1 800 caractères. **Envoyés : 1 601 caractères**, 22 appels, une réplique par appel : test sur
-m4 (« snippet » bien prononcé), puis les 21 autres. **Aucune régénération.** Voix Clémence `i21CEl4V2LyRfaESBSjO`,
+Plafond de la session : 1 800 caractères. **Envoyés : 1 687 caractères**, 23 appels, une réplique par appel : test sur
+m4 (« snippet » bien prononcé), puis les 21 autres (1 601), puis q1 après la QA (86). **Aucune régénération.** Voix Clémence `i21CEl4V2LyRfaESBSjO`,
 `eleven_v4`, API REST (`generer_voix_api.py`, clé injectée par le proxy). Chaque clip contrôlé par Whisper medium (texte et
 premier mot, 1 s de silence devant) et nettoyé du claquement de fin.
 
 ## Contrôles
 
-- Sonie −16,2 LUFS (habillée), −16,1 (sans habillage) ; crête −1,1 dBFS (gain fixe calculé par `monter.py`).
+- Sonie −16,2 LUFS (habillée), −16,1 (sans habillage) ; crête −1,8 / −1,1 dBFS (gain fixe calculé par `monter.py`, limiteur doux
+  sur le son de la version habillée). Par partie : motion −16,3, démo −16,3, reprise −15,6, renvois −16,3 LUFS.
 - Whisper medium sur la vidéo finale : toutes les répliques, nouvelles et reprises, complètes et dans l'ordre.
-- `silencedetect` (−45 dB) : plus long silence 3,7 s (dans la reprise) ; aucun trou > 4 s.
+- `silencedetect` (−45 dB) : plus long silence 3,9 s (dans la reprise) ; aucun trou > 4 s.
 - Planches à 1 image / 2 s et images pleine résolution du motion design (titres 54 px, code 34-80 px, légendes ≥ 38 px)
   et de la démo (zooms ×1,9 sur la condition, la balise et le tableau final).
 - Prise unique après passages `--debug` : retards des gestes ≤ 0,7 s (`retards.json`), réaction des clics calée sur les mots.
@@ -108,7 +114,14 @@ premier mot, 1 s de silence devant) et nettoyé du claquement de fin.
   parent avant génération).
 - **Deux versions de Metabase** dans la même vidéo : 0.65.9.4 (nouvelle prise) et 0.65.6.2 (reprise) ; interfaces
   identiques sur ce qui est montré (panneau « Extraits de code », « Modifier »).
-- **Passage muet de la reprise accéléré ×1,3** (choix de Doohickey et de Semaine, 4,5 s → 3,5 s) pour tenir la règle des 4 s.
+- **Reprise remontée** : passage muet du choix des valeurs accéléré ×1,3 (4,5 s → 3,5 s) pour tenir la règle des 4 s ;
+  icônes Metabot (barre du haut et barre de l'éditeur, dont l'icône change de place selon que l'œil est affiché) et
+  « Démarré depuis Question test » masqués (`masques` de `remonter.py`, plages relevées à 10 i/s) ; « La catégorie en
+  filtre de champ » avancée de 1,2 s et « La période en regroupement temporel… » de 0,5 s (la 1ʳᵉ QA demandait ≈ 2,5 s :
+  au-delà de 1,2 s, le silence qui suit dépasse 4 s) ; dernière réplique remplacée (q1).
+- **Reprise gardée telle quelle pour le reste** (consigne : remontage de la vidéo livrée) : widgets « Category Name » et
+  « Time Grouping » (noms des variables), nombres à l'anglaise, résultat final de 40 lignes sans colonne de période (le SQL
+  de l'extrait ne sélectionne pas la période). Refaire cette partie sur 0.65.9.4 corrigerait ces trois points.
 - Dossiers et droits d'extraits non montrés (Pro/Enterprise).
 
 ## Contrôle qualité indépendant

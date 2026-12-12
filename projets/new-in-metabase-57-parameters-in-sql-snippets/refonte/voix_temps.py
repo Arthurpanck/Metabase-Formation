@@ -9,7 +9,7 @@ W = os.path.join(RAC, 'travail/extraits')
 SB = json.load(open(os.path.join(ICI, 'storyboard.json')))['phrases']
 SC = json.load(open(os.path.join(ICI, 'script_fr.json')))['repliques']
 rang = {r['id']: i + 1 for i, r in enumerate(SC)}
-DEPART = {'motion': 0.6, 'demo': 0.8, 'renvoi': 0.5}
+DEPART = {'motion': 0.6, 'demo': 0.8, 'renvoi': 0.5, 'reprise2': 0.3}
 dur = lambda f: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
 temps, durees, parties = {}, {}, {}
 for p in SB:

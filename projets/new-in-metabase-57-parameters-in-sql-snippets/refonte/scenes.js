@@ -250,7 +250,7 @@ module.exports = (M) => {
     async suivi() {
       const page = P();
       // d13 : ouvrir la première question par la recherche (le fil d'Ariane affiche « Démarré depuis … » après la modification)
-      await clic(Math.max(T('d12', 2.2), DERN + 0.6), page.getByLabel('Search', { exact: true }).filter({ visible: true }).first(), { dur: 0.8, quoi: 'recherche' });
+      await clic(Math.max(T('d12', 3.5), DERN + 0.6), page.getByLabel('Search', { exact: true }).filter({ visible: true }).first(), { dur: 0.8, quoi: 'recherche' });
       await sleep(400);
       // « Récents » de la palette de recherche : la question ouverte au début de la prise (pas de frappe)
       const q = page.getByRole('listbox').getByRole('option', { name: 'Grosses commandes par catégorie' }).filter({ visible: true }).first();
