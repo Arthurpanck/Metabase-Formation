@@ -68,11 +68,15 @@ def dur(k):
     return float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', os.path.join(PRETS, f'{k}.wav')))
 
 
-# démo gardée (58,4 → 352,95 ; 58,0-58,35 : transition de sortie de la carte animée d'origine, non reprise) : de « D'abord, une question SQL. » à « Voilà deux façons de filtrer les questions SQL. »,
-# moins 7 temps morts où l'image ET le son sont figés (aucun pixel modifié hors caret, mesuré à 30 i/s) ; il reste
-# ≥ 0,6 s de silence de part et d'autre de chaque coupe ; 88,2 → 90,65 : seul le caret clignote (toutes les 0,6 s),
-# coupe entre deux images du même état du caret
-DEMO = [(58.4, 88.2), (90.65, 195.8), (198.2, 244.3), (246.4, 257.6), (258.9, 294.1), (296.9, 331.0), (333.9, 340.1), (342.0, 352.95)]
+# démo gardée : de la requête 1 terminée (101,55 : variables réglées, juste avant « Je sauvegarde la question… ») à
+# « Voilà deux façons de filtrer les questions SQL. » (352,95). Retirés : l'écriture des deux requêtes et le réglage de
+# leurs variables, déjà vus dans les vidéos 05 et 06 (58,4-101,55 et 210,6-259,5 ; 210,65 : début du dézoom de la source ; demande de la session parente,
+# raccords r1 et r2), et 5 temps morts où l'image ET le son sont figés (aucun pixel modifié hors caret, mesuré à
+# 30 i/s ; ≥ 0,6 s de silence gardé de part et d'autre de chaque coupe)
+DEMO = [(101.55, 195.8), (198.2, 210.6), (259.5, 294.1), (296.9, 331.0), (333.9, 340.1), (342.0, 352.95)]
+# raccords : n° de passage -> (réplique, début de la parole d'origine qui suit, en s de la source). La 1re image du passage
+# (requête terminée) est tenue pendant la réplique ; la parole d'origine reprend 0,55 s après sa fin.
+RACCORDS = {0: ('r1', 102.0, 0.3), 2: ('r2', 261.75, 0.85)}   # + instant de la réplique dans le passage
 
 
 def specs():
@@ -96,8 +100,15 @@ def specs():
     segs.append({"id": "cartes", "source": CARTE, "debut": 3.0, "fin": round(3.0 + fin_i2_local + 0.75, 3)})
     sup = []
     # 2. démonstrations d'origine, avec leur son
+    gel = {}
     for j, (a, b) in enumerate(DEMO):
-        segs.append({"id": f"demo{j + 1}", "source": SRC, "debut": a, "fin": b, "son": True, "fondu": 0.3 if j == 0 else 0})
+        segs.append({"id": f"demo{j + 1}", "source": SRC, "debut": a, "fin": b, "son": True,
+                     "fondu": 0.3 if j in RACCORDS else 0})
+        if j in RACCORDS:
+            k, reprise, t_r = RACCORDS[j]
+            gel[j] = round(t_r + dur(k) + 0.55 - (reprise - a), 3)
+            segs[-1]["geler_avant"] = gel[j]
+            voix.append({"clip": REL(os.path.join(PRETS, f'{k}.wav')), "segment": f"demo{j + 1}", "t": t_r})
         # « Par exemple sur une CTE ou une union. » : « sur une CTE ou une union » retiré (203,83-205,95, creux à −56 dB
         # après « exemple ») ; un filtre de champ fonctionne aussi dans une CTE avec « Alias de table et de champ » (vidéo 05,
         # session C1). Reste « …une colonne précise, par exemple : » sur l'UNION de questions enregistrées montrée.
@@ -106,14 +117,15 @@ def specs():
         if a <= 203.83 < b:
             segs[-1]["muet"] = [[round(203.83 - a, 2), round(205.95 - a, 2)], [round(207.82 - a, 2), round(210.97 - a, 2)]]
             voix.append({"clip": REL(os.path.join(PRETS, 'place_alors.wav')), "segment": f"demo{j + 1}",
-                         "t": round(207.82 - 0.4 - a, 3)})
+                         "t": round(207.82 - 0.4 - a + gel.get(j, 0), 3)})
     # répliques courtes dans 4 blancs de 5 à 6 s hérités (gestes continus sans voix), instants de la source :
     # g4 liste « Sélectionner une collection ou un tableau de bord » (107,0-108,5) ; g1 « Sauvegarder » (161,9) puis
     # ouverture du filtre de date ; g2 carte déconnectée par le changement d'opérateur, reliée (180,4), sauvegarde
     # (181,9) ; g3 seconde carte reliée (317,2-318,2), sauvegarde (319,2)
     for k, t_src in (('g4', 107.5), ('g1', 161.95), ('g2', 178.95), ('g3', 316.0)):
         j = next(j for j, (a, b) in enumerate(DEMO) if a <= t_src < b)
-        voix.append({"clip": REL(os.path.join(PRETS, f'{k}.wav')), "segment": f"demo{j + 1}", "t": round(t_src - DEMO[j][0], 3)})
+        voix.append({"clip": REL(os.path.join(PRETS, f'{k}.wav')), "segment": f"demo{j + 1}",
+                     "t": round(t_src - DEMO[j][0] + gel.get(j, 0), 3)})
     # 3. diapositive « Changer l'échelle de temps » (titre, puis carte sur « c'est le regroupement temporel »)
     t_s1 = 0.55
     s1_cest = 3.7 - (bords['s1'][0])          # « C'est » dans le clip (Whisper medium), recalé sur le clip prêt

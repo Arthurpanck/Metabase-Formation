@@ -15,5 +15,6 @@ Libellés captés à l'écran : 111 (dossier travail/c3/ecran)
 | 125.00 | Save | Sauvegarder | non | oui | info — terme officiel : « Sauvegarder » |
 | 125.00 | Save | Sauvegarder | non | oui | info — terme officiel : « Sauvegarder » |
 | 125.00 | Save | Sauvegarder | non | oui | info — terme officiel : « Sauvegarder » |
+| 155.00 | a date | une date | reformulé | non | reformulé (ok) — absent de l'écran (libellé changé ?) |
 
 Avertissements bloquants : 0

@@ -17,24 +17,17 @@
   {
    "id": "demo1",
    "source": "travail/c3/livree.mp4",
-   "debut": 58.4,
-   "fin": 88.2,
+   "debut": 101.55,
+   "fin": 195.8,
    "son": true,
-   "fondu": 0.3
+   "fondu": 0.3,
+   "geler_avant": 5.34
   },
   {
    "id": "demo2",
    "source": "travail/c3/livree.mp4",
-   "debut": 90.65,
-   "fin": 195.8,
-   "son": true,
-   "fondu": 0
-  },
-  {
-   "id": "demo3",
-   "source": "travail/c3/livree.mp4",
    "debut": 198.2,
-   "fin": 244.3,
+   "fin": 210.6,
    "son": true,
    "fondu": 0,
    "muet": [
@@ -49,23 +42,16 @@
    ]
   },
   {
-   "id": "demo4",
+   "id": "demo3",
    "source": "travail/c3/livree.mp4",
-   "debut": 246.4,
-   "fin": 257.6,
-   "son": true,
-   "fondu": 0
-  },
-  {
-   "id": "demo5",
-   "source": "travail/c3/livree.mp4",
-   "debut": 258.9,
+   "debut": 259.5,
    "fin": 294.1,
    "son": true,
-   "fondu": 0
+   "fondu": 0.3,
+   "geler_avant": 4.51
   },
   {
-   "id": "demo6",
+   "id": "demo4",
    "source": "travail/c3/livree.mp4",
    "debut": 296.9,
    "fin": 331.0,
@@ -73,7 +59,7 @@
    "fondu": 0
   },
   {
-   "id": "demo7",
+   "id": "demo5",
    "source": "travail/c3/livree.mp4",
    "debut": 333.9,
    "fin": 340.1,
@@ -81,7 +67,7 @@
    "fondu": 0
   },
   {
-   "id": "demo8",
+   "id": "demo6",
    "source": "travail/c3/livree.mp4",
    "debut": 342.0,
    "fin": 352.95,
@@ -151,28 +137,38 @@
    "t": 7.82
   },
   {
+   "clip": "travail/c3/prets/r1.wav",
+   "segment": "demo1",
+   "t": 0.3
+  },
+  {
    "clip": "travail/c3/prets/place_alors.wav",
-   "segment": "demo3",
+   "segment": "demo2",
    "t": 9.22
   },
   {
+   "clip": "travail/c3/prets/r2.wav",
+   "segment": "demo3",
+   "t": 0.85
+  },
+  {
    "clip": "travail/c3/prets/g4.wav",
-   "segment": "demo2",
-   "t": 16.85
+   "segment": "demo1",
+   "t": 11.29
   },
   {
    "clip": "travail/c3/prets/g1.wav",
-   "segment": "demo2",
-   "t": 71.3
+   "segment": "demo1",
+   "t": 65.74
   },
   {
    "clip": "travail/c3/prets/g2.wav",
-   "segment": "demo2",
-   "t": 88.3
+   "segment": "demo1",
+   "t": 82.74
   },
   {
    "clip": "travail/c3/prets/g3.wav",
-   "segment": "demo6",
+   "segment": "demo4",
    "t": 19.1
   },
   {

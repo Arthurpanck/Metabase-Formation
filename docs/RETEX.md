@@ -4856,9 +4856,9 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
 ## 97. Avancé 07 « Relier un filtre de tableau de bord à une question SQL » allégée + section regroupement temporel (session C3, 12 décembre 2026)
 
 Numéro provisoire (sessions parallèles du bloc SQL, renumérotation à l'intégration, §92). Rapport :
-`projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/RAPPORT.md`. Remontage de la livrée (6:39 → 6:32)
+`projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/RAPPORT.md`. Remontage de la livrée (6:39 → 5:15)
 avec l’introduction remplacée par un rappel de 16 s, 7 temps morts figés retirés, et une section filmée sur Metabase
-v0.65.9.4 (même cadre que la prise d’origine en 0.65.6.2). 16 répliques nouvelles, 1 200 caractères (plafond), aucune relance ; QA indépendante en deux passes.
+v0.65.9.4 (même cadre que la prise d’origine en 0.65.6.2). 18 répliques nouvelles, 1 350 caractères (plafond relevé en cours de route), aucune relance ; QA indépendante en trois passes.
 
 - **Filtre de tableau de bord « Regroupement temporel » relié à une variable SQL de même type, mais vide** : Metabase
   envoie `value: null` et la variable rend la **colonne brute** (une ligne par commande ; courbe plate à 1, dates à la
@@ -4901,5 +4901,10 @@ v0.65.9.4 (même cadre que la prise d’origine en 0.65.6.2). 16 répliques nouv
   à la lumière des vidéos voisines refaites.
 - Infobulle d'un sélecteur portant le même texte que lui (« Aucune valeur par défaut ») : en prise réelle seulement,
   `getByText(…).last()` visait l'infobulle. Préférer `.first()` (l'infobulle est un portail en fin de page).
+- **Couper l'écriture d'une requête déjà vue ailleurs** : reprendre au moment où la requête est terminée (variables
+  réglées, juste avant « Je sauvegarde… »), tenir cette image (`geler_avant`) pendant une réplique de raccord qui rappelle
+  ce que la suite utilise (« reliés à leurs colonnes », « plan en texte »), puis laisser la voix d'origine reprendre.
+  Les répliques posées dans un passage à `geler_avant` doivent en tenir compte (décalage ajouté dans `monter.py`).
+  Finir un passage avant un dézoom de la source (sinon image floue dans le fondu).
 - `i18n/` : glossaire v0.65.9.4 extrait dans son dossier, lien `i18n/actuel` laissé tel quel (sessions parallèles) et
   `--glossaire` passé explicitement à `glossaire.py`.
