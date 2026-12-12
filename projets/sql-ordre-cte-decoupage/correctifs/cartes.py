@@ -49,8 +49,8 @@ def main(menu, meta):
     d.text((W / 2 - d.textlength(titre, font=ft) / 2, 48), titre, font=ft, fill=ENCRE)
     d.rounded_rectangle((W / 2 - 42, 128, W / 2 + 42, 134), 3, fill=BLEU)
     fe = F('Lato-Black.ttf', 40); fs = F('Lato-Bold.ttf', 31)
-    cartes = [((110, 175, 930, 905), '1', 'Transformer en modèle', 'menu ··· de la question SQL'),
-              ((990, 175, 1810, 905), '2', 'Typer ses colonnes', 'onglet « Colonnes » du modèle')]
+    cartes = [((90, 175, 790, 905), '1', 'Transformer en modèle', 'menu ··· de la question'),
+              ((840, 175, 1830, 905), '2', 'Typer ses colonnes', 'onglet « Colonnes » › « Type de colonne »')]
     for (x0, y0, x1, y1), n, t, s in cartes:
         im = ombre(im, (x0, y0, x1, y1), 22)
         d = ImageDraw.Draw(im)
@@ -59,21 +59,22 @@ def main(menu, meta):
         d.text((x0 + 64 - d.textlength(n, font=fe) / 2, y0 + 37), n, font=fe, fill=BLANC)
         d.text((x0 + 118, y0 + 30), t, font=fe, fill=ENCRE)
         d.text((x0 + 118, y0 + 84), s, font=fs, fill=GRIS)
-    # 1 : menu « ⋯ » réel (Ajouter au tableau de bord … Transformer en modèle …) ; le bouton ⋯ est inclus en haut à droite
+    # 1 : menu réel, quatre premières entrées (texte à ≥ 30 px : échelle 1,3 de la capture dpr 2)
     cm = Image.open(menu).convert('RGB')
-    K1 = 680 / 830
-    coller(im, cm, (2040, 120, 2870, 740), 680, 180, 320)
+    K1 = 1.3
+    coller(im, cm, (2380, 205, 2870, 555), round(490 * K1), 122, 330)
     d = ImageDraw.Draw(im)
-    # surligne « Transformer en modèle » (ligne y ≈ 422 px source, menu de x ≈ 2390 à 2845 px source)
-    yy = 320 + (422 - 120) * K1
-    d.rounded_rectangle((180 + (2392 - 2040) * K1, yy - 32, 180 + (2846 - 2040) * K1, yy + 32), 12, outline=BLEU, width=4)
-    # 2 : panneau des métadonnées réel (Nom d'affichage, Description, Type de colonne)
+    yy = 330 + (422 - 205) * K1                      # ligne « Transformer en modèle » (y ≈ 422 px source)
+    d.rounded_rectangle((128, yy - 38, 122 + 490 * K1 - 6, yy + 38), 12, outline=BLEU, width=4)
+    # 2 : métadonnées réelles en trois blocs (Nom d'affichage, Description, Type de colonne), échelle 1,12
     cmd = Image.open(meta).convert('RGB')
-    K2 = 615 / 760
-    coller(im, cmd, (2110, 125, 2870, 815), 615, 1092, 320)
+    K2 = 1.12; y = 320
+    for (y0, y1) in [(128, 272), (283, 412), (672, 812)]:
+        h = coller(im, cmd, (2120, y0, 2845, y1), round(725 * K2), 929, y)[1]
+        if y0 == 672:
+            ImageDraw.Draw(im).rounded_rectangle((921, y - 8, 929 + 725 * K2 + 8, y + h + 8), 14, outline=BLEU, width=4)
+        y += h + 22
     d = ImageDraw.Draw(im)
-    # surligne « Type de colonne » + sa liste (y ≈ 680-805 px source)
-    d.rounded_rectangle((1100, 320 + (676 - 125) * K2, 1700, 320 + (808 - 125) * K2), 12, outline=BLEU, width=4)
     im.convert('RGB').save(os.path.join(OUT, 'modele_1.png'))
     # cartouche vers la vidéo Intermédiaire
     fb = F('Lato-Bold.ttf', 34)

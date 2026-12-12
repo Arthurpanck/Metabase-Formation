@@ -34,7 +34,7 @@ def ombre(im, boite, rayon, flou=16, alpha=60, dy=8):
 def lignes(d, texte, police, largeur):
     """coupe un texte en lignes de largeur max (mots entiers)"""
     out, cur = [], ''
-    for m in texte.split():
+    for m in texte.split(' '):          # espaces insécables gardées : un libellé « … » n'est jamais coupé
         t = (cur + ' ' + m).strip()
         if d.textlength(t, font=police) <= largeur: cur = t
         else: out.append(cur); cur = m
@@ -105,7 +105,7 @@ def carte_permissions(capture):
     pw = d.textlength(pastille, font=fpp)
     d.rounded_rectangle((xr + 34 + tw + 22, yb + 26, xr + 34 + tw + 22 + pw + 32, yb + 70), 22, fill=ORANGE)
     d.text((xr + 34 + tw + 38, yb + 31), pastille, font=fpp, fill=BLANC)
-    txt = "Une seule table de la base sur « Bloqué », et le groupe ne voit plus aucune question SQL de cette base."
+    txt = "Une seule table sur « Bloqué » dans « Voir les données », et le groupe ne voit plus aucune question SQL de cette base."
     for i, t in enumerate(lignes(d, txt, F('Lato-Bold.ttf', 34), wr - 70)):
         d.text((xr + 34, yb + 96 + i * 46), t, font=F('Lato-Bold.ttf', 34), fill=MARINE)
     base.convert('RGB').save(os.path.join(OUT, 'perm_1.png'))

@@ -11,8 +11,8 @@ changent pas, les miniatures n'ont pas de numéro). Seules les cartes nouvelles 
 |---|---|---|
 | Titre (inchangé) | Éditeur SQL de Metabase : écrire et visualiser sa première requête | Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage |
 | Livraison | `projets/intro-to-the-sql-editor/correctifs/video.mp4` | `projets/sql-ordre-cte-decoupage/correctifs/video.mp4` |
-| Durée | 1:08 → **1:22** (82,23 s) | 6:57 → **6:28** (388,37 s) |
-| Sonie / crête | −16,1 LUFS / −1,4 dBFS | −16,0 LUFS / −1,7 dBFS |
+| Durée | 1:08 → **1:22** (82,24 s) | 6:57 → **6:19** (378,65 s) |
+| Sonie / crête | −16,1 LUFS / −1,4 dBFS | −16,0 LUFS / −1,6 dBFS |
 | Plus long silence (hors fin animée) | 3,1 s (miniature muette) | 3,8 s |
 | Fiche | `fiche.json` (rang 2) | `fiche.json` (rang 4) |
 | Refaire | `monter.sh` | `monter.sh` |
@@ -54,19 +54,21 @@ permissions dure ≈ 15 s (au-delà des 6-10 s visées) parce que la mention « 
 |---|---|---|
 | 0 → 62,6 | 0 → 62,62 | titre, éditeur graphique → « Afficher le SQL » → chaque bloc et sa clause, « Convertir cette question en SQL », « retenez deux ordres », « À l'écriture, l'ordre est toujours le même. » |
 | 62,2 → 137,8 | 81,50 → 156,50 (fondu 0,4, 1re image tenue 0,6 s) | liste complète de l'ordre d'écriture, « Seuls SELECT et FROM sont obligatoires… », ordre d'exécution avec les compteurs réels, alias, WHERE contre HAVING, « Nouveau › Requête SQL », SELECT * … LIMIT 10 |
-| 137,4 → 143,6 | image 182,60 figée (fondu 0,4) | requête complète (JOIN, WHERE, GROUP BY) ; **nouvelle** « J'ajoute la jointure, le filtre et le regroupement par catégorie, puis j'exécute. » |
-| 143,6 → 308,2 | 182,60 → 347,13 (son 182,60-183,32 muet : fin de « fait les groupes ») | exécution, « Quatre lignes, une par catégorie », erreur de l'alias dans WHERE, HAVING, ORDER BY, CTE (animations), méthode, découpage dans l'éditeur |
-| 308,1 → 353,5 | 347,63 → 393,00 (coupe franche) | fin du découpage (752 clients), débogage, mise en forme, bonus {{#…}} |
-| 353,0 → 366,1 | cartes `modele_1` puis `modele_2` (fondus 0,5 / 0,3) | « Rendre une question SQL explorable » : 1. « Transformer en modèle », 2. typer ses colonnes (captures réelles) ; **nouvelles** « Pour qu'une question SQL s'explore aussi bien qu'une question graphique, transformez-la en modèle, puis typez ses colonnes. » puis « C'est l'objet de la vidéo Métadonnées d'un modèle Metabase. » (cartouche « Intermédiaire : « Métadonnées d'un modèle Metabase : noms, descriptions et types » ») |
-| 365,6 → 388,4 | 394,55 → 417,33 (fondu 0,5) | résumé, « À vous de jouer », fin animée commune d'origine |
+| 137,4 → 143,6 | image 182,60 figée (fondu 0,4) ; panneau de résultats de SELECT * (156,40) superposé jusqu'à l'exécution (source 183,40) | requête complète (JOIN, WHERE, GROUP BY) ; **nouvelle** « J'ajoute la jointure, le filtre et le regroupement par catégorie, puis j'exécute. » |
+| 143,6 → 181,7 | 182,60 → 220,70 (son 182,60-183,32 muet : fin de « fait les groupes ») | exécution, « Quatre lignes, une par catégorie », erreur de l'alias dans WHERE, HAVING, ORDER BY |
+| 181,3 → 298,4 | 230,10 → 347,13 (fondu 0,4) | sous-requêtes et CTE (animations), méthode, découpage dans l'éditeur |
+| 298,3 → 343,7 | 347,63 → 393,00 (coupe franche) | fin du découpage (752 clients), débogage, mise en forme, bonus {{#…}} |
+| 343,2 → 356,3 | cartes `modele_1` puis `modele_2` (fondus 0,5 / 0,3) | « Rendre une question SQL explorable » : 1. « Transformer en modèle », 2. « Type de colonne » (captures réelles) ; **nouvelles** « Pour qu'une question SQL s'explore aussi bien qu'une question graphique, transformez-la en modèle, puis typez ses colonnes. » puis « C'est l'objet de la vidéo Métadonnées d'un modèle Metabase. » (cartouche « Intermédiaire : « Métadonnées d'un modèle Metabase : noms, descriptions et types » ») |
+| 355,9 → 378,6 | 394,60 → 417,33 (fondu 0,4) | résumé, « À vous de jouer », fin animée commune d'origine |
 
-Retirés (≈ 45 s) : la liste clause par clause de l'ordre d'écriture (« SELECT : les colonnes à afficher… LIMIT garde les
+Retirés (≈ 54 s) : la liste clause par clause de l'ordre d'écriture (« SELECT : les colonnes à afficher… LIMIT garde les
 premières lignes », 18,9 s : les rôles restent écrits sur la diapositive) et la construction JOIN → WHERE → GROUP BY tapée
 une à une (26,1 s, désormais dans « Les briques du SQL ») ; 0,5 s de frappe au milieu de « ORDER BY depenses.depense DESC »
-(blanc hérité de 4,37 s ramené à 3,8 s). Gardés comme demandé : correspondance éditeur graphique → clauses, ordre
-d'exécution, WHERE contre HAVING (avec la vraie erreur), CTE, découpage, {{#…}}. « Vous l'avez vu : une clause à la fois,
-et une exécution à chaque étape » reste juste (SELECT *, la requête groupée, l'alias, HAVING et ORDER BY sont exécutés
-chacun).
+(blanc hérité de 4,37 s ramené à 3,8 s ; la frappe saute de « ORDE » à « ORDER BY depenses. » en une image) ; et, après la
+QA, « Vous l'avez vu : une clause à la fois, et une exécution à chaque étape. C'est la façon la plus sûre d'écrire du SQL. »
+(8,5 s), qui renvoyait à la construction pas à pas coupée et contredisait la réplique « pont ». Gardés comme demandé :
+correspondance éditeur graphique → clauses, ordre d'exécution, WHERE contre HAVING (avec la vraie erreur), CTE, découpage,
+{{#…}}.
 
 Placement du renvoi Métadonnées : la vidéo ne parle jamais de « boîte noire » ; la carte est posée après le bonus {{#…}}
 (une question enregistrée réutilisée), juste avant le résumé.
@@ -81,7 +83,7 @@ Glossaire : `glossaire.py verifier script_nouveau.json storyboard_nouveau.json -
 pour chaque vidéo (`glossaire_nouveau.md` ; écran capté par Playwright, arbres d'accessibilité des 6 écrans utilisés ;
 glossaire officiel `i18n/actuel` = 0.65.9.2, pas réextrait pour ne pas modifier le lien partagé). Les titres de vidéos cités
 ne sont pas entre « » dans les répliques (ce ne sont pas des libellés de Metabase).
-Whisper medium sur les deux vidéos finales : toutes les répliques retrouvées, dans l'ordre.
+Whisper medium sur les deux vidéos finales (v1, puis jonctions de la v2) : toutes les répliques retrouvées, dans l'ordre.
 
 ## Outils
 
@@ -91,4 +93,19 @@ après : écart moyen ≤ 0,03. Même contenu que l'autre branche : fusion sans 
 
 ## QA indépendante
 
-Voir ci-dessous (complété après la QA).
+Sous-agent Opus, effort high, sans les conclusions du monteur (rapport complet : `QA.md`). 0 bloquant.
+
+| Constat | Classement | Suite donnée |
+|---|---|---|
+| A1 carte des autorisations 14,4 s (≈ 6-10 s visés) | à corriger | **accepté** : la mention « Pro et Enterprise » à l'oral (demandée par le chef d'orchestre) allonge la 2e réplique ; pas de nouvelle génération |
+| A2 « Bloqué » sans dire que c'est un niveau de « Voir les données » (absent de la capture) | à corriger | **corrigé** sur la carte : « Une seule table sur « Bloqué » dans « Voir les données », et le groupe ne voit plus aucune question SQL de cette base. » (libellés insécables) |
+| A3 texte de la capture ≈ 25 px | mineur | laissé (les deux niveaux utiles sont répétés à côté en 34 px) |
+| B1 « Vous l'avez vu : une clause à la fois… » contredit la réplique « pont » | à corriger | **corrigé** sans crédit : coupe 220,70 → 230,10 (source) |
+| B2 image figée : résultat « category / total » d'une étape coupée | à corriger | **corrigé** : panneau de résultats de SELECT * superposé jusqu'à l'exécution |
+| B3 image fantôme (865,19) à la 1re image du résumé | à corriger | **corrigé** : segment de fin à 394,60 (bascule nette mesurée dans la source) |
+| B4 captures de la carte « modèle » ≈ 22 px, « Type de colonne » jamais en grand | à corriger | **corrigé** : captures recadrées à l'échelle 1,3 / 1,12 (≥ 30 px), sous-titre « onglet « Colonnes » › « Type de colonne » » |
+| B5 saut de frappe à la coupe 3 | mineur | laissé, décrit ci-dessus |
+| A4 / B6 fiches : renvois provisoires, lien doc modèles, n° 05 | mineur | lien ajouté ; renvois provisoires signalés dans `a_completer_a_l_integration` (titres des sessions A et C1 inconnus ici ; la vidéo « Métadonnées d'un modèle » n'est pas encore dans la playlist) |
+
+Après corrections : nouveau rendu des deux vidéos, mesures refaites (tableau du haut), planches des trois jonctions
+corrigées et Whisper sur les jonctions.

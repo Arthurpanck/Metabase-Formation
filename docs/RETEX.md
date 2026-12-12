@@ -4855,7 +4855,7 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
 
 ## 97. Correctifs du bloc SQL Avancé par remontage : carte de droits, renvoi, coupes de doublon (session D, 12 décembre 2026)
 
-Avancé 02 « Éditeur SQL » (1:08 → 1:22) et ex-03 « Requêtes SQL / CTE » (6:57 → 6:28, rang final 04), **sans nouvelle
+Avancé 02 « Éditeur SQL » (1:08 → 1:22) et ex-03 « Requêtes SQL / CTE » (6:57 → 6:19, rang final 04), **sans nouvelle
 prise**, à partir des vidéos livrées (déjà habillées) : `projets/sql-ordre-cte-decoupage/correctifs/RAPPORT.md`. 6 répliques,
 480 caractères ElevenLabs.
 

@@ -18,7 +18,7 @@
  "prerequis": [
   "Metabase et votre base : SQL, cache, modèles et transformations"
  ],
- "duree_s": 82.23,
+ "duree_s": 82.24,
  "duree": "1:22",
  "pro_enterprise": false,
  "slug": "intro-to-the-sql-editor",
@@ -32,6 +32,7 @@
  "ecarts_connus": [
   "Démonstration d'origine (Metabase 0.65.6.3, base d'exemple SQLite) non refilmée ; seule la carte des autorisations montre Metabase 0.65.9.4.",
   "Le réglage « Bloqué » n'existe qu'en Pro et Enterprise : dit à l'oral et sur la carte (pastille) ; il n'est pas montré à l'écran (instance en édition libre).",
-  "La carte « À suivre » garde la vignette et le logo de la vidéo livrée ; seul le cartouche a été remplacé."
+  "La carte « À suivre » garde la vignette et le logo de la vidéo livrée ; seul le cartouche a été remplacé.",
+  "Carte des autorisations : 14,4 s (au-delà des 6-10 s visés) parce que la mention « Pro et Enterprise » est aussi dite à l'oral ; texte de la capture d'écran ≈ 25 px (les deux niveaux utiles sont répétés à côté en 34 px)."
  ]
 }
