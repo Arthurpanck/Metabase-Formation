@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Ouverture motion design de « Graphique complexe dans Metabase : au-delà du graphique combiné ».
+     1. le graphique combiné (CA et commandes, même découpage par mois) ; 2. le graphique complexe (CA réparti par
+     catégorie + clients globaux) ; 3. pourquoi ça bloque (même regroupement pour toutes les métriques ; total non
+     additif : 405 « clients » pour 360) ; 4. deux méthodes sans SQL.
+     Vraies données 2026 de la base d'exemple (../donnees_2026.json, requêtes MBQL). Rendu image par image :
+     window.render(t), voir rendu.js ; minutage window.T injecté depuis timeline.json (débuts des répliques + mots-clés).
+     Style de la série : fond clair, Lato, bleu Metabase #509EE3, panneaux blancs ombrés. -->
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(../../../../outils/montage/polices/Lato-Regular.ttf); }
+@font-face { font-family: Lato; font-weight: 700; src: url(../../../../outils/montage/polices/Lato-Bold.ttf); }
+@font-face { font-family: Lato; font-weight: 900; src: url(../../../../outils/montage/polices/Lato-Black.ttf); }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #E9F3F7; }
+svg { display: block; font-family: Lato, sans-serif; }
+</style></head>
+<body>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const C = { bleu: '#509EE3', bleuF: '#2370C4', bleuC: '#227FD2', marine: '#103A68', texte: '#2E353B', gris: '#69788C',
+            grisC: '#B8C4D0', fond: '#E9F3F7', vert: '#84BB4C', vertF: '#3F8F2F', rouge: '#E5534B', ambre: '#F2A86F',
+            ambreF: '#B5651D', pilule: '#84BB4C',
+            cat: ['#88BF4D', '#F9D45C', '#A989C5', '#F2A86F'] };   // Doohickey, Gadget, Gizmo, Widget (couleurs de la démo)
+const CATS = ['Doohickey', 'Gadget', 'Gizmo', 'Widget'];
+const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+// données réelles 2026 (base d'exemple, ../donnees_2026.json)
+const CA = [11095, 11244, 14116, 13014, 15721, 15518, 18571, 18977, 19139, 20555, 22578, 24730];
+const CMD = [205, 206, 256, 238, 271, 264, 325, 333, 346, 354, 394, 418];
+const CLI = [185, 183, 228, 210, 236, 238, 284, 290, 318, 312, 341, 360];
+const CA_CAT = [[1940, 2287, 2877, 2531, 2824, 3807, 3817, 4843, 4177, 4770, 4287, 4909],
+                [2717, 3067, 3683, 3807, 4246, 4108, 4675, 5367, 4879, 6104, 6550, 5758],
+                [3440, 2490, 3592, 2817, 3439, 3465, 4549, 3593, 5169, 3895, 5382, 6300],
+                [2998, 3400, 3963, 3858, 5211, 4138, 5529, 5174, 4914, 5787, 6359, 7764]];
+const CLI_CAT = [[37, 40, 51, 45, 53, 63, 70, 89, 80, 85, 81, 90], [45, 53, 66, 68, 72, 63, 77, 89, 83, 96, 102, 92],
+                 [62, 43, 60, 52, 58, 59, 79, 61, 94, 68, 90, 109], [57, 62, 72, 66, 80, 70, 88, 79, 83, 94, 106, 114]];
+const N = 12;
+
+// ---------------------------------------------------------------- outils
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = u => { u = clamp(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const back = u => { u = clamp(u); const c = 1.5; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const tw = (t, a, d = .5, f = ease) => f((t - a) / d);
+const lerp = (a, b, u) => a + (b - a) * u;
+const fmt = v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  (parent || S).appendChild(e); return e;
+}
+function txt(s, x, y, o = {}, parent) {
+  const e = el('text', { x, y, 'font-size': o.size || 24, 'font-weight': o.w || 400, fill: o.fill || C.texte,
+    'text-anchor': o.anchor || 'start', ...(o.attrs || {}) }, parent);
+  e.textContent = s; return e;
+}
+const g = (attrs = {}, parent) => el('g', attrs, parent);
+function largeur(s, f, w = 700) {     // largeur réelle du texte (mesurée par le navigateur)
+  const e = el('text', { x: -9999, y: -9999, 'font-size': f, 'font-weight': w }); e.textContent = s;
+  const L = e.getComputedTextLength(); e.remove(); return L;
+}
+
+// ---------------------------------------------------------------- briques
+function panneau(p, x, y, w, h, o = {}) {
+  const G = g({ transform: `translate(${x} ${y})`, opacity: o.a ?? 1 }, p);
+  el('rect', { x: 0, y: 6, width: w, height: h, rx: 16, fill: '#0B2A4A', opacity: 0.07 }, G);
+  el('rect', { x: 0, y: 0, width: w, height: h, rx: 16, fill: '#fff', stroke: o.bord || '#DCE6EE', 'stroke-width': o.bw || 2 }, G);
+  return G;
+}
+// pilule : o.fond, o.bord, o.fill, o.size, o.coche (rond + coche), o.croix (rond + ≠), o.a, o.sc
+function pilule(p, x, y, s, o = {}) {
+  const a = o.a ?? 1; if (a <= 0) return 0;
+  const f = o.size || 22, h = f * 1.9, icone = o.coche || o.croix, w = largeur(s, f) + (icone ? f * 2.9 : f * 1.6);
+  const sc = o.sc ?? 1, G = g({ opacity: a, transform: `translate(${x} ${y}) scale(${sc})` }, p);
+  el('rect', { x: 0, y: -h / 2, width: w, height: h, rx: h / 2, fill: o.fond || '#fff', stroke: o.bord || C.bleu, 'stroke-width': o.bw ?? 2.5 }, G);
+  let tx = f * 0.8;
+  if (icone) {
+    const col = o.bord || C.bleu, r = f * 0.62, cx = f * 0.5 + r;
+    el('circle', { cx, cy: 0, r, fill: col }, G);
+    if (o.coche) el('path', { d: `M${cx - r * .45} 0 L${cx - r * .1} ${r * .38} L${cx + r * .5} ${-r * .38}`, fill: 'none', stroke: '#fff', 'stroke-width': f * .16, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, G);
+    else txt('≠', cx, f * 0.36, { size: f * 1.1, w: 900, fill: '#fff', anchor: 'middle' }, G);
+    tx = cx + r + f * 0.45;
+  }
+  txt(s, tx, f * 0.36, { size: f, w: o.w || 700, fill: o.fill || C.marine }, G);
+  return w;
+}
+// pastille de l'éditeur de requête (vert « Résumer »)
+function pastilleMB(p, x, y, s, o = {}) {
+  const f = o.size || 19, w = largeur(s, f, 700) + 30, h = 36;
+  const G = g({ opacity: o.a ?? 1 }, p);
+  el('rect', { x, y: y - h / 2, width: w, height: h, rx: 7, fill: o.fond || C.pilule }, G);
+  txt(s, x + 15, y + f * 0.36, { size: f, w: 700, fill: '#fff' }, G);
+  if (o.halo > 0) el('rect', { x: x - 5, y: y - h / 2 - 5, width: w + 10, height: h + 10, rx: 10, fill: 'none', stroke: o.haloCol || C.ambre, 'stroke-width': 4, opacity: o.halo }, G);
+  return w;
+}
+function personne(p, x, y, col, s = 1) {
+  const G = g({ transform: `translate(${x} ${y}) scale(${s})` }, p);
+  el('circle', { cx: 0, cy: -12, r: 10, fill: col }, G);
+  el('path', { d: 'M-17 17 Q-17 1 0 1 Q17 1 17 17 Z', fill: col }, G);
+}
+
+// graphique : barres (simples ou empilées) à gauche, courbe(s) à droite
+// o = { barres: [[...]], cols, maxG, ticksG, k (pousse des barres), ligne: {v, col, dash, k}, lignes: [{v, col, a}],
+//       maxD, ticksD, axeD (opacité de l'axe droit), surDec (surbrillance de décembre), surB (éclat des barres), surL }
+function graphique(p, b, o) {
+  const G = g({}, p), bw = b.w / N;
+  // grille + graduations de gauche
+  o.ticksG.forEach(v => {
+    const y = b.y + b.h - v / o.maxG * b.h;
+    el('line', { x1: b.x, y1: y, x2: b.x + b.w, y2: y, stroke: v ? '#EDF1F5' : '#D5DEE7', 'stroke-width': v ? 1.5 : 2 }, G);
+    txt(fmt(v), b.x - 12, y + 5, { size: 15, fill: C.gris, anchor: 'end' }, G);
+  });
+  if ((o.axeD ?? 0) > 0) o.ticksD.forEach(v => {
+    const y = b.y + b.h - v / o.maxD * b.h;
+    txt(fmt(v), b.x + b.w + 12, y + 5, { size: 15, fill: o.colD || C.bleuC, w: 700, attrs: { opacity: o.axeD } }, G);
+  });
+  MOIS.forEach((m, i) => { if (i % 3 === 0) txt(m + ' 2026', b.x + (i + 0.5) * bw, b.y + b.h + 26, { size: 15, fill: C.gris, anchor: 'middle' }, G); });
+  if (o.surDec > 0) el('rect', { x: b.x + 11 * bw + 2, y: b.y - 6, width: bw - 4, height: b.h + 6, rx: 6, fill: C.ambre, opacity: 0.16 * o.surDec }, G);
+  // barres
+  for (let m = 0; m < N; m++) {
+    const kk = clamp(((o.k ?? 1) * (N + 6) - m) / 6);
+    let y = b.y + b.h;
+    for (let c = o.barres.length - 1; c >= 0; c--) {
+      const hh = o.barres[c][m] / o.maxG * b.h * kk;
+      el('rect', { x: b.x + m * bw + bw * 0.16, y: y - hh, width: bw * 0.68, height: Math.max(0, hh), fill: o.cols[c],
+                   opacity: o.estompe ? 1 - 0.6 * o.estompe * (m === 11 ? 0 : 1) : 1 }, G);
+      y -= hh;
+    }
+  }
+  if (o.surB > 0) el('rect', { x: b.x - 6, y: b.y - 6, width: b.w + 12, height: b.h + 12, rx: 8, fill: 'none', stroke: C.ambre, 'stroke-width': 4, opacity: o.surB }, G);
+  // courbes de répartition (clients par catégorie)
+  (o.lignes || []).forEach(L => {
+    if (L.a <= 0) return;
+    const pts = L.v.map((v, m) => [b.x + (m + 0.5) * bw, b.y + b.h - v / o.maxD * b.h]);
+    el('path', { d: pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' '), fill: 'none',
+                 stroke: L.col, 'stroke-width': 4, 'stroke-linejoin': 'round', opacity: L.a }, G);
+    pts.forEach(q => el('circle', { cx: q[0], cy: q[1], r: 4.5, fill: '#fff', stroke: L.col, 'stroke-width': 2.5, opacity: L.a }, G));
+  });
+  // courbe principale (axe de droite)
+  const L = o.ligne;
+  if (L && (L.k ?? 1) > 0 && (L.a ?? 1) > 0) {
+    const pts = L.v.map((v, m) => [b.x + (m + 0.5) * bw, b.y + b.h - v / o.maxD * b.h]);
+    const id = 'cl' + Math.round(b.x) + Math.round(b.y);
+    const cp = el('clipPath', { id }, G); el('rect', { x: b.x - 10, y: b.y - 30, width: (b.w + 20) * clamp(L.k ?? 1), height: b.h + 40 }, cp);
+    const H = g({ 'clip-path': `url(#${id})`, opacity: L.a ?? 1 }, G);
+    const d = pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
+    if (o.surL > 0) el('path', { d, fill: 'none', stroke: C.ambre, 'stroke-width': 14, 'stroke-linejoin': 'round', opacity: 0.35 * o.surL }, H);
+    el('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 9, 'stroke-linejoin': 'round' }, H);
+    el('path', { d, fill: 'none', stroke: L.col, 'stroke-width': 5, 'stroke-linejoin': 'round', ...(L.dash ? { 'stroke-dasharray': '14 9' } : {}) }, H);
+    pts.forEach(q => el('circle', { cx: q[0], cy: q[1], r: 6, fill: '#fff', stroke: L.col, 'stroke-width': 3 }, H));
+  }
+  return G;
+}
+function legende(p, x, y, items, a = 1) {
+  if (a <= 0) return;
+  const G = g({ opacity: a }, p); let cx = x;
+  items.forEach(([s, col, forme, ia = 1]) => {
+    const G0 = G; { const G = g({ opacity: ia }, G0);
+    if (forme === 'ligne' || forme === 'tirets') el('line', { x1: cx - 2, y1: y - 6, x2: cx + 18, y2: y - 6, stroke: col, 'stroke-width': 4, 'stroke-dasharray': forme === 'tirets' ? '6 4' : '' }, G);
+    else el('circle', { cx: cx + 7, cy: y - 6, r: 7, fill: col }, G);
+    txt(s, cx + 26, y, { size: 17, fill: C.texte, w: 700 }, G);
+    }
+    cx += 26 + largeur(s, 17) + 26;
+  });
+}
+// une ligne « découpage » sous le graphique : icône, nom, puces
+function decoupage(p, x, y, icone, nom, puces, a = 1) {
+  if (a <= 0) return;
+  const G = g({ opacity: a, transform: `translate(${lerp(-16, 0, a)} 0)` }, p);
+  if (icone === 'barres') [[0, 14], [11, 22], [22, 18]].forEach(([dx, h]) => el('rect', { x: x + dx, y: y + 8 - h, width: 8, height: h, rx: 1.5, fill: '#8DBEEB' }, G));
+  if (icone === 'empile') [[0, [8, 6, 5, 5]], [11, [10, 8, 6, 6]], [22, [9, 7, 6, 4]]].forEach(([dx, hs]) => {
+    let yy = y + 8; hs.forEach((h, c) => { el('rect', { x: x + dx, y: yy - h, width: 8, height: h, fill: C.cat[3 - c] }, G); yy -= h; });
+  });
+  if (icone === 'courbe' || icone === 'courbeP') el('path', { d: `M${x} ${y + 4} L${x + 10} ${y - 6} L${x + 20} ${y} L${x + 30} ${y - 12}`, fill: 'none', stroke: icone === 'courbe' ? C.marine : C.bleuC, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': icone === 'courbeP' ? '6 5' : '' }, G);
+  txt(nom, x + 46, y + 7, { size: 22, w: 700, fill: C.texte }, G);
+  let px = x + 46 + largeur(nom, 22) + 18;
+  puces.forEach(([s, style, pa]) => {
+    const aa = pa ?? 1; if (aa <= 0) return;
+    const st = style === 'cat' ? { fond: '#FFF3E6', bord: C.ambre, fill: C.ambreF } : { fond: '#EEF6FD', bord: C.bleu, fill: C.bleuF };
+    px += pilule(G, px, y, s, { ...st, size: 18, bw: 2, a: aa, sc: lerp(0.85, 1, aa) }) + 10;
+  });
+}
+
+// ---------------------------------------------------------------- scène
+const S = document.getElementById('s');
+const T0 = { o1: 0.8, o2: 6.9, o3: 12.9, o4: 21.4, o5: 28.6, o6: 35.0, fin: 42.0 };
+const T = Object.assign({}, T0, window.T || {});
+// mots-clés (instants absolus) : estimés depuis le début de la réplique si timeline.json ne les donne pas
+const M = (k, d) => T[k] ?? (T[k.split('_')[0]] + d);
+const PW = 800, PH = 640, PY = 292;          // panneaux
+const BOX = { x: 96, y: 112, w: PW - 190, h: 300 };   // graphique dans un panneau
+
+window.render = function (t) {
+  S.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: C.fond });
+  const def = el('defs'); const rg = el('radialGradient', { id: 'h', cx: '70%', cy: '45%', r: '70%' }, def);
+  el('stop', { offset: '0', 'stop-color': '#F4F9FC' }, rg); el('stop', { offset: '1', 'stop-color': C.fond }, rg);
+  el('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#h)' });
+  el('image', { href: 'logo_points.png', x: 86, y: 76, width: 120, height: 130 });
+
+  // ---- en-tête
+  const H = g({ opacity: tw(t, 0.1, 0.6) });
+  txt('Graphique combiné ou graphique complexe ?', 250, 118, { size: 34, w: 700, fill: C.bleu }, H);
+  const titres = [[-1, 'Le graphique combiné'], [T.o3 - 0.35, 'Le graphique complexe'], [M('o4_or', 2.3) - 0.35, 'Pourquoi ça bloque'], [T.o6 - 0.35, 'Deux méthodes sans SQL']];
+  titres.forEach(([a, s], i) => {
+    const b = i + 1 < titres.length ? titres[i + 1][0] : 1e9;
+    const o = (i === 0 ? 1 : tw(t, a + 0.2, 0.35)) * (1 - tw(t, b - 0.1, 0.25));
+    if (o > 0) txt(s, 250, 186, { size: 58, w: 900, fill: C.marine, attrs: { opacity: o } }, H);
+  });
+
+  // ---- positions des deux panneaux
+  const kSplit = tw(t, T.o3 - 0.2, 0.8);                 // le combiné passe à gauche, le complexe entre à droite
+  const kOut = tw(t, M('o4_or', 2.3) - 0.1, 0.7);        // le combiné sort, le complexe passe à gauche
+  const x1 = lerp(lerp(560, 110, kSplit), -900, kOut);
+  const x2 = lerp(lerp(1960, 1010, kSplit), 110, kOut);
+
+  // ---- panneau 1 : graphique combiné (CA par mois en barres + commandes par mois en courbe, axe de droite)
+  const a1 = tw(t, T.o1 - 0.7, 0.6) * (1 - kOut);
+  if (a1 > 0 && x1 > -850) {
+    const P = panneau(S, x1, PY, PW, PH, { a: a1 });
+    txt("Chiffre d'affaires et commandes par mois", 30, 46, { size: 24, w: 700 }, P);
+    legende(P, 30, 84, [["Chiffre d'affaires", '#A8CEF1', 'rond'], ['Commandes', C.marine, 'ligne']], tw(t, T.o1 - 0.2, 0.5));
+    const kL = tw(t, T.o1 + 0.6, 1.0);
+    graphique(P, BOX, { barres: [CA], cols: ['#A8CEF1'], maxG: 26000, ticksG: [0, 10000, 20000], k: tw(t, T.o1 - 0.3, 1.0),
+      ligne: { v: CMD, col: C.marine, k: kL }, colD: C.marine, maxD: 450, ticksD: [0, 200, 400], axeD: kL,
+      surB: tw(t, M('o2_barres', 0.9), 0.3) * (1 - tw(t, M('o2_barres', 0.9) + 1.0, 0.4)),
+      surL: tw(t, M('o2_courbe', 2.4), 0.3) * (1 - tw(t, M('o2_courbe', 2.4) + 1.4, 0.4)) });
+    el('line', { x1: 24, y1: 470, x2: PW - 24, y2: 470, stroke: '#EDF1F5', 'stroke-width': 2 }, P);
+    txt('Découpage', 30, 508, { size: 16, w: 700, fill: C.gris, attrs: { 'letter-spacing': 1 } }, P);
+    const kd = tw(t, M('o1_decoup', 2.6), 0.45);
+    decoupage(P, 32, 548, 'barres', "Chiffre d'affaires", [['par mois', 'mois', tw(t, M('o1_decoup', 2.6) + 0.3, 0.4)]], kd);
+    decoupage(P, 32, 600, 'courbe', 'Commandes', [['par mois', 'mois', tw(t, M('o1_decoup', 2.6) + 0.55, 0.4)]], tw(t, M('o1_decoup', 2.6) + 0.25, 0.45));
+    // badge sous le panneau
+    const kb = tw(t, M('o1_facon', 4.0), 0.45, back);
+    if (kb > 0) pilule(S, x1 + 6, PY + PH + 50, 'Même découpage', { coche: true, bord: C.vert, a: clamp(kb * 2) * a1, sc: lerp(0.8, 1, kb) });
+    const kr = tw(t, M('o2_reglage', 3.9), 0.45, back);
+    if (kr > 0) pilule(S, x1 + 290, PY + PH + 50, "Un réglage d'affichage", { bord: C.bleu, fill: C.bleuF, a: clamp(kr * 2) * a1, sc: lerp(0.8, 1, kr) });
+  }
+  // rappel Débutant 12 (pendant le réglage d'affichage, avant que le complexe n'arrive)
+  const kd12 = tw(t, T.o2 + 0.4, 0.4) * (1 - tw(t, T.o3 - 0.3, 0.3));
+  if (kd12 > 0) {
+    const Gd = g({ opacity: kd12 });
+    txt('Vu dans « Personnaliser un graphique »', 1385, 1000, { size: 22, fill: C.gris, w: 700, anchor: 'start' }, Gd);
+    txt('(playlist Débutant)', 1385, 1030, { size: 22, fill: C.gris, w: 700 }, Gd);
+  }
+
+  // ---- panneau 2 : graphique complexe (CA par mois ET par catégorie, empilé + clients du mois en courbe, axe de droite)
+  const a2 = clamp(kSplit * 1.4) * (1 - tw(t, T.fin + 10, 0.1));
+  if (a2 > 0) {
+    const P = panneau(S, x2, PY, PW, PH, { a: a2 });
+    txt("Chiffre d'affaires par catégorie et clients par mois", 30, 46, { size: 24, w: 700 }, P);
+    const kRep = tw(t, M('o3_reparti', 3.6), 0.4);
+    // pendant « même regroupement pour toutes les métriques » : la courbe des clients se répartit elle aussi
+    const kSp = tw(t, M('o4_metriques', 5.6), 0.8) * (1 - tw(t, T.o6 + 0.2, 0.8));
+    legende(P, 30, 84, [...CATS.map((c, i) => [c, C.cat[i], 'rond']), [kSp > 0.5 ? 'Clients par catégorie' : 'Clients', kSp > 0.5 ? C.ambreF : C.bleuC, kSp > 0.5 ? 'ligne' : 'tirets']], tw(t, T.o3 + 0.1, 0.5));
+    const kGl = tw(t, M('o3_globale', 6.2), 1.0);
+    const dec = tw(t, T.o5 + 0.2, 0.4) * (1 - tw(t, T.o6 + 0.1, 0.5));
+    graphique(P, BOX, { barres: CA_CAT, cols: C.cat, maxG: 26000, ticksG: [0, 10000, 20000], k: tw(t, T.o3 + 0.3, 1.2),
+      ligne: { v: CLI, col: C.bleuC, dash: true, k: kGl, a: 1 - kSp }, maxD: 450, ticksD: [0, 200, 400], axeD: kGl,
+      lignes: CLI_CAT.map((v, c) => ({ v, col: C.cat[c], a: kSp })), surDec: dec,
+      surB: tw(t, M('o3_reparti', 3.6), 0.3) * (1 - tw(t, M('o3_reparti', 3.6) + 1.2, 0.4)) });
+    el('line', { x1: 24, y1: 470, x2: PW - 24, y2: 470, stroke: '#EDF1F5', 'stroke-width': 2 }, P);
+    txt('Découpage', 30, 508, { size: 16, w: 700, fill: C.gris, attrs: { 'letter-spacing': 1 } }, P);
+    decoupage(P, 32, 548, 'empile', "Chiffre d'affaires", [['par mois', 'mois', tw(t, T.o3 + 1.0, 0.4)], ['par catégorie', 'cat', kRep]], tw(t, T.o3 + 0.8, 0.45));
+    // clients : « par mois » ; pendant la répartition forcée, une puce « par catégorie » barrée s'ajoute
+    decoupage(P, 32, 600, 'courbeP', 'Clients', [['par mois', 'mois', tw(t, M('o3_globale', 6.2), 0.4)], ['par catégorie', 'cat', kSp]], tw(t, M('o3_globale', 6.2) - 0.3, 0.45));
+    // badge : deux découpages
+    const kb = tw(t, T.o4 + 0.25, 0.45, back) * (1 - tw(t, M('o4_metriques', 5.6), 0.4));
+    if (kb > 0) pilule(S, x2 + 6, PY + PH + 50, 'Deux découpages', { croix: true, bord: C.rouge, a: clamp(kb * 2) * a2, sc: lerp(0.8, 1, kb) });
+    const kv = tw(t, T.o6 + 0.3, 0.45, back);
+    if (kv > 0) pilule(S, x2 + 6, PY + PH + 50, 'Le graphique visé', { coche: true, bord: C.bleu, fill: C.bleuF, a: clamp(kv * 2), sc: lerp(0.8, 1, kv) });
+  }
+
+  // ---- à droite pendant « pourquoi ça bloque » : l'étape « Résumer » de l'éditeur
+  const kE = tw(t, M('o4_or', 2.3) + 0.3, 0.6) * (1 - tw(t, T.o6 - 0.3, 0.5));
+  if (kE > 0) {
+    const ex = 1010, ey = PY, ew = 800, eh = 300;
+    const P = panneau(S, lerp(ex + 60, ex, kE), ey, ew, eh, { a: kE });
+    txt('L\u2019étape « Résumer » de la question', 30, 46, { size: 24, w: 700 }, P);
+    el('rect', { x: 24, y: 72, width: ew - 48, height: 196, rx: 10, fill: '#F2F8EC' }, P);
+    txt('Résumer', 44, 104, { size: 18, w: 700, fill: C.vertF }, P);
+    const kG = tw(t, M('o4_regroupement', 4.6), 0.3) * (1 - tw(t, T.o5 + 0.3, 0.5));
+    // métriques
+    const m1 = 44, my = 146;
+    const w1 = pastilleMB(P, m1, my, 'Somme de Total', { halo: kG * tw(t, M('o4_metriques', 5.6), 0.3) });
+    pastilleMB(P, m1 + w1 + 14, my, 'Valeurs distinctes de Client', { halo: kG * tw(t, M('o4_metriques', 5.6) + 0.25, 0.3) });
+    txt('par', 44, 232, { size: 19, w: 700, fill: C.vertF }, P);
+    const gx = 90, gy = 226;
+    const wg1 = pastilleMB(P, gx, gy, 'Date de commande: Mois', { halo: kG, haloCol: C.bleu });
+    pastilleMB(P, gx + wg1 + 14, gy, 'Produit → Catégorie', { halo: kG, haloCol: C.ambre });
+    // flèches : le regroupement s'applique aux deux métriques
+    const kF = tw(t, M('o4_regroupement', 4.6) + 0.2, 0.6) * (1 - tw(t, T.o5 + 0.3, 0.5));
+    if (kF > 0) {
+      const src = [gx + wg1 + 14 + 100, gy - 20];
+      [[m1 + 80, my + 20], [m1 + w1 + 14 + 150, my + 20]].forEach(([tx2, ty2]) => {
+        const path = `M${src[0]} ${src[1]} C${src[0]} ${src[1] - 26}, ${tx2} ${ty2 + 30}, ${tx2} ${ty2 + 4}`;
+        const Pp = el('path', { d: path, fill: 'none', stroke: C.ambre, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, P);
+        const L = Pp.getTotalLength(); Pp.setAttribute('stroke-dasharray', `${L * kF} ${L}`);
+        if (kF > 0.95) el('path', { d: `M${tx2 - 7} ${ty2 + 14} L${tx2} ${ty2 + 2} L${tx2 + 7} ${ty2 + 14} Z`, fill: C.ambre }, P);
+      });
+    }
+    const kc = tw(t, M('o4_regroupement', 4.6) + 0.5, 0.45, back) * (1 - tw(t, T.o5 + 0.3, 0.5));
+    if (kc > 0) pilule(S, ex + 6, ey + eh + 50, 'Le même regroupement pour toutes les métriques', { bord: C.ambre, fill: C.ambreF, fond: '#FFF8F0', size: 21, a: clamp(kc * 2), sc: lerp(0.85, 1, kc) });
+  }
+
+  // ---- « ce total ne s'additionne pas » : les clients de décembre
+  const kA = tw(t, T.o5 + 0.3, 0.6) * (1 - tw(t, T.o6 - 0.3, 0.5));
+  if (kA > 0) {
+    const ax = 1010, ay = PY + 360, aw = 800, ah = 280;
+    const P = panneau(S, lerp(ax + 60, ax, kA), ay, aw, ah, { a: kA });
+    txt('Clients de décembre 2026', 30, 46, { size: 24, w: 700 }, P);
+    const base = 252, sc = 0.37;                      // px par client
+    // barre « additionnée » par catégorie
+    const kS = tw(t, T.o5 + 0.7, 1.4);
+    let y = base; const bx = 60, bwid = 90;
+    // repère des 360 clients réels (derrière les barres)
+    if (tw(t, T.o5 + 1.6, 0.6) > 0.9) el('line', { x1: bx - 10, y1: base - 360 * sc, x2: 210 + 90 + 10, y2: base - 360 * sc, stroke: C.bleuC, 'stroke-width': 2.5, 'stroke-dasharray': '8 6' }, P);
+    [3, 2, 1, 0].forEach((c, j) => {
+      const v = CLI_CAT[c], h = v[11] * sc * clamp(kS * 4 - j);
+      el('rect', { x: bx, y: y - h, width: bwid, height: h, fill: C.cat[c] }, P);
+      if (h > 22) txt(String(v[11]), bx + bwid / 2, y - h / 2 + 7, { size: 17, w: 700, fill: c === 1 ? C.texte : '#fff', anchor: 'middle' }, P);
+      y -= h;
+    });
+    const k405 = tw(t, T.o5 + 2.0, 0.4);
+    if (k405 > 0) {
+      txt('405', bx + bwid / 2, base - 405 * sc - 12, { size: 26, w: 900, fill: C.rouge, anchor: 'middle', attrs: { opacity: k405 } }, P);
+      txt('additionnés', bx + bwid / 2, base + 24, { size: 16, fill: C.gris, anchor: 'middle', attrs: { opacity: k405 } }, P);
+    }
+    // vrai nombre de clients du mois
+    const kR = tw(t, T.o5 + 1.6, 0.6);
+    const rx = 210;
+    el('rect', { x: rx, y: base - 360 * sc * kR, width: bwid, height: 360 * sc * kR, fill: C.bleuC, rx: 2 }, P);
+    if (kR > 0.9) {
+      txt('360', rx + bwid / 2, base - 360 * sc - 12, { size: 26, w: 900, fill: C.bleuC, anchor: 'middle' }, P);
+      txt('clients réels', rx + bwid / 2, base + 24, { size: 16, fill: C.gris, anchor: 'middle' }, P);
+    }
+    el('line', { x1: 40, y1: base, x2: 330, y2: base, stroke: '#D5DEE7', 'stroke-width': 2 }, P);
+    // un client dans deux catégories
+    const kP = tw(t, M('o5_client', 2.7), 0.5);
+    if (kP > 0) {
+      const Gp = g({ opacity: kP }, P);
+      const px = 470, py = 150;
+      personne(Gp, px, py, C.marine, 1.4);
+      // liens vers Gizmo et Widget (segments 3 et 4 de la barre additionnée)
+      const yWid = base - (114 / 2) * sc, yGiz = base - (114 + 109 / 2) * sc;
+      [[yGiz, C.cat[2]], [yWid, C.cat[3]]].forEach(([yy, col], i) => {
+        const kk = tw(t, M('o5_client', 2.7) + 0.3 + i * 0.35, 0.4);
+        const path = `M${px - 30} ${py + 4} C${px - 140} ${py + 4}, ${bx + bwid + 120} ${yy}, ${bx + bwid + 6} ${yy}`;
+        const Pp = el('path', { d: path, fill: 'none', stroke: col, 'stroke-width': 4, 'stroke-linecap': 'round' }, Gp);
+        const L = Pp.getTotalLength(); Pp.setAttribute('stroke-dasharray', `${L * kk} ${L}`);
+        if (kk > 0.95) el('circle', { cx: bx + bwid + 6, cy: yy, r: 7, fill: col, stroke: '#fff', 'stroke-width': 2 }, Gp);
+      });
+      txt('Un client, deux catégories :', px + 44, py - 8, { size: 22, w: 700, fill: C.texte }, Gp);
+      const k2 = tw(t, M('o5_deuxfois', 4.9), 0.4, back);
+      if (k2 > 0) txt('compté deux fois', px + 44, py + 26, { size: 22, w: 900, fill: C.rouge, attrs: { opacity: clamp(k2 * 2) } }, Gp);
+    }
+    const kn = tw(t, M('o5_deuxfois', 4.9) + 0.4, 0.45, back);
+    if (kn > 0) pilule(S, ax + 6, ay + ah + 50, '405 ≠ 360 : le total ne s’additionne pas', { croix: true, bord: C.rouge, a: clamp(kn * 2), sc: lerp(0.85, 1, kn), size: 21 });
+  }
+
+  // ---- deux méthodes sans SQL
+  const meth = [
+    { k: M('o6_reunir', 1.9), n: '1', titre: 'Réunir deux questions', sous: 'sur un tableau de bord', y: PY },
+    { k: M('o6_sumif', 4.6), n: '2', titre: 'SumIf', sous: 'dans une seule question', y: PY + 340 },
+  ];
+  meth.forEach((m, i) => {
+    const k = tw(t, m.k - 0.15, 0.55, back); if (k <= 0) return;
+    const P = panneau(S, lerp(1070, 1010, k), m.y, 800, 300, { a: clamp(k * 1.6) });
+    el('circle', { cx: 62, cy: 62, r: 34, fill: C.bleu }, P);
+    txt(m.n, 62, 75, { size: 36, w: 900, fill: '#fff', anchor: 'middle' }, P);
+    txt(m.titre, 116, 58, { size: 34, w: 900, fill: C.marine }, P);
+    txt(m.sous, 116, 92, { size: 24, w: 700, fill: C.gris }, P);
+    if (i === 0) {
+      // deux petites cartes (empilée, courbe) qui se rejoignent dans « Visualiser autrement »
+      const u = tw(t, m.k + 0.5, 0.9);
+      const mini = (x, y, type, a) => {
+        const G = g({ opacity: a }, P);
+        el('rect', { x, y, width: 190, height: 120, rx: 10, fill: '#fff', stroke: '#DCE6EE', 'stroke-width': 2 }, G);
+        if (type !== 'courbe') for (let j = 0; j < 6; j++) { let yy = y + 104; [3, 2, 1, 0].forEach(c => { const h = CA_CAT[c][j * 2] / 26000 * 92; el('rect', { x: x + 18 + j * 27, y: yy - h, width: 18, height: h, fill: C.cat[c] }, G); yy -= h; }); }
+        if (type !== 'barres') el('path', { d: CLI.filter((_, j) => j % 2 === 0).map((v, j) => (j ? 'L' : 'M') + (x + 27 + j * 27) + ' ' + (y + 104 - v / 450 * 92)).join(' '), fill: 'none', stroke: C.bleuC, 'stroke-width': 3.5, 'stroke-dasharray': '7 5' }, G);
+      };
+      mini(lerp(40, 150, u), 140, 'barres', 1 - clamp((u - 0.85) * 7));
+      mini(lerp(300, 150, u), 140, 'courbe', 1 - clamp((u - 0.85) * 7));
+      if (u > 0.8) mini(150, 140, 'les deux', clamp((u - 0.8) * 5));
+      txt('+', 270, 215, { size: 40, w: 900, fill: C.bleu, anchor: 'middle', attrs: { opacity: 1 - clamp(u * 3) } }, P);
+      const kt = tw(t, m.k + 1.2, 0.4);
+      txt('« Visualiser autrement »', 400, 190, { size: 22, w: 700, fill: C.bleuF, attrs: { opacity: kt } }, P);
+      txt('puis « Ajouter plus de données »', 400, 222, { size: 22, w: 700, fill: C.bleuF, attrs: { opacity: kt } }, P);
+    } else {
+      // une métrique par catégorie, plus les clients, par mois
+      const ks = tw(t, m.k + 0.3, 0.6);
+      let px = 40;
+      ['Doohickey', 'Gadget', 'Gizmo', 'Widget', 'Clients'].forEach((s, j) => {
+        const a = clamp(ks * 6 - j); if (a <= 0) { px += largeur(s, 17) + 44; return; }
+        px += pastilleMB(P, px, 172, s, { size: 17, a }) + 12;
+      });
+      const kp = tw(t, m.k + 1.0, 0.4);
+      txt('par', 40, 240, { size: 19, w: 700, fill: C.vertF, attrs: { opacity: kp } }, P);
+      pastilleMB(P, 84, 234, 'Date de commande: Mois', { size: 17, a: kp });
+      txt('une métrique par catégorie', 420, 240, { size: 20, w: 700, fill: C.gris, attrs: { opacity: kp } }, P);
+    }
+  });
+  const kSQL = tw(t, M('o6_sumif', 4.6) + 1.2, 0.45, back);
+  if (kSQL > 0) pilule(S, 1016, PY + PH + 50, 'Sans SQL', { coche: true, bord: C.vert, a: clamp(kSQL * 2), sc: lerp(0.8, 1, kSQL) });
+};
+window.render(0);
+</script></body></html>
