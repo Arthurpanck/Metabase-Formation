@@ -1,0 +1,16 @@
+{
+  "_doc": "Plans de motion design refaits : bornes en IMAGES de la vidéo habillée (30 i/s), [debut, fin). t = image / 30. A commence dans le fondu de la miniature (64-74 : fondu enchaîné reconstruit) ; K finit dans le fondu vers la fin animée (12713-12724 : fondu reconstruit). B remplace aussi les images Metabase où la mascotte « boîte noire » était incrustée (2055-2238 et 2356-2486).",
+  "plans": [
+    {"id": "A", "debut": 64,    "fin": 1659,  "sujet": "ouverture ; Metabase et votre base ; requête et résultats ; deux façons de créer une requête"},
+    {"id": "B", "debut": 2055,  "fin": 2487,  "sujet": "le SQL, une boîte noire (remplace la mascotte incrustée et l'ancien plan 2239-2356)"},
+    {"id": "C", "debut": 2611,  "fin": 2823,  "sujet": "fonctions perdues ; l'éditeur graphique"},
+    {"id": "D", "debut": 3749,  "fin": 3826,  "sujet": "colonne de date → filtre calendrier"},
+    {"id": "E", "debut": 4005,  "fin": 4065,  "sujet": "variable catégorielle → diagramme en barres"},
+    {"id": "F", "debut": 4355,  "fin": 4529,  "sujet": "l'éditeur graphique traduit en SQL"},
+    {"id": "G", "debut": 4635,  "fin": 5303,  "sujet": "toute sa magie ; sans stocker vos données ? ; synchronisation"},
+    {"id": "H", "debut": 5488,  "fin": 5645,  "sujet": "analyse : échantillons, listes des filtres"},
+    {"id": "I", "debut": 5833,  "fin": 9342,  "sujet": "analyse désactivable ; base de l'application ; cache ; modèles et transformations (annonce)"},
+    {"id": "J", "debut": 9792,  "fin": 10864, "sujet": "le modèle (une vue) ; la transformation (une vraie table)"},
+    {"id": "K", "debut": 11564, "fin": 12725, "sujet": "table déjà calculée ; lequel choisir ; les deux se combinent ; en résumé"}
+  ]
+}
