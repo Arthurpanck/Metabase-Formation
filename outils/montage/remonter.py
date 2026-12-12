@@ -12,6 +12,7 @@ montage.json = {
     {"id": "a", "source": "videos_fr_entreprise/.../X.mp4", "debut": 5.7, "fin": 37.85,
      "son": true,                      # garder le son du passage (défaut : false)
      "muet": [[0, 1.2]],               # plages locales (s, depuis le début du segment) dont le son d'origine est retiré
+     "gain": 0.9,                      # facultatif : gain du son conservé (après la mesure qui cale les nouvelles répliques)
      "fondu": 0.4,                     # fondu enchaîné avec le segment précédent (s) ; 0 ou absent = coupe franche
      "geler_avant": 0.12, "geler_apres": 0.5,   # tenir la première / la dernière image (s)
      "son_gel": true,                  # le son d'origine continue pendant geler_apres (fin de phrase sur l'image figée)
@@ -276,6 +277,7 @@ def main():
             x[int((a + av) * SR):int((b + av) * SR)] = 0
         lv = niveau_parole(x)
         if lv is not None: ref.append(lv)
+        x *= s.get('gain', 1.0)       # gain du son conservé, appliqué APRÈS la mesure du niveau de référence
         r = int(0.015 * SR); env = np.ones(len(x), np.float32)
         env[:r] = np.linspace(0, 1, r); env[-r:] = np.linspace(1, 0, r)
         x *= env[:, None]

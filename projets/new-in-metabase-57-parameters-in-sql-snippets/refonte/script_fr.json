@@ -1,0 +1,124 @@
+{
+ "_doc": "Répliques NOUVELLES de la refonte « Extraits SQL » (voix Clémence, eleven_v4). t provisoire : recalculé par voix_temps.py.",
+ "repliques": [
+  {
+   "id": "m1",
+   "t": 0.0,
+   "texte": "Une jointure, des filtres, une définition métier : on recopie souvent les mêmes lignes de SQL d'une requête à l'autre."
+  },
+  {
+   "id": "m2",
+   "t": 5.0,
+   "texte": "Si la règle change, il faut corriger chaque copie, sans en oublier une."
+  },
+  {
+   "id": "m3",
+   "t": 10.0,
+   "texte": "Un extrait SQL évite ça : un morceau de SQL enregistré une fois, sous un nom."
+  },
+  {
+   "id": "m4",
+   "t": 15.0,
+   "texte": "On l'insère dans une requête avec cette balise : snippet, deux-points, puis son nom."
+  },
+  {
+   "id": "m5",
+   "t": 20.0,
+   "texte": "À l'exécution, Metabase remplace la balise par le SQL de l'extrait."
+  },
+  {
+   "id": "m6",
+   "t": 25.0,
+   "texte": "Corrigé à un seul endroit, il met à jour toutes les requêtes qui l'utilisent."
+  },
+  {
+   "id": "d1",
+   "t": 30.0,
+   "texte": "Cette question compte les grosses commandes par catégorie. Sa condition est écrite à la main."
+  },
+  {
+   "id": "d2",
+   "t": 35.0,
+   "texte": "Je la sélectionne, puis clic droit : « Enregistrer comme extrait de code »."
+  },
+  {
+   "id": "d3",
+   "t": 40.0,
+   "texte": "Un nom, une description, et je sauvegarde."
+  },
+  {
+   "id": "d4",
+   "t": 45.0,
+   "texte": "La condition devient une balise, et l'extrait apparaît dans le panneau « Extraits de code »."
+  },
+  {
+   "id": "d5",
+   "t": 50.0,
+   "texte": "L'œil montre la requête complète envoyée à la base."
+  },
+  {
+   "id": "d6",
+   "t": 55.0,
+   "texte": "Même résultat : je remplace la question d'origine."
+  },
+  {
+   "id": "d7",
+   "t": 60.0,
+   "texte": "Deuxième requête : le nombre de grosses commandes. J'écris le début…"
+  },
+  {
+   "id": "d8",
+   "t": 65.0,
+   "texte": "…et un clic sur le nom de l'extrait l'insère."
+  },
+  {
+   "id": "d9",
+   "t": 70.0,
+   "texte": "5 755. J'enregistre la question.",
+   "texte_oral": "Cinq mille sept cent cinquante-cinq. J'enregistre la question."
+  },
+  {
+   "id": "d10",
+   "t": 75.0,
+   "texte": "La règle change : une grosse commande, c'est désormais un total d'au moins 120.",
+   "texte_oral": "La règle change : une grosse commande, c'est désormais un total d'au moins cent vingt."
+  },
+  {
+   "id": "d11",
+   "t": 80.0,
+   "texte": "Je déplie l'extrait, « Modifier », 100 devient 120, et je sauvegarde.",
+   "texte_oral": "Je déplie l'extrait, « Modifier », cent devient cent vingt, et je sauvegarde."
+  },
+  {
+   "id": "d12",
+   "t": 85.0,
+   "texte": "J'exécute à nouveau : 3 326.",
+   "texte_oral": "J'exécute à nouveau : trois mille trois cent vingt-six."
+  },
+  {
+   "id": "d13",
+   "t": 90.0,
+   "texte": "La première question a suivi, sans que j'y touche : chaque catégorie a baissé."
+  },
+  {
+   "id": "d14",
+   "t": 95.0,
+   "texte": "Revers de la médaille : une erreur dans l'extrait casse toutes ces requêtes. Testez avant de sauvegarder."
+  },
+  {
+   "id": "r1",
+   "t": 105.0,
+   "texte": "Filtres de champ, paramètres simples, filtre de tableau de bord : chacun a sa vidéo dans cette playlist."
+  },
+  {
+   "id": "r2",
+   "t": 110.0,
+   "texte": "Prochaine vidéo : Metabot et SQL."
+  },
+  {
+   "id": "q1",
+   "t": 115.0,
+   "texte": "Réutilisé ailleurs, l'extrait apporte ses paramètres ; chaque requête règle les siens."
+  }
+ ]
+}
