@@ -57,7 +57,7 @@ DEBUT_SUITE = 18.40          # accueil de Metabase, net (fondu de l'ancienne car
 G_SUITE = 0.9                # image de l'accueil tenue au début (respiration après « Voyons comment en créer une. »)
 FIN_NH = 211.63              # début du fondu vers la fin animée commune dans la source
 # gain : répliques de l'ouverture mesurées à −16,6/−17,0 LUFS contre −16,3/−16,5 pour la voix reprise après la jonction
-# (calage de remonter.py sur le RMS des fenêtres fortes, RETEX §96) : +0,4 dB
+# (calage de remonter.py sur le RMS des fenêtres fortes, RETEX §104) : +0,4 dB
 voix = [{"clip": f"{UT}/{k}.wav", "segment": "ouverture", "t": T[k], "gain": 1.05} for k, _ in ordre]
 # version habillée : la 1re image de l'ouverture est tenue 0,4 s sous le fondu depuis la miniature (geler_avant) ;
 # les voix, posées depuis le début du segment, sont décalées d'autant (QA : 0,4 s d'avance sinon)

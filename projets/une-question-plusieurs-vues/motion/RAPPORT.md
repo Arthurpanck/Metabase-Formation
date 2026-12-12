@@ -89,7 +89,7 @@ Habillage : `habiller.py --titre $'Une question,\nplusieurs vues' --playlist Dé
 - **Sonie** −16,4 LUFS (publiée : −16,3), crête −2,7 dBFS ; ouverture et démonstration au même niveau de parole.
 - **Respirations** aux jonctions : o5 → t1 0,7 s ; t1 → « Ici, les commandes… » 0,64 s ; entre répliques de
   l'ouverture 0,4 à 1,0 s.
-- **Claquements** : aucun en fin de clip (fin de parole par fenêtres de 10 ms, bruits < 40 ms ignorés, RETEX §94) ; reprise
+- **Claquements** : aucun en fin de clip (fin de parole par fenêtres de 10 ms, bruits < 40 ms ignorés, RETEX §97) ; reprise
   du son d'origine après la zone muette en silence numérique (aucun saut).
 - **Fin** : dernière parole 79,0 s, carte de fin à 79,4 s, fichier 82,6 s (même structure que la version publiée).
 - **Planches** : `planche_habillage.png` et planches à 1 i/s regardées (raccord ouverture → démo à 26 s sans saut).

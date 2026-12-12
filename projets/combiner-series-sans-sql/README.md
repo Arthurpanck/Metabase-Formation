@@ -28,7 +28,7 @@ versions gardées en `.bak` / `.bak2` dans `travail/` (non versionné).
 
 **Livré** : `videos_fr/Répartition et total sur un même graphique Metabase, sans SQL - FR (doublage Clémence).mp4`
 (4:06, 1080p, −16,3 LUFS, miniature Intermédiaire + carte de fin + fin animée commune), miniature `miniature.png`.
-QA indépendante (Opus 5.5 `high`) : 0 bloquant, 5 moyens corrigés (RETEX §94 bis).
+QA indépendante (Opus 5.5 `high`) : 0 bloquant, 5 moyens corrigés (RETEX §96).
 
 ## Refaire la version doublée (voix d'abord)
 ```bash

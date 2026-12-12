@@ -152,7 +152,7 @@ Aucune mention de version (voix ni écran), aucune fonction Pro/Enterprise montr
 - Le compteur a augmenté de 1 638 depuis le début de la tâche, moins que les 2 675 caractères envoyés : il est partagé
   avec d'autres sessions et mis à jour en différé, il ne permet donc pas d'isoler exactement la consommation de cette tâche.
 - Chaque clip a été contrôlé par Whisper (texte, premier mot) et nettoyé du claquement de fin (`nettoyer_clips.py`,
-  RETEX §94).
+  RETEX §97).
 
 ## Contrôles
 

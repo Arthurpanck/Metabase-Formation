@@ -234,18 +234,6 @@
    "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
   },
   {
-   "fichier": "2-intermediaire/06 - Jointure sur une expression personnalisée dans Metabase.mp4",
-   "playlist": "Intermédiaire",
-   "titre": "Jointure sur une expression personnalisée dans Metabase",
-   "titre_miniature": "Joindre sur une expression",
-   "playlist_miniature": "Intermédiaire",
-   "habiller": false,
-   "note": "Refaite le 10/12/2026 depuis le remontage deab66e (sans la démo de la constante 1 = 1) : logo corrigé (remplacer_logo.py), 3 gels + 1 ralenti de lisibilité, fin retoucher.py (fin_parole 39,86 : « Plutôt cool ! Amusez-vous bien ! » retiré comme à l'audit A3b), habiller.py --mode remplacer --coupe 40.33, puis ajouter_fin.py --depuis-carte ; specs dans travail/jointure06 (non versé) ; ne pas rehabiller.",
-   "fin": "remplacer",
-   "coupe": 40.33,
-   "vignette": 18.17
-  },
-  {
    "fichier": "2-intermediaire/09 - Modèles Metabase - une source de données propre et réutilisable.mp4",
    "playlist": "Intermédiaire",
    "titre": "Modèles Metabase : une source de données propre et réutilisable",
@@ -401,20 +389,6 @@
    "fin": "remplacer"
   },
   {
-   "fichier": "3-avance/02 - Éditeur SQL de Metabase - écrire et visualiser sa première requête.mp4",
-   "playlist": "Avancé",
-   "titre": "Éditeur SQL de Metabase : écrire et visualiser sa première requête",
-   "titre_miniature": "L'éditeur SQL",
-   "playlist_miniature": "Avancé",
-   "fin": "garder",
-   "effacer": [
-    966,
-    233,
-    1651,
-    311
-   ]
-  },
-  {
    "fichier": "3-avance/03 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
    "playlist": "Avancé",
    "titre": "Paramètres SQL dans Metabase : variables, listes, filtres facultatifs",
@@ -443,14 +417,6 @@
    "playlist": "Avancé",
    "titre": "Regroupement temporel en SQL dans Metabase : année, trimestre, mois",
    "titre_miniature": "Regroupement temporel en SQL",
-   "playlist_miniature": "Avancé",
-   "fin": "remplacer"
-  },
-  {
-   "fichier": "3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4",
-   "playlist": "Avancé",
-   "titre": "Relier un filtre de tableau de bord à une question SQL Metabase",
-   "titre_miniature": "Relier un filtre\nà une question SQL",
    "playlist_miniature": "Avancé",
    "fin": "remplacer"
   },
@@ -572,24 +538,6 @@
    "note": "Habillée par la session de production (habiller.py --mode contenu puis ajouter_fin.py --depuis-carte) ; ne pas rehabiller."
   },
   {
-   "fichier": "2-intermediaire/16 - Répartition et total sur un même graphique Metabase, sans SQL.mp4",
-   "playlist": "Intermédiaire",
-   "titre": "Répartition et total sur un même graphique Metabase, sans SQL",
-   "titre_miniature": "Répartition + total\nsur un même graphique",
-   "playlist_miniature": "Intermédiaire",
-   "habiller": false,
-   "note": "Habillée par la session de production ; ne pas rehabiller."
-  },
-  {
-   "fichier": "2-intermediaire/17 - Explorer et filtrer un tableau de bord Metabase - clic et filtres liés.mp4",
-   "playlist": "Intermédiaire",
-   "titre": "Explorer et filtrer un tableau de bord Metabase : clic et filtres liés",
-   "titre_miniature": "Explorer et filtrer\nun tableau de bord",
-   "playlist_miniature": "Intermédiaire",
-   "habiller": false,
-   "note": "Remontée et habillée par la session « interactifs en deux » ; ne pas rehabiller."
-  },
-  {
    "fichier": "2-intermediaire/18 - Naviguer entre tableaux de bord Metabase - de la liste à la fiche.mp4",
    "playlist": "Intermédiaire",
    "titre": "Naviguer entre tableaux de bord Metabase : de la liste à la fiche",
@@ -597,6 +545,150 @@
    "playlist_miniature": "Intermédiaire",
    "habiller": false,
    "note": "Remontée et habillée par la session « interactifs en deux » ; ne pas rehabiller."
+  },
+  {
+   "fichier": "1-debutant/18 - Visualiser autrement dans Metabase - une question, plusieurs vues.mp4",
+   "playlist": "Débutant",
+   "titre": "Visualiser autrement dans Metabase : une question, plusieurs vues",
+   "titre_miniature": "Une question,\nplusieurs vues",
+   "playlist_miniature": "Débutant",
+   "habiller": false,
+   "note": "Livrée habillée (projets/une-question-plusieurs-vues/motion/) le 12 décembre 2026 ; ne pas rehabiller."
+  },
+  {
+   "fichier": "1-debutant/19 - Filtres de tableau de bord Metabase - les 7 types, créer et relier.mp4",
+   "playlist": "Débutant",
+   "titre": "Filtres de tableau de bord Metabase : les 7 types, créer et relier",
+   "titre_miniature": "Les 7 types de filtres\nde tableau de bord",
+   "playlist_miniature": "Débutant",
+   "habiller": false,
+   "note": "Livrée habillée (projets/filtres-tableau-de-bord-section-regroupement/types/) le 12 décembre 2026 ; ne pas rehabiller."
+  },
+  {
+   "fichier": "2-intermediaire/05 - Jointures Metabase - relier plusieurs tables et choisir le bon type.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Jointures Metabase : relier plusieurs tables et choisir le bon type",
+   "titre_miniature": "Les jointures\ndans Metabase",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "Livrée habillée (projets/from-xlookup-to-database-joins/refonte/) le 12 décembre 2026 ; ne pas rehabiller."
+  },
+  {
+   "fichier": "2-intermediaire/07 - Métadonnées d'un modèle Metabase - noms, descriptions et types.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Métadonnées d'un modèle Metabase : noms, descriptions et types",
+   "titre_miniature": "Métadonnées\nd'un modèle",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "Livrée habillée (projets/metadonnees-modele/) le 12 décembre 2026 ; ne pas rehabiller."
+  },
+  {
+   "fichier": "2-intermediaire/08 - Métriques Metabase - créer, réutiliser et ventiler un calcul officiel.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Métriques Metabase : créer, réutiliser et ventiler un calcul officiel",
+   "titre_miniature": "Les métriques\ndans Metabase",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "Livrée habillée (projets/what-is-a-metric/refonte/) le 12 décembre 2026 ; ne pas rehabiller."
+  },
+  {
+   "fichier": "2-intermediaire/16 - Graphique complexe dans Metabase - au-delà du graphique combiné.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Graphique complexe dans Metabase : au-delà du graphique combiné",
+   "titre_miniature": "Graphique complexe\nau-delà du combiné",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "Livrée habillée (projets/combiner-series-sans-sql/complexe/) le 12 décembre 2026 ; ne pas rehabiller."
+  },
+  {
+   "fichier": "2-intermediaire/17 - Filtrage croisé et filtres liés dans un tableau de bord Metabase.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Filtrage croisé et filtres liés dans un tableau de bord Metabase",
+   "titre_miniature": "Filtrage croisé\net filtres liés",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "Livrée habillée (projets/interactive-dashboards-in-depth/filtrage_croise/) le 12 décembre 2026 ; ne pas rehabiller."
+  },
+  {
+   "fichier": "3-avance/01 - Metabase et votre base - SQL, cache, modèles et transformations.mp4",
+   "playlist": "Avancé",
+   "titre": "Metabase et votre base : SQL, cache, modèles et transformations",
+   "titre_miniature": "Metabase et votre base : SQL, cache, modèles et transformations",
+   "playlist_miniature": "Avancé",
+   "habiller": false,
+   "note": "Livrée habillée (projets/how-metabase-works-with-your-database/motion2/) le 12 décembre 2026 ; ne pas rehabiller."
+  },
+  {
+   "fichier": "3-avance/02 - Éditeur SQL de Metabase - écrire et visualiser sa première requête.mp4",
+   "playlist": "Avancé",
+   "titre": "Éditeur SQL de Metabase : écrire et visualiser sa première requête",
+   "titre_miniature": "L'éditeur SQL",
+   "playlist_miniature": "Avancé",
+   "habiller": false,
+   "note": "Livrée habillée (projets/intro-to-the-sql-editor/correctifs/) le 12 décembre 2026 ; ne pas rehabiller."
+  },
+  {
+   "fichier": "3-avance/03 - Les briques du SQL dans Metabase - WHERE, GROUP BY, JOIN, CASE WHEN.mp4",
+   "playlist": "Avancé",
+   "titre": "Les briques du SQL dans Metabase : WHERE, GROUP BY, JOIN, CASE WHEN",
+   "titre_miniature": "Les briques\ndu SQL",
+   "playlist_miniature": "Avancé",
+   "habiller": false,
+   "note": "Livrée habillée (projets/sql-briques/livraison/) le 12 décembre 2026 ; ne pas rehabiller."
+  },
+  {
+   "fichier": "3-avance/04 - Requêtes SQL dans Metabase - ordre des clauses, CTE, découpage.mp4",
+   "playlist": "Avancé",
+   "titre": "Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage",
+   "titre_miniature": "Comprendre\nune requête SQL",
+   "playlist_miniature": "Avancé",
+   "habiller": false,
+   "note": "Livrée habillée (projets/sql-ordre-cte-decoupage/correctifs/) le 12 décembre 2026 ; ne pas rehabiller."
+  },
+  {
+   "fichier": "3-avance/05 - Filtres de champ et regroupement temporel en SQL dans Metabase.mp4",
+   "playlist": "Avancé",
+   "titre": "Filtres de champ et regroupement temporel en SQL dans Metabase",
+   "titre_miniature": "Filtres de champ et\nregroupement temporel",
+   "playlist_miniature": "Avancé",
+   "habiller": false,
+   "note": "Livrée habillée (projets/field-filters-smart-filters-for-sql-questions/fusion/) le 12 décembre 2026 ; ne pas rehabiller."
+  },
+  {
+   "fichier": "3-avance/06 - Paramètres SQL simples dans Metabase - listes, filtres facultatifs, IN.mp4",
+   "playlist": "Avancé",
+   "titre": "Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN",
+   "titre_miniature": "Paramètres SQL\nsimples et IN",
+   "playlist_miniature": "Avancé",
+   "habiller": false,
+   "note": "Livrée habillée (projets/sql-parameters-and-filters/fusion/) le 12 décembre 2026 ; ne pas rehabiller."
+  },
+  {
+   "fichier": "3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4",
+   "playlist": "Avancé",
+   "titre": "Relier un filtre de tableau de bord à une question SQL Metabase",
+   "titre_miniature": "Relier un filtre\nà une question SQL",
+   "playlist_miniature": "Avancé",
+   "habiller": false,
+   "note": "Livrée habillée (projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/) le 12 décembre 2026 ; ne pas rehabiller."
+  },
+  {
+   "fichier": "3-avance/08 - Extraits SQL Metabase - écrire une fois, réutiliser partout.mp4",
+   "playlist": "Avancé",
+   "titre": "Extraits SQL Metabase : écrire une fois, réutiliser partout",
+   "titre_miniature": "Extraits SQL :\nécrire une fois",
+   "playlist_miniature": "Avancé",
+   "habiller": false,
+   "note": "Livrée habillée (projets/new-in-metabase-57-parameters-in-sql-snippets/refonte/) le 12 décembre 2026 ; ne pas rehabiller."
+  },
+  {
+   "fichier": "3-avance/10 - Transformations Metabase - créer, enchaîner, planifier, accélérer.mp4",
+   "playlist": "Avancé",
+   "titre": "Transformations Metabase : créer, enchaîner, planifier, accélérer",
+   "titre_miniature": "Les transformations",
+   "playlist_miniature": "Avancé",
+   "habiller": false,
+   "note": "Livrée habillée (projets/transformations-avance/motion_ouverture/) le 12 décembre 2026 ; ne pas rehabiller."
   }
  ]
 }

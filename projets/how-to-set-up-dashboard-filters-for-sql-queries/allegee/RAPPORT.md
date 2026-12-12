@@ -140,11 +140,11 @@ python3 outils/montage/habiller.py travail/c3/remonte_n.mp4 --titre $'Relier un 
         --mode contenu --vignette 111.5 --sortie $A/video.mp4
 ```
 
-## Outils modifiés (génériques, RETEX §97)
+## Outils modifiés (génériques, RETEX §113)
 - `outils/montage/habiller.py` : en mode « contenu », l'image figée ne commence pas avant la dernière image qui diffère
   de l'image finale (+ 0,5 s) ; un fondu d'apparition lent échappait à la détection de mouvement.
 - `outils/montage/remonter.py` : superposition commençant à 0 opaque dès la 1re image (un fondu d'entrée à un instant
-  négatif faisait échouer ffmpeg) ; correctif couleur de `origin/claude/filtres-types` appliqué tel quel (RETEX §96).
+  négatif faisait échouer ffmpeg) ; correctif couleur de `origin/claude/filtres-types` appliqué tel quel (RETEX §104).
 - `outils/enregistrement/moteur.js` : `M.cur` (position connue du curseur) exposé aux scénarios.
 
 ## Rôles

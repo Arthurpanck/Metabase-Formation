@@ -1844,7 +1844,7 @@ ElevenLabs : 18 répliques en une prise (755 caractères lus), aucune régénér
 
 ### Reste imparfait
 Pas de face cam ni de bulle (voulu) ; mini-menu « Sample Database » → table au lieu des fenêtres « Pick your starting data » / « Pick data to join » (étape en plus, faite vite) ; accueil « Salut, Metabot » au lieu de « Greetings, Matthew » ; carte de fin en fondu au lieu de la coupe au noir ; pas de défilement de la page à l'affichage de l'aperçu (l'original masque « Filtre » / « Résumer ») ; silence de 3 s sur la carte de titre (l'original parle jusqu'à 6,3 s) ; défilement de la liste ≈ 0,3 s tôt à 49 s ; bouton « Mettre à jour » au bord droit du 8ᵉ zoom (caché par la bulle dans l'original).
-> **Déc. 2026** : vidéo remontée sans la démo de la constante « 1 = 1 » (52,2 s), voir §93.
+> **Déc. 2026** : vidéo remontée sans la démo de la constante « 1 = 1 » (52,2 s), voir §98.
 
 ## 47. « New in Metabase 56: Time grouping parameters in SQL » (046, 1 min 08) avec `/traduire-video`
 
@@ -4513,7 +4513,7 @@ sur l'icône « T » après le crayon, curseur cachant une icône de type, zone 
 18 → 27, vidéo suivante de la 16, renvois, `pourquoi.json`, `renommages.json`, `titres_miniatures.json`), puis
 `maj_durees.py`, `generer_docs.py`, `controles.py` ; libellés « Débutant NN » de RETOUCHES.md recalés à la main.
 
-## 93. Création « La carte arborescente dans Metabase » : prototype sous-titré, sans voix (10 décembre 2026)
+## 95. Création « La carte arborescente dans Metabase » : prototype sous-titré, sans voix (10 décembre 2026)
 
 **Demande** : valider le concept (script et exemple) d'une nouvelle vidéo sur la carte arborescente (treemap) **avant
 tout doublage** : prototype réel (interface FR rejouée, Xvfb, moteur.js), au tempo d'une future voix, sous-titres FR
@@ -4543,7 +4543,7 @@ passage en fin de vidéo et « Ctrl+clic pour ouvrir dans un nouvel onglet » su
 ≈ 6 min 40 (le 4ᵉ pour une durée de montage restée à l'ancienne valeur). Durée totale ≈ 1 h 15 (17:02 → 18:15 UTC).
 
 **Reste imparfait** : une infobulle de groupe ≈ 1 s pendant un trajet (phrase 15) ; pourcentages au format anglais ;
-codes pays ISO à l'écran ; habillage (miniature, fin) non fait : c'est un prototype. Pièges : PIEGES « Ajouts v73 ».
+codes pays ISO à l'écran ; habillage (miniature, fin) non fait : c'est un prototype. Pièges : PIEGES « Ajouts v74 ».
 
 ### 93 bis. Version doublée enchaînée sur le prototype (même session, 10 décembre 2026)
 
@@ -4568,7 +4568,7 @@ habillée dans la foulée, avec un **plafond de 3 000 crédits ElevenLabs**.
   `--titre "Carte\narborescente"` passé depuis bash plante `couper_titre` (`\n` littéral) : laisser la coupure automatique.
 - Temps : ≈ 1 h 05 de plus (18:10 → 19:15 UTC), dont deux prises et deux rendus doublés.
 
-## 94. Création « Répartition et total sur un même graphique, sans SQL » : recherche, puis prototype sous-titré (10 décembre 2026)
+## 96. Création « Répartition et total sur un même graphique, sans SQL » : recherche, puis prototype sous-titré (10 décembre 2026)
 
 **Demande** : un graphique mensuel avec des **barres empilées** (un indicateur réparti en modalités) et **par-dessus une
 courbe** d'un autre indicateur **global** sur l'axe de droite, sans SQL (l'utilisateur passait par un `UNION ALL`).
@@ -4654,7 +4654,7 @@ contrastée, voix Clémence `eleven_v4` (API REST), plafond 4 000 crédits.
   entendu « je vais raccourcir » → « je raccourcis ces noms ». Gardés en écarts : « Combiné » cité sans infobulle
   (icône seule), 1-2 images de chargement aux coupes, titre automatique « métriques 5 par … » de Metabase.
 
-## 94. Couper une vidéo livrée en deux par remontage (« Tableaux de bord interactifs », 10 décembre 2026)
+## 97. Couper une vidéo livrée en deux par remontage (« Tableaux de bord interactifs », 10 décembre 2026)
 
 Intermédiaire 16 (8:02, six fonctions) → « Explorer et filtrer un tableau de bord Metabase » (5:29) et « Naviguer entre
 tableaux de bord Metabase » (2:54), **sans nouvelle prise** : `projets/interactive-dashboards-in-depth/en_deux/`
@@ -4686,7 +4686,7 @@ tableaux de bord Metabase » (2:54), **sans nouvelle prise** : `projets/interact
   de silence final, donc le clip est gardé jusqu'au bout. Détecter la fin de parole par fenêtres de 10 ms en ignorant les
   bruits isolés de moins de 40 ms (`utile()` de `en_deux/monter.py`). À vérifier aussi dans `assembler_voix.py`.
 
-## 93. Vidéo 048 remontée sans la démo de la constante « 1 = 1 » : coupe générique dans l'original (10 décembre 2026)
+## 98. Vidéo 048 remontée sans la démo de la constante « 1 = 1 » : coupe générique dans l'original (10 décembre 2026)
 
 Demande de l'utilisateur : la démo « 1 = 1 » de « Jointures avec des expressions personnalisées » (original ≈ 17 → 42 s : expression « 1 » à gauche, « 1 » à droite, « 1 = 1 : génial ! », puis clic sur les puces « 1 » pour revenir en arrière) est inutile et confuse ; garder seulement la vraie condition `concat([First Name], " ", [Last Name]) = People.Name`.
 Livrée : même fichier `videos_fr/Jointures avec des expressions personnalisées - FR (doublage Clémence).mp4`, **52,2 s** (78,0 − 25,8), 1080p, 30 i/s, -16,0 LUFS, Metabase 0.65.6.2 (fr), voix Clémence.
@@ -4714,7 +4714,7 @@ Supprimées : « disons une constante », « Je tape 1, puis Terminé », « À 
 Mêmes écarts que §46 (pas de face cam, mini-menu « Sample Database », carte de fin en fondu…) ; « Name » choisi sans zoom (dans l'original, Z6 cadrait ce choix, qui tombe dans la coupe) ; la version « formation en entreprise » dérivée de 048 (`videos_fr_entreprise/`, Intermédiaire 06) n'a **pas** été refaite et contient encore la démo « 1 = 1 ».
 
 
-## 94. Création « Les types de colonnes dans Metabase » : proposition sous-titrée, sans voix (10 décembre 2026)
+## 99. Création « Les types de colonnes dans Metabase » : proposition sous-titrée, sans voix (10 décembre 2026)
 
 Demande : une vidéo explicative sur les types de colonnes (absente de la série), **sous-titrée, sans motion design ni
 ElevenLabs pour l'instant** ; l'utilisateur décidera ensuite du doublage. Projet `projets/types-de-colonnes/`, livrable
@@ -4754,9 +4754,9 @@ Textes anglais de la base d'exemple (descriptions de champs, « ID is 132 »), p
 2,000 lignes premiers », transitions de zoom encore floues sur 1-2 images, pas de voix ni de motion design (en attente
 de décision).
 
-## 95. « Types de colonnes » : du prototype sous-titré à la version voix (10 décembre 2026)
+## 100. « Types de colonnes » : du prototype sous-titré à la version voix (10 décembre 2026)
 
-Prototype validé (§94, 184 s sous-titrés) passé en production : voix Clémence (`eleven_v4`, voix `i21CEl4V2LyRfaESBSjO`,
+Prototype validé (§99, 184 s sous-titrés) passé en production : voix Clémence (`eleven_v4`, voix `i21CEl4V2LyRfaESBSjO`,
 sans réglage de voix, `language_code: fr`, comme le reste de la playlist), nouvelle prise « voix d'abord », habillage
 commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4` 164,6 s, `miniature.png`, `video.srt`,
 `fiche.json`). Rôles : chef d'orchestre Opus 5.5 ; deux passes de QA indépendante Opus 5.5 `high`.
@@ -4803,7 +4803,7 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
   d'une mauvaise prononciation, crédits plafonnés) ; textes anglais de la base d'exemple ; cellule Quantity surlignée
   0,3 s (réplique 5).
 
-## 93. Création « Ranger et partager son travail dans Metabase » : aperçu sous-titré, point de vue non administrateur (10 décembre 2026)
+## 101. Création « Ranger et partager son travail dans Metabase » : aperçu sous-titré, point de vue non administrateur (10 décembre 2026)
 - Demande : un aperçu **sans voix** (sous-titres seuls) avant toute génération ElevenLabs, pour valider le propos.
   Aucune vidéo existante ne couvrait les droits du point de vue d'un **utilisateur** (la vidéo « Groupes et
   autorisations » montre l'administrateur).
@@ -4827,8 +4827,8 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
 - Le tirage `latest` de l'image a buté sur le quota (429) : la version épinglée `mirror.gcr.io/metabase/metabase:v0.65.9.1`
   est passée.
 
-## 95. « Collections et droits Metabase : ranger et partager son travail » : de l'aperçu sous-titré à la voix, resserré (10 décembre 2026)
-- Demande : passer l'aperçu sous-titré (§93, 4:30, 55 sous-titres, ≈ 3 640 caractères) en production doublée, resserrée à
+## 102. « Collections et droits Metabase : ranger et partager son travail » : de l'aperçu sous-titré à la voix, resserré (10 décembre 2026)
+- Demande : passer l'aperçu sous-titré (§101, 4:30, 55 sous-titres, ≈ 3 640 caractères) en production doublée, resserrée à
   ≈ 3 min et ≤ 2 300 caractères de voix, avec un budget ElevenLabs serré (plafond 2 500 crédits, ne générer que si le reste
   dépasse texte + 4 000). Résultat : 32 répliques, **2 285 caractères (≈ 2 285 crédits), aucune régénération**, voix 2:52,
   vidéo habillée **2:58**, −16,4 LUFS. Ce qui a été gardé / fusionné / coupé est justifié dans
@@ -4853,7 +4853,7 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
   voix, jamais à la main. Vignette de miniature imposée (`--vignette`) : le choix automatique tombait sur une fenêtre
   modale assombrie.
 
-## 96. Ouverture en motion design ajoutée à une vidéo livrée : « Visualiser autrement » (Débutant 18, 11 décembre 2026)
+## 103. Ouverture en motion design ajoutée à une vidéo livrée : « Visualiser autrement » (Débutant 18, 11 décembre 2026)
 
 **Demande** : on ne comprenait pas l'intérêt de « Visualiser autrement ». Ouverture motion de 24 s (une question,
 plusieurs publics ; seule la carte change ; une seule source) + léger remontage, sans nouvelle prise :
@@ -4881,7 +4881,7 @@ plusieurs publics ; seule la carte change ; une seule source) + léger remontage
   (`ebur128` sur `-ss/-to`) et corriger par `gain` dans `montage.json` (×1,17 ; ×1,15 pour la transition).
 - **Compteur ElevenLabs partagé** : une autre session puisait dans le même compte ; l'écart du compteur (+1 320) ne
   mesure pas la consommation de la tâche : compter les caractères envoyés.
-## 96. Débutant 19 allongée : les 4 types de filtres restants démontrés, sans rien couper (11 décembre 2026)
+## 104. Débutant 19 allongée : les 4 types de filtres restants démontrés, sans rien couper (11 décembre 2026)
 
 « Filtres de tableau de bord Metabase : créer, relier et configurer » (7:04, habillée) → « … : les 7 types, créer et
 relier » (8:33). Sous-projet et rapport : `projets/filtres-tableau-de-bord-section-regroupement/types/` (`RAPPORT.md`).
@@ -4919,10 +4919,10 @@ temporel » ; miniature d'ouverture remplacée. 10 répliques, 667 caractères e
   restait à −16,4 LUFS : mesurer en LUFS **par réplique**, pas seulement le global ni le RMS des fenêtres fortes.
 - **Premier mot** : « Booléen » en tête de réplique entendu « D'où les uns » (Whisper medium, clip brut comme rogné) ;
   réécrit « Avec « Booléen », … » (reconnu « Boulé 1 », comme dans la section validée) : 70 caractères perdus. Ne pas
-  ouvrir une réplique par un mot à plosive initiale (déjà vu « Pilotage », §94 « Couper une vidéo livrée en deux »).
+  ouvrir une réplique par un mot à plosive initiale (déjà vu « Pilotage », §97 « Couper une vidéo livrée en deux »).
 - `mots_clips.py` (générique pour un sous-projet) : bornes de parole par fenêtres de 10 ms en ignorant les bruits isolés
   < 40 ms (claquements de fin de clip), clip utile rogné, mots horodatés Whisper medium avec 1 s de silence devant.
-## 97. Refonte didactique de l'Intermédiaire 05 : « Jointures Metabase : relier plusieurs tables et choisir le bon type » (11 décembre 2026)
+## 105. Refonte didactique de l'Intermédiaire 05 : « Jointures Metabase : relier plusieurs tables et choisir le bon type » (11 décembre 2026)
 
 **Demande** : s'éloigner de la vidéo officielle « From XLOOKUP to database joins » (plus de RECHERCHEX ni de tableur) ;
 ouverture en motion design sur le **pourquoi** (données réparties entre plusieurs outils), le **comment** comme un
@@ -4963,7 +4963,7 @@ personnalisée) en partie « Pour aller plus loin ». Projet : `projets/from-xlo
   l'original est flou), fin de phrase précédente coupée par `muet`.
 - **Budget voix** : 24 répliques, 1 961 caractères (plafond 2 000), une génération par réplique, aucune régénération ;
   Whisper `medium` hésite sur « identifiant commun » (« identifier en commun »), `large-v3` le reconnaît.
-## 97. Ouverture « graphique combiné ou graphique complexe ? » ajoutée à l'Intermédiaire 16, nouveau titre (11 décembre 2026)
+## 106. Ouverture « graphique combiné ou graphique complexe ? » ajoutée à l'Intermédiaire 16, nouveau titre (11 décembre 2026)
 
 « Répartition et total sur un même graphique Metabase, sans SQL » (4:06) → « Graphique complexe dans Metabase : au-delà
 du graphique combiné » (4:33) : ouverture motion design de 42 s, remontage sans nouvelle prise, rehabillage. Dossier et
@@ -4996,7 +4996,7 @@ rapport : `projets/combiner-series-sans-sql/complexe/` (`RAPPORT.md`). 8 répliq
   l'ouverture quand elle résume la différence annoncée (`habiller.py --vignette` accepte un instant de l'ouverture).
 - **Silence d'origine > 4 s** pendant un geste muet : le ramener en retirant 0,8 s d'une image parfaitement fixe
   (écart image à image nul), coupe franche entre deux images identiques.
-## 97. Recentrer une vidéo coupée en deux : retirer une partie, ouverture motion, renuméroter sans crédit (11 décembre 2026)
+## 107. Recentrer une vidéo coupée en deux : retirer une partie, ouverture motion, renuméroter sans crédit (11 décembre 2026)
 
 Intermédiaire 17 « Explorer et filtrer un tableau de bord Metabase » (5:30) → « Filtrage croisé et filtres liés dans un
 tableau de bord Metabase » (4:33) : exploration au clic retirée (côté lecture, doublon du Débutant), ouverture motion de
@@ -5036,7 +5036,7 @@ tableau de bord Metabase » (4:33) : exploration au clic retirée (côté lectur
   partie retirée, le claquement ci-dessus) et 5 mineurs corrigés en un rendu, sans synthèse, animation non re-rendue
   (`timeline.json` gelé, clips raccourcis de 15 ms seulement).
 - Compteur ElevenLabs : +260 affichés pour 592 caractères envoyés (mise à jour différée) : compter les caractères envoyés.
-## 98. Avancé 01 : tout le motion design refait sans toucher à la voix ni aux plans Metabase (11 décembre 2026)
+## 108. Avancé 01 : tout le motion design refait sans toucher à la voix ni aux plans Metabase (11 décembre 2026)
 
 Demande : « la voix est parfaite, le motion design horrible ». Dossier et rapport :
 `projets/how-metabase-works-with-your-database/motion2/` (`RAPPORT.md`, `qa/QA.md`, `qa/QA_v3.md`). 11 plans, 303,9 s
@@ -5066,7 +5066,7 @@ refaits sur 426,97 s ; 0 crédit ElevenLabs ; durée, titre et miniature inchang
   change le propos ; idée dite pendant le plan Metabase mais « jouée » hors champ (barrer au retour, au mot) ; plan
   suivant une coupe dont le titre est encore en fondu (poser le titre avant la coupe) ; fondus enchaînés entre deux
   compositions (sortie puis entrée).
-## 97. Correctifs du bloc SQL Avancé par remontage : carte de droits, renvoi, coupes de doublon (session D, 12 décembre 2026)
+## 109. Correctifs du bloc SQL Avancé par remontage : carte de droits, renvoi, coupes de doublon (session D, 12 décembre 2026)
 
 Avancé 02 « Éditeur SQL » (1:08 → 1:22) et ex-03 « Requêtes SQL / CTE » (6:57 → 6:19, rang final 04), **sans nouvelle
 prise**, à partir des vidéos livrées (déjà habillées) : `projets/sql-ordre-cte-decoupage/correctifs/RAPPORT.md`. 6 répliques,
@@ -5091,7 +5091,7 @@ prise**, à partir des vidéos livrées (déjà habillées) : `projets/sql-ordre
 - **Faits** : en 0.65.9.4 le niveau SQL s'appelle « Constructeur de requêtes et natif » (la consigne disait « Éditeur de
   requêtes et SQL natif ») ; le piège « une table Bloquée cache toutes les questions SQL de la base » est documenté mais
   « Bloqué » n'existe qu'en Pro et Enterprise (l'édition libre n'a pas la colonne « Voir les données ») : le dire.
-## 96. Création « Les briques du SQL dans Metabase : WHERE, GROUP BY, JOIN, CASE WHEN » (Avancé 03 proposé, 12 décembre 2026)
+## 110. Création « Les briques du SQL dans Metabase : WHERE, GROUP BY, JOIN, CASE WHEN » (Avancé 03 proposé, 12 décembre 2026)
 
 Session A du chantier « bloc SQL de l'Avancé » (6 sessions parallèles, branche `claude/sql-briques`). Projet
 `projets/sql-briques/` ; livraison, rapport et fiche dans `projets/sql-briques/livraison/` (rien dans
@@ -5128,7 +5128,7 @@ démos réelles de l'éditeur SQL calées sur les mots (chaîne de `what-is-a-me
 - QA indépendante (Opus, `high`, 14 min, 311 k jetons) : 0 bloquant, 3 à corriger (infobulle de colonne, « IN » lu
   « un », pointeur sur le code tapé), 12 mineurs ; corrigés par une régénération (77 caractères) et une prise de plus.
 - Aucun fichier de `outils/` modifié ; `i18n/metabase-v0.65.9.4/` ajouté (lien `i18n/actuel` laissé en place).
-## 96. Fusion de deux vidéos livrées par remontage : Avancé 05 « Filtres de champ et regroupement temporel » (12 décembre 2026)
+## 111. Fusion de deux vidéos livrées par remontage : Avancé 05 « Filtres de champ et regroupement temporel » (12 décembre 2026)
 
 Session C1 du chantier « bloc SQL de la playlist Avancé » : ex-06 (filtres de champ, 7:05) + ex-07 (regroupement temporel,
 1:05) → une vidéo de 8:24, **sans nouvelle prise** ; détail dans
@@ -5164,16 +5164,16 @@ et un encadré faits de captures réelles.
   grand (≥ 30 px) dessous ; idem pour un tableau de résultat.
 - **Une homophonie se détecte à plusieurs modèles** : « lignes » entendu « limes » par small et medium, « lignes » par
   large-v3. Plutôt que de relancer à l'identique, changer le texte (« fait un groupe par période », comme la carte).
-- Piège de shell déjà noté (§94) et retombé dedans : `cd X && (…) &` ne change pas le dossier des commandes suivantes.
+- Piège de shell déjà noté (§97) et retombé dedans : `cd X && (…) &` ne change pas le dossier des commandes suivantes.
 - `outils/montage/remonter.py` : correctif couleur générique de `claude/filtres-types` repris (conversions YUV ↔ BGR exactes).
-## 97. Fusion de deux vidéos livrées par remontage, fond recoloré et carte récapitulative re-rendue (Avancé 06, 12 décembre 2026)
+## 112. Fusion de deux vidéos livrées par remontage, fond recoloré et carte récapitulative re-rendue (Avancé 06, 12 décembre 2026)
 
 Session C2 du chantier « bloc SQL de l'Avancé » : ex-04 « Paramètres SQL » (7:28) + ex-05 « Variable à plusieurs
 valeurs avec IN » (1:10) → « Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN » (7:53), sans
 nouvelle prise. Rapport : [`projets/sql-parameters-and-filters/fusion/RAPPORT.md`](../projets/sql-parameters-and-filters/fusion/RAPPORT.md).
 7 répliques nouvelles, 726 caractères (dont 62 après la QA : « Metabase a deux types de variables SQL » de la 04 était faux, 7 types dans la liste). (Numéro provisoire : renuméroter à la fusion, §92.)
 
-- **`outils/montage/remonter.py` repris de `claude/filtres-types`** (générique, déjà décrit au §94 de cette branche) :
+- **`outils/montage/remonter.py` repris de `claude/filtres-types`** (générique, déjà décrit au §104) :
   option `son_avant` et conversions YUV ↔ BGR exactes (`accurate_rnd+full_chroma_int`), sans quoi les passages
   prérendus sortent ≈ 2 niveaux plus sombres que les autres.
 - **Partir des vidéos livrées habillées** : contenu à partir de 2,5 s (miniature 2,1 s + fondu 0,4 s), et s'arrêter
@@ -5199,7 +5199,7 @@ nouvelle prise. Rapport : [`projets/sql-parameters-and-filters/fusion/RAPPORT.md
   n'existe pas dans l'interface v0.65.9.4 (calendrier à date fixe seulement). Capture gardée dans `fusion/preuves/`.
 - **Écran pour le glossaire sans scénario** : `fusion/ecran.js` (question SQL ad hoc ouverte par URL `#base64`, clic sur
   l'icône `variable icon`, `ariaSnapshot()`), sur une instance neuve : 155 libellés, assez pour `--ecran`.
-## 97. Avancé 07 « Relier un filtre de tableau de bord à une question SQL » allégée + section regroupement temporel (session C3, 12 décembre 2026)
+## 113. Avancé 07 « Relier un filtre de tableau de bord à une question SQL » allégée + section regroupement temporel (session C3, 12 décembre 2026)
 
 Numéro provisoire (sessions parallèles du bloc SQL, renumérotation à l'intégration, §92). Rapport :
 `projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/RAPPORT.md`. Remontage de la livrée (6:39 → 5:17)
@@ -5231,7 +5231,7 @@ v0.65.9.4 (même cadre que la prise d’origine en 0.65.6.2). 18 répliques nouv
   image qui diffère de l'image finale (> 0,25) + 0,5 s (`derniere_difference` dans l'analyse). Contrôler la planche
   d'habillage : « dernière image utile » doit être la vraie dernière image.
 - **`moteur.js`** : `M.cur` expose la position connue du curseur (durée de trajet proportionnelle à la distance, §89,
-  calculable dans le scénario). **`remonter.py`** : correctif couleur de `claude/filtres-types` (§96) repris tel quel ;
+  calculable dans le scénario). **`remonter.py`** : correctif couleur de `claude/filtres-types` (§104) repris tel quel ;
   superposition qui commence à 0 désormais opaque dès la 1re image (un fondu d'entrée à un instant négatif faisait échouer
   ffmpeg : « Numerical result out of range ») — utile pour corriger un texte incrusté d'une vidéo livrée dès son ouverture.
 - **Corriger un titre incrusté d'une animation d'origine sans la refaire** : rendre le même titre avec la même feuille de
@@ -5255,7 +5255,7 @@ v0.65.9.4 (même cadre que la prise d’origine en 0.65.6.2). 18 répliques nouv
   raccord : si le geste suivant (vers « Sauvegarder ») part pendant la réplique, la fenêtre s'ouvre sur ses derniers mots.
 - `i18n/` : glossaire v0.65.9.4 extrait dans son dossier, lien `i18n/actuel` laissé tel quel (sessions parallèles) et
   `--glossaire` passé explicitement à `glossaire.py`.
-## 96. Refonte « Extraits SQL Metabase : écrire une fois, réutiliser partout » (Avancé, rang final 08, 12 décembre 2026)
+## 114. Refonte « Extraits SQL Metabase : écrire une fois, réutiliser partout » (Avancé, rang final 08, 12 décembre 2026)
 
 Session B du chantier « bloc SQL de la playlist Avancé » (six sessions parallèles, aucune renumérotation : livraison dans
 `projets/new-in-metabase-57-parameters-in-sql-snippets/refonte/`, `RAPPORT.md` et `fiche.json`). L'ancienne 09 ne montrait
@@ -5305,7 +5305,7 @@ visibles dans la partie reprise).
   silence qui suit grandit d'autant, et la règle des 4 s limite le décalage.
 - Glossaire officiel de la 0.65.9.4 extrait (`i18n/metabase-v0.65.9.4/`) ; le lien `i18n/actuel` n'a pas été déplacé
   (sessions parallèles) : `--glossaire i18n/metabase-v0.65.9.4/fr.json` passé explicitement.
-## 98. Ouverture « pourquoi transformer » de l'Avancé 11 : motion design, remontage et habillage en un seul montage (11 décembre 2026)
+## 115. Ouverture « pourquoi transformer » de l'Avancé 11 : motion design, remontage et habillage en un seul montage (11 décembre 2026)
 
 « Transformations Metabase : créer, enchaîner, planifier, accélérer » (3:35) → 4:06 : ouverture motion design de 47 s
 (modèle recalculé à chaque affichage → gros modèle lent → transformation qui écrit une vraie table → lecture directe →
@@ -5330,3 +5330,78 @@ contrepartie), sans nouvelle prise. Dossier et rapport : `projets/transformation
 - **Lisibilité** (défaut « trop petit » relevé sur l'Avancé 01) : libellés ≥ 30 px, titres d'étape 52 px, base de données
   en bandeau sur toute la largeur, tableau de bord et panneau explicatif côte à côte : le schéma remplit l'image. Une
   carte de comparaison à lire doit rester ≥ 2 s pleinement visible (QA : 1 s ne suffisait pas).
+
+
+## 116. Refonte « Métriques Metabase : créer, réutiliser et ventiler un calcul officiel » (Intermédiaire 08, 11 décembre 2026)
+
+Refonte complète de l'Intermédiaire 08 (1:26 → 4:57), Metabase 0.65.9.3 : ouverture en motion design (trois collègues,
+trois chiffres d'affaires), création d'une métrique puis d'un taux `Share([Remise] > 0)`, ventilations, bonnes pratiques.
+Projet : [`projets/what-is-a-metric/refonte/`](../projets/what-is-a-metric/refonte/RAPPORT.md) ; RETEX détaillé de la
+session : [`RETEX_session.md`](../projets/what-is-a-metric/refonte/RETEX_session.md) ; pièges : PIEGES « Ajouts v78 ».
+
+- **Caler la voix sur des gestes nombreux sans crédit** : scénario élastique (chaque geste part au plus tôt après la
+  dernière ancre, instants voulus / réels dans `retards.json`), pauses allongées ou raccourcies par réplique
+  (`ajuster_temps.py`), puis silences insérés **après une ponctuation forte du texte** (jamais juste avant le mot
+  déclencheur, jamais deux fois au même endroit : `synchroniser.py`). La vraie correction d'une chaîne de gestes en
+  retard est dans `scenes.js` : la faire partir plus tôt et n'ancrer sur le mot que le dernier geste.
+- **Prise réelle ≠ passage `--debug`** : latence de capture (≈ 0,45 s, corrigée par `--t0` = `raw.mkv.t0` + 0,45) et
+  passe de lisibilité (`figer_ralentir.py`) qui repousse l'image derrière la voix quand un gel tombe entre le mot et
+  l'effet du geste (`lisibilite_sync.py` ne garde que les propositions hors de ces fenêtres). À reporter dans les outils
+  génériques (latence mesurée automatiquement, fenêtres mot → geste protégées dans `proposer_ralentis.py`).
+- ElevenLabs : 39 répliques, 2 675 caractères, aucune régénération.
+
+## 117. Création « Métadonnées d'un modèle Metabase : noms, descriptions et types » (Intermédiaire 07, 11 décembre 2026)
+
+Création originale (2:19), Metabase 0.65.9.3 : motion design (une donnée sur la donnée) puis démonstration réelle sur
+un modèle SQL. Projet : [`projets/metadonnees-modele/`](../projets/metadonnees-modele/RAPPORT.md) ; RETEX détaillé :
+[`RETEX_session.md`](../projets/metadonnees-modele/RETEX_session.md) ; pièges : PIEGES « Ajouts v79 ».
+
+- **Ce que fait vraiment la 0.65.9.3** (sondes Playwright avant le scénario) : un modèle SQL sans métadonnées s'explore
+  déjà (types de données connus) ; il lui manque le **sens** (type sémantique), les noms, les descriptions. « Catégorie »
+  sur une colonne SQL ne donne pas de liste à cocher ; URL et e-mails sont déjà cliquables (l'apport visible est le
+  « Texte du lien ») ; « Colonne de la base de données associée » remplace nom et type (associer d'abord, renommer
+  ensuite) ; Metabase devine le type d'après le **nom** de colonne (`crm_url` → URL).
+- **Droits** (test réel non administrateur) : « Gérer » sur la collection + « Créer des requêtes » en natif pour
+  enregistrer les métadonnées d'un modèle SQL ; métadonnées des tables : administrateurs seulement (édition libre).
+- **Méthode** : la voix donne le tempo (`voix_temps.py`), gestes enchaînés au plus tôt ; pas de zoom pendant l'édition
+  des métadonnées (plein cadre lisible), trajets lents gagnés par des silences insérés aux virgules des clips payés
+  (`silences.py`, 0 crédit). 1 614 caractères envoyés (plafond 1 800), aucune relance.
+
+## 118. Intégration du 12 décembre 2026 : seize livraisons, 61 → 59 vidéos, une seule renumérotation
+
+Seize branches (10, 11 et 12 décembre) intégrées d'un coup sur `claude/integration-12-decembre` ; rapport :
+[`projets/_integration/2026-12-12/RAPPORT.md`](../projets/_integration/2026-12-12/RAPPORT.md).
+
+- **Méthode §92 appliquée** : `git merge` de chaque branche (historique et projets), puis état de
+  `videos_fr_entreprise/` reconstruit par **un** script depuis l'ordre final des slugs
+  ([`integrer_productions_2026-12-12.py`](../videos_fr_entreprise/integration/integrer_productions_2026-12-12.py)).
+  Les sessions avaient suivi la consigne « ne pas renuméroter » : aucune n'a touché `videos_fr_entreprise/` (sauf le
+  retrait Power BI, déjà prévu pour être repris), donc aucun conflit de renommage.
+- **Renvois des descriptions reconstruits, pas corrigés** : « À voir avant » = les prérequis (titres définitifs), « Vidéo
+  suivante conseillée » = la vidéo suivante du parcours (vrai pour les 59), renvois « « Titre » (Playlist, n° NN) »
+  recalculés après une table « ancien titre → titre final » (titres changés, vidéos retirées → vidéo qui les reprend,
+  titre court « Les briques du SQL »). Les fiches contenaient des renvois provisoires (« la vidéo sur les filtres de
+  champ (Avancé, n° 05) », « [titre de la n° 05 …] », `a_completer_a_l_integration`) : tous remplacés ; le script
+  s'arrête s'il en reste un.
+- **Outils modifiés par plusieurs branches** : `git merge` a tout réuni sans doublon (correctif couleur YUV ↔ BGR de
+  `remonter.py` arrivé par quatre branches, identique : fusion propre) ; seul conflit réel, la superposition posée à 0
+  (deux écritures équivalentes, gardée celle qui borne aussi un début négatif). `moteur.js` (courbe `ease_curseur`,
+  accesseur `cur`) et `habiller.py` (`derniere_difference`) : ajouts disjoints.
+- **Numéros de RETEX** : dix sessions parallèles avaient pris 93 à 98 (jusqu'à cinq « §97 ») ; renumérotés 93-115 dans
+  l'ordre du document, puis chaque renvoi « RETEX §NN » des projets, outils, PIEGES et `videos_fr/README.md` rattaché
+  à **sa** section par le contenu (claquements ElevenLabs → §97, conversion YUV → §104, compteur partagé → §103,
+  superposition à 0 → §111…), pas par le numéro. Même chose pour les « Ajouts vNN » de PIEGES (v94, v73, v73, v95,
+  v96 → v73-v77). **Pour la suite** : réserver les numéros à la création des sessions parallèles (ou écrire un
+  `RETEX_session.md` dans le projet, comme Métriques et Métadonnées, et laisser l'intégration numéroter).
+- **Glossaire** : `i18n/metabase-v0.65.9.4/` arrivait par trois branches (blob identique) ; `i18n/actuel` → v0.65.9.4
+  (version filmée des dernières prises ; contenu identique à la v0.65.9.3 au numéro de version près).
+- **Renvois dits ou affichés dans les vidéos** (non modifiables sans rendu) : vérifiés sur les scripts et cartes des
+  livraisons ; tous vrais dans l'ordre final, sauf la carte de l'Avancé 03 « Les briques du SQL » qui affiche l'ancien
+  titre « Comprendre ce qu'est une jointure » (la voix dit seulement « la vidéo sur les jointures, playlist
+  Intermédiaire », toujours vrai).
+- **Cinq livraisons sans la fin animée commune** (Inter 05, 07, 08 ; Avancé 06, 07) : `habiller.py` pose la carte
+  fixe « Merci d'avoir regardé ! » ; la fin animée commune exige ensuite `ajouter_fin.py --depuis-carte`. Les sessions
+  ont écrit « carte de fin commune » / « fin animée commune » dans leur rapport sans le vérifier ; seul `controles.py`
+  (contrôle « fin animée ») l'a vu. **Piège** : après `habiller.py`, toujours enchaîner `ajouter_fin.py --depuis-carte`
+  et regarder la dernière image (logo animé sur fond uni, pas de texte « Merci d'avoir regardé ! ») ; lancer
+  `controles.py` (ou son contrôle « fin animée ») sur la vidéo livrée avant de la déclarer prête.

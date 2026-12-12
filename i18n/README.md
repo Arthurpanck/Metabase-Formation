@@ -19,3 +19,4 @@ Règles appliquées par `verifier` :
 | Version | Termes | Date |
 |---|---|---|
 | metabase-v0.65.5 | 10 149 (dont 2 554 côté serveur) | 2026-11 |
+| metabase-v0.65.9.3, metabase-v0.65.9.4 | 10 923 lignes, contenu identique au numéro de version près | 2026-12 (`actuel` → v0.65.9.4 depuis l'intégration du 12 décembre 2026) |

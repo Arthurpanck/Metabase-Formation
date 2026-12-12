@@ -103,7 +103,7 @@ justifiait un changement).
 
 544 caractères envoyés. Compteur : **128 851 / 131 000** avant la génération (2 149 restants, contrôlé avant le test).
 Il affichait 129 090 juste après et **129 129** à la livraison, sans génération de plus. La limite est entre-temps passée
-à 158 500 (recharge). Le compteur est partagé avec d'autres sessions et se met à jour en différé (RETEX §96).
+à 158 500 (recharge). Le compteur est partagé avec d'autres sessions et se met à jour en différé (RETEX §103).
 
 ## Durée
 

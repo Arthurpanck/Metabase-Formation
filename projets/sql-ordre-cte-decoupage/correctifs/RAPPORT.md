@@ -89,7 +89,7 @@ Whisper medium sur les deux vidéos finales (v1, puis jonctions de la v2) : tout
 
 `outils/montage/remonter.py` : correctif couleur repris tel quel de `origin/claude/filtres-types` (7bb2161 : conversions
 YUV ↔ BGR exactes) ; sans lui, les passages prérendus sortaient plus sombres de 2,4 niveaux que la source (mesuré ici),
-après : écart moyen ≤ 0,03. Même contenu que l'autre branche : fusion sans conflit. RETEX §97.
+après : écart moyen ≤ 0,03. Même contenu que l'autre branche : fusion sans conflit. RETEX §109.
 
 ## QA indépendante
 

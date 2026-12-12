@@ -255,7 +255,7 @@ def main():
         a = ids[o['segment']]['_t'] + o['debut']; b = ids[o['segment']]['_t'] + o['fin']; fo = o.get('fondu', 0.3)
         entrees += ['-loop', '1', '-framerate', str(FPS), '-t', f'{total + 1:.3f}', '-i', chemin(o['image'])]
         # superposition qui commence à 0 (ou avant) : opaque dès la 1re image, sans fondu d'entrée ; sinon l'image 0
-        # (celle que habiller.py fige pendant le fondu de la miniature) montrerait encore ce qu'elle doit cacher (RETEX §96)
+        # (celle que habiller.py fige pendant le fondu de la miniature) montrerait encore ce qu'elle doit cacher (RETEX §111)
         a = max(a, 0.0)
         entree = f'fade=t=in:st={a:.3f}:d={fo}:alpha=1,' if a > 0 else ''
         fl = f'[{n_in + j}:v]format=rgba,{entree}fade=t=out:st={b - fo:.3f}:d={fo}:alpha=1[o{j}]'

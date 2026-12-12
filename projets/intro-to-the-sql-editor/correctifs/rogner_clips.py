@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Usage : python3 rogner_clips.py dossier_clips/   (NN.mp3 ElevenLabs -> NN.wav rogné ; ignore les claquements de fin de fichier, RETEX §94)
+# Usage : python3 rogner_clips.py dossier_clips/   (NN.mp3 ElevenLabs -> NN.wav rogné ; ignore les claquements de fin de fichier, RETEX §97)
 # Rogne chaque clip à sa parole (fenêtres 10 ms > -45 dB, bruits isolés < 40 ms ignorés), 0,05 s de marge ; écrit NN.wav
 import sys, glob, subprocess, numpy as np, wave, os
 SR=48000

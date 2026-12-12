@@ -51,7 +51,7 @@ for (f, tmp), nom in zip(travaux, [n[0] for n in NOMS]):
     os.remove(tmp); os.remove(f); print(nom, im.size)
 # incrustation RGBA : seule la bande du titre (y 95-240 px) est opaque, fondue sur 12 px en haut et en bas
 import numpy as np
-# la vidéo livrée est ≈ 1,7 niveau plus sombre que le rendu direct (ancienne conversion YUV, RETEX §96) : mesuré sur le
+# la vidéo livrée est ≈ 1,7 niveau plus sombre que le rendu direct (ancienne conversion YUV, RETEX §104) : mesuré sur le
 # fond autour du titre (236,3 / 242,2 / 250,2 contre 237,9 / 243,9 / 251,9), compensé pour que la bande ne se voie pas
 im = np.asarray(Image.open(os.path.join(H, 'diapos', 'c_titre_ouverture.png')).convert('RGB')).astype(float)
 im = np.clip(im - np.array([1.6, 1.7, 1.7]), 0, 255).round().astype(np.uint8)

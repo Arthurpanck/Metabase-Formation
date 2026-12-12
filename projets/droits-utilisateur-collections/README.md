@@ -8,7 +8,7 @@ Metabase » (`projets/groups-and-permissions/`, côté administrateur).
 Metabase **v0.65.9.1** (FR), voix Clémence (`eleven_v4`), **32 répliques, 2 285 caractères (≈ 2 285 crédits)**, voix
 2:52, vidéo habillée **2:58** : `videos_fr_entreprise/_refontes/droits-utilisateur-collections/` (vidéo, miniature,
 `fiche.json` avec le détail de ce qui a été gardé, fusionné ou coupé). Historique : aperçu sous-titré sans voix de
-4:30 (commit 6358add, 55 sous-titres), resserré pour la voix (RETEX §95).
+4:30 (commit 6358add, 55 sous-titres), resserré pour la voix (RETEX §102).
 
 Sources (doc FR du dépôt) : `doc_fr/permissions/collections.html`, `doc_fr/exploration-and-organization/collections.html`,
 `doc_fr/dashboards/introduction.html`, `doc_fr/embedding/public-links.html`, `doc_fr/permissions/notifications.html`.

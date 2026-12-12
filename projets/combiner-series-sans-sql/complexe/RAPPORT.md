@@ -112,7 +112,7 @@ Habillage : `habiller.py --titre $'Graphique complexe\nau-delà du combiné' --p
 786 caractères envoyés (o1-o6, t1, n4 : 717 ; fin de o4 régénérée : 69), une génération par réplique, test sur o1
 d'abord, aucune relance. Compteur : 126 701 / 131 000 au départ, 127 709 juste après les générations, 128 138 à la livraison sans aucune
 génération de plus (+1 437 au total : le compteur est partagé avec d'autres sessions et se met à jour en différé,
-RETEX §96). Reste ≈ 2 860 crédits sur le compte.
+RETEX §103). Reste ≈ 2 860 crédits sur le compte.
 
 ## Durée
 

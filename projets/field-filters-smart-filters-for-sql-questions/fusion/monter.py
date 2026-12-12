@@ -33,7 +33,7 @@ def lire(p, t0=None, t1=None):
 
 def utile(x, seuil_db=-45):
     """bornes de la parole : fenêtres de 10 ms au-dessus du seuil, en ignorant les bruits isolés de moins de 40 ms
-    (claquement des derniers échantillons des fichiers ElevenLabs, RETEX §94)"""
+    (claquement des derniers échantillons des fichiers ElevenLabs, RETEX §97)"""
     n = SR // 100; k = len(x) // n
     e = 20 * np.log10(np.sqrt((x[:k * n].reshape(k, n) ** 2).mean(1)) + 1e-9) > seuil_db
     runs, s = [], None

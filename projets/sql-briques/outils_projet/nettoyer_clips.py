@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Clips propres (repris de what-is-a-metric/refonte) : python3 nettoyer_clips.py <clips>/brut <clips>/propres
  - fin de parole par fenêtres de 10 ms (> -45 dB), en ignorant les bruits isolés < 40 ms : le claquement des derniers
-   échantillons des fichiers ElevenLabs (RETEX §94) est retiré ; coupe 150 ms après la dernière parole, 80 ms avant la première ;
+   échantillons des fichiers ElevenLabs (RETEX §97) est retiré ; coupe 150 ms après la dernière parole, 80 ms avant la première ;
  - fondus de 15 ms ; même sonie intégrée pour tous les clips (-18 LUFS : clips repris de l'ancienne voix et nouveaux) ;
  - sortie <id>.wav (44,1 kHz mono)."""
 import json, os, re, subprocess, sys, numpy as np

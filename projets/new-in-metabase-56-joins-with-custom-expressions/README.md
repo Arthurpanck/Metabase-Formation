@@ -1,6 +1,6 @@
 # New in Metabase 56: Joins with custom expressions (048) → « Jointures avec des expressions personnalisées »
 
-Livrée : `videos_fr/Jointures avec des expressions personnalisées - FR (doublage Clémence).mp4` (**52,2 s**, Metabase 0.65.6.2 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §46 (version de nov. 2026, 78 s) et §93 (déc. 2026).
+Livrée : `videos_fr/Jointures avec des expressions personnalisées - FR (doublage Clémence).mp4` (**52,2 s**, Metabase 0.65.6.2 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §46 (version de nov. 2026, 78 s) et §98 (déc. 2026).
 
 **Déc. 2026 : la démo de la constante « 1 = 1 » est retirée** à la demande de l'utilisateur (inutile et confuse) : `config.json > montage.coupes = [[18.8, 44.6]]` retire ce passage de l'original (outil générique `outils/montage/coupes.py`) ; la scène est rejouée sans la constante. Tous les instants (scénario, zooms, script) restent ceux de l'original.
 

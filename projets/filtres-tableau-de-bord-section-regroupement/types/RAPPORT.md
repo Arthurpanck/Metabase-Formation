@@ -96,7 +96,7 @@ parole ≤ 0,01 s ; clips rognés à la parole + 0,1 s par `mots_clips.py`).
    écart à leur geste d'ancrage (`caler_T.py`) sur la nouvelle échelle de temps.
 7. Montage : `outils/montage/remonter.py montage.json` (miniature, vidéo d'avant [2,5 ; 310,867], prise, diapositive,
    vidéo d'avant [310,867 ; fin]) ; les répliques sont mises au niveau de la parole conservée, +1,5 dB après la QA.
-   `remonter.py` corrigé au passage : conversions YUV ↔ BGR exactes (RETEX §96).
+   `remonter.py` corrigé au passage : conversions YUV ↔ BGR exactes (RETEX §104).
 
 ## Contrôles
 

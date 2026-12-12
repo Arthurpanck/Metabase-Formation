@@ -15,7 +15,7 @@ définition (Total → Sous-total) : la question suit (Widget 423 667,5 → 406 
 | Fichier | Rôle |
 |---|---|
 | `ecrire_storyboard.py` | source du texte : 46 répliques (id, partie, type de plan, reprise de l'ancienne voix, pause laissée aux gestes, intention anglaise, texte FR) → `storyboard.json`, `script_fr.json` ; `pauses_en_plus.json` = ajustements mesurés |
-| `nettoyer_clips.py` | clips propres : coupe 150 ms après la dernière parole en ignorant les bruits isolés < 40 ms (claquement de fin des fichiers ElevenLabs, RETEX §94), même sonie |
+| `nettoyer_clips.py` | clips propres : coupe 150 ms après la dernière parole en ignorant les bruits isolés < 40 ms (claquement de fin des fichiers ElevenLabs, RETEX §97), même sonie |
 | `voix_temps.py` | `plan` : la voix donne le tempo (`temps.json`, t du script, `storyboard_voix.json`, durée) ; `mots` : Whisper medium mot à mot (`mots.json`) |
 | `preparer_donnees.py` | noms traduits (tables, colonnes), format français, « Examples » → « Exemples », « Number of Orders » → « Nombre de commandes », « Revenue » à la corbeille ; `--reset` supprime ce que la prise crée et réindexe la recherche (PIÈGES v60) |
 | `scenes.js` | `T(id, d)` / `W(id, /mot/, d)` ; gestes lisibles (durée selon la distance, arrêt 0,45 s avant chaque clic, ancre au clic) et **élastiques** : un geste part au plus tôt après la dernière ancre, chaque retard est noté dans `retards(.debug).json` |

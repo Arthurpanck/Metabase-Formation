@@ -62,7 +62,7 @@ DEMOS = {
 }
 # ouverture : 1re réplique à 0,9 s ; respiration entre répliques ; fin de l'animation après la dernière parole
 OUV_T0, OUV_GAP, OUV_FIN = 0.9, 0.6, 1.25
-GAIN_NOUV = 1.06         # mesuré : répliques nouvelles 0,3-0,6 LU sous la voix reprise (RETEX §96), voir RAPPORT.md
+GAIN_NOUV = 1.06         # mesuré : répliques nouvelles 0,3-0,6 LU sous la voix reprise (RETEX §104), voir RAPPORT.md
 
 
 def sh(*a): return subprocess.run(a, check=True, capture_output=True).stdout
@@ -77,7 +77,7 @@ def pcm(p, sr=48000):
 
 
 def utile(p):
-    """(début, fin) de la parole : fenêtres de 10 ms > −50 dB, bruits isolés < 40 ms ignorés (claquements, RETEX §94)"""
+    """(début, fin) de la parole : fenêtres de 10 ms > −50 dB, bruits isolés < 40 ms ignorés (claquements, RETEX §97)"""
     import numpy as np
     x = pcm(p); n = 480; k = len(x) // n
     e = 20 * np.log10(np.sqrt((x[:k * n].reshape(k, n) ** 2).mean(1)) + 1e-9) > -50
@@ -124,7 +124,7 @@ def extraire():
     for n, src in srcs.items():
         a, b = utile(src)
         # fin de parole + 0,025 s, fondu de sortie 20 ms DANS le clip (-t avant -i, QA C2 : claquement de fin de fichier
-        # ElevenLabs, RETEX §94) ; REHAUSSE : syllabe finale étouffée relevée à partir d'un silence d'occlusion (QA M2)
+        # ElevenLabs, RETEX §97) ; REHAUSSE : syllabe finale étouffée relevée à partir d'un silence d'occlusion (QA M2)
         af = 'afade=t=in:d=0.01,areverse,afade=t=in:d=0.02,areverse'
         if n in REHAUSSE: t_r, g_r = REHAUSSE[n]; af = f"volume=enable='gte(t,{t_r})':volume={g_r}dB," + af
         sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{max(0, a - 0.03):.3f}', '-t', f'{b - a + 0.055:.3f}', '-i', src, '-ac', '1',

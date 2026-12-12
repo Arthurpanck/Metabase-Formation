@@ -25,7 +25,7 @@ sh = lambda *a: subprocess.run(a, check=True, capture_output=True).stdout
 
 def utile(p):
     """(début, fin) de la parole : fenêtres de 10 ms au-dessus de −50 dB, bruits isolés de moins de 40 ms ignorés
-    (claquement dans les derniers échantillons de certains clips ElevenLabs, RETEX §94)"""
+    (claquement dans les derniers échantillons de certains clips ElevenLabs, RETEX §97)"""
     x = np.frombuffer(sh('ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'), np.float32)
     n = 480; k = len(x) // n
     e = 20 * np.log10(np.sqrt((x[:k * n].reshape(k, n) ** 2).mean(1)) + 1e-9) > -50

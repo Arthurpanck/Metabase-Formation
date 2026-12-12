@@ -108,7 +108,7 @@ du résumé. Rien n'est recyclé ailleurs.
 
 **592 caractères envoyés, 5 générations, aucune relance** (test sur o4 d'abord ; plafond 700). Compteur du compte
 partagé : 127 878 / 131 000 avant, 128 138 à la fin (+260 seulement : le compteur se met à jour en différé et une autre
-session puise dans le même compte ; compter les caractères envoyés, RETEX §96). Répliques de `../en_deux` réutilisées
+session puise dans le même compte ; compter les caractères envoyés, RETEX §103). Répliques de `../en_deux` réutilisées
 sans génération : `v1_etats`, `v1_bonus`.
 
 Glossaire : `glossaire.py verifier script_nouveau.json storyboard_nouveau.json --ecran travail/filtrage/ecran` →
