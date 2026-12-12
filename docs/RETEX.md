@@ -4856,7 +4856,7 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
 ## 96. Fusion de deux vidéos livrées par remontage : Avancé 05 « Filtres de champ et regroupement temporel » (12 décembre 2026)
 
 Session C1 du chantier « bloc SQL de la playlist Avancé » : ex-06 (filtres de champ, 7:05) + ex-07 (regroupement temporel,
-1:05) → une vidéo de ≈ 8:25, **sans nouvelle prise** ; détail dans
+1:05) → une vidéo de 8:24, **sans nouvelle prise** ; détail dans
 [`projets/field-filters-smart-filters-for-sql-questions/fusion/RAPPORT.md`](../projets/field-filters-smart-filters-for-sql-questions/fusion/RAPPORT.md).
 8 répliques nouvelles (1 077 caractères, dont une régénération à texte changé et une correction d'erreur de fait), 4 cartes
 et un encadré faits de captures réelles.

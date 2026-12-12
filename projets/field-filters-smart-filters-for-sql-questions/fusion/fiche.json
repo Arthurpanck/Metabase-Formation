@@ -20,8 +20,8 @@
  ],
  "a_completer_a_l_integration": "titre exact de la vidéo n° 06 (session C2) dans « Vidéo suivante conseillée » ; titre exact de la n° 04 s'il change (session D).",
  "pourquoi_ici": "Premier contact avec les variables SQL : les deux types reliés à une vraie colonne (filtre de champ, regroupement temporel). Les paramètres simples (sans colonne) suivent en n° 06, le branchement sur un filtre de tableau de bord en n° 07.",
- "duree_s": 513.47,
- "duree": "8:33",
+ "duree_s": 504.37,
+ "duree": "8:24",
  "pro_enterprise": false,
  "slug": "field-filters-smart-filters-for-sql-questions",
  "slugs_fondus": [
@@ -33,5 +33,12 @@
   "3-avance/06 - Filtres de champ Metabase - des filtres intelligents pour le SQL.mp4",
   "3-avance/07 - Regroupement temporel en SQL dans Metabase - année, trimestre, mois.mp4 (retirée de la playlist)"
  ],
- "version_metabase": "démos : 0.65.6.2 (ex-06) et 0.65.x (ex-07), non refilmées ; captures de la carte « alias » : 0.65.9.4 (édition libre)"
+ "version_metabase": "démos : 0.65.6.2 (ex-06) et 0.65.x (ex-07), non refilmées ; captures de la carte « alias » : 0.65.9.4 (édition libre)",
+ "ecarts_connus": [
+  "Captures de la carte « alias » en Metabase 0.65.9.4 (base d'exemple SQLite : p.CATEGORY en majuscules) ; démos non refilmées (0.65.6.2 et 0.65.x).",
+  "Démo de l'ex-07 filmée sur fond bleu, recolorée sur le fond clair de l'ex-06 (recolorer.py).",
+  "Blanc de l'enregistrement « Valeurs par défaut » accéléré ×1,75 (image seule, sans parole).",
+  "Hérités des voix d'origine : « category » et « products » lus à la française (« catégorie », « product »).",
+  "Quelques libellés secondaires des captures de la carte alias (surtitre PRODUCTS, numéros de ligne) sous 30 px : détail d'interface, les textes porteurs de sens sont ≥ 30 px."
+ ]
 }

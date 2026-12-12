@@ -71,7 +71,7 @@ def clip_origine(t0, t1, nom):
 
 
 # instants de mots (s, depuis le début du fichier ElevenLabs), Whisper medium
-MOTS = {4: {'Indiquez': 7.22}, 5: {'jour': 7.88}, 6: {'SELECT': 5.18, 'GROUP': 6.70}, 7: {'paramètre': 5.36}}
+MOTS = {4: {'Indiquez': 7.22}, 5: {'jour': 7.88}, 6: {'SELECT': 5.18, 'GROUP': 6.70, 'période': 8.34}, 7: {'paramètre': 5.36}}
 
 N = {i: clip_nouveau(i) for i in range(1, 9)}
 mot = lambda i, m: MOTS[i][m] - N[i][2]               # instant du mot dans le clip rogné
@@ -172,7 +172,7 @@ segs.append({'id': 'tg_a', 'source': TG, 'debut': 9.75, 'fin': 20.30, 'son': Tru
 # 8. « Pourquoi deux fois ? »
 d0 = 0.5
 bloc('deux', ['deux_0.png', 'deux_1.png', 'deux_2.png', 'deux_3.png'],
-     [0, d0 + mot(6, 'SELECT') - 0.25, d0 + mot(6, 'GROUP') - 0.25, d0 + N[6][1] + 0.25], d0 + N[6][1] + 4.8)   # dernier état tenu ≥ 4 s (QA)
+     [0, d0 + mot(6, 'SELECT') - 0.25, d0 + mot(6, 'GROUP') - 0.25, d0 + mot(6, 'période') - 0.10], d0 + N[6][1] + 4.0)   # dernier état ≈ 5 s à l'écran (QA), blanc < 4 s
 voix.append({'clip': N[6][0], 'segment': 'deux0', 't': d0, 'gain': GAIN})
 # 9. suite de la démo : type « Regroupement temporel », Products -> Created At, Année, Trimestre, Mois
 segs.append({'id': 'tg_b', 'source': TG, 'debut': 20.30, 'fin': 61.40, 'son': True, 'fondu': 0.4})
