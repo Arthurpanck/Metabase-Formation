@@ -5091,3 +5091,40 @@ prise**, à partir des vidéos livrées (déjà habillées) : `projets/sql-ordre
 - **Faits** : en 0.65.9.4 le niveau SQL s'appelle « Constructeur de requêtes et natif » (la consigne disait « Éditeur de
   requêtes et SQL natif ») ; le piège « une table Bloquée cache toutes les questions SQL de la base » est documenté mais
   « Bloqué » n'existe qu'en Pro et Enterprise (l'édition libre n'a pas la colonne « Voir les données ») : le dire.
+## 96. Création « Les briques du SQL dans Metabase : WHERE, GROUP BY, JOIN, CASE WHEN » (Avancé 03 proposé, 12 décembre 2026)
+
+Session A du chantier « bloc SQL de l'Avancé » (6 sessions parallèles, branche `claude/sql-briques`). Projet
+`projets/sql-briques/` ; livraison, rapport et fiche dans `projets/sql-briques/livraison/` (rien dans
+`videos_fr_entreprise/`). Metabase **0.65.9.4**, base d'exemple SQLite d'origine (majuscules, comme l'Avancé 02), 3:46,
+28 répliques, **2 835 caractères** ElevenLabs (28 + 1 régénérée après la QA), motion design rendu image par image et
+démos réelles de l'éditeur SQL calées sur les mots (chaîne de `what-is-a-metric/refonte`, §83).
+
+- **Grossir l'interface plutôt que zoomer** : prise en **1024×576 CSS, dpr 2,34375** (capture 2400×1350 inchangée) :
+  tout est 1,25 fois plus grand qu'en 1280×720, le code SQL fait ≈ 24 px à la sortie sans zoom (≈ 28 px avec un zoom
+  ×1,13 de point fixe (80, 576) qui garde à la fois le titre « Nouvelle question » entier et le compteur de lignes du pied).
+  Barre de Chrome 87 × 2,34 = 204 px : **Xvfb 2400×1600**. Les entrées et sorties de zoom sont posées sous les plans
+  animés (invisibles).
+- **Éditeur SQL moins haut** : poignée `.react-resizable-handle` tirée de y 424 à 300 à chaque ouverture (hors champ) :
+  ~6 lignes de résultat au lieu de 2 à ce format.
+- **Metabase n'affiche que 2 000 lignes** (« Affichage des 2 000 premières lignes ») : un total dit à l'oral doit venir
+  d'une requête de moins de 2 000 lignes (jointure faite sur PRODUCTS / REVIEWS : 1 112 → 1 136 → 24, et non PEOPLE /
+  ORDERS : 19 514), sinon passer par `COUNT(*)`. Traduction 0.65.9.4 défectueuse « Affichage des 2 000 lignes premiers »
+  et « C''est ici… » corrigées à l'affichage (nœuds de texte, `MutationObserver`).
+- **Démo qui se vérifie elle-même** : après chaque étape, `verifier()` compare le SQL de l'éditeur au texte attendu et
+  `executer(t, /51 lignes/)` le compteur à la valeur que la voix va dire : une prise ne peut pas afficher un autre chiffre.
+- **Pointeur qui cache le code** : après un clic dans l'éditeur (fin de ligne, sélection), le pointeur s'écarte à droite
+  (`ecarter`, x ≥ 600, + 24 px) ; un survol « montrer un mot » se pose **juste à droite** du mot (`posTexte` →
+  `x1 + 3`, mi-hauteur), jamais dessus. Ne pas laisser le pointeur sur un en-tête de colonne des résultats : infobulle
+  « Aucune description / Aucun type spécial » (QA).
+- **Prononciation (eleven_v4, Clémence)** : `IN` seul est lu « un » (Whisper medium « un », large-v3 « 1 ») ;
+  `texte_oral` « inne, » → reconnu « IN » par les deux modèles. « REVIEWS point ID IS NULL » : IS entendu « est »
+  (laissé, le code est tapé à l'écran). SELECT, WHERE, AND, OR, LIKE, NULL, GROUP BY, COUNT, SUM, AVG, INNER/LEFT JOIN,
+  CASE WHEN, ELSE, END : bien lus tels quels.
+- **Whisper saute une fin de réplique** sur le fichier long (la 22) : `voix_temps.py mots … <clips>` retranscrit seul le
+  clip d'une réplique dont moins de 70 % des mots sont retrouvés et remplace ses mots dans `mots.json`.
+- **Silences insérés sans crédit** (`coupures.json`, à une ponctuation) quand un résultat doit rester lisible au milieu
+  d'une réplique (« Il faut IS NULL, ‖ ou IS NOT NULL ») ou qu'une frappe est plus longue que la phrase.
+- **Titre ≤ 70 caractères** (`controles.py`) : le titre proposé (74) a été ramené à « … : WHERE, GROUP BY, JOIN, CASE WHEN ».
+- QA indépendante (Opus, `high`, 14 min, 311 k jetons) : 0 bloquant, 3 à corriger (infobulle de colonne, « IN » lu
+  « un », pointeur sur le code tapé), 12 mineurs ; corrigés par une régénération (77 caractères) et une prise de plus.
+- Aucun fichier de `outils/` modifié ; `i18n/metabase-v0.65.9.4/` ajouté (lien `i18n/actuel` laissé en place).

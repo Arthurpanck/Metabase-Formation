@@ -1,0 +1,131 @@
+{
+ "titre": "Les briques du SQL dans Metabase (création, Avancé 03)",
+ "_creation": "création originale : pas de vidéo d'origine ; la voix donne le tempo (storyboard.json -> temps.json, mots.json)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1024,
+  "h": 576
+ },
+ "dpr": 2.34375,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Martin",
+  "email_prefixe": "camille.martin"
+ },
+ "sans_bulle_url": true,
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence"
+ },
+ "montage": {
+  "duree": 223.85,
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "sortie": [
+   1920,
+   1080
+  ],
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_courbe": "sortie",
+  "fondu_fin": [
+   9999,
+   9999.1
+  ],
+  "zooms": [
+   [
+    18.21,
+    18.81,
+    90.15,
+    90.75,
+    80,
+    576,
+    1.13
+   ],
+   [
+    101.82,
+    102.42,
+    118.61,
+    119.21,
+    80,
+    576,
+    1.13
+   ],
+   [
+    137.14,
+    137.74,
+    157.26,
+    157.86,
+    80,
+    576,
+    1.13
+   ],
+   [
+    166.74,
+    167.34,
+    184.05,
+    184.65,
+    80,
+    576,
+    1.13
+   ]
+  ],
+  "plans_originaux": [
+   {
+    "debut": 0,
+    "fin": 19.21,
+    "source": "travail/sql-briques/anim/seg_0.mp4",
+    "decalage": 0,
+    "fondu_entree": 0,
+    "fondu": 0.4
+   },
+   {
+    "debut": 89.7,
+    "fin": 102.82,
+    "source": "travail/sql-briques/anim/seg_1.mp4",
+    "decalage": -89.7,
+    "fondu_entree": 0.4,
+    "fondu": 0.4
+   },
+   {
+    "debut": 118.16,
+    "fin": 138.14,
+    "source": "travail/sql-briques/anim/seg_2.mp4",
+    "decalage": -118.16,
+    "fondu_entree": 0.4,
+    "fondu": 0.4
+   },
+   {
+    "debut": 156.81,
+    "fin": 167.74,
+    "source": "travail/sql-briques/anim/seg_3.mp4",
+    "decalage": -156.81,
+    "fondu_entree": 0.4,
+    "fondu": 0.4
+   },
+   {
+    "debut": 183.6,
+    "fin": 198.93,
+    "source": "travail/sql-briques/anim/seg_4.mp4",
+    "decalage": -183.6,
+    "fondu_entree": 0.4,
+    "fondu": 0.4
+   },
+   {
+    "debut": 210.65,
+    "fin": 223.85,
+    "source": "travail/sql-briques/anim/seg_5.mp4",
+    "decalage": -210.65,
+    "fondu_entree": 0.4,
+    "fondu": 0.4
+   }
+  ]
+ }
+}

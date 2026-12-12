@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Motion design · Les briques du SQL</title>
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(../../../outils/montage/polices/Lato-Regular.ttf); }
+@font-face { font-family: Lato; font-weight: 700; src: url(../../../outils/montage/polices/Lato-Bold.ttf); }
+@font-face { font-family: Lato; font-weight: 900; src: url(../../../outils/montage/polices/Lato-Black.ttf); }
+:root { --bleu: #509EE3; --bleu-f: #2370C4; --marine: #103A68; --texte: #2E353B; --gris: #69788C; --pale: #CDE2F6;
+  --vert: #88BF4D; --vert-f: #5A8F25; --violet: #7172AD; --orange: #E8873A; --rouge: #E35050; --fond: #EBF4FB; --code: 'DejaVu Sans Mono', monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--fond); font-family: Lato, sans-serif; color: var(--texte); }
+#fond { position: absolute; inset: 0; background: url(fond.png) center/cover; }
+.scene { position: absolute; inset: 0; opacity: 0; }
+.abs { position: absolute; }
+.centre { left: 0; right: 0; text-align: center; }
+.h1 { font-weight: 900; color: var(--marine); font-size: 104px; letter-spacing: -1px; }
+.h2 { font-weight: 900; color: var(--marine); font-size: 54px; }
+.sous { font-size: 40px; color: var(--gris); }
+.carte { background: #fff; border-radius: 22px; box-shadow: 0 10px 34px rgba(16, 58, 104, .13); }
+.pill { display: inline-flex; align-items: center; gap: 12px; padding: 12px 28px; border-radius: 40px; background: var(--bleu); color: #fff; font-weight: 700; font-size: 32px; white-space: nowrap; }
+.code { font-family: var(--code); font-size: 34px; color: var(--marine); white-space: pre; }
+.kw { color: #7172AD; font-weight: 700; } .str { color: #3F8A2E; } .num { color: #D2483D; }
+.brique { position: absolute; display: flex; align-items: center; gap: 26px; height: 112px; padding: 0 36px; border-radius: 18px; color: #fff;
+  box-shadow: 0 8px 0 rgba(0,0,0,.14), 0 14px 30px rgba(16,58,104,.14); }
+.brique .mot { font-family: var(--code); font-weight: 700; font-size: 40px; }
+.brique .role { font-size: 34px; font-weight: 700; opacity: .95; }
+.b-base { background: #4C5773; } .b-where { background: var(--violet); } .b-group { background: var(--vert-f); }
+.b-join { background: var(--bleu-f); } .b-case { background: var(--orange); }
+table.t { border-collapse: separate; border-spacing: 0; font-size: 32px; }
+table.t th { font-family: var(--code); font-size: 30px; color: var(--bleu-f); font-weight: 700; padding: 14px 26px; text-align: right; border-bottom: 3px solid var(--pale); }
+table.t td { padding: 12px 26px; text-align: right; font-variant-numeric: tabular-nums; border-bottom: 1px solid #E6EEF6; color: var(--texte); }
+table.t th:first-child, table.t td:first-child { text-align: left; }
+.etiq { font-size: 30px; font-weight: 700; color: var(--gris); }
+.null { color: var(--rouge); font-family: var(--code); font-weight: 700; font-size: 30px; }
+.halo { position: absolute; border: 5px solid var(--orange); border-radius: 14px; background: rgba(232,135,58,.10); }
+svg.liens { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.bloc { display: inline-flex; align-items: center; justify-content: center; gap: 14px; height: 96px; width: 470px; border-radius: 14px; font-size: 36px; font-weight: 700; }
+</style></head>
+<body>
+<div id="fond"></div>
+<div id="racine"></div>
+<script>
+// Motion design « Les briques du SQL » : chaque image est une fonction PURE du temps t (s, temps de la vidéo).
+// window.DATA = { temps: {id: début, fin_id: fin}, mots: [[mot, début, fin]...], phrases: [...], duree } ; window.rendre(t).
+const DATA = window.DATA;
+const PH = Object.fromEntries(DATA.phrases.map(p => [p.id, p]));
+const ORDRE = DATA.phrases.map(p => p.id);
+const debut = (n) => (DATA.temps && DATA.temps[n] != null) ? DATA.temps[n] : PH[n].t;
+const suiv = (n) => ORDRE[ORDRE.indexOf(n) + 1];
+const finP = (n) => suiv(n) != null ? debut(suiv(n)) : DATA.duree;
+const T = (n, d = 0) => debut(n) + d;
+const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function W(n, re, d = 0.3, k = 0) {
+  if (DATA.mots) {
+    const a = debut(n) - 0.3, b = finP(n) + 0.3;
+    const m = DATA.mots.filter(([w, s]) => s >= a && s <= b && re.test(norm(w)));
+    if (m[k]) return m[k][1];
+  }
+  return T(n, d);
+}
+const cl = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
+const ease = (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const P = (t, a, d = 0.5) => ease(cl((t - a) / d));
+const R = document.getElementById('racine');
+function vis(el, p, dy = 26, sc = 0) {
+  el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)` + (sc ? ` scale(${1 - sc + sc * p})` : '');
+  el.style.visibility = p <= 0.001 ? 'hidden' : 'visible';
+}
+const kw = (s) => `<span class="kw">${s}</span>`, str = (s) => `<span class="str">${s}</span>`, num = (s) => `<span class="num">${s}</span>`;
+const SCENES = [];
+function scene(cfg) { const el = document.createElement('div'); el.className = 'scene'; R.appendChild(el); cfg.el = el; cfg.build(el); SCENES.push(cfg); return cfg; }
+const g = (el, i) => el.querySelector('#' + i);
+const ICO_BASE = (s = 150) => `<svg width="${s}" height="${s * 1.1}" viewBox="0 0 60 66" fill="none" stroke="#509EE3" stroke-width="3"><ellipse cx="30" cy="10" rx="24" ry="8" fill="#fff"/><path d="M6 10v46c0 4.4 10.7 8 24 8s24-3.6 24-8V10" fill="#fff"/><path d="M6 25c0 4.4 10.7 8 24 8s24-3.6 24-8M6 40c0 4.4 10.7 8 24 8s24-3.6 24-8"/><ellipse cx="30" cy="10" rx="24" ry="8"/></svg>`;
+const BRIQUES = [
+  { c: 'b-where', mot: 'WHERE', role: 'filtrer', re: /filtrer/ },
+  { c: 'b-group', mot: 'GROUP BY', role: 'résumer', re: /resumer/ },
+  { c: 'b-join', mot: 'JOIN', role: 'joindre', re: /joindre/ },
+  { c: 'b-case', mot: 'CASE WHEN', role: 'catégoriser', re: /categoriser/ },
+];
+
+// ======== 1 : titre, puis une requête = une question posée à la base ========
+scene({ ids: [1], build(el) {
+  el.innerHTML = `
+  <div class="abs centre h1" id="t_titre" style="top:330px">Les briques du SQL</div>
+  <div class="abs centre sous" id="t_sous" style="top:480px">Filtrer, résumer, joindre, catégoriser</div>
+  <div class="abs carte" id="q_bulle" style="left:250px; top:330px; width:760px; padding:40px 46px">
+    <div class="etiq">Une question</div>
+    <div style="font-size:44px; font-weight:900; color:var(--marine); margin:14px 0 26px">Combien de commandes sans remise ?</div>
+    <div class="code" style="font-size:31px">${kw('SELECT')} COUNT(*)\n${kw('FROM')} ORDERS\n${kw('WHERE')} DISCOUNT ${kw('IS NULL')}</div>
+  </div>
+  <svg class="liens" id="q_fleche"><path d="M1060 520 H1290" stroke="#509EE3" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M1270 496 l28 24 -28 24" stroke="#509EE3" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="abs" id="q_base" style="left:1380px; top:380px; text-align:center; width:300px">${ICO_BASE(170)}<div class="h2" style="font-size:44px; margin-top:16px">Votre base</div></div>`;
+}, rendre(t, el) {
+  const sortie = 1 - P(t, W(1, /question/, 1.4) - 0.6, 0.45);
+  vis(g(el, 't_titre'), Math.min(0.5 + 0.5 * P(t, 0, 0.6), sortie));
+  vis(g(el, 't_sous'), Math.min(P(t, 0.3, 0.6), sortie));
+  const tq = W(1, /question/, 1.4) - 0.2;
+  vis(g(el, 'q_bulle'), P(t, tq, 0.5), 30);
+  g(el, 'q_fleche').style.opacity = P(t, W(1, /base/, 2.5) - 0.5, 0.4);
+  vis(g(el, 'q_base'), P(t, W(1, /base/, 2.5) - 0.2, 0.5), 20, 0.3);
+} });
+
+// ======== 2 : une table, des lignes, des colonnes ========
+const COLS = ['ID', 'USER_ID', 'PRODUCT_ID', 'TOTAL', 'DISCOUNT', 'CREATED_AT'];
+const LIGNES = [[1, 1, 14, '39,72', '', '11/02/2028'], [2, 1, 123, '117,03', '', '15/05/2027'], [3, 1, 105, '49,21', '6,42', '06/12/2028'],
+  [4, 1, 94, '115,23', '', '22/08/2028'], [5, 1, 132, '134,91', '', '10/10/2027']];   // vraies lignes de ORDERS (ID 1 à 5)
+scene({ ids: [2], build(el) {
+  el.innerHTML = `
+  <div class="abs centre h2" id="b_titre" style="top:110px">La table ORDERS</div>
+  <div class="abs carte" id="b_table" style="left:160px; top:240px; width:1600px; padding:30px 34px">
+    <table class="t" style="width:100%; font-size:38px"><tr>${COLS.map((c, j) => `<th id="b_h${j}" style="font-size:31px">${c}</th>`).join('')}</tr>
+    ${LIGNES.map((l, i) => `<tr>${l.map((v, j) => `<td id="b_c${i}_${j}">${v}</td>`).join('')}</tr>`).join('')}</table>
+  </div>
+  <div class="abs" id="b_lab_l" style="left:380px; top:790px"><span class="pill" style="background:var(--orange)">1 ligne = 1 commande</span></div>
+  <div class="abs" id="b_lab_c" style="left:1060px; top:790px"><span class="pill">1 colonne = 1 information</span></div>`;
+}, rendre(t, el) {
+  vis(g(el, 'b_titre'), P(t, T(2) - 0.3));
+  vis(g(el, 'b_table'), P(t, W(2, /tables/, 1.8) - 0.2));
+  const pl = P(t, W(2, /ligne/, 3.2) - 0.1, 0.4);
+  const pt = P(t, W(2, /total/, 5.3) - 0.15, 0.4), pr = P(t, W(2, /remise/, 6.2) - 0.1, 0.4);
+  for (let i = 0; i < LIGNES.length; i++) for (let j = 0; j < COLS.length; j++) {
+    const ligne = i === 1 ? pl : 0, col = j === 3 ? pt : j === 4 ? pr : 0;
+    const c = g(el, `b_c${i}_${j}`);
+    c.style.background = col > 0 ? `rgba(80,158,227,${0.16 * col})` : `rgba(232,135,58,${0.20 * ligne})`;
+    c.style.fontWeight = (ligne > 0.5 && i === 1) || col > 0.5 ? 700 : 400;
+  }
+  [3, 4].forEach(j => { g(el, 'b_h' + j).style.background = `rgba(80,158,227,${0.16 * (j === 3 ? pt : pr)})`; });
+  vis(g(el, 'b_lab_l'), P(t, W(2, /commande/, 3.6) - 0.1, 0.4), 16);
+  vis(g(el, 'b_lab_c'), P(t, W(2, /information/, 5.0) - 0.1, 0.4), 16);
+} });
+
+// ======== 3 : quatre briques ========
+scene({ ids: [3], build(el) {
+  el.innerHTML = `
+  <div class="abs centre h2" id="k_titre" style="top:110px">Une requête, des briques</div>
+  <div class="brique b-base" id="k_base" style="left:560px; top:250px; width:800px"><span class="mot">SELECT … FROM …</span></div>
+  ${BRIQUES.map((b, i) => `<div class="brique ${b.c}" id="k_b${i}" style="left:560px; top:${392 + i * 142}px; width:800px"><span class="mot">${b.mot}</span><span class="role" style="margin-left:auto">${b.role}</span></div>`).join('')}`;
+}, rendre(t, el) {
+  vis(g(el, 'k_titre'), P(t, T(3) - 0.3));
+  vis(g(el, 'k_base'), P(t, W(3, /briques/, 2.0) - 0.2, 0.45), -40);
+  BRIQUES.forEach((b, i) => vis(g(el, 'k_b' + i), P(t, W(3, b.re, 3 + i) - 0.15, 0.45), -60));
+} });
+
+// ======== 13-14 : GROUP BY ========
+const CLI = [{ n: 'A', c: '#509EE3' }, { n: 'B', c: '#E8873A' }, { n: 'C', c: '#7172AD' }];
+const CMD = [[0, 40], [1, 117], [0, 49], [2, 115], [1, 135], [0, 31], [2, 101]];   // [client, total]
+const AGG = CLI.map((k, i) => { const v = CMD.filter(c => c[0] === i).map(c => c[1]); const s = v.reduce((a, b) => a + b, 0); return { n: v.length, s, m: s / v.length }; });
+const frn = (x, d = 0) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/[  ]/g, ' ');
+const ROW = (cli, tot) => `<div style="display:flex; align-items:center; gap:22px; height:64px; width:440px; padding:0 24px; background:#fff; border-radius:12px; box-shadow:0 4px 14px rgba(16,58,104,.10)">
+  <span style="width:46px; height:46px; border-radius:23px; background:${CLI[cli].c}; color:#fff; font-weight:900; font-size:30px; display:flex; align-items:center; justify-content:center">${CLI[cli].n}</span>
+  <span style="font-size:30px; color:var(--gris)">commande</span><span style="margin-left:auto; font-size:32px; font-weight:700; font-variant-numeric:tabular-nums">${tot}</span></div>`;
+scene({ ids: [13, 14], build(el) {
+  el.innerHTML = `
+  <div class="abs centre h2" id="g_titre" style="top:80px">GROUP BY : une ligne par groupe</div>
+  ${CMD.map((c, i) => `<div class="abs" id="g_c${i}">${ROW(c[0], c[1])}</div>`).join('')}
+  ${CLI.map((k, i) => `<div class="abs" id="g_r${i}" style="left:1040px; top:${300 + i * 190}px">
+     <div style="display:flex; align-items:center; gap:24px; height:96px; width:720px; padding:0 30px; background:#fff; border-radius:16px; border:4px solid ${k.c}; box-shadow:0 8px 24px rgba(16,58,104,.12)">
+     <span style="width:56px; height:56px; border-radius:28px; background:${k.c}; color:#fff; font-weight:900; font-size:32px; display:flex; align-items:center; justify-content:center">${k.n}</span>
+     <span class="ag" id="g_n${i}" style="font-size:34px; font-weight:700; width:150px; text-align:right">${AGG[i].n}</span>
+     <span class="ag" id="g_s${i}" style="font-size:34px; font-weight:700; width:170px; text-align:right">${frn(AGG[i].s)}</span>
+     <span class="ag" id="g_m${i}" style="font-size:34px; font-weight:700; width:170px; text-align:right">${frn(AGG[i].m, 1)}</span></div></div>`).join('')}
+  <div class="abs" id="g_entete" style="left:1040px; top:225px; width:720px; display:flex; gap:24px; padding:0 30px; font-family:var(--code); font-size:30px; font-weight:700">
+    <span style="width:56px"></span><span id="g_hn" style="width:150px; text-align:right; color:var(--vert-f)">COUNT</span><span id="g_hs" style="width:170px; text-align:right; color:var(--vert-f)">SUM</span><span id="g_hm" style="width:170px; text-align:right; color:var(--vert-f)">AVG</span></div>
+  <svg class="liens" id="g_fl"><path d="M800 560 H960" stroke="#5A8F25" stroke-width="7" stroke-linecap="round"/><path d="M940 536 l28 24 -28 24" stroke="#5A8F25" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}, rendre(t, el) {
+  vis(g(el, 'g_titre'), P(t, T(13) - 0.3));
+  const tg = W(13, /groupes/, 3.0) - 0.1;          // « en groupes » : les commandes se rangent par client
+  const tl = W(13, /ligne/, 4.5, 0) - 0.1;          // « une ligne par groupe »
+  const rang = [0, 0, 0];
+  CMD.forEach((c, i) => {
+    const e = g(el, 'g_c' + i);
+    const x0 = 220, y0 = 230 + i * 80;
+    const k = rang[c[0]]++; const x1 = 220, y1 = 250 + [0, 3, 5][c[0]] * 78 + c[0] * 30 + k * 78;
+    const p = P(t, tg + i * 0.06, 0.7);
+    e.style.left = `${x0 + (x1 - x0) * p + [0, 280, 560][c[0]] * Math.sin(Math.PI * p)}px`; e.style.top = `${y0 + (y1 - y0) * p}px`;   // arc latéral par client : pas de chevauchement (QA M5)
+    vis(e, P(t, T(13, 0.2) + i * 0.07, 0.4), 0);
+  });
+  g(el, 'g_fl').style.opacity = P(t, tl, 0.4);
+  CLI.forEach((k, i) => vis(g(el, 'g_r' + i), P(t, tl + 0.15 + i * 0.12, 0.45), 0, 0.15));
+  // 14 : COUNT / SUM / AVG apparaissent au mot
+  const tc = W(14, /count/, 1.2) - 0.1, ts = W(14, /sum/, 2.6) - 0.1, ta = W(14, /avg/, 4.0) - 0.1;
+  vis(g(el, 'g_entete'), P(t, tl + 0.3, 0.4), 0);
+  [['g_hn', 'g_n', tc], ['g_hs', 'g_s', ts], ['g_hm', 'g_m', ta]].forEach(([h, v, tt]) => {
+    const p = P(t, tt, 0.4); g(el, h).style.opacity = p;
+    CLI.forEach((k, i) => { g(el, v + i).style.opacity = p; });
+  });
+} });
+
+// ======== 17-19 : JOIN ========
+const PROD = [['Rustic Paper Wallet', 1], ['Small Marble Shoes', 2], ['Synergistic Granite Chair', 3]];
+const AVIS = [[1, 5], [1, 4], [3, 4]];   // [PRODUCT_ID, RATING]
+scene({ ids: [17, 18, 19], build(el) {
+  el.innerHTML = `
+  <div class="abs centre h2" id="j_titre" style="top:70px">JOIN : relier deux tables</div>
+  <div class="abs carte" id="j_p" style="left:200px; top:190px; width:640px; padding:20px 24px"><div class="etiq" style="margin:0 0 6px 10px">PRODUCTS</div>
+    <table class="t" style="width:100%"><tr><th>TITLE</th><th>ID</th></tr>${PROD.map((p, i) => `<tr><td>${p[0]}</td><td id="j_pid${i}"><b>${p[1]}</b></td></tr>`).join('')}</table></div>
+  <div class="abs carte" id="j_a" style="left:1080px; top:190px; width:640px; padding:20px 24px"><div class="etiq" style="margin:0 0 6px 10px">REVIEWS</div>
+    <table class="t" style="width:100%"><tr><th>PRODUCT_ID</th><th>RATING</th></tr>${AVIS.map((a, i) => `<tr><td id="j_aid${i}"><b>${a[0]}</b></td><td>${a[1]}</td></tr>`).join('')}</table></div>
+  <svg class="liens" id="j_liens">${AVIS.map((a, i) => `<path id="j_l${i}" stroke="#509EE3" stroke-width="5" fill="none"/>`).join('')}</svg>
+  <div class="abs" id="j_inner" style="left:120px; top:560px; width:820px">
+    <div style="margin-bottom:14px"><span class="pill" style="background:var(--bleu-f); font-family:var(--code)">INNER JOIN</span><span class="etiq" style="margin-left:18px">correspondances seulement</span></div>
+    <div class="carte" style="padding:14px 24px"><table class="t" style="width:100%"><tr><th>TITLE</th><th>RATING</th></tr>
+      <tr><td>Rustic Paper Wallet</td><td>5</td></tr><tr><td>Rustic Paper Wallet</td><td>4</td></tr><tr><td>Synergistic Granite Chair</td><td>4</td></tr></table></div></div>
+  <div class="abs" id="j_left" style="left:980px; top:560px; width:820px">
+    <div style="margin-bottom:14px"><span class="pill" style="background:var(--bleu-f); font-family:var(--code)">LEFT JOIN</span><span class="etiq" style="margin-left:18px">toute la table de gauche</span></div>
+    <div class="carte" style="padding:14px 24px"><table class="t" style="width:100%"><tr><th>TITLE</th><th>RATING</th></tr>
+      <tr><td>Rustic Paper Wallet</td><td>5</td></tr><tr><td>Rustic Paper Wallet</td><td>4</td></tr>
+      <tr id="j_nulle"><td>Small Marble Shoes</td><td><span class="null">NULL</span></td></tr><tr><td>Synergistic Granite Chair</td><td>4</td></tr></table></div></div>
+  <div class="abs carte" id="j_renvoi" style="left:360px; top:380px; width:1200px; padding:46px 56px; text-align:center">
+    <div class="etiq">Pour le principe des jointures</div>
+    <div style="font-size:46px; font-weight:900; color:var(--marine); margin-top:16px">« Comprendre ce qu'est une jointure »</div>
+    <div style="margin-top:22px"><span class="pill">Playlist Intermédiaire</span></div></div>`;
+}, rendre(t, el) {
+  const tr = W(19, /detaille/, 0.5) - 0.3;
+  const sortie = 1 - P(t, tr - 0.2, 0.4);
+  vis(g(el, 'j_titre'), Math.min(P(t, T(17) - 0.3), sortie));
+  vis(g(el, 'j_p'), Math.min(P(t, W(17, /tables/, 3.0) - 0.2), sortie));
+  vis(g(el, 'j_a'), Math.min(P(t, W(17, /tables/, 3.0)), sortie));
+  const tl = W(17, /commune/, 4.5) - 0.2;
+  AVIS.forEach((a, i) => {
+    const e = g(el, 'j_l' + i); const p = P(t, tl + i * 0.25, 0.5);
+    const r1 = g(el, 'j_pid' + PROD.findIndex(x => x[1] === a[0])).getBoundingClientRect(), r2 = g(el, 'j_aid' + i).getBoundingClientRect();
+    const x1 = r1.right + 6, y1 = r1.top + r1.height / 2, x2 = r2.left - 6, y2 = r2.top + r2.height / 2, xm = (x1 + x2) / 2;
+    e.setAttribute('d', `M${x1} ${y1} C ${xm} ${y1}, ${xm} ${y2}, ${x2} ${y2}`);
+    e.style.strokeDasharray = 900; e.style.strokeDashoffset = 900 * (1 - p); e.style.opacity = sortie;
+  });
+  vis(g(el, 'j_inner'), Math.min(P(t, W(18, /inner/, 0.3) - 0.1), sortie));
+  vis(g(el, 'j_left'), Math.min(P(t, W(18, /left/, 3.5) - 0.1), sortie));
+  const pn = P(t, W(18, /null/, 6.0) - 0.1, 0.35);
+  g(el, 'j_nulle').style.background = `rgba(227,80,80,${0.12 * pn})`;
+  vis(g(el, 'j_renvoi'), P(t, tr, 0.5), 30);
+} });
+
+// ======== 23 : CASE WHEN ========
+const CASE_L = [
+  `${kw('CASE WHEN')} TOTAL >= ${num('100')} ${kw('THEN')} ${str("'Grande'")}`,
+  `     ${kw('WHEN')} TOTAL >= ${num('50')}  ${kw('THEN')} ${str("'Moyenne'")}`,
+  `     ${kw('ELSE')} ${str("'Petite'")}`,
+  `${kw('END')}`,
+];
+const EX = [['117,03', 0, 'Grande'], ['63,32', 1, 'Moyenne'], ['39,72', 2, 'Petite']];
+scene({ ids: [23], build(el) {
+  el.innerHTML = `
+  <div class="abs centre h2" id="c_titre" style="top:90px">CASE WHEN : une catégorie à la volée</div>
+  <div class="abs carte" id="c_code" style="left:180px; top:230px; width:960px; padding:34px 40px">
+    ${CASE_L.map((l, i) => `<div class="code" id="c_l${i}" style="padding:10px 14px; border-radius:10px">${l}</div>`).join('')}</div>
+  ${EX.map((e, i) => `<div class="abs" id="c_e${i}" style="left:1240px; top:${250 + i * 130}px; display:flex; align-items:center; gap:24px">
+     <span style="font-size:30px; color:var(--gris)">TOTAL</span><span style="font-size:40px; font-weight:900; color:var(--marine); width:150px; text-align:right">${e[0]}</span>
+     <svg width="64" height="40" viewBox="0 0 64 40"><path d="M4 20H54M40 6l16 14-16 14" stroke="#E8873A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="pill" style="background:var(--orange)">${e[2]}</span></div>`).join('')}
+  <div class="abs" id="c_regle" style="left:180px; top:690px; width:1560px; display:flex; gap:30px">
+    <div class="carte" id="c_r0" style="flex:1; padding:26px 30px; font-size:32px"><b>1ʳᵉ condition vraie</b><br><span style="color:var(--gris)">donne la valeur</span></div>
+    <div class="carte" id="c_r1" style="flex:1; padding:26px 30px; font-size:32px"><b style="font-family:var(--code)">ELSE</b><br><span style="color:var(--gris)">pour tout le reste</span></div>
+    <div class="carte" id="c_r2" style="flex:1; padding:26px 30px; font-size:32px"><b style="font-family:var(--code)">END</b><br><span style="color:var(--gris)">ferme le bloc</span></div></div>`;
+}, rendre(t, el) {
+  vis(g(el, 'c_titre'), P(t, T(23) - 0.3));
+  vis(g(el, 'c_code'), P(t, W(23, /case/, 2.7) - 0.2));
+  const t1 = W(23, /premiere/, 5.5) - 0.1, te = W(23, /else/, 8.0) - 0.1, tn = W(23, /end/, 9.6) - 0.1;
+  const hl = (i, a, b) => { const p = P(t, a, 0.3) * (1 - P(t, b, 0.3)); g(el, 'c_l' + i).style.background = `rgba(232,135,58,${0.18 * p})`; };
+  hl(0, t1, t1 + 1.0); hl(1, t1 + 1.0, te); hl(2, te, tn); hl(3, tn, 1e9);
+  EX.forEach((e, i) => vis(g(el, 'c_e' + i), P(t, [t1 + 0.3, t1 + 1.1, te + 0.2][i], 0.4), 0));
+  vis(g(el, 'c_r0'), P(t, t1, 0.4), 20); vis(g(el, 'c_r1'), P(t, te, 0.4), 20); vis(g(el, 'c_r2'), P(t, tn, 0.4), 20);
+} });
+
+// ======== 26 : le pont éditeur graphique ↔ SQL ========
+const PONT = [
+  { bloc: 'Filtre', bc: '#7172AD', bf: '#EEEFFA', sql: 'WHERE', b: 'b-where', re: /filtre/ },
+  { bloc: 'Résumer', bc: '#5A8F25', bf: '#EEF5E6', sql: 'GROUP BY · COUNT, SUM, AVG', b: 'b-group', re: /resumer/ },
+  { bloc: 'Joindre des données', bc: '#2370C4', bf: '#E4F0FB', sql: 'JOIN', b: 'b-join', re: /joindre/ },
+  { bloc: 'Colonne personnalisée', bc: '#4C5773', bf: '#EEF0F3', sql: 'CASE WHEN', b: 'b-case', re: /colonne/ },
+];
+scene({ ids: [26], build(el) {
+  el.innerHTML = `
+  <div class="abs centre h2" id="p_titre" style="top:90px">Éditeur graphique = mêmes briques</div>
+  <div class="abs etiq" id="p_e1" style="left:240px; top:215px">Éditeur graphique</div>
+  <div class="abs etiq" id="p_e2" style="left:1000px; top:215px">SQL</div>
+  ${PONT.map((k, i) => `
+    <div class="abs" id="p_b${i}" style="left:240px; top:${270 + i * 165}px"><span class="bloc" style="color:${k.bc}; background:${k.bf}; border:3px solid ${k.bc}55">${k.bloc}</span></div>
+    <svg class="liens" id="p_f${i}"><path d="M750 ${318 + i * 165} H950" stroke="#8A97A8" stroke-width="6" stroke-linecap="round"/><path d="M930 ${296 + i * 165} l24 22 -24 22" stroke="#8A97A8" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="brique ${k.b}" id="p_s${i}" style="left:1000px; top:${270 + i * 165}px; height:96px; width:${i === 1 ? 700 : 420}px"><span class="mot" style="font-size:${i === 1 ? 34 : 40}px">${k.sql}</span></div>`).join('')}`;
+}, rendre(t, el) {
+  vis(g(el, 'p_titre'), P(t, T(26) - 0.3));
+  vis(g(el, 'p_e1'), P(t, W(26, /graphique/, 1.0) - 0.1)); vis(g(el, 'p_e2'), P(t, W(26, /briques/, 2.2) - 0.1));
+  PONT.forEach((k, i) => {
+    const a = W(26, k.re, 3 + 3 * i) - 0.15;
+    vis(g(el, 'p_b' + i), P(t, a, 0.4), 0);
+    g(el, 'p_f' + i).style.opacity = P(t, a + 0.35, 0.3);
+    vis(g(el, 'p_s' + i), P(t, a + 0.55, 0.4), 0);
+  });
+} });
+
+// ======== 28 : fin ========
+scene({ ids: [28], build(el) {
+  el.innerHTML = `
+  <div class="abs centre h2" id="f_titre" style="top:110px">Quatre briques pour tous les jours</div>
+  ${BRIQUES.map((b, i) => `<div class="brique ${b.c}" id="f_b${i}" style="left:${180 + i * 400}px; top:250px; width:360px; height:150px; flex-direction:column; justify-content:center; gap:6px"><span class="mot" style="font-size:36px">${b.mot}</span><span class="role">${b.role}</span></div>`).join('')}
+  <div class="abs carte" id="f_suite" style="left:360px; top:520px; width:1200px; padding:40px 56px; text-align:center">
+    <div class="etiq">Vidéo suivante</div>
+    <div style="font-size:48px; font-weight:900; color:var(--marine); margin-top:14px">Requêtes SQL dans Metabase</div>
+    <div style="font-size:36px; color:var(--gris); margin-top:14px">ordre d'exécution des clauses · découper une longue requête</div></div>`;
+}, rendre(t, el) {
+  vis(g(el, 'f_titre'), P(t, T(28) - 0.3));
+  BRIQUES.forEach((b, i) => vis(g(el, 'f_b' + i), P(t, T(28, 0.1) + i * 0.15, 0.45), -40));
+  vis(g(el, 'f_suite'), P(t, W(28, /suivante/, 5.0) - 0.3, 0.5), 30);
+} });
+
+// ---------------- fenêtre de chaque scène ----------------
+const BLOC = SCENES.map((s, i) => ({ s, a: i === 0 ? -1 : T(s.ids[0]) - 0.1, b: finP(s.ids[s.ids.length - 1]) }));
+BLOC[BLOC.length - 1].b = DATA.duree + 5;
+window.rendre = (t) => {
+  for (const { s, a, b } of BLOC) {
+    const ent = P(t, a, 0.35), sor = 1 - P(t, b - 0.45, 0.35);
+    const k = Math.min(ent, sor);
+    s.el.style.opacity = k; s.el.style.display = k <= 0.001 ? 'none' : 'block';
+    if (k > 0.001) s.rendre(t, s.el);
+  }
+};
+window.PRET = true;
+</script>
+</body></html>
