@@ -1,6 +1,6 @@
 # Fusion « Paramètres SQL simples + plusieurs valeurs (IN) » : Avancé 06 (session C2, 12 décembre 2026)
 
-**Livrable** : `video.mp4` (**7:53**, 472,9 s, 1920×1080, 30 i/s, stéréo, **−16,0 LUFS**, crête −1,2 dBFS), habillée
+**Livrable** : `video.mp4` (**7:53**, 473,0 s, 1920×1080, 30 i/s, stéréo, **−16,0 LUFS**, crête −1,2 dBFS), habillée
 (`habiller.py --mode contenu` : miniature d'ouverture + fin animée commune), `miniature.png` (1280×720, pastille Avancé),
 `fiche.json` (titre, description, hashtags, durée, rang final proposé, prérequis).
 Branche `claude/sql-parametres`. **Aucune nouvelle prise Metabase** : remontage des deux vidéos livrées.
@@ -39,7 +39,7 @@ miniature « Paramètres SQL / simples et IN »). **Rang final : Avancé 06.**
    un filtre sur une vraie colonne… ») est retirée après la QA : « deux types » est faux (la liste « Type de variable »
    de la v0.65 montre Texte, Nombre, Date, Booléen, Filtre de champ, Regroupement temporel, Table, et la 05 vient de
    présenter le regroupement temporel), et « vraie colonne » revenait trois fois en 30 s. Les images fixes qu'elle
-   couvrait sont retirées (11,8-13,9 ; 14,6-16,4 ; 21,0-27,0 ; 39,6-47,9 s de la 04 livrée).
+   couvrait sont retirées (12,6-13,9 ; 14,4-18,4 ; 22,6-27,0 ; 39,6-47,9 s de la 04 livrée).
    **Écart à la consigne** : la consigne proposait « (CTE, union, calcul) » ; @parent a demandé en cours de session de
    retirer CTE et UNION (C1 a vérifié dans la doc et dans la v0.65.9.4 qu'un filtre de champ marche aussi dans une CTE
    quand l'alias est renseigné : la phrase aurait contredit la 05). Formulation retenue : « une colonne calculée par
@@ -78,7 +78,7 @@ anglaise : `script_nouveau.json`, `storyboard_nouveau.json`. Glossaire `glossair
 Tout le reste de la voix vient des bandes son livrées (ex-04, ex-05).
 
 ## QA indépendante
-Opus, effort high, sans le raisonnement du monteur (`travail/sqlp_fusion/qa/QA.md`, non versionné) : 1 bloquant (« deux types de variables »), 2 à corriger (redite de l'ouverture ; titre de la 05 dans la fiche à confirmer à l'intégration), mineurs (respirations de 0,8 s avant « Résumons. » et avant le renvoi, bruit résiduel à une coupe) : tous corrigés sauf ceux listés en « Écarts connus ». 2e passe sur la version corrigée : voir plus bas.
+Opus, effort high, sans le raisonnement du monteur (`travail/sqlp_fusion/qa/QA.md`, non versionné) : 1 bloquant (« deux types de variables »), 2 à corriger (redite de l'ouverture ; titre de la 05 dans la fiche à confirmer à l'intégration), mineurs (respirations de 0,8 s avant « Résumons. » et avant le renvoi, bruit résiduel à une coupe) : tous corrigés sauf ceux listés en « Écarts connus ». 2e passe sur la version corrigée : **publiable**, aucun bloquant ; restait « titre de la 05 dans la fiche » (à régler à l'intégration) et trois mineurs dans l'ouverture (fin du chargement de l'aperçu non montrée, carte « Filtres de champ » 1 s après son mot, blanc de 3,96 s) : les trois corrigés ensuite (aperçu jusqu'au résultat, cartes recalées sur leur apparition réelle à 19,4 s de la source ; blanc ramené à 3,86 s).
 
 ## Contrôles
 - Sonie −16,0 LUFS (gain +0,6 dB et limiteur après habillage, la somme sortait à −16,6), crête −1,2 dBFS.
