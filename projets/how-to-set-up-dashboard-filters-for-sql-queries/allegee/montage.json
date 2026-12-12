@@ -12,7 +12,7 @@
    "id": "cartes",
    "source": "travail/c3/livree.mp4",
    "debut": 46.6,
-   "fin": 54.98
+   "fin": 54.86
   },
   {
    "id": "demo1",
@@ -36,7 +36,17 @@
    "debut": 198.2,
    "fin": 244.3,
    "son": true,
-   "fondu": 0
+   "fondu": 0,
+   "muet": [
+    [
+     5.63,
+     7.75
+    ],
+    [
+     9.62,
+     12.77
+    ]
+   ]
   },
   {
    "id": "demo4",
@@ -76,7 +86,8 @@
    "debut": 342.0,
    "fin": 352.95,
    "son": true,
-   "fondu": 0
+   "fondu": 0,
+   "geler_apres": 0.7
   },
   {
    "id": "diapo_titre",
@@ -93,8 +104,10 @@
   {
    "id": "section",
    "source": "travail/c3/section.mp4",
-   "debut": 0.0,
+   "debut": 0.3,
    "fin": 39.5,
+   "geler_avant": 0.3,
+   "geler_apres": 0.7,
    "fondu": 0.4
   },
   {
@@ -105,7 +118,13 @@
    "son": true,
    "son_avant": 1.1,
    "fondu": 0.4,
-   "geler_apres": 11.08
+   "geler_apres": 11.08,
+   "muet": [
+    [
+     7.5,
+     8.75
+    ]
+   ]
   },
   {
    "id": "bientot",
@@ -122,9 +141,19 @@
    "t": 0.5
   },
   {
-   "clip": "travail/c3/prets/i2.wav",
+   "clip": "travail/c3/prets/f1.wav",
    "segment": "titre",
    "t": 6.82
+  },
+  {
+   "clip": "travail/c3/prets/i2b.wav",
+   "segment": "titre",
+   "t": 7.82
+  },
+  {
+   "clip": "travail/c3/prets/place_alors.wav",
+   "segment": "demo3",
+   "t": 9.22
   },
   {
    "clip": "travail/c3/prets/g4.wav",
@@ -190,6 +219,27 @@
    "clip": "travail/c3/prets/e1.wav",
    "segment": "recap",
    "t": 35.32
+  },
+  {
+   "clip": "travail/c3/prets/f1.wav",
+   "segment": "recap",
+   "t": 7.53
+  }
+ ],
+ "superpositions": [
+  {
+   "image": "projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/diapos/c_titre_ouverture_incrust.png",
+   "segment": "titre",
+   "debut": 0.0,
+   "fin": 16.28,
+   "fondu": 0.3
+  },
+  {
+   "image": "projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/diapos/b_carte.png",
+   "segment": "recap",
+   "debut": 34.87,
+   "fin": 76.36,
+   "fondu": 0.4
   }
  ]
 }

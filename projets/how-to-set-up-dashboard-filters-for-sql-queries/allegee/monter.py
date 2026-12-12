@@ -49,6 +49,13 @@ def extraire():
            '-af', 'afade=t=in:d=0.01,areverse,afade=t=in:d=0.02,areverse', os.path.join(PRETS, f'{k}.wav'))
         bords[k] = [round(a, 3), round(b, 3)]; print(k, f'{a:.2f} → {b:.2f}')
     # « À bientôt ! » de la voix d'origine (394,50-395,15), pour la poser après la réplique finale nouvelle
+    # i2 sans son début « Deux types. » (0-1,0 s ; « Le filtre » à 1,2 s) : remplacé par f1 « Deux façons : »
+    sh('ffmpeg', '-v', 'error', '-y', '-ss', '1.12', '-i', os.path.join(PRETS, 'i2.wav'), '-af', 'afade=t=in:d=0.01',
+       os.path.join(PRETS, 'i2b.wav'))
+    # « Place alors aux paramètres SQL simples. » (source 207,82-210,97) : reposée 0,4 s plus tôt (blanc de 4,07 s sinon,
+    # après la coupe « sur une CTE ou une union »)
+    sh('ffmpeg', '-v', 'error', '-y', '-ss', '207.82', '-i', os.path.join(RACINE, SRC), '-t', '3.15', '-vn', '-ac', '1', '-ar', '48000',
+       '-af', 'afade=t=in:d=0.01,areverse,afade=t=in:d=0.02,areverse', os.path.join(PRETS, 'place_alors.wav'))
     json.dump(bords, open(os.path.join(PRETS, 'bords.json'), 'w'), indent=1)
 
 
@@ -73,13 +80,27 @@ def specs():
     av = 1.2 - 0.0   # avance de i2 sur le début du segment des cartes
     len_a = t_i2 + av
     segs.append({"id": "titre", "source": SRC, "debut": 43.6, "fin": 46.6, "geler_apres": round(len_a - 3.0, 3)})
+    # « Deux types : » est faux (la vidéo montre aussi le regroupement temporel ; Metabase a d'autres types de variables) :
+    # f1 « Deux façons : » à la place, puis i2 à partir de « Le filtre de champ » (i2b) ; titre de la carte remplacé de même
     voix += [{"clip": REL(os.path.join(PRETS, 'i1.wav')), "segment": "titre", "t": t_i1},
-             {"clip": REL(os.path.join(PRETS, 'i2.wav')), "segment": "titre", "t": round(t_i2, 3)}]
-    fin_i2_local = -av + dur('i2')
+             {"clip": REL(os.path.join(PRETS, 'f1.wav')), "segment": "titre", "t": round(t_i2, 3)},
+             {"clip": REL(os.path.join(PRETS, 'i2b.wav')), "segment": "titre", "t": round(t_i2 + dur('f1') + 0.25, 3)}]
+    fin_i2_local = -av + dur('f1') + 0.25 + dur('i2b')
     segs.append({"id": "cartes", "source": SRC, "debut": 46.6, "fin": round(46.6 + fin_i2_local + 0.75, 3)})
+    sup = [{"image": REL(os.path.join(HERE, 'diapos/c_titre_ouverture_incrust.png')), "segment": "titre", "debut": 0.0,
+            "fin": round(len_a + fin_i2_local + 0.75, 3), "fondu": 0.3}]   # « Deux façons de filtrer en SQL » ; fondu de sortie = fondu vers la démo
     # 2. démonstrations d'origine, avec leur son
     for j, (a, b) in enumerate(DEMO):
         segs.append({"id": f"demo{j + 1}", "source": SRC, "debut": a, "fin": b, "son": True, "fondu": 0.3 if j == 0 else 0})
+        # « Par exemple sur une CTE ou une union. » : « sur une CTE ou une union » retiré (203,83-205,95, creux à −56 dB
+        # après « exemple ») ; un filtre de champ fonctionne aussi dans une CTE avec « Alias de table et de champ » (vidéo 05,
+        # session C1). Reste « …une colonne précise, par exemple : » sur l'UNION de questions enregistrées montrée.
+        if j == len(DEMO) - 1:
+            segs[-1]["geler_apres"] = 0.7   # respiration avant la partie nouvelle (QA 1 : 0,15 s seulement avant s1)
+        if a <= 203.83 < b:
+            segs[-1]["muet"] = [[round(203.83 - a, 2), round(205.95 - a, 2)], [round(207.82 - a, 2), round(210.97 - a, 2)]]
+            voix.append({"clip": REL(os.path.join(PRETS, 'place_alors.wav')), "segment": f"demo{j + 1}",
+                         "t": round(207.82 - 0.4 - a, 3)})
     # répliques courtes dans 4 blancs de 5 à 6 s hérités (gestes continus sans voix), instants de la source :
     # g4 liste « Sélectionner une collection ou un tableau de bord » (107,0-108,5) ; g1 « Sauvegarder » (161,9) puis
     # ouverture du filtre de date ; g2 carte déconnectée par le changement d'opérateur, reliée (180,4), sauvegarde
@@ -97,7 +118,10 @@ def specs():
     voix.append({"clip": REL(os.path.join(PRETS, 's1.wav')), "segment": "diapo_titre", "t": t_s1})
     # 4. section filmée (regroupement/, prise sur Metabase v0.65.9.4, rendue dans travail/c3/section.mp4)
     pl = json.load(open(os.path.join(HERE, 'regroupement/placement.json')))
-    segs.append({"id": "section", "source": "travail/c3/section.mp4", "debut": 0.0, "fin": 39.5, "fondu": 0.4})
+    # debut 0,3 + geler_avant 0,3 : le curseur n'est posé au repos qu'à 0,25 s (QA 3 : saut pendant le fondu) ; instants
+    # inchangés. geler_apres 0,7 : le résultat « Année » reste visible avant le récapitulatif (QA 8)
+    segs.append({"id": "section", "source": "travail/c3/section.mp4", "debut": 0.3, "fin": 39.5, "geler_avant": 0.3,
+                 "geler_apres": 0.7, "fondu": 0.4})
     for k, v in pl.items():   # t du clip brut ; le clip prêt commence bords[k][0] plus tard
         voix.append({"clip": REL(os.path.join(PRETS, f'{k}.wav')), "segment": "section", "t": round(v['t'] + bords[k][0], 3)})
     # 5. récapitulatif animé d'origine (355,62 : coupe vers le fond vide) ; « En résumé » commence à 354,55 dans la
@@ -109,9 +133,16 @@ def specs():
     segs.append({"id": "recap", "source": SRC, "debut": 355.62, "fin": rec_fin, "son": True, "son_avant": 1.1, "fondu": 0.4,
                  "geler_apres": round(len_r - (rec_fin - 355.62), 3)})
     voix.append({"clip": REL(os.path.join(PRETS, 'e1.wav')), "segment": "recap", "t": t_e1})
+    # pendant e1 (regroupement temporel), la carte « Regroupement temporel » en fondu par-dessus le récapitulatif, jusqu'à
+    # la fin (image figée de l'habillage comprise) : le récapitulatif d'origine ne montre que deux cartes (QA 2)
+    sup.append({"image": REL(os.path.join(HERE, 'diapos/b_carte.png')), "segment": "recap", "debut": round(t_e1 - 0.45, 3),
+                "fin": round(len_r + 30, 3), "fondu": 0.4})
+    # « Deux types de variables. » (source 363,15-364,32, entre deux silences) remplacé par f1 « Deux façons : »
+    segs[-1]["muet"] = [[round(363.12 - 355.62, 2), round(364.37 - 355.62, 2)]]
+    voix.append({"clip": REL(os.path.join(PRETS, 'f1.wav')), "segment": "recap", "t": round(363.15 - 355.62, 3)})
     # 6. « À bientôt ! » d'origine, sur la même carte (image identique : coupe invisible)
     segs.append({"id": "bientot", "source": SRC, "debut": 393.9, "fin": 395.4, "son": True})
-    S = {"sortie": "travail/c3/remonte.mp4", "segments": segs, "voix": voix}
+    S = {"sortie": "travail/c3/remonte.mp4", "segments": segs, "voix": voix, "superpositions": sup}
     json.dump(S, open(os.path.join(HERE, 'montage.json'), 'w'), ensure_ascii=False, indent=1)
     print(json.dumps(S, ensure_ascii=False)[:300], '…')
 

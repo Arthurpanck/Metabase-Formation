@@ -24,8 +24,8 @@ PLUS = '''
 .unites { margin-top: 40px; display: flex; align-items: center; gap: 18px; }
 .unites .chip { font-size: 28px; height: 58px; padding: 0 24px; }
 '''
-def page(carte):
-    corps = f'''<div class="titre" style="top:96px">Changer l’échelle de temps<span class="sous"></span></div>'''
+def page(carte, titre='Changer l’échelle de temps'):
+    corps = f'''<div class="titre" style="top:96px">{titre}<span class="sous"></span></div>'''
     if carte:
         corps += f'''<div class="carte m"><div class="entete"><div class="pastille">{HORLOGE}</div><div class="nom">Regroupement temporel</div></div>
   <div class="code">group by <b>{{{{periode}}}}</b></div>
@@ -38,11 +38,23 @@ RENDU = """const { chromium } = require('playwright');
   for (const [html, png] of JSON.parse(process.argv[1])) { await pg.goto('file://' + html); await pg.evaluate(() => document.fonts.ready);
     await pg.waitForTimeout(300); await pg.screenshot({ path: png }); } await b.close(); })();"""
 travaux = []
-for nom, carte in (('a_titre', False), ('b_carte', True)):
-    f = os.path.join(H, 'diapos', nom + '.html'); open(f, 'w', encoding='utf-8').write(page(carte))
+# c_titre_ouverture : titre de remplacement de la carte animée d'origine « Deux types de variables SQL » (faux : la
+# vidéo montre aussi le regroupement temporel, et Metabase a d'autres types de variables), incrusté par monter.py
+NOMS = (('a_titre', False, None), ('b_carte', True, None), ('c_titre_ouverture', False, 'Deux façons de filtrer en SQL'))
+for nom, carte, titre in NOMS:
+    f = os.path.join(H, 'diapos', nom + '.html'); open(f, 'w', encoding='utf-8').write(page(carte, titre) if titre else page(carte))
     travaux.append((f, os.path.join(H, 'diapos', nom + '_brut.png')))
 import json
 subprocess.run(['node', '-e', RENDU, json.dumps(travaux)], check=True, cwd=RACINE)   # Playwright de Node (préinstallé)
-for (f, tmp), nom in zip(travaux, ('a_titre', 'b_carte')):
+for (f, tmp), nom in zip(travaux, [n[0] for n in NOMS]):
     im = Image.open(tmp).convert('RGB').crop((14, 0, 14 + 1920, 1080)); im.save(os.path.join(H, 'diapos', nom + '.png'))
     os.remove(tmp); os.remove(f); print(nom, im.size)
+# incrustation RGBA : seule la bande du titre (y 95-240 px) est opaque, fondue sur 12 px en haut et en bas
+import numpy as np
+# la vidéo livrée est ≈ 1,7 niveau plus sombre que le rendu direct (ancienne conversion YUV, RETEX §96) : mesuré sur le
+# fond autour du titre (236,3 / 242,2 / 250,2 contre 237,9 / 243,9 / 251,9), compensé pour que la bande ne se voie pas
+im = np.asarray(Image.open(os.path.join(H, 'diapos', 'c_titre_ouverture.png')).convert('RGB')).astype(float)
+im = np.clip(im - np.array([1.6, 1.7, 1.7]), 0, 255).round().astype(np.uint8)
+a = np.zeros(im.shape[:2], np.uint8); y0, y1, r = 95, 240, 12
+a[y0:y1] = 255; a[y0:y0 + r] = np.linspace(0, 255, r)[:, None]; a[y1 - r:y1] = np.linspace(255, 0, r)[:, None]
+Image.fromarray(np.dstack([im, a])).save(os.path.join(H, 'diapos', 'c_titre_ouverture_incrust.png'))

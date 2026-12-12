@@ -25,8 +25,8 @@
   "Filtres de tableau de bord Metabase : créer, relier et configurer"
  ],
  "pourquoi_ici": "Après les deux vidéos qui posent la syntaxe des variables SQL (05, 06) : celle-ci montre le branchement côté tableau de bord, dont le regroupement temporel, avant les extraits SQL (08) qui réutilisent les mêmes paramètres.",
- "duree_s": 391.2,
- "duree": "6:31",
+ "duree_s": 392.5,
+ "duree": "6:32",
  "pro_enterprise": false,
  "slug": "how-to-set-up-dashboard-filters-for-sql-queries",
  "remplace": [
@@ -34,9 +34,10 @@
  ],
  "miniature": "inchangée (titre conservé) : videos_fr_entreprise/miniatures/3-avance/08.png, à renuméroter 07 à l'intégration ; habiller.py a régénéré la même (même titre, même vignette « Sur de vraies colonnes de la base »)",
  "ecarts_connus": [
-  "Deux versions de Metabase : démos d'origine en 0.65.6.2 (bandeau d'édition bleu, base d'exemple SQLite, « Tableau de bord des comptes »), section regroupement temporel en 0.65.9.4 (même cadre et même thème ; base d'exemple copiée dans PostgreSQL, où le regroupement renvoie une vraie date).",
+  "Deux versions de Metabase : démos d'origine en 0.65.6.2 (« Tableau de bord des comptes », base d'exemple SQLite), section regroupement temporel en v0.65.9.4 (même cadre et même thème ; base d'exemple copiée dans PostgreSQL, où le regroupement renvoie une vraie date).",
   "Démos d'origine gardées en plein cadre sans zoom (texte ≈ 12 px, audit A5) ; la section nouvelle a des zooms.",
-  "Récapitulatif animé d'origine limité aux filtres de champ et paramètres simples : le regroupement temporel y est ajouté par la voix seulement.",
+  "Création des deux questions SQL (≈ 1 min 50, déjà vue en 05 et 06) gardée : elle pose ce que la suite relie au tableau de bord ; la couper demandait des répliques nouvelles au-delà du plafond (voir RAPPORT.md, QA 4).",
+  "Carte d'ouverture d'origine retitrée par incrustation « Deux façons de filtrer en SQL » ; « Deux façons : » greffé dans la voix (intro et récapitulatif).",
   "Nombres au format anglais dans les graphiques (1,800 ; réglage de l'instance), comme dans le reste de la playlist."
  ],
  "version_metabase": "0.65.6.2 (démos d'origine) + v0.65.9.4 (section regroupement temporel, prise du 12 décembre 2026)"

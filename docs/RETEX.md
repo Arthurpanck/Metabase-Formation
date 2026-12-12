@@ -4856,9 +4856,9 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
 ## 97. Avancé 07 « Relier un filtre de tableau de bord à une question SQL » allégée + section regroupement temporel (session C3, 12 décembre 2026)
 
 Numéro provisoire (sessions parallèles du bloc SQL, renumérotation à l'intégration, §92). Rapport :
-`projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/RAPPORT.md`. Remontage de la livrée (6:39 → 6:31)
-avec l'introduction remplacée par un rappel de 16 s, 7 temps morts figés retirés, et une section filmée sur Metabase
-v0.65.9.4 (même cadre que la prise d'origine en 0.65.6.2). 15 répliques nouvelles, 1 187 caractères, aucune relance.
+`projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/RAPPORT.md`. Remontage de la livrée (6:39 → 6:32)
+avec l’introduction remplacée par un rappel de 16 s, 7 temps morts figés retirés, et une section filmée sur Metabase
+v0.65.9.4 (même cadre que la prise d’origine en 0.65.6.2). 16 répliques nouvelles, 1 200 caractères (plafond), aucune relance ; QA indépendante en deux passes.
 
 - **Filtre de tableau de bord « Regroupement temporel » relié à une variable SQL de même type, mais vide** : Metabase
   envoie `value: null` et la variable rend la **colonne brute** (une ligne par commande ; courbe plate à 1, dates à la
@@ -4885,7 +4885,20 @@ v0.65.9.4 (même cadre que la prise d'origine en 0.65.6.2). 15 répliques nouvel
   image qui diffère de l'image finale (> 0,25) + 0,5 s (`derniere_difference` dans l'analyse). Contrôler la planche
   d'habillage : « dernière image utile » doit être la vraie dernière image.
 - **`moteur.js`** : `M.cur` expose la position connue du curseur (durée de trajet proportionnelle à la distance, §89,
-  calculable dans le scénario). **`remonter.py`** : correctif couleur de `claude/filtres-types` (§96) repris tel quel.
+  calculable dans le scénario). **`remonter.py`** : correctif couleur de `claude/filtres-types` (§96) repris tel quel ;
+  superposition qui commence à 0 désormais opaque dès la 1re image (un fondu d'entrée à un instant négatif faisait échouer
+  ffmpeg : « Numerical result out of range ») — utile pour corriger un texte incrusté d'une vidéo livrée dès son ouverture.
+- **Corriger un titre incrusté d'une animation d'origine sans la refaire** : rendre le même titre avec la même feuille de
+  style, n'en garder qu'une bande RGBA (fondue sur 12 px) et compenser l'écart de couleur de la vidéo livrée (ici
+  −1,7 niveau, ancienne conversion YUV) : bande invisible (écart résiduel 0,8 niveau).
+- **Corriger un mot de la voix d'origine avec 13 caractères** : « Deux types » → « Deux façons : », une génération
+  greffée à deux endroits (intro et récapitulatif) entre deux silences. Un mot initial à plosive peut être mal reconnu
+  isolé (« De façon ») et juste en contexte : juger en contexte, et comparer le spectre de la voyelle à un mot connu de la
+  même voix. Une greffe « Deux » d'un clip + « façons » d'un autre a été entendue « De toute façon » : à éviter.
+- **Cohérence entre sessions parallèles** : deux alertes reçues (C1 : un filtre de champ marche aussi dans une CTE avec
+  « Alias de table et de champ » ; C2 : « deux types de variables » est faux). Toutes deux portaient sur des phrases de la
+  voix d'origine **gardées sans les relire comme du contenu neuf** : en remontage, relire chaque affirmation conservée
+  à la lumière des vidéos voisines refaites.
 - Infobulle d'un sélecteur portant le même texte que lui (« Aucune valeur par défaut ») : en prise réelle seulement,
   `getByText(…).last()` visait l'infobulle. Préférer `.first()` (l'infobulle est un portail en fin de page).
 - `i18n/` : glossaire v0.65.9.4 extrait dans son dossier, lien `i18n/actuel` laissé tel quel (sessions parallèles) et
