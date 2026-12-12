@@ -4996,3 +4996,43 @@ rapport : `projets/combiner-series-sans-sql/complexe/` (`RAPPORT.md`). 8 répliq
   l'ouverture quand elle résume la différence annoncée (`habiller.py --vignette` accepte un instant de l'ouverture).
 - **Silence d'origine > 4 s** pendant un geste muet : le ramener en retirant 0,8 s d'une image parfaitement fixe
   (écart image à image nul), coupe franche entre deux images identiques.
+## 97. Recentrer une vidéo coupée en deux : retirer une partie, ouverture motion, renuméroter sans crédit (11 décembre 2026)
+
+Intermédiaire 17 « Explorer et filtrer un tableau de bord Metabase » (5:30) → « Filtrage croisé et filtres liés dans un
+tableau de bord Metabase » (4:33) : exploration au clic retirée (côté lecture, doublon du Débutant), ouverture motion de
+31 s, résumé recoupé, nouveau titre et nouvelle miniature, sans nouvelle prise :
+`projets/interactive-dashboards-in-depth/filtrage_croise/` (`RAPPORT.md`). 5 répliques, 592 caractères.
+
+- **Renuméroter avec la voix d'origine** : la partie retirée commençait par « Première fonction, … » ; sa tête, coupée dans
+  la pause après « fonction, », est greffée devant « le filtrage croisé… » (ancienne fonction 2), et la tête « Deuxième
+  fonction, » de celle-ci devant « les filtres liés… » (ancienne fonction 3). Même voix, même prise, même intonation de
+  virgule : Whisper entend « Première fonction, le filtrage croisé. ». **0 crédit**, au lieu de générer « Première
+  étape : ». Coupes recalées au minimum d'énergie (10 ms, ± 0,12 s) autour de la pause relevée par Whisper.
+- **Couper un élément d'une énumération** de la voix d'origine (« En résumé. L'exploration, le filtrage croisé et les
+  filtres liés… ») : garder « En résumé. » et reprendre à « le filtrage croisé » ; la liste de deux éléments reste naturelle.
+- **Vérifier OÙ se fait chaque réglage avant d'écrire « en mode édition »** : comportement au clic et filtres liés, oui
+  (crayon) ; « Appliquer automatiquement les filtres », non (tableau de bord affiché, menu … → « Modifier les paramètres »,
+  doc *filters* : « not in edit mode »). Le texte de l'ouverture dit « en mode édition » avant le bonus, pour les deux
+  réglages principaux seulement. Libellé du bandeau vérifié au pluriel par un script Playwright (`verif/appliquer.js`) :
+  « 2 filtres modifiés ».
+- **Chiffres réels dans une animation** : requêtes natives sur la base d'exemple par `/api/dataset` ; c'est du **SQLite**
+  (`strftime('%Y-%m', created_at)`, pas `extract` ni `month()`) ; même fenêtre que les questions (12 mois précédents) :
+  les KPI de la démo (189 594, Gizmo 43 597 / 783 / 55,68, TX 13 843…) se retrouvent à l'unité.
+- **Glossaire `--ecran`** : un libellé cité entre guillemets est bloquant s'il n'apparaît à l'écran qu'avec un complément
+  (« Comportement au clic pour Chiffre d'affaires par catégorie ») : l'écrire comme nom commun, sans guillemets.
+- **Vidéo intégrée ≠ livraison** : la version intégrée avait reçu ensuite la fin animée commune (`ajouter_fin.py
+  --depuis-carte`) ; la chercher sur les branches récentes (pas forcément `main`), comparer image par image au contenu
+  non habillé (décalage 2,5 s), et refaire la même chaîne : `habiller.py --mode contenu` puis `ajouter_fin.py --depuis-carte`.
+- **Environnement** : `faster_whisper` récent plante au décodage (`av.open() … metadata_errors`) avec la version d'`av`
+  installée : décoder avec ffmpeg en float32 16 kHz et passer le tableau numpy à `transcribe`.
+- **Fondu de sortie d'un extrait par `areverse,afade=t=in,areverse`** : mettre `-t` **avant** `-i` (option d'entrée). Placé
+  après `-i`, `-t` est une option de sortie : `areverse` porte sur toute la fin du fichier source et le « fondu de sortie »
+  tombe hors du clip, qui finit net, sur un échantillon non nul (claquement de −28 dBFS sur 4 ms relevé par la QA en fin de
+  deux répliques ElevenLabs). Le même défaut existe dans `../en_deux/monter.py` (sans effet visible : coupes dans du
+  silence). Contrôle simple : crête de la dernière milliseconde de chaque clip ≈ 0.
+- **Syllabe finale étouffée dans une génération** (« …d'un coup », 15-20 dB sous la phrase) : la relever (+9 dB) à
+  partir d'un silence d'occlusion (/k/), où le saut de gain est inaudible, plutôt que de régénérer.
+- **QA indépendante** (Opus, high) : 0 bloquant ; ses deux « à corriger » (un mot du résumé d'origine qui renvoyait à la
+  partie retirée, le claquement ci-dessus) et 5 mineurs corrigés en un rendu, sans synthèse, animation non re-rendue
+  (`timeline.json` gelé, clips raccourcis de 15 ms seulement).
+- Compteur ElevenLabs : +260 affichés pour 592 caractères envoyés (mise à jour différée) : compter les caractères envoyés.
