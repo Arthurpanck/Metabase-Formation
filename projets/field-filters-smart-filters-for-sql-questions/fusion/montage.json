@@ -49,54 +49,83 @@
    "id": "ff_c0",
    "source": "videos_fr_entreprise/3-avance/06 - Filtres de champ Metabase - des filtres intelligents pour le SQL.mp4",
    "debut": 108.2,
-   "fin": 207.07,
-   "son": true,
-   "muet": [
-    [
-     76.14999999999999,
-     79.60000000000001
-    ]
-   ]
+   "fin": 183.7,
+   "son": true
   },
   {
    "id": "ff_c1",
    "source": "videos_fr_entreprise/3-avance/06 - Filtres de champ Metabase - des filtres intelligents pour le SQL.mp4",
-   "debut": 208.77,
-   "fin": 248.77,
-   "son": true
+   "debut": 184.9,
+   "fin": 207.07,
+   "son": true,
+   "muet": [
+    [
+     0.0,
+     2.9000000000000057
+    ],
+    [
+     13.599999999999994,
+     22.169999999999987
+    ]
+   ]
   },
   {
    "id": "ff_c2",
+   "source": "videos_fr_entreprise/3-avance/06 - Filtres de champ Metabase - des filtres intelligents pour le SQL.mp4",
+   "debut": 208.77,
+   "fin": 213.7,
+   "son": true,
+   "muet": [
+    [
+     0.0,
+     4.929999999999978
+    ]
+   ]
+  },
+  {
+   "id": "ff_c3",
+   "source": "videos_fr_entreprise/3-avance/06 - Filtres de champ Metabase - des filtres intelligents pour le SQL.mp4",
+   "debut": 216.7,
+   "fin": 248.77,
+   "son": true,
+   "muet": [
+    [
+     0.0,
+     0.75
+    ]
+   ]
+  },
+  {
+   "id": "ff_c4",
    "source": "videos_fr_entreprise/3-avance/06 - Filtres de champ Metabase - des filtres intelligents pour le SQL.mp4",
    "debut": 250.47,
    "fin": 282.27,
    "son": true
   },
   {
-   "id": "ff_c3",
+   "id": "ff_c5",
    "source": "videos_fr_entreprise/3-avance/06 - Filtres de champ Metabase - des filtres intelligents pour le SQL.mp4",
    "debut": 283.57,
    "fin": 317.47,
    "son": true
   },
   {
-   "id": "ff_c4",
-   "source": "videos_fr_entreprise/3-avance/06 - Filtres de champ Metabase - des filtres intelligents pour le SQL.mp4",
-   "debut": 318.87,
-   "fin": 366.87,
-   "son": true
-  },
-  {
-   "id": "ff_c5",
-   "source": "videos_fr_entreprise/3-avance/06 - Filtres de champ Metabase - des filtres intelligents pour le SQL.mp4",
-   "debut": 369.27,
-   "fin": 371.52,
-   "son": true
-  },
-  {
    "id": "ff_c6",
    "source": "videos_fr_entreprise/3-avance/06 - Filtres de champ Metabase - des filtres intelligents pour le SQL.mp4",
-   "debut": 372.12,
+   "debut": 318.87,
+   "fin": 366.8,
+   "son": true
+  },
+  {
+   "id": "ff_acc",
+   "source": "travail/c1/ff_acc.mp4",
+   "debut": 0.0,
+   "fin": 3.551
+  },
+  {
+   "id": "ff_e",
+   "source": "videos_fr_entreprise/3-avance/06 - Filtres de champ Metabase - des filtres intelligents pour le SQL.mp4",
+   "debut": 373.05,
    "fin": 405.95,
    "son": true
   },
@@ -113,17 +142,9 @@
    "fondu": 0.3
   },
   {
-   "id": "ff_d",
-   "source": "videos_fr_entreprise/3-avance/06 - Filtres de champ Metabase - des filtres intelligents pour le SQL.mp4",
-   "debut": 414.95,
-   "fin": 422.15,
-   "son": true,
-   "fondu": 0.4
-  },
-  {
    "id": "section0",
    "image": "projets/field-filters-smart-filters-for-sql-questions/fusion/cartes/section_0.png",
-   "duree": 8.45,
+   "duree": 8.85,
    "fondu": 0.4
   },
   {
@@ -162,7 +183,7 @@
   {
    "id": "deux3",
    "image": "projets/field-filters-smart-filters-for-sql-questions/fusion/cartes/deux_3.png",
-   "duree": 2.55,
+   "duree": 4.55,
    "fondu": 0.3
   },
   {
@@ -190,22 +211,32 @@
   {
    "clip": "travail/c1/voix/n01.wav",
    "segment": "ff_a",
-   "t": 8.3
+   "t": 8.3,
+   "gain": 1.12
   },
   {
    "clip": "travail/c1/voix/n03.wav",
    "segment": "ff_b4",
-   "t": 21.22
+   "t": 21.22,
+   "gain": 1.12
   },
   {
    "clip": "travail/c1/voix/n02.wav",
-   "segment": "ff_c0",
-   "t": 78.4
+   "segment": "ff_c1",
+   "t": 1.7,
+   "gain": 1.12
+  },
+  {
+   "clip": "travail/c1/voix/n08.wav",
+   "segment": "ff_c1",
+   "t": 13.7,
+   "gain": 1.12
   },
   {
    "clip": "travail/c1/voix/n04.wav",
    "segment": "alias0",
-   "t": 0.6
+   "t": 0.6,
+   "gain": 1.12
   },
   {
    "clip": "travail/c1/voix/o_documentation.wav",
@@ -215,17 +246,20 @@
   {
    "clip": "travail/c1/voix/n05.wav",
    "segment": "section0",
-   "t": 0.6
+   "t": 1.0,
+   "gain": 1.12
   },
   {
    "clip": "travail/c1/voix/n06.wav",
    "segment": "deux0",
-   "t": 0.5
+   "t": 0.5,
+   "gain": 1.12
   },
   {
    "clip": "travail/c1/voix/n07.wav",
    "segment": "fin0",
-   "t": 1.6
+   "t": 1.6,
+   "gain": 1.12
   }
  ],
  "superpositions": [
@@ -235,6 +269,13 @@
    "debut": 0.0,
    "fin": 3.3,
    "fondu": 0.034
+  },
+  {
+   "image": "projets/field-filters-smart-filters-for-sql-questions/fusion/cartes/variable.png",
+   "segment": "ff_b4",
+   "debut": 21.07,
+   "fin": 24.42,
+   "fondu": 0.25
   }
  ]
 }

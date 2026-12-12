@@ -144,7 +144,7 @@ def alias():
     d.rounded_rectangle((1040 + int(22 * e), 318 + int(205 * e), 1040 + int(488 * e), 318 + int(270 * e)), 10, outline=BLEU, width=5)
     res = capture('alias_avec_panneau.png', (40, 640, 420, 750), e)          # résultat : CATEGORY Gizmo / nombre 51
     coller(c, res, (1040, 712), bord=PALE)
-    d.text((1040, 892), 'Avec p.category, Metabase écrit', font=F(GRAS, 32), fill=TEXTE)
+    d.text((1040, 892), 'Avec l\'alias, Metabase écrit', font=F(GRAS, 32), fill=TEXTE)
     d.text((1040, 936), 'p.CATEGORY = \'Gizmo\' : ça marche.', font=F(REG, 32), fill=TEXTE)
     couches.append(c); n1 = pile(couches, 'alias_1.png')
     return [n0, n1]
@@ -241,8 +241,31 @@ def fin():
     return noms
 
 
+# ------------------------------------------------------------------ encadré « variable » (posé sur l'image figée de l'ex-06)
+def variable():
+    """calque RGBA posé sur l'image figée de l'ex-06 à 108,2 s pendant « Ce bloc entre doubles accolades, c'est une
+    variable. » : la ligne 6 du SQL (WHERE {{category_filter}}, ≈ 10 px à l'écran) agrandie, variable surlignée, flèche
+    vers sa place réelle dans l'éditeur (x ≈ 305-428, y ≈ 346-361)"""
+    c = calque(); d = ImageDraw.Draw(c)
+    d.rounded_rectangle((300, 342, 432, 365), 6, outline=BLEU, width=3)            # repère sur la ligne réelle
+    panneau(c, (560, 560, 1330, 820), 24); d = ImageDraw.Draw(c)
+    fm, fb = F(MONO, 44), F(MONO_B, 44)
+    x0, y0 = 610, 600
+    d.text((x0, y0), 'WHERE', font=fm, fill=(80, 90, 170))
+    xv = x0 + d.textlength('WHERE ', font=fm); lv = d.textlength('{{category_filter}}', font=fb)
+    d.rounded_rectangle((xv - 10, y0 - 6, xv + lv + 10, y0 + 58), 10, fill=(229, 240, 251), outline=BLEU, width=3)
+    d.text((xv, y0), '{{category_filter}}', font=fb, fill=BLEU_F)
+    d.text((x0, 700), 'Entre doubles accolades :', font=F(REG, 38), fill=TEXTE)
+    d.text((x0 + d.textlength('Entre doubles accolades : ', font=F(REG, 38)), 698), 'une variable', font=F(NOIR, 40), fill=MARINE)
+    d.text((x0, 752), 'Metabase la remplace par la valeur choisie.', font=F(REG, 32), fill=GRIS)
+    d.line((560, 600, 440, 372), fill=BLEU, width=5)
+    d.polygon([(436, 364), (433, 392), (456, 380)], fill=BLEU)
+    c.save(os.path.join(OUT, 'variable.png'))
+
+
 titre()
-noms = ['titre.png'] + alias() + section() + deux_fois() + fin()
+variable()
+noms = ['titre.png', 'variable.png'] + alias() + section() + deux_fois() + fin()
 ctrl = Image.new('RGB', (1920, 1080 * 4 // 3 + 360), 'white')
 sel = ['titre.png', 'alias_1.png', 'section_1.png', 'deux_3.png', 'fin_2.png', 'alias_0.png']
 for i, n in enumerate(sel):

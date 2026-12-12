@@ -38,6 +38,13 @@
    "id": "n_fin",
    "t": 70,
    "texte": "Quand le filtre ne porte pas sur une vraie colonne, une colonne calculée par exemple, on prend un paramètre simple : c'est la vidéo suivante. Puis on reliera ces variables à un filtre de tableau de bord."
+  },
+  {
+   "id": "n_condition",
+   "t": 80,
+   "texte": "En effet, Metabase remplace le bloc entre accolades par une condition complète, colonne comprise. On se retrouve avec category =, suivi d'une condition entière : erreur de syntaxe.",
+   "texte_oral": "En effet, Metabase remplace le bloc entre accolades par une condition complète, colonne comprise. On se retrouve avec category égale, suivi d'une condition entière : erreur de syntaxe.",
+   "_pourquoi": "corrige une erreur de fait héritée de l'ex-06 (« Metabase insère une sous-requête… category = sous-requête ») ; plafond porté à 1 100 caractères par @parent pour cette réplique"
   }
  ]
 }

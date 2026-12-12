@@ -7,5 +7,6 @@ Libellés captés à l'écran : 115 (dossier travail/c1/ecran)
 | 40.00 | Category | Catégorie | reformulé | oui | reformulé (ok) — terme officiel : « Catégorie » |
 | 60.00 | Group by | Regrouper par | non | non | info — absent de l'écran (libellé changé ?) |
 | 70.00 | A dashboard | Un tableau de bord | reformulé | non | reformulé (ok) — absent de l'écran (libellé changé ?) |
+| 80.00 | Category | Catégorie | reformulé | oui | reformulé (ok) — terme officiel : « Catégorie » |
 
 Avertissements bloquants : 0
