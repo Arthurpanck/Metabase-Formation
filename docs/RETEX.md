@@ -4852,3 +4852,43 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
 - Zooms calés sur les mots (`motion.py montage_live`, même règle `W` que `scenes.js`) : recalculés à chaque recalage de
   voix, jamais à la main. Vignette de miniature imposée (`--vignette`) : le choix automatique tombait sur une fenêtre
   modale assombrie.
+
+## 96. Refonte « Extraits SQL Metabase : écrire une fois, réutiliser partout » (Avancé, rang final 08, 12 décembre 2026)
+
+Session B du chantier « bloc SQL de la playlist Avancé » (six sessions parallèles, aucune renumérotation : livraison dans
+`projets/new-in-metabase-57-parameters-in-sql-snippets/refonte/`, `RAPPORT.md` et `fiche.json`). L'ancienne 09 ne montrait
+que les paramètres dans un extrait : nouvelle vidéo de 2:51 = motion design (36 s) + nouvelle prise Metabase 0.65.9.4
+(77 s) + démo des paramètres reprise de la vidéo livrée avec sa voix (41 s) + carte de renvois (12 s). 22 répliques
+nouvelles, 1 601 caractères envoyés à ElevenLabs.
+
+- **Clic droit sur une sélection → « Enregistrer comme extrait de code »** : la fenêtre est préremplie et, à la sauvegarde,
+  la sélection est **remplacée par `{{snippet: nom}}`** dans l'éditeur. C'est le parcours le plus parlant pour une démo
+  (« cette condition recopiée à la main devient un extrait »). L'icône en forme d'œil (« Prévisualiser la requête »)
+  montre la requête substituée. Dossiers et droits d'extraits : Pro/Enterprise, absents de l'édition libre (non montrés).
+- **CSP de Metabase** : `page.addStyleTag` est refusé (« Applying inline style violates … style-src »). Pour masquer des
+  éléments (Metabot, « Explorer les résultats », entrée « Exploration IA » du menu « Nouveau », invite de génération
+  `.cm-placeholder`), poser `element.style` dans un `MutationObserver` via `page.evaluate`.
+- **`typeLines` du moteur appuie sur Échap après chaque ligne** (autocomplétion de l'éditeur SQL) : dans une fenêtre
+  Mantine, Échap la **ferme**. Frappe dans une fenêtre = `keyboard.insertText` lettre par lettre, sans Échap.
+- Un sélecteur `getByRole('dialog')` attrape aussi le **menu contextuel** de l'éditeur : filtrer les fenêtres sur la
+  présence d'un bouton « Sauvegarder / Annuler / Fermer ».
+- Après la modification d'un extrait, la question ouverte devient « Nouvelle question · Démarré depuis … » (plus de lien
+  « Nos analyses » dans le fil d'Ariane) ; pour rouvrir la 1ʳᵉ question, la palette de recherche affiche ses **« Récents »**
+  dès le clic (option du `listbox`), sans frappe ; la recherche tapée montrait des doublons de questions supprimées par
+  l'API pendant les essais (index de recherche pas encore à jour).
+- `composer.py` : un zoom a **7 éléments** `[a, b, c, d, cx, cy, facteur]` (un `null` en trop plante le rendu
+  `K0 * None`) ; et `montage.fondu_fin` vaut par défaut `[durée − 2,9, durée − 2,1]` : une démo destinée au remontage
+  finissait sur 2 s de fond vide. Mettre `"fondu_fin": [999, 1000]`.
+- **Tempo donné par la voix, en temps local par partie** (`temps.json` motion / demo / renvoi) : gestes calés sur les mots
+  (Whisper de la voix de la partie), une prise suffit après un passage `--debug` (retards ≤ 0,7 s). Latence de capture
+  corrigée au rendu (`.t0` + 0,45 s, RETEX de la refonte Métriques).
+- dpr 1,8 (échelle de la démo reprise) : 87 × 1,8 + 1 350 = 1 507 px > 1 488 → Xvfb `2400x1600`.
+- **Reprise d'une vidéo livrée avec un passage muet de 4,8 s** (manipulation des widgets) : règle « pas de trou > 4 s »
+  tenue en accélérant ce seul passage ×1,3 (segment prérendu `setpts`, coupes franches de part et d'autre) plutôt qu'en
+  coupant dans le geste.
+- Respirations aux jonctions : `geler_apres` 1,3 s sur la démo et 0,8 s sur la reprise pour garder ≥ 1,2 s entre la
+  dernière parole d'une partie et la première de la suivante.
+- `outils/montage/remonter.py` : correctif générique des conversions YUV ↔ BGR (`accurate_rnd+full_chroma_int`) repris
+  **à l'identique** de `claude/filtres-types` (même diff, la fusion ne fera pas de conflit).
+- Glossaire officiel de la 0.65.9.4 extrait (`i18n/metabase-v0.65.9.4/`) ; le lien `i18n/actuel` n'a pas été déplacé
+  (sessions parallèles) : `--glossaire i18n/metabase-v0.65.9.4/fr.json` passé explicitement.

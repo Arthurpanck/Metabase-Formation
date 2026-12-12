@@ -1,0 +1,65 @@
+{
+ "titre": "Extraits SQL Metabase : écrire une fois, réutiliser partout (refonte de l'Avancé 09, rang final 08)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1333,
+  "h": 750
+ },
+ "dpr": 1.8,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 76.6,
+  "sortie": [
+   1920,
+   1080
+  ],
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "ecart_ancres_min": 0.02,
+  "zooms": [
+   [
+    1.4,
+    2.0,
+    9.0,
+    9.6,
+    230,
+    215,
+    1.9
+   ],
+   [
+    16.11,
+    16.71,
+    18.91,
+    19.51,
+    230,
+    215,
+    1.9
+   ],
+   [
+    63.03,
+    63.63,
+    76.0,
+    76.6,
+    230,
+    220,
+    1.9
+   ]
+  ],
+  "fondu_fin": [
+   999,
+   1000
+  ],
+  "_zooms": "px CSS du viewport 1333×750 ; 1) condition, sélection et clic droit (d1-d2) ; 2) la balise (d4) ; 3) tableau de la 1re question après la modification (d13-d14)"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence"
+ },
+ "sans_bulle_url": true
+}
