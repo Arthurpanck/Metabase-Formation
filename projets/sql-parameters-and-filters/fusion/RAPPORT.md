@@ -1,6 +1,6 @@
 # Fusion « Paramètres SQL simples + plusieurs valeurs (IN) » : Avancé 06 (session C2, 12 décembre 2026)
 
-**Livrable** : `video.mp4` (**8:06**, 485,83 s, 1920×1080, 30 i/s, stéréo, **−16,0 LUFS**, crête −1,2 dBFS), habillée
+**Livrable** : `video.mp4` (**7:53**, 472,9 s, 1920×1080, 30 i/s, stéréo, **−16,0 LUFS**, crête −1,2 dBFS), habillée
 (`habiller.py --mode contenu` : miniature d'ouverture + fin animée commune), `miniature.png` (1280×720, pastille Avancé),
 `fiche.json` (titre, description, hashtags, durée, rang final proposé, prérequis).
 Branche `claude/sql-parametres`. **Aucune nouvelle prise Metabase** : remontage des deux vidéos livrées.
@@ -19,22 +19,27 @@ miniature « Paramètres SQL / simples et IN »). **Rang final : Avancé 06.**
 | Instant | Passage | Origine |
 |---|---|---|
 | 0:00-0:02 | miniature | `habiller.py` |
-| 0:02-0:13 | **« Dans la vidéo précédente, les filtres de champ reliaient… Voyons maintenant l'autre famille : les paramètres simples. »** sur l'animation d'aperçus | voix nouvelle n° 1 sur l'image de l'ex-04 |
-| 0:16-0:32 | « Metabase a deux types de variables SQL… Pour ajouter un filtre sur une vraie colonne… utilisez un filtre de champ » (cartes animées) | ex-04, voix d'origine (rappel de la vidéo 05) |
-| 0:33-0:42 | **« Les paramètres simples servent quand aucune vraie colonne n'est derrière le filtre, une colonne calculée par exemple, ou quand on veut juste substituer une valeur. »** | voix nouvelle n° 2 ; 2 s d'image fixe coupées avant, 2,5 s après |
-| 0:45-1:49 | pourquoi des variables, substitution animée, `WHERE plan = {{plan_param}}`, types de variables | ex-04 |
-| 1:50-1:59 | **« Ici, un filtre de champ irait aussi, puisque plan est une vraie colonne. Mais pour montrer le principe, un paramètre simple suffit. »** | voix nouvelle n° 3 ; deux coupes invisibles (3,4 s et 1,9 s d'images fixes) |
-| 2:00-6:10 | Texte, liste déroulante, erreur sans valeur, « Toujours exiger une valeur », `[[ … ]]`, crochets mal placés, date et `cast(… as date)` | ex-04 (3 blancs de plus de 4 s raccourcis sur des images fixes) |
-| 6:11-7:10 | **Section IN** : « Voyons comment choisir plusieurs valeurs dans une variable SQL » → nouvelle requête `CATEGORY = {{CATEGORY}}`, Widget, infobulle de « Plusieurs valeurs », `=` → `IN`, Widget + Gizmo | ex-05, images et voix d'origine, **fond bleu recoloré** vers le fond clair de la 04 |
-| 7:10-8:04 | « Résumons. » + carte récapitulative à **5 lignes** (ajout « Plusieurs valeurs avec IN ») + **renvoi oral vers la 07** | carte re-rendue (`recap/`), voix d'origine du résumé + voix nouvelles 4, 5, 6 |
-| 8:04-8:06 | fin animée commune | `habiller.py` |
+| 0:02-0:10 | **« Dans la vidéo précédente, les filtres de champ reliaient une variable SQL à une vraie colonne de la base. »** sur l'animation d'aperçus | voix nouvelle n° 1 (raccourcie au montage) sur l'image de l'ex-04 |
+| 0:13-0:18 | **« À côté des filtres de champ, voici les paramètres SQL simples. »** pendant l'apparition des deux cartes | voix nouvelle n° 7 (après QA) |
+| 0:18-0:27 | **« Les paramètres simples servent quand aucune vraie colonne n'est derrière le filtre, une colonne calculée par exemple, ou quand on veut juste substituer une valeur. »** (étiquette « Reliés à une colonne de la base » à l'écran) | voix nouvelle n° 2 |
+| 0:31-1:35 | pourquoi des variables, substitution animée, `WHERE plan = {{plan_param}}`, types de variables | ex-04 |
+| 1:36-1:45 | **« Ici, un filtre de champ irait aussi, puisque plan est une vraie colonne. Mais pour montrer le principe, un paramètre simple suffit. »** | voix nouvelle n° 3 ; deux coupes invisibles (3,4 s et 1,9 s d'images fixes) |
+| 1:46-5:56 | Texte, liste déroulante, erreur sans valeur, « Toujours exiger une valeur », `[[ … ]]`, crochets mal placés, date et `cast(… as date)` | ex-04 (3 blancs de plus de 4 s raccourcis sur des images fixes) |
+| 5:57-6:57 | **Section IN** : « Voyons comment choisir plusieurs valeurs dans une variable SQL » → nouvelle requête `CATEGORY = {{CATEGORY}}`, Widget, infobulle de « Plusieurs valeurs », `=` → `IN`, Widget + Gizmo | ex-05, images et voix d'origine, **fond bleu recoloré** vers le fond clair de la 04 |
+| 6:58-7:51 | « Résumons. » + carte récapitulative à **5 lignes** (ajout « Plusieurs valeurs avec IN ») + **renvoi oral vers la 07** | carte re-rendue (`recap/`), voix d'origine du résumé + voix nouvelles 4, 5, 6 |
+| 7:51-7:53 | fin animée commune | `habiller.py` |
 
 ## Ce qui a été changé, et pourquoi
 
 1. **Ouverture recadrée.** L'ex-04 ouvrait sur « Pour relier vos questions SQL à un filtre de tableau de bord… ajoutez
    des variables » puis posait le filtre de champ comme le bon choix avant d'enseigner l'autre famille. Elle commence
-   maintenant par le rappel de la vidéo précédente (filtres de champ, Avancé 05), garde les cartes « Filtres de champ /
-   Paramètres SQL simples » avec leur voix (rappel exact), puis dit quand prendre les paramètres simples.
+   maintenant par le rappel de la vidéo précédente (filtres de champ, Avancé 05), présente les deux cartes « Filtres de
+   champ / Paramètres SQL simples » (« À côté des filtres de champ, voici les paramètres SQL simples. »), puis dit quand
+   prendre les paramètres simples. La voix d'origine sur les cartes (« Metabase a deux types de variables SQL… Pour ajouter
+   un filtre sur une vraie colonne… ») est retirée après la QA : « deux types » est faux (la liste « Type de variable »
+   de la v0.65 montre Texte, Nombre, Date, Booléen, Filtre de champ, Regroupement temporel, Table, et la 05 vient de
+   présenter le regroupement temporel), et « vraie colonne » revenait trois fois en 30 s. Les images fixes qu'elle
+   couvrait sont retirées (11,8-13,9 ; 14,6-16,4 ; 21,0-27,0 ; 39,6-47,9 s de la 04 livrée).
    **Écart à la consigne** : la consigne proposait « (CTE, union, calcul) » ; @parent a demandé en cours de session de
    retirer CTE et UNION (C1 a vérifié dans la doc et dans la v0.65.9.4 qu'un filtre de champ marche aussi dans une CTE
    quand l'alias est renseigné : la phrase aurait contredit la 05). Formulation retenue : « une colonne calculée par
@@ -65,16 +70,19 @@ miniature « Paramètres SQL / simples et IN »). **Rang final : Avancé 06.**
    Le titre de la 05 cité dans la fiche est l'ancien titre des filtres de champ : à remplacer par celui que C1 donne.
 
 ## Voix
-6 répliques nouvelles, **664 caractères** (plafond 800), Clémence `i21CEl4V2LyRfaESBSjO`, `eleven_v4`,
-`generer_voix_api.py` (une réplique par appel, n° 3 testée seule d'abord), **aucune régénération**. Texte et intention
+7 répliques nouvelles, **726 caractères** (plafond 800 ; 664 avant QA + 62 pour la réplique 7), Clémence `i21CEl4V2LyRfaESBSjO`, `eleven_v4`,
+`generer_voix_api.py` (une réplique par appel, n° 3 testée seule d'abord), **aucune régénération**. La réplique 1 est coupée après « …de la base. » (`voix/01_court.wav`) : « Voyons maintenant l'autre famille : les paramètres simples » (≈ 60 caractères payés) n'est plus utilisée. Texte et intention
 anglaise : `script_nouveau.json`, `storyboard_nouveau.json`. Glossaire `glossaire.py verifier … --ecran` : **0 bloquant**
 (`glossaire_nouveau.md` ; écran capté sur v0.65.9.4 par `ecran.js` : éditeur SQL, panneau « Variables et paramètres »,
 « Plusieurs valeurs », variable Date). Whisper medium sur chaque clip isolé : texte exact (`voix/mots_nouveaux.json`).
 Tout le reste de la voix vient des bandes son livrées (ex-04, ex-05).
 
+## QA indépendante
+Opus, effort high, sans le raisonnement du monteur (`travail/sqlp_fusion/qa/QA.md`, non versionné) : 1 bloquant (« deux types de variables »), 2 à corriger (redite de l'ouverture ; titre de la 05 dans la fiche à confirmer à l'intégration), mineurs (respirations de 0,8 s avant « Résumons. » et avant le renvoi, bruit résiduel à une coupe) : tous corrigés sauf ceux listés en « Écarts connus ». 2e passe sur la version corrigée : voir plus bas.
+
 ## Contrôles
 - Sonie −16,0 LUFS (gain +0,6 dB et limiteur après habillage, la somme sortait à −16,6), crête −1,2 dBFS.
-- `silencedetect -45 dB` : aucun blanc de plus de 4 s (trois blancs hérités de la 04, de 4,1 à 4,9 s, raccourcis par
+- `silencedetect -45 dB` : aucun blanc de plus de 4 s (le plus long : 3,99 s ; trois blancs hérités de la 04, de 4,1 à 4,9 s, raccourcis par
   des coupes sur images fixes : 139,6-141,0 ; 289,6-290,6 ; 342,5-343,8 s de la 04 livrée).
 - Whisper medium sur la vidéo finale : toutes les répliques, dans l'ordre (seules erreurs de Whisper déjà connues :
   « double à collade », « SQL valide » pour « invalide »).
@@ -87,10 +95,11 @@ V4="videos_fr_entreprise/3-avance/04 - Paramètres SQL dans Metabase - variables
 V5="videos_fr_entreprise/3-avance/05 - Variable SQL à plusieurs valeurs dans Metabase avec IN.mp4"
 F=projets/sql-parameters-and-filters/fusion; T=travail/sqlp_fusion
 python3 $F/recolorer.py "$V5" 10.0 67.0 "$V4" 150 $T/in_clair.mp4
+ffmpeg -i $F/voix/01.mp3 -t 6.45 -af afade=t=out:st=6.40:d=0.05 -ar 48000 $F/voix/01_court.wav
 ffmpeg -ss 2.5 -t 3.8 -i "$V5" -vn -ac 2 -ar 48000 $T/voyons.wav
 ffmpeg -ss 405.7 -t 38.5 -i "$V4" -vn -ac 2 -ar 48000 $T/recap_voix.wav
 NODE_PATH=$(npm root -g) node $F/recap/rendre.js $T/recap5 --dpr 1.3875
-python3 $F/recap/composer_recap.py $T/recap5 $T/recap5.mp4 54.2 titre=0.15 c_colonne=6.1 c_val=10.9 c_subst=18.4 c_crochets=29.5 c_in=42.1
+python3 $F/recap/composer_recap.py $T/recap5 $T/recap5.mp4 55.0 titre=0.15 c_colonne=6.1 c_val=10.9 c_subst=18.4 c_crochets=29.5 c_in=42.1
 python3 outils/montage/remonter.py $F/montage.json
 python3 outils/montage/habiller.py $T/remonte.mp4 --titre $'Paramètres SQL\nsimples et IN' --playlist Avancé --mode contenu \
         --sortie $T/habille.mp4 --png $F/miniature.png
@@ -101,4 +110,6 @@ ffmpeg -i $T/habille.mp4 -c:v copy -af "volume=0.6dB,alimiter=limit=0.87:level=f
 - La section IN vient d'une autre instance (compte « Matthew », base d'exemple en majuscules `PRODUCTS`, fenêtre un peu
   plus étroite que dans la 04) : visible mais cohérent (nouvelle question, nouvel exemple annoncé par la voix).
 - « Plusieurs valeurs » de l'ex-05 : radio et infobulle identiques dans la v0.65.9.4 (vérifié).
-- Durée 8:06 (7:28 + 1:10 avant fusion).
+- Durée 7:53 (7:28 + 1:10 avant fusion).
+- « Texte, nombre ou date pour les paramètres simples » (voix d'origine de la 04) alors que la liste montre aussi « Booléen » : incomplet mais pas faux (QA, mineur, gardé).
+- Fin de « …2024 » avant la section IN coupée à −47 dBFS (QA, mineur, inaudible).

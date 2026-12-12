@@ -4465,9 +4465,9 @@ les retouches faites depuis (audit A4, fin animée). On ne remplace donc que les
 ## 97. Fusion de deux vidéos livrées par remontage, fond recoloré et carte récapitulative re-rendue (Avancé 06, 12 décembre 2026)
 
 Session C2 du chantier « bloc SQL de l'Avancé » : ex-04 « Paramètres SQL » (7:28) + ex-05 « Variable à plusieurs
-valeurs avec IN » (1:10) → « Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN » (8:06), sans
+valeurs avec IN » (1:10) → « Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN » (7:53), sans
 nouvelle prise. Rapport : [`projets/sql-parameters-and-filters/fusion/RAPPORT.md`](../projets/sql-parameters-and-filters/fusion/RAPPORT.md).
-6 répliques nouvelles, 664 caractères. (Numéro provisoire : renuméroter à la fusion, §92.)
+7 répliques nouvelles, 726 caractères (dont 62 après la QA : « Metabase a deux types de variables SQL » de la 04 était faux, 7 types dans la liste). (Numéro provisoire : renuméroter à la fusion, §92.)
 
 - **`outils/montage/remonter.py` repris de `claude/filtres-types`** (générique, déjà décrit au §94 de cette branche) :
   option `son_avant` et conversions YUV ↔ BGR exactes (`accurate_rnd+full_chroma_int`), sans quoi les passages

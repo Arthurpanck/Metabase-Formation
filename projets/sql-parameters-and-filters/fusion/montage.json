@@ -6,32 +6,40 @@
    "id": "ouv",
    "source": "videos_fr_entreprise/3-avance/04 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
    "debut": 2.5,
-   "fin": 32.4,
-   "son": true,
-   "muet": [
-    [
-     0,
-     13.55
-    ]
-   ]
+   "fin": 11.8,
+   "son": false
+  },
+  {
+   "id": "ouv2",
+   "source": "videos_fr_entreprise/3-avance/04 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
+   "debut": 13.9,
+   "fin": 14.6,
+   "son": false
+  },
+  {
+   "id": "cartes",
+   "source": "videos_fr_entreprise/3-avance/04 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
+   "debut": 16.4,
+   "fin": 21.0,
+   "son": false
   },
   {
    "id": "quand",
    "source": "videos_fr_entreprise/3-avance/04 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
-   "debut": 34.4,
-   "fin": 45.0,
+   "debut": 27.0,
+   "fin": 39.6,
    "son": false
   },
   {
    "id": "pourquoi",
    "source": "videos_fr_entreprise/3-avance/04 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
-   "debut": 47.5,
+   "debut": 47.9,
    "fin": 116.2,
    "son": true,
    "muet": [
     [
-     66.3,
-     68.7
+     65.9,
+     68.3
     ]
    ]
   },
@@ -78,33 +86,38 @@
    "fin": 55.45,
    "son": true,
    "geler_avant": 5.0,
-   "geler_apres": 0.5,
+   "geler_apres": 0.9,
    "fondu": 0.5
   },
   {
    "id": "recap",
    "source": "travail/sqlp_fusion/recap5.mp4",
    "debut": 0,
-   "fin": 54.2,
+   "fin": 55.0,
    "son": false,
    "fondu": 0.5
   }
  ],
  "voix": [
   {
-   "clip": "projets/sql-parameters-and-filters/fusion/voix/01.mp3",
+   "clip": "projets/sql-parameters-and-filters/fusion/voix/01_court.wav",
    "segment": "ouv",
-   "t": 0.3
+   "t": 0.8
+  },
+  {
+   "clip": "projets/sql-parameters-and-filters/fusion/voix/07.mp3",
+   "segment": "cartes",
+   "t": 1.0
   },
   {
    "clip": "projets/sql-parameters-and-filters/fusion/voix/02.mp3",
    "segment": "quand",
-   "t": 0.5
+   "t": 1.4
   },
   {
    "clip": "projets/sql-parameters-and-filters/fusion/voix/03.mp3",
    "segment": "pourquoi",
-   "t": 67.1
+   "t": 66.7
   },
   {
    "clip": "travail/sqlp_fusion/voyons.wav",
@@ -129,8 +142,9 @@
   {
    "clip": "projets/sql-parameters-and-filters/fusion/voix/06.mp3",
    "segment": "recap",
-   "t": 48.6
+   "t": 49.0
   }
  ],
- "_coupes_blancs": "Blancs > 4 s de la 04 (images fixes) raccourcis : 139,6-141,0 ; 289,6-290,6 ; 342,5-343,8 (instants de la 04 livrée)."
+ "_coupes_blancs": "Blancs > 4 s de la 04 (images fixes) raccourcis : 139,6-141,0 ; 289,6-290,6 ; 342,5-343,8 (instants de la 04 livrée).",
+ "_coupes_ouverture": "Ouverture (après QA) : la phrase d'origine « Metabase a deux types de variables SQL… Pour ajouter un filtre sur une vraie colonne… » est retirée avec les images fixes qu'elle couvrait : 11,8-13,9 ; 14,6-16,4 ; 21,0-27,0 ; 39,6-47,9 (instants de la 04 livrée)."
 }
