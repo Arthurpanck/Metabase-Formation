@@ -1,0 +1,174 @@
+{
+ "_doc": "Storyboard minimal de création pour glossaire.py verifier : une phrase par réplique nouvelle, intention anglaise avec les libellés officiels anglais.",
+ "duree": 122.89,
+ "phrases": [
+  {
+   "id": "o1",
+   "t": 0.5,
+   "fin": 4.9,
+   "texte_en": "In a company, data rarely sits in a single table.",
+   "texte_fr": "En entreprise, les données sont rarement dans une seule table."
+  },
+  {
+   "id": "o2",
+   "t": 5.5,
+   "fin": 11.77,
+   "texte_en": "Sales come from the online store, customers from the CRM, products from the catalog.",
+   "texte_fr": "Les ventes viennent de la boutique en ligne, les clients du CRM, les produits du catalogue."
+  },
+  {
+   "id": "o3",
+   "t": 12.37,
+   "fin": 21.03,
+   "texte_en": "Each tool has its own table. Yet a simple question often mixes them: what is the revenue by product category?",
+   "texte_fr": "Chaque outil a sa propre table. Or, une question simple les mélange souvent : quel chiffre d'affaires par catégorie de produit ?"
+  },
+  {
+   "id": "o4",
+   "t": 21.63,
+   "fin": 26.48,
+   "texte_en": "The amounts are in the orders, the category is in the products.",
+   "texte_fr": "Les montants sont dans les commandes, la catégorie dans les produits."
+  },
+  {
+   "id": "o5",
+   "t": 27.08,
+   "fin": 32.71,
+   "texte_en": "No table can answer on its own. But both share a column: the product ID.",
+   "texte_fr": "Aucune table ne répond seule. Mais les deux partagent une colonne : l'ID produit."
+  },
+  {
+   "id": "o6",
+   "t": 33.31,
+   "fin": 38.22,
+   "texte_en": "This common key lets us link them: that's what a join does.",
+   "texte_fr": "Cette clé commune permet de les relier : c'est le rôle d'une jointure."
+  },
+  {
+   "id": "c1",
+   "t": 38.82,
+   "fin": 43.48,
+   "texte_en": "Concretely, let's take two small tables: orders and products.",
+   "texte_fr": "Imaginons deux petites tables : Commandes et Produits."
+  },
+  {
+   "id": "c2",
+   "t": 44.08,
+   "fin": 49.96,
+   "texte_en": "For each order, we read its product ID and look for the product with the same one.",
+   "texte_fr": "À chaque commande, on lit son ID produit, et on cherche le produit qui porte le même."
+  },
+  {
+   "id": "c3",
+   "t": 50.56,
+   "fin": 54.71,
+   "texte_en": "Then we bring its columns alongside: its name and its price.",
+   "texte_fr": "On ramène alors ses colonnes à côté : son nom et son prix."
+  },
+  {
+   "id": "c4",
+   "t": 55.31,
+   "fin": 60.48,
+   "texte_en": "And so on for every row: a single, wider table combines both.",
+   "texte_fr": "Et ainsi pour chaque ligne : une seule table, plus large, réunit les deux."
+  },
+  {
+   "id": "c5",
+   "t": 61.08,
+   "fin": 68.71,
+   "texte_en": "Now we can compute what neither table allowed alone: price times quantity, the total of each order.",
+   "texte_fr": "On peut enfin calculer ce qu'aucune table ne permettait seule : prix fois quantité, le total de chaque commande."
+  },
+  {
+   "id": "k1",
+   "t": 61.089999999999996,
+   "fin": 61.1,
+   "texte_en": "A join relies on the key: a column present on both sides, with matching values.",
+   "texte_fr": "Une jointure repose sur la clé : une colonne présente des deux côtés, avec des valeurs qui se correspondent."
+  },
+  {
+   "id": "k2",
+   "t": 61.089999999999996,
+   "fin": 61.1,
+   "texte_en": "Ideally a unique identifier, like the product ID: each order then finds exactly one product.",
+   "texte_fr": "L'idéal est un identifiant unique, comme l'ID produit : chaque commande trouve alors un seul produit."
+  },
+  {
+   "id": "k3",
+   "t": 61.089999999999996,
+   "fin": 61.1,
+   "texte_en": "And if this key doesn't exist, you can build it: we'll see how at the end.",
+   "texte_fr": "Et si cette clé n'existe pas, on peut la fabriquer : nous le verrons à la fin."
+  },
+  {
+   "id": "d1",
+   "t": 69.31,
+   "fin": 75.84,
+   "texte_en": "In Metabase, in the Sample Database, the Orders table has amounts but no category.",
+   "texte_fr": "Sur la base d'exemple de Metabase, la table Commandes a des montants, mais aucune catégorie."
+  },
+  {
+   "id": "d2",
+   "t": 76.44,
+   "fin": 81.74,
+   "texte_en": "In the editor, click Join data, then pick Products.",
+   "texte_fr": "Un clic sur « Éditeur », puis sur « Joindre des données », et on choisit « Produits »."
+  },
+  {
+   "id": "d3",
+   "t": 82.34,
+   "fin": 86.29,
+   "texte_en": "We set the common key: Product ID, on both sides.",
+   "texte_fr": "On indique la clé commune : « ID produit », des deux côtés."
+  },
+  {
+   "id": "d4",
+   "t": 86.89,
+   "fin": 92.25,
+   "texte_en": "We visualize: the Products columns appear on the right, including the category.",
+   "texte_fr": "« Visualiser » : les colonnes de Produits arrivent à droite, avec la catégorie."
+  },
+  {
+   "id": "d5",
+   "t": 92.85,
+   "fin": 97.19,
+   "texte_en": "Back to the editor. In Summarize, we pick the Sum of Total.",
+   "texte_fr": "Retour à l'éditeur. Dans « Résumer », on prend la somme du total."
+  },
+  {
+   "id": "d6",
+   "t": 97.79,
+   "fin": 101.35,
+   "texte_en": "Grouped by category, a column from Products.",
+   "texte_fr": "Et on regroupe par « Catégorie », qui vient de Produits."
+  },
+  {
+   "id": "d7",
+   "t": 101.95,
+   "fin": 108.61,
+   "texte_en": "Here is the revenue by category: impossible to compute with only one of the two tables.",
+   "texte_fr": "Voici le chiffre d'affaires par catégorie : impossible à calculer avec une seule des deux tables."
+  },
+  {
+   "id": "t1",
+   "t": 101.96000000000001,
+   "fin": 101.97,
+   "texte_en": "Going further: with no common identifier, we build the key with a custom expression.",
+   "texte_fr": "Allons plus loin : sans identifiant commun, on fabrique la clé avec une expression personnalisée."
+  },
+  {
+   "id": "f1",
+   "t": 109.21,
+   "fin": 114.32,
+   "texte_en": "Remember: a join links two tables through a common column, the key.",
+   "texte_fr": "Retenez : une jointure relie deux tables par une colonne commune, la clé."
+  },
+  {
+   "id": "f2",
+   "t": 114.92,
+   "fin": 122.29,
+   "texte_en": "It brings columns from several sources into one question, and its type decides which rows are kept.",
+   "texte_fr": "Elle réunit des colonnes de plusieurs sources dans une même question, et son type décide des lignes gardées."
+  }
+ ]
+}

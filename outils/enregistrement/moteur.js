@@ -47,7 +47,9 @@ const captures = []; // index des captures --debug : {fichier, t (instant vidéo
 let lastT = 0, sceneCourante = '';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const log = (...a) => console.log(((Date.now() - (T0 || Date.now())) / 1000).toFixed(2), ...a);
-const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+// courbe des trajets du curseur : cubique (défaut : pointe = 3 × la vitesse moyenne) ou config.json > "ease_curseur": "sinus"
+// (pointe = 1,57 × la moyenne : trajets lisibles sans les allonger, refonte des jointures, RETEX)
+const ease = cfg.ease_curseur === 'sinus' ? (p => 0.5 - 0.5 * Math.cos(Math.PI * p)) : (p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 
 /** attend l'instant t (secondes depuis T0). En debug : immédiat. */
 async function at(t) {

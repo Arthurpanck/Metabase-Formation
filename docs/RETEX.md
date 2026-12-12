@@ -4922,3 +4922,44 @@ temporel » ; miniature d'ouverture remplacée. 10 répliques, 667 caractères e
   ouvrir une réplique par un mot à plosive initiale (déjà vu « Pilotage », §94 « Couper une vidéo livrée en deux »).
 - `mots_clips.py` (générique pour un sous-projet) : bornes de parole par fenêtres de 10 ms en ignorant les bruits isolés
   < 40 ms (claquements de fin de clip), clip utile rogné, mots horodatés Whisper medium avec 1 s de silence devant.
+## 97. Refonte didactique de l'Intermédiaire 05 : « Jointures Metabase : relier plusieurs tables et choisir le bon type » (11 décembre 2026)
+
+**Demande** : s'éloigner de la vidéo officielle « From XLOOKUP to database joins » (plus de RECHERCHEX ni de tableur) ;
+ouverture en motion design sur le **pourquoi** (données réparties entre plusieurs outils), le **comment** comme un
+concept (clé commune, lignes mises en correspondance, colonnes ramenées), une démo Metabase qui montre des colonnes de
+deux tables dans une même question et un calcul impossible sans jointure ; garder l'explication et la démo des types
+(9 décembre) ; refaire tous les motion designs au style récent ; nouveau titre et miniature. Compléments en cours de
+route : un schéma « bonne clé de jointure » et la fusion de l'Intermédiaire 6 (jointure sur une expression
+personnalisée) en partie « Pour aller plus loin ». Projet : `projets/from-xlookup-to-database-joins/refonte/`
+(README, RAPPORT). 5:38 → **4:56** (habillée).
+
+| Rôle | Modèle, effort | Production |
+|---|---|---|
+| Chef d'orchestre | Opus 5.5 (effort de la session) | plan, texte, données, motion design, scénario, 6 prises, montage, contrôles |
+| Traducteur voyant | Opus 5.5, `high` | 5 répliques revues sur 20 (plosives initiales, « Éditeur » manquant, libellés cités), 0 bloquant (2 min 20) |
+| QA indépendante | Opus 5.5, `high` | 0 bloquant, 4 à corriger, 10 mineurs (16 min) ; les 4 et 7 mineurs corrigés |
+
+- **Voix d'abord, une seule source de temps** : `plan.py` pose les 27 morceaux de voix (dont 3 répliques coupées en deux
+  au creux entre deux mots), les blocs repris (voix des types, démo des 4 types, Intermédiaire 6) et les gestes de la
+  démo, puis écrit `temps.json` et `mots.json` (mots en temps final, voix reprises comprises). Le motion design
+  (`rendre(t)` en temps final) et `scenes.js` lisent les mêmes fichiers : aucune dérive, et un changement de minutage
+  se propage par un nouveau rendu des blocs. Les fondus de `remonter.py` décalent les segments suivants de 0,4 s : voix
+  en temps local du segment (elles suivent).
+- **Motion design refait sur une voix reprise** : la section des types (73 s de voix livrée, « notre LEFT JOIN » retiré
+  par une coupe au creux, sans crédit) est réanimée au nouveau style avec les mots Whisper de la vidéo livrée ; badges,
+  lignes et Venn tombent sur les mêmes mots qu'avant.
+- **Écarts entre gestes calculés depuis les distances** : positions relevées en `--debug`, durée = distance à l'écran
+  (zoom compris) / 700 px/s, écart minimal = trajet + arrêt + 0,15 s (+ chargement) ; les silences entre morceaux de
+  voix s'allongent d'eux-mêmes. Courbe sinus (`ease_curseur`, générique) : pointe 1,57 × la moyenne au lieu de 3 ×.
+- **Six prises pour la démo** : la 1re avait des trajets écrasés (page occupée après chaque clic, curseur non repeint) ;
+  la 2e montrait la vraie cause restante : retard d'affichage constant de la capture (0,27 s, mesuré sur la capture
+  brute par la 1re image où la zone du curseur bouge après chaque ancre de départ) ; un décalage `--t0` trop fort
+  (0,45-0,5 s) aggravait le défaut. Prises 4-6 : corrections de la QA (survols sur les cellules, passage sous l'axe du
+  graphique en trois segments pour que l'arc du moteur ne touche pas les barres). PIÈGES v96.
+- **Base d'exemple préparée pour la pédagogie** : « ID produit » des deux côtés, sans clé étrangère (condition choisie à
+  la main = la clé montrée), remappage et descriptions anglaises retirés, colonnes secondaires en « détails seulement ».
+- **Reprise d'une vidéo d'un autre style** (Intermédiaire 6, cadre bleu de l'original, noms anglais) : gardée pour sa
+  voix ; une carte « Pour aller plus loin » au style récent l'introduit, départ sur une image nette (le zoom de
+  l'original est flou), fin de phrase précédente coupée par `muet`.
+- **Budget voix** : 24 répliques, 1 961 caractères (plafond 2 000), une génération par réplique, aucune régénération ;
+  Whisper `medium` hésite sur « identifiant commun » (« identifier en commun »), `large-v3` le reconnaît.
