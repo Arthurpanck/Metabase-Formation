@@ -35,6 +35,8 @@ FINS = {
                  "Dans la vidéo suivante, on relie ces questions SQL à un filtre de tableau de bord."),
     "avance07": ("3-avance/07", 311.46, 311.60, None, "Prochaine vidéo, les extraits SQL. À bientôt !"),
     "debutant26": ("1-debutant/26", 159.74, 159.78, None, "Et pour le SQL, rendez-vous dans la playlist avancée."),
+    # 3e passe (instants de la vidéo livrée après la 2e passe) ; le zoom arrière de « À suivre » commence à 102,93 s
+    "debutant15": ("1-debutant/15", 101.66, 101.72, None, "À suivre. Notre vidéo « Créer un tableau de bord »."),
 }
 
 
@@ -48,6 +50,19 @@ MILIEUX = {
     # image + son coupés avant (279,95-280,27) et après (281,70-282,18, survol fixe) ; « à » commence à 282,22 s.
     "debutant08": ("1-debutant/08", [[23.32, 24.90], [279.95, 280.27], [281.70, 282.18]], [[280.27, 281.70]],
                    "« , téléchargeable en PDF » ; « Téléchargez le PDF, et »"),
+    # 3e passe (instants de la vidéo livrée après la 1re passe)
+    # « Notre vidéo Camembert lisible… » : fenêtre « Enregistrer » qui se ferme jusqu'à 415,67 s (voix seule), puis
+    # camembert fixe jusqu'à 420,13 s (image + son)
+    "debutant12": ("1-debutant/12", [[415.70, 420.10]], [[414.76, 415.70]],
+                   "Notre vidéo Camembert lisible dans Metabase détaille ses réglages."),
+    "debutant16_b": ("1-debutant/16", [[220.58, 223.13]], [], "Nous en reparlerons dans une autre vidéo."),
+    "avance04": ("3-avance/04", [[351.65, 355.85]], [], "C'est l'objet de la vidéo Métadonnées d'un modèle Metabase."),
+}
+# Coupes au milieu entre deux plans différents : dernière image tenue `tenue` s, fondu `fondu` s vers l'image d'après.
+FONDUS = {
+    # « Par exemple, » + 3,7 s de silence sur la requête d'entonnoir (plan qui ne sert qu'à cet exemple) : la diapositive
+    # Filtres de champ / Paramètres SQL simples passe directement à la requête en cours de saisie
+    "avance07_b": ("3-avance/07", 122.90, 126.90, 0.5, 0.3, "Par exemple,"),
 }
 # Avancé 03 : carte « Pour le principe des jointures… Playlist Intermédiaire » (136,44-141,02 s, phrase « Tout est
 # détaillé dans la vidéo sur les jointures, playlist intermédiaire. ») retirée ; diapositive JOIN tenue 0,6 s puis
@@ -130,6 +145,22 @@ def pastille(cle):
     print(cle, d, sh("python3", RACINE / "outils/montage/ajouter_fin.py", inter, sortie, "--coupe", coupe).strip())
 
 
+def fondu(cle):
+    rang, a, b, tenue, fondu_d, _ = FONDUS[cle]
+    src = fichier(rang)
+    fc = (f"[0:v]split[v1][v2];[v1]trim=0:{a:.3f},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={tenue}[va];"
+          f"[v2]trim=start={b:.3f},setpts=PTS-STARTPTS[vb];"
+          f"[va][vb]xfade=transition=fade:duration={fondu_d}:offset={a + tenue - fondu_d:.3f},format=yuv420p[v];"
+          f"[0:a]asplit[a1][a2];[a1]atrim=0:{a:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={a - 0.012:.3f}:d=0.012,"
+          f"apad=pad_dur={tenue - fondu_d:.3f}[aa];[a2]atrim=start={b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.012[ab];"
+          f"[aa][ab]concat=n=2:v=0:a=1[a]")
+    sortie = TRAVAIL / f"{cle}.mp4"
+    sh("ffmpeg", "-v", "error", "-y", "-i", src, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
+       "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "30",
+       "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", sortie)
+    print(cle, f"{a}-{b} retiré, fondu {fondu_d} s après {tenue} s d'image tenue")
+
+
 def milieu(cle):
     rang, coupes, muets, _ = MILIEUX[cle]
     src = fichier(rang)
@@ -146,6 +177,6 @@ def milieu(cle):
 
 if __name__ == "__main__":
     TRAVAIL.mkdir(parents=True, exist_ok=True)
-    for c in sys.argv[1:] or list(FINS) + list(MILIEUX):
-        (fin if c in FINS else pastille if c in PASTILLES else milieu)(c)
+    for c in sys.argv[1:] or list(FINS) + list(MILIEUX) + list(FONDUS):
+        (fin if c in FINS else pastille if c in PASTILLES else fondu if c in FONDUS else milieu)(c)
         sys.stdout.flush()

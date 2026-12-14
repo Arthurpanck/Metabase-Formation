@@ -9,7 +9,7 @@
   "playlist": "Débutant",
   "rang": 16,
   "avant_s": 362.9,
-  "refonte": "« Pour créer une question, voyez notre vidéo dédiée. » retiré à 85,3 s (image fixe : image + son)"
+  "refonte": "« Pour créer une question, voyez notre vidéo dédiée. » retiré à 85,3 s (image fixe : image + son) ; 3e passe : « Nous en reparlerons dans une autre vidéo. » retiré à 220,6 s (image fixe)"
  },
  {
   "playlist": "Débutant",
@@ -57,12 +57,30 @@
   "playlist": "Avancé",
   "rang": 7,
   "avant_s": 319.87,
-  "refonte": "« Prochaine vidéo, les extraits SQL. À bientôt ! » retiré : coupe 1,0 s après « …avec une valeur par défaut. », puis fin animée commune"
+  "refonte": "« Prochaine vidéo, les extraits SQL. À bientôt ! » retiré : coupe 1,0 s après « …avec une valeur par défaut. », puis fin animée commune ; 3e passe : « Par exemple, » et 4 s de silence sur la requête d'entonnoir retirés (122,9-126,9 s, fondu de 0,3 s vers la requête)"
  },
  {
   "playlist": "Débutant",
   "rang": 23,
   "avant_s": 80.45,
   "refonte": "pastille « Voir aussi : Abonnements aux tableaux de bord » du résumé effacée (renvoi vers la vidéo Abonnement d'après le storyboard ; zone reprise de l'image à 73,0 s, fin animée refaite) ; « voyez les abonnements » (la fonction) gardé"
+ },
+ {
+  "playlist": "Débutant",
+  "rang": 12,
+  "avant_s": 460.64,
+  "refonte": "3e passe : « Notre vidéo Camembert lisible dans Metabase détaille ses réglages. » retiré (414,8 s ; voix seule pendant la fermeture de la fenêtre « Enregistrer », puis image + son)"
+ },
+ {
+  "playlist": "Débutant",
+  "rang": 15,
+  "avant_s": 109.94,
+  "refonte": "3e passe : « À suivre. Notre vidéo « Créer un tableau de bord ». » final retiré : coupe 1,0 s après « …selon ses valeurs. », puis fin animée commune"
+ },
+ {
+  "playlist": "Avancé",
+  "rang": 4,
+  "avant_s": 378.64,
+  "refonte": "3e passe : « C'est l'objet de la vidéo Métadonnées d'un modèle Metabase. » retiré à 351,7 s (image fixe)"
  }
 ]
