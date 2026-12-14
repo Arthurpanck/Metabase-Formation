@@ -1,0 +1,55 @@
+{
+ "_doc": "D = gestes de la démo (scenes.js) : [id de la réplique, regex du mot (début) | null (début de la réplique) | 'fin', décalage s]. Instant = arrivée sur la cible ; l'appui suit 0,6 s plus tard (cliquer() de scenes.js).",
+ "D": {
+  "debut": [
+   "m1",
+   null,
+   -0.75
+  ],
+  "h_requete": [
+   "m1",
+   "existe",
+   0.0
+  ],
+  "nouveau": [
+   "m2",
+   null,
+   -0.45
+  ],
+  "constructeur": [
+   "m2",
+   "^Constructeur",
+   0.15
+  ],
+  "analyses": [
+   "m2",
+   "^modèle",
+   0.0
+  ],
+  "modele": [
+   "m2",
+   "fin",
+   0.9
+  ],
+  "apercu": [
+   "m3",
+   "^lit",
+   -0.6
+  ],
+  "h_table": [
+   "m3",
+   "^table",
+   -0.3
+  ],
+  "sauver": [
+   "m4",
+   "^sauvegarder",
+   0.0
+  ],
+  "fin": [
+   "m4",
+   "fin",
+   0.45
+  ]
+ }
+}

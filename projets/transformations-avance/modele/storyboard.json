@@ -1,0 +1,34 @@
+{
+ "_doc": "Storyboard minimal (section sans vidéo d'origine) pour glossaire.py verifier : une phrase par réplique de script_fr.json ; texte_en = intention en anglais avec les libellés officiels anglais.",
+ "duree": 30,
+ "phrases": [
+  {
+   "id": "m1",
+   "t": 0.0,
+   "fin": 6.0,
+   "texte_en": "What if the query already lives in a model? No need to copy its SQL again.",
+   "texte_fr": "Et si la requête existe déjà dans un modèle ? Inutile de recopier son SQL."
+  },
+  {
+   "id": "m2",
+   "t": 7.0,
+   "fin": 13.0,
+   "texte_en": "New, then Query builder: you start directly from the model itself.",
+   "texte_fr": "« Nouveau », puis « Constructeur de requêtes » : on part directement du modèle."
+  },
+  {
+   "id": "m3",
+   "t": 14.0,
+   "fin": 20.0,
+   "texte_en": "The model stays in place: the transform reads it and writes its own table.",
+   "texte_fr": "Le modèle reste en place : la transformation le lit et écrit sa propre table."
+  },
+  {
+   "id": "m4",
+   "t": 21.0,
+   "fin": 27.0,
+   "texte_en": "All that's left is to Save and run it, like the previous one.",
+   "texte_fr": "Il ne reste qu'à sauvegarder et exécuter, comme la précédente."
+  }
+ ]
+}

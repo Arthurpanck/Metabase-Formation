@@ -1,0 +1,86 @@
+{
+ "titre": "Partir d'un modèle dans le constructeur de requêtes (section ajoutée à « Transformations Metabase »)",
+ "source": null,
+ "_creation": "section insérée le 14 décembre 2026 dans la vidéo livrée (Avancé 10) : voir modele/README.md",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "theme": "light",
+ "color_scheme": "light",
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Durand",
+  "email_prefixe": "camille.durand"
+ },
+ "sans_bulle_url": true,
+ "montage": {
+  "duree": 22.11,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1600,
+  "fenetre_haut": 100,
+  "ecart_ancres_min": 0.02,
+  "zoom_point_fixe": true,
+  "zooms": [
+   [
+    6.149,
+    6.649,
+    12.588,
+    13.088,
+    1200,
+    280,
+    1.4,
+    {
+     "pan": [
+      [
+       7.919,
+       8.419,
+       560,
+       330
+      ]
+     ]
+    }
+   ],
+   [
+    14.878,
+    15.378,
+    20.91,
+    21.41,
+    560,
+    700,
+    1.4,
+    {
+     "pan": [
+      [
+       18.026,
+       18.526,
+       1200,
+       250
+      ]
+     ]
+    }
+   ]
+  ],
+  "cartes": [],
+  "fondu_fin": [
+   27.11,
+   28.11
+  ],
+  "zoom_auto_marge": 60,
+  "_doc": "écrit par montage.py (temps.json) : zooms en px CSS ; pas de fondu ici (fondus d'entrée et de sortie posés par inserer.py)"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

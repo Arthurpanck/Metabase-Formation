@@ -251,6 +251,12 @@ reprise telle quelle (59 vidéos, dont l'Intermédiaire corrigé : Jointures 05 
   tableau de bord. Chacun a sa vidéo dans cette playlist. Prochaine vidéo, Metabot et SQL. ») ; coupe à 159,3 s, 1,1 s
   après « Chaque requête règle les siens. », puis fin animée commune (`ajouter_fin.py --coupe 159.3`) ; 2:54 → 2:42,
   −16,2 LUFS ; aucun crédit ElevenLabs (branche `claude/avance08-coupe-240`).
+- **Avancé 10** « Transformations Metabase » : passage « partir d'un modèle » ajouté à 2:06, entre la question sur
+  `commandes_nettoyees` et « Enchaînons… » (22,1 s, 4 répliques) : « Nouveau » → « Constructeur de requêtes » → le modèle
+  « Commandes avec catégorie » comme source, sans recopier son SQL ; le modèle reste en place. Metabase v0.65.8 rejoué
+  (édition libre : la conversion automatique, réservée à Pro et Enterprise, n'est ni montrée ni citée) ; insertion à
+  l'image près dans un silence, entre deux fondus (`projets/transformations-avance/modele/`) ; 4:06 → 4:28, −16,4 LUFS ;
+  285 caractères ElevenLabs (branche `claude/avance10-modele-transformation`). Récapitulatif final inchangé.
 - **Transcriptions** de l'audio livré des 59 vidéos : [`integration/transcriptions_2026-12-14/`](integration/transcriptions_2026-12-14/).
 
 ## Playlists

@@ -1,0 +1,33 @@
+{
+ "_doc": "Section « partir d'un modèle » de l'Avancé 10 « Transformations Metabase » (ajout du 14 décembre 2026), insérée après « Voici les commandes par catégorie. » (question « Nombre par Category ») et avant « Enchaînons maintenant des transformations. ». t = début de la réplique dans la section (temps.py plan).",
+ "repliques": [
+  {
+   "id": "m1",
+   "partie": "metabase",
+   "texte": "Et si la requête existe déjà dans un modèle ? Inutile de recopier son SQL.",
+   "apres": 0.5,
+   "t": 0.75
+  },
+  {
+   "id": "m2",
+   "partie": "metabase",
+   "texte": "« Nouveau », puis « Constructeur de requêtes » : on part directement du modèle.",
+   "apres": 1.6,
+   "t": 5.879
+  },
+  {
+   "id": "m3",
+   "partie": "metabase",
+   "texte": "Le modèle reste en place : la transformation le lit et écrit sa propre table.",
+   "apres": 1.0,
+   "t": 11.988
+  },
+  {
+   "id": "m4",
+   "partie": "metabase",
+   "texte": "Il ne reste qu'à sauvegarder et exécuter, comme la précédente.",
+   "apres": 0.45,
+   "t": 17.776
+  }
+ ]
+}
