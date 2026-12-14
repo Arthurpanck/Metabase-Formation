@@ -1,6 +1,6 @@
 # Exercices de la formation Metabase — rapport
 
-Fichier : `exercices.json` (59 leçons, 114 missions dont 107 pratiques et 7 quiz, 114 réponses vérifiées sur 114, 47 points à vérifier).
+Fichier : `exercices.json` (59 leçons, 115 missions dont 110 pratiques et 5 quiz, 115 réponses vérifiées sur 115, 3 points à vérifier).
 
 ## Le fil rouge : « L'enquête sur les ventes »
 
@@ -59,12 +59,13 @@ Fichier : `exercices.json` (59 leçons, 114 missions dont 107 pratiques et 7 qui
 | 20 | Filtres Metabase à 3 niveaux : tableau de bord, section, question (3:27) | 1. Filtrer la section Ventes | Un filtre peut agir sur tout le tableau de bord, sur une seule section (posé sur un titre) ou sur une seule question (posé sur la carte) : on commence en haut et on ne descend que si c'est utile. | 1055 | oui |
 |  | 〃 | 2. Filtrer une seule carte | 〃 | 343 | oui |
 | 21 | Exporter les données d'un tableau de bord Metabase vers Excel ou CSV (0:50) | 1. Télécharger les commandes par catégorie | « Télécharger les résultats », dans le menu d'une carte, exporte ses données en CSV, Excel, JSON ou image PNG, formatées ou non. | 4 | oui |
-| 22 | Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail (1:00) | 1. Comprendre l'abonnement par e-mail (quiz) | Un abonnement envoie un tableau de bord par e-mail ou Slack, à des destinataires et à une fréquence choisis, avec si besoin un PDF en pièce jointe. | À recevoir le tableau de bord régulièrement, par e-mail ou Slack, à la fréquence choisie ; « Joindre un PDF du Tableau de bord » ; Cliquer sur « Envoyer l’e-mail maintenant » | oui |
-| 23 | Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint (1:20) | 1. Comprendre l'alerte sur objectif (quiz) | Une alerte surveille une question enregistrée et envoie un e-mail quand le résultat le justifie (résultats présents, objectif dépassé ou non atteint), à la fréquence de vérification choisie. | Quand il y a des résultats, ou quand on passe au-dessus ou sous l'objectif ; L'abonnement arrive à date fixe ; l'alerte dépend du résultat ; Dans ton compte, onglet « Notifications » | oui |
+| 22 | Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail (1:00) | 1. Recevoir l'enquête par e-mail | Un abonnement envoie un tableau de bord par e-mail ou Slack, à des destinataires et à une fréquence choisis, avec si besoin un PDF en pièce jointe. | Enquête sur les ventes.pdf | oui |
+| 23 | Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint (1:20) | 1. Préparer une question avec objectif | Une alerte surveille une question enregistrée et envoie un e-mail quand le résultat le justifie (résultats présents, objectif dépassé ou non atteint), à la fréquence de vérification choisie. | « Affichage » | oui |
+|  | 〃 | 2. Créer puis supprimer une alerte | 〃 | Alerte : Commandes par mois a atteint son objectif | oui |
 | 24 | Collections et droits Metabase : ranger et partager son travail (2:58) | 1. Enregistrer une variante sans écraser | La collection décide qui voit quoi ; pour modifier une question partagée sans la changer pour tous, on l'enregistre en tant que nouvelle question au lieu de remplacer l'originale. | « Remplacer la question d’origine » | oui |
 | 25 | Documents Metabase : créer, enrichir et partager un rapport (3:40) | 1. Rédiger une note sur les ventes | Un document est un rapport rédigé : du texte et de vrais graphiques Metabase, insérés avec le menu « / », rangé dans une collection et partagé. | Doohickey | oui |
 |  | 〃 | 2. Ajouter un graphique sur place | 〃 | Widget | oui |
-| 26 | Metabot dans Metabase : l'assistant IA qui prend le relais (2:44) | 1. Comprendre le rôle de Metabot (quiz) | Metabot, l'assistant IA (Ctrl + E), construit des questions à partir d'une phrase ; on regarde ensuite dans l'éditeur comment il s'y est pris et on vérifie ses résultats. | Ctrl + E, ou l'icône à côté de la recherche ; Ouvrir l'éditeur de la question ; Vérifier ses résultats, par exemple dans l'éditeur | oui |
+| 26 | Metabot dans Metabase : l'assistant IA qui prend le relais (2:44) | 1. Comprendre le rôle de Metabot (quiz) | Metabot, l'assistant IA (Ctrl + E), construit des questions à partir d'une phrase ; on regarde ensuite dans l'éditeur comment il s'y est pris et on vérifie ses résultats. | Ctrl + E, ou l'icône Metabot en haut à droite ; Ouvrir l'éditeur de la question ; Vérifier ses résultats, par exemple dans l'éditeur | oui |
 | 27 | Trouver ses données dans Metabase : recherche, palette et collections (4:41) | 1. Ouvrir la fiche de Orders | La palette de commandes (Ctrl + K) retrouve tables, questions et actions ; la fiche d'une table décrit ses champs ; épingler et mettre en favori gardent l'essentiel sous la main. | 9 | oui |
 |  | 〃 | 2. Épingler et mettre en favori | 〃 | « Favoris » | oui |
 | 28 | Raccourcis clavier Metabase : aller plus vite partout (0:43) | 1. Naviguer au clavier | Metabase a des raccourcis clavier partout (onglets, barre latérale, création) ; la touche « ? » les affiche tous. | C puis D | oui |
@@ -124,77 +125,58 @@ Fichier : `exercices.json` (59 leçons, 114 missions dont 107 pratiques et 7 qui
 |  | 〃 | 3. Choisir plusieurs sources avec IN | 〃 | 1015 | oui |
 | 56 | Relier un filtre de tableau de bord à une question SQL Metabase (5:11) | 1. Relier le filtre Catégorie au SQL | Un filtre de tableau de bord se relie à une question SQL par ses variables : pleinement avec un filtre de champ, une seule valeur à la fois avec un paramètre simple, et l'échelle de temps avec un regroupement temporel. | 844 | oui |
 |  | 〃 | 2. Piloter l'échelle de temps | 〃 | Il regroupe toutes les commandes par trimestre | oui |
-| 57 | Extraits SQL Metabase : écrire une fois, réutiliser partout (2:42) | 1. Créer l'extrait grosses commandes | Un extrait SQL est un morceau de requête enregistré une fois sous un nom et appelé par {{snippet: nom}} : on le corrige à un seul endroit, et toutes les requêtes qui l'utilisent suivent. | 1036 | oui |
+| 57 | Extraits SQL Metabase : écrire une fois, réutiliser partout (2:42) | 1. Créer ton extrait grosses commandes | Un extrait SQL est un morceau de requête enregistré une fois sous un nom et appelé par {{snippet: nom}} (partagé par tous les utilisateurs du Metabase) : on le corrige à un seul endroit, et toutes les requêtes qui l'utilisent suivent. | 1036 | oui |
 |  | 〃 | 2. Réutiliser l'extrait dans une requête | 〃 | 5755 | oui |
 |  | 〃 | 3. Changer la règle une seule fois | 〃 | Gadget | oui |
 | 58 | Metabot et SQL dans Metabase : générer, corriger, expliquer (3:34) | 1. Comprendre Metabot dans l'éditeur (quiz) | Dans l'éditeur SQL, Metabot génère, modifie, explique et corrige des requêtes, mais rien n'est exécuté sans toi : tu relis, puis tu acceptes. | Ctrl + Shift + i ; Le rouge, ce qui part ; le vert, ce qui arrive ; « Laissez Metabot le corriger » : tu relis sa correction, puis tu l'acceptes | oui |
-| 59 | Transformations Metabase : créer, enchaîner, planifier, accélérer (4:29) | 1. Comprendre les transformations (quiz) | Une transformation exécute une requête et écrit une vraie table dans la base : plus rapide qu'un modèle recalculé à chaque fois, mais à jour seulement à sa dernière exécution, d'où la planification et l'incrémental. | Elle exécute une requête et écrit une vraie table dans la base ; La planifier (tag et « Job quotidien ») ou la rendre incrémentale ; À remplacer une ligne déjà présente au lieu de la dupliquer | oui |
+| 59 | Transformations Metabase : créer, enchaîner, planifier, accélérer (4:29) | 1. Comprendre les transformations (quiz) | Une transformation exécute une requête et écrit une vraie table dans la base : plus rapide qu'un modèle recalculé à chaque fois, mais à jour seulement à sa dernière exécution, d'où la planification et l'incrémental. | Elle exécute une requête et écrit une vraie table dans la base ; La planifier (avec un tag et une exécution planifiée, par exemple quotidienne) ou la rendre incrémentale ; À remplacer une ligne déjà présente au lieu de la dupliquer | oui |
 
 ## Points à vérifier (`a_verifier`), par type
 
-### Faisabilité (25)
+### Faisabilité (3)
 
-- **02-04-filtrer**, mission 1 : au clic sur une cellule texte (Source = Facebook), le menu « Filtrer par cette valeur » propose bien = et ≠ (la vidéo le montre sur une colonne 0/1).
-- **04-10-anneau**, mission 1 : l'infobulle de la part Facebook affiche bien le montant formaté (€314 523) et pas seulement le pourcentage.
-- **04-12-personnaliser**, mission 2 : avec deux séries, Metabase ajoute bien le second axe à droite d'office ; position du bouton « Droite » dans la fenêtre de la série.
-- **04-13-figer-empiler**, mission 1 : sur un très grand écran, la table People (13 colonnes) peut tenir sans défilement horizontal ; le repère « Name dernière colonne figée » reste vrai.
-- **04-15-indicateurs**, mission 1 : en carte « Progression », la valeur et l'objectif reprennent-ils le suffixe € réglé sur la carte « Nombre » ? (sans effet sur la réponse, lue à l'étape 3).
-- **04-15-indicateurs**, mission 3 : saisie des bornes de la jauge avec virgule (2,5) ou point (2.5) en interface française.
-- **05-17-enregistrer-dans-tdb**, mission 1 : Metabase affiche-t-il d'office une carte (map) pour « Nombre de lignes » regroupé par User → State ? (montré en Débutant 1) ; sinon le piège indique « Visualisation » → « Carte ».
-- **05-17-enregistrer-dans-tdb**, mission 1 : « Enquête sur les ventes » a deux onglets (leçon 16) ; la carte enregistrée dans le tableau de bord va-t-elle d'office dans « Onglet 1 », ou Metabase demande-t-il l'onglet (le piège de l'étape 4 couvre les deux cas) ?
-- **05-19-filtres-tdb**, mission 3 : la « Connexion automatique » relie-t-elle aussi People → State de l'onglet 2, ou faut-il le faire à la main (l'étape 2 couvre les deux cas) ?
-- **05-20-filtres-trois-niveaux**, mission 1 : un filtre de section posé sur le titre « Ventes » propose-t-il de se relier à toutes les cartes situées sous ce titre (dont « Commandes par État », placée d'office en leçon 17) ?
-- **05-20-filtres-trois-niveaux**, mission 2 : filtre de question (« Ajouter un filtre » sur la carte) sur une carte de type carte géographique (« Commandes par État ») ; la vidéo le montre sur une carte en barres.
-- **06-21-exporter**, mission 1 : le téléchargement doit être autorisé pour le groupe des agents (droit « Télécharger les résultats » réglé par l'administrateur).
-- **06-22-abonnement**, mission 1 : choix d'un quiz (pratique false). Sans serveur SMTP (ou Slack) configuré par un administrateur, le panneau d'abonnement n'est pas utilisable (message « Pour autoriser les abonnements, configurez l'e-mail… » pour un admin, option absente pour les autres). Si l'instance de formation a l'e-mail configuré, une mission pratique est possible (s'abonner soi-même à « Enquête sur les ventes », « Envoyer l’e-mail maintenant », puis supprimer l'abonnement).
-- **06-23-alerte**, mission 1 : choix d'un quiz (pratique false) pour la même raison (« Pour autoriser les alertes, configurez l’email… ») ; une alerte sur objectif exige aussi une série temporelle avec ligne d'objectif.
-- **07-26-metabot**, mission 1 : Metabot (IA) peut ne pas être activé sur l'instance de formation : quiz choisi (pratique false).
-- **07-27-trouver-donnees**, mission 1 : l'icône livre « En savoir plus sur cette table » sur la tuile de la table, pour un utilisateur non administrateur (montrée par un administrateur dans la vidéo 27).
-- **07-28-raccourcis**, mission 1 : sur clavier AZERTY, les touches 1/2 (onglets) et « [ » (AltGr + 5, barre latérale) déclenchent-elles bien les raccourcis ? Réponse C puis D lue dans la vidéo 28 (touches c, d → « Nouveau tableau de bord »).
-- **09-33-jointures**, mission 2 : en partant de People, la condition ID = User ID est-elle remplie automatiquement en joignant Orders ? Et aspect de l'icône de type de jointure.
-- **09-36-metriques**, mission 1 : la version cible annoncée par la plateforme est 64 (LTS) alors que la vidéo est filmée en 0.65 ; vérifier « Métriques » dans la barre latérale, le bouton « Nombre » de la « Formule » et « Obtenir une réponse » dans l'éditeur de métrique.
-- **10-44-graphique-complexe**, mission 2 : « Ajouter plus de données » doit proposer « Commandes par catégorie » (Orders, Product → Category) pour une carte construite sur Products/Category ; réglage d'axe « Droite » dans le visualiseur ; liaison du filtre « Catégorie » à la seconde question d'une carte réunie.
-- **11-45-filtrage-croise**, mission 1 : « Comportement au clic » → « Mettre à jour un filtre de tableau de bord » sur une carte par région (« Commandes par État ») ; nom de la colonne proposée (State ou User → State). Libellé : filtre « Emplacement » relié par « Sélectionner... », section « User », colonne « City ».
-- **11-46-naviguer**, mission 3 : si l'agent laisse « État » sur TX (mission précédente), la carte « Commandes par catégorie » reste cliquable ; les filtres vidés en mission 2 rendent la réponse indépendante de ce choix.
-- **11-47-evenements**, mission 2 : icône calendrier et chronologie dans « Votre collection personnelle » (la vidéo utilise une collection d'équipe) ; menu « … » de la chronologie et « Afficher les événements archivés ».
-- **15-54-filtres-champ**, mission 2 : variable « Regroupement temporel » sur Orders → Created At avec SELECT {{periode}} sans alias (montré sur Products dans la vidéo) ; libellé du widget « Periode ».
-- **15-56-filtre-tableau-sql**, mission 1 : état du tableau de bord laissé par les blocs C et E (filtre « Catégorie » qui garde sa valeur, « Total minimum », « État », « Ville ») et éventuelle connexion automatique de « Catégorie » à la carte SQL ajoutée.
+- **06-21-exporter**, mission 1 : en 64, un compte non administrateur peut télécharger (réglage par défaut d'un Metabase neuf, vérifié). À la Métropole, cela dépend du droit de téléchargement accordé au groupe des agents ; le piège de l'étape 4 couvre le cas où « Télécharger les résultats » manque.
+- **07-26-metabot**, mission 1 : sans modèle d'IA connecté, l'icône Metabot (infobulle « Discuter avec Metabot (Ctrl+E) ») et Ctrl + E ouvrent seulement le panneau « Demandez à votre administrateur de connecter un modèle pour utiliser Metabot. » (vérifié en 64, compte non administrateur). Quiz maintenu ; mission pratique possible si la Métropole connecte un modèle.
+- **07-28-raccourcis**, mission 1 : AZERTY physique non testé. Tests de touches simulés en 64 : les onglets réagissent à la touche « 1 »/« 2 » sans Maj (pavé numérique OK, chiffres du haut KO, même avec Maj) ; « [ » est ignoré avec Ctrl ou Alt, donc AltGr + 5 ne marche pas ; Ctrl + « . » marche (y compris Ctrl + Maj + « ; » et le point du pavé) ; « ? » marche. À confirmer sur un poste de la Métropole.
 
-### Libellé (21)
+## Rejeu dans Metabase 64 (v0.64.11.2)
 
-- **01-02-concepts**, mission 2 : icône d'affichage de la barre latérale « tout en haut à gauche, à côté du logo » (emplacement décrit de mémoire ; infobulle officielle « Afficher/masquer la barre latérale »).
-- **02-04-filtrer**, mission 3 : bouton « Mettre à jour le filtre » quand on modifie une pastille de catégorie (vu dans la vidéo sur une pastille de date).
-- **02-05-resumer**, mission 1 : section « Product » dans la liste « Regrouper par » du panneau latéral « Résumer » (vue dans l'éditeur et dans « Ventiler par… », pas dans ce panneau).
-- **02-06-types-colonnes**, mission 1 : opérateur « Entre » proposé par défaut sur Total, et bouton « Appliquer le filtre » pour un filtre unique posé par le bouton « Filtre ».
-- **04-13-figer-empiler**, mission 2 : « Empiler les séries » (ex-« Split series into panels ») vu en 0.65 ; à confirmer dans la version de la plateforme (64).
-- **04-14-tableau-croise**, mission 1 : ligne « Totaux généraux » (glossaire, « Grand totals ») ; la prise pivot-tables acceptait aussi « Total général » et ne l'a pas citée entre « ».
-- **08-30-editeur-expressions**, mission 1 : colonnes proposées d'office dans le panneau « Combiner des colonnes » sur People, et nom de colonne prérempli ou non.
-- **09-34-modeles**, mission 2 : nom de la colonne Source du modèle dans le sélecteur de regroupement (« People - User → Source » ?) et présence de « Votre collection personnelle » dans la fenêtre « Choisissez vos données de départ ».
-- **09-35-metadonnees**, mission 2 : en-tête de la colonne Rating dans l'éditeur de métadonnées du modèle (« Products → Rating » ?) et emplacement du bouton « Filtre » sur la page du modèle.
-- **09-35-metadonnees**, mission 2 : présence éventuelle d'une section « Product » (avec Rating) dans la liste « Filtre » d'une question sur le modèle ; la question de contrôle en tient compte.
-- **10-37-infobulles**, mission 1 : « Moyenne de ... » dans la liste « Résumer », et le champ de « Colonnes d'infobulle supplémentaires » (placeholder « Saisir des noms de colonnes » dans la vidéo) ; vérifier que la carte de « Commandes par catégorie » s'affiche bien en barres par défaut.
-- **10-38-barre-valeur**, mission 1 : syntaxe [Product → Category] dans l'éditeur d'expression sur Orders (la vidéo 16 l'écrit [Produit → Catégorie] avec des métadonnées traduites) ; opérateur != accepté dans CountIf.
-- **10-39-offset**, mission 2 : enchaînement « Filtre » (après le résumé) → « Created At: Mois » → « Plage de dates relative… » → « Actuel » → « Année » repris du scénario de la vidéo ; poignée de glissement des séries dans l'onglet « Données ».
-- **10-40-cartes**, mission 3 : réglage de regroupement en classes dans « Regrouper par » (« Regroupement en classes automatique » au survol) et pastilles « Longitude: 1° » / « Latitude: 1° ».
-- **10-41-sankey**, mission 1 : « Couleur des liens » (valeur « Cible ») dans l'onglet « Affichage » des réglages Sankey (la vidéo ne montre pas l'onglet explicitement).
-- **10-43-boite-moustaches**, mission 1 : option « Ne pas regrouper en classes » (glossaire « Don't bin ») dans le réglage de regroupement de Price ; l'écran de la vidéo affiche « Sans regroupement en classes » sur la pastille.
-- **11-46-naviguer**, mission 2 : « Tableau de bord » et « Transmettre des valeurs aux filtres de ce tableau de bord (optionnel) » dans le panneau du comportement au clic d'un graphique en barres (la vidéo le montre sur un tableau).
-- **12-49-graphiques-trompeurs**, mission 1 : valeurs du réglage « Position de l’axe des ordonnées » (« Gauche », « Droite », « Auto ») ; la carte « Commandes par catégorie » s'affiche-t-elle en barres avec la note sur un second axe automatique ?
-- **14-51-editeur-sql**, mission 1 : réglages du graphique en barres (« Axe X », « Axe Y », croix pour retirer une série) dans la version visée.
-- **15-54-filtres-champ**, mission 1 : libellé par défaut du widget « Categorie » (nom de variable mis en forme sans accent, comme « date » → « Date » dans la vidéo) ; il est repris sur la carte du tableau de bord en 56.
-- **15-55-parametres-simples**, mission 1 : valeur par défaut de « Les gens peuvent choisir » pour une variable Texte (« Plusieurs valeurs » cochée sur la capture 0.65.9.4) et bouton « Ajouter un filtre » du widget.
+Les 110 missions pratiques ont été rejouées clic par clic dans un Metabase v0.64.11.2 en français, chacune avec un compte
+**non administrateur** neuf (droits par défaut d'un Metabase neuf), serveur d'e-mail factice actif. Les quiz ont été
+confrontés à l'écran. Toutes les réponses attendues ont été lues à l'écran : **aucune n'a changé**. Les captures de preuve
+sont restées dans l'espace de travail de la session (non versionnées).
 
-### Réponse (1)
+- **Corrigé** : libellés et emplacements propres à la 64 (boutons devenus des icônes nommées au survol : « Joindre des
+  données », « Colonne personnalisée », « Ajouter des questions »… ; sections « Product » / « User » repliées dans les
+  listes ; types de graphiques en icônes sans nom ; réglages des axes par la roue dentée), et plusieurs gestes réécrits
+  (tableau croisé, axes du graphique complexe, Sankey, filtres reliés à la main d'un onglet à l'autre).
+- **Trois missions SQL échouaient telles qu'écrites** et sont réécrites : l'autocomplétion avale le retour à la ligne
+  (Échap avant Entrée), l'éditeur ferme seul les parenthèses, et retaper une requête recrée la variable.
+- **Abonnement (22) et alerte (23) passés en pratique** (e-mail configuré à la Métropole) : abonnement avec PDF joint,
+  envoi de test puis annulation ; question « Commandes par mois » avec ligne d'objectif, alerte, test, puis suppression.
+  La leçon 47 (événements) repart de cette même question.
+- **Extraits SQL (57)** : les extraits sont communs à toute l'instance. Chaque agent nomme donc le sien « grosses commandes »
+  suivi de ses initiales ; un nom unique éviterait que des dizaines d'agents se gênent.
 
-- **04-11-camembert**, mission 1 : part « Autre » calculée à 83,76 % (TX 7,76, MT 4,32, IA 4,16 ; MN 3,84 sous le seuil) → 84 affiché avec 0 décimale ; arrondi d'affichage de Metabase non rejoué.
+## Ce qui dépend de l'instance de la Métropole
+
+- **Format des nombres** : l'instance de test affiche le format anglais (9,633 ; 1,510,621.68), réglage régional de
+  l'administrateur. Les réponses `nombre` attendent des chiffres seuls, et les erreurs acceptent les deux formats.
+- **Collection proposée à l'enregistrement** : « Nos analyses », ou le dernier emplacement utilisé. Chaque étape
+  d'enregistrement fait vérifier et choisir « Collection personnelle de … ».
+- **Droits** : les exercices supposent un accès à la Sample Database en éditeur graphique **et en SQL** (playlist Avancé),
+  le téléchargement des résultats (21) et l'écriture dans la collection personnelle.
+- **IA** : sans modèle connecté, Metabot n'affiche que « Demandez à votre administrateur de connecter un modèle… » ;
+  les leçons 26, 48 et 58 restent des quiz.
 
 ## Notes de méthode et limites
 
-- **Sources** : transcriptions datées des 59 vidéos publiées (`videos_fr_entreprise/integration/transcriptions_2026-12-14/`) pour les chapitres et `video_t` ; textes exacts des voix (`projets/*/script_fr.json`), scénarios rejoués (`scenes.js`) et glossaire officiel (`i18n/actuel/fr.json`, v0.65.9.4) pour les libellés.
-- **Réponses** : chaque réponse chiffrée ou de classement a été recalculée par requête sur la Sample Database (SQLite), deux fois (rédaction puis relecture). Les réponses de structure (option cochée d'office, touches, formats proposés…) s'appuient sur les vidéos rejouées. Les manipulations elles-mêmes n'ont pas été rejouées clic par clic dans l'interface : les doutes d'emplacement ou de libellé sont dans `a_verifier`.
-- **Version** : les vidéos sont filmées sur Metabase 0.65 ; le fichier vise la 64 (LTS) comme demandé. Quelques libellés ou écrans peuvent différer (voir `a_verifier`).
-- **`video.ref`** : aucun identifiant PeerTube n'était disponible ; le champ contient le chemin du fichier dans `videos_fr_entreprise/` (ex. `1-debutant/04 - ….mp4`). À remplacer par l'URL PeerTube au moment de la mise en ligne.
-- **Piège de données repéré** : deux produits distincts s'appellent « Incredible Aluminum Knife ». Regroupé par Title, ce produit passe en tête (17 186,82 $) devant Rustic Paper Bench ; aucun exercice ne demande le produit en tête par titre.
-- **Arrondis** : le chiffre d'affaires de Widget vaut 423 667,4975 $, affiché 423 667 sans décimale (et non 423 668) ; la métrique « Chiffre d'affaires » affiche 1 510 621,68.
-- **Quiz (`pratique: false`)** : import CSV (base en lecture seule), abonnement et alerte (e-mail à configurer par un administrateur), Metabot, mode Recherche, Metabot SQL, transformations. Si l'instance de formation a l'e-mail configuré, l'abonnement et l'alerte peuvent devenir pratiques (piste dans `a_verifier`).
-- **Objets créés par l'agent**, tous dans sa collection personnelle : questions « Chiffre d'affaires par catégorie », « Commandes par catégorie », « Clients par source », « Commandes par État », tableau de bord « Enquête sur les ventes » (et « Fiche catégorie »), modèle « Commandes enrichies », métriques « Chiffre d'affaires » et « Taux de commandes remisées », document « Note sur les ventes », questions SQL et extrait « grosses commandes ». Chaque `depart` qui en réutilise un donne sa recette de repli.
+- **Sources** : transcriptions datées des 59 vidéos publiées pour les chapitres et `video_t` ; textes des voix,
+  scénarios rejoués et glossaire 0.65 pour la première rédaction ; écran de la 64 pour la version finale.
+- **`video.ref`** : aucun identifiant PeerTube disponible ; le champ contient le chemin du fichier dans
+  `videos_fr_entreprise/` (ex. `1-debutant/04 - ….mp4`), à remplacer par l'URL PeerTube.
+- **Données** : aucune réponse ne dépend d'une année ni d'une date relative. Deux produits distincts s'appellent
+  « Incredible Aluminum Knife » : regroupé par Title, ce nom passe en tête (17 186,82 $) devant Rustic Paper Bench ;
+  aucun exercice ne pose cette question. Le chiffre d'affaires de Widget (423 667,4975 $) s'affiche 423 667 sans décimale.
+- **Le seul signalement du contrôle automatique** est la date d'exemple « 31/01/2024 » du quiz sur l'import CSV, qui porte
+  sur le format d'écriture d'une date et non sur les données.
