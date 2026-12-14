@@ -1,0 +1,62 @@
+{
+ "titre": "Retirer les colonnes inutiles après une jointure (section ajoutée à « De RECHERCHEX aux jointures »)",
+ "source": null,
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 37.43,
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "fondu_fin": [
+   42.43,
+   43.43
+  ],
+  "zooms": [
+   [
+    -1,
+    -0.5,
+    0.7,
+    1.5,
+    520,
+    390,
+    1.5
+   ],
+   [
+    14.846,
+    15.646,
+    26.79,
+    27.59,
+    330,
+    330,
+    1.5
+   ],
+   [
+    30.93,
+    31.73,
+    38.43,
+    38.53,
+    330,
+    360,
+    1.5
+   ]
+  ],
+  "cartes": [],
+  "_doc": "écrit par montage.py (temps.json) : zooms en px CSS ; pas de fondu (section insérée dans la vidéo livrée, coupes franches)"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

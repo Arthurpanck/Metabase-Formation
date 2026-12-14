@@ -16,9 +16,9 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | Playlist | Vidéos | Durée totale |
 | --- | --- | --- |
 | [Débutant](#debutant) | 28 | 97:04 |
-| [Intermédiaire](#intermediaire) | 21 | 88:53 |
+| [Intermédiaire](#intermediaire) | 21 | 89:31 |
 | [Avancé](#avance) | 10 | 50:38 |
-| **Total** | 59 | 236:35 |
+| **Total** | 59 | 237:13 |
 
 ## Débutant
 
@@ -61,7 +61,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 
 **Description de la playlist** : Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et leurs métadonnées, métriques, réglages et visualisations avancées, graphique complexe, filtrage croisé et filtres liés, navigation entre tableaux de bord, événements, le mode Recherche de l'IA (qui s'appuie sur les métriques et les événements pour expliquer une hausse), et esprit critique sur les graphiques.
 
-21 vidéos, 88:53.
+21 vidéos, 89:31.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 02 | [Éditeur de colonne calculée Metabase : fonctions et autocomplétion](2-intermediaire/02%20-%20%C3%89diteur%20de%20colonne%20calcul%C3%A9e%20Metabase%20-%20fonctions%20et%20autocompl%C3%A9tion.mp4) | 1:03 | L'éditeur d'expressions et ses fonctions | L'éditeur lui-même (fonctions, autocomplétion), une fois la syntaxe comprise. |
 | 03 | [Fonction if dans Metabase : conditions, case et le raccourci](2-intermediaire/03%20-%20Fonction%20if%20dans%20Metabase%20-%20conditions,%20case%20et%20le%20raccourci.mp4) | 2:36 | (refonte de « Expressions conditionnelles avec if ») | Les conditions : if, raccourci de case, plusieurs conditions dans une seule formule. |
 | 04 | [Réutiliser ses agrégations dans Metabase : meilleur mois par année](2-intermediaire/04%20-%20R%C3%A9utiliser%20ses%20agr%C3%A9gations%20dans%20Metabase%20-%20meilleur%20mois%20par%20ann%C3%A9e.mp4) | 1:39 | Référencer des agrégations déjà définies | Combine Résumer et une condition (if) sur un résultat agrégé. |
-| 05 | [Jointures Metabase : relier plusieurs tables et choisir le bon type](2-intermediaire/05%20-%20Jointures%20Metabase%20-%20relier%20plusieurs%20tables%20et%20choisir%20le%20bon%20type.mp4) | 4:58 | De RECHERCHEX aux jointures | Après les calculs sur une seule table (01-04), on apprend à réunir plusieurs tables : la notion de base pour croiser ventes, clients et produits, que les modèles (vidéo suivante) industrialisent. |
+| 05 | [Jointures Metabase : relier plusieurs tables et choisir le bon type](2-intermediaire/05%20-%20Jointures%20Metabase%20-%20relier%20plusieurs%20tables%20et%20choisir%20le%20bon%20type.mp4) | 5:35 | De RECHERCHEX aux jointures | Après les calculs sur une seule table (01-04), on apprend à réunir plusieurs tables : la notion de base pour croiser ventes, clients et produits, que les modèles (vidéo suivante) industrialisent. |
 | 06 | [Modèles Metabase : une source unique de vérité pour vos questions](2-intermediaire/06%20-%20Mod%C3%A8les%20Metabase%20-%20une%20source%20unique%20de%20v%C3%A9rit%C3%A9%20pour%20vos%20questions.mp4) | 10:38 | (refonte de « Utiliser les modèles dans Metabase ») | Réunit jointures, calculs et logique métier en une source unique de vérité ; vient après les jointures, dont il se sert. |
 | 07 | [Métadonnées d'un modèle Metabase : noms, descriptions et types](2-intermediaire/07%20-%20M%C3%A9tadonn%C3%A9es%20d'un%20mod%C3%A8le%20Metabase%20-%20noms,%20descriptions%20et%20types.mp4) | 2:21 | (nouvelle vidéo) | Approfondit les métadonnées des modèles, juste après la vidéo qui crée les modèles et avant les métriques. |
 | 08 | [Métriques Metabase : créer, réutiliser et ventiler un calcul officiel](2-intermediaire/08%20-%20M%C3%A9triques%20Metabase%20-%20cr%C3%A9er,%20r%C3%A9utiliser%20et%20ventiler%20un%20calcul%20officiel.mp4) | 4:59 | Les métriques dans Metabase | Après les modèles (une source de données officielle), la métrique est le second pilier de la couche sémantique : un calcul officiel, défini une fois, que chacun ventile dans ses questions au lieu de le refaire. |
@@ -781,8 +781,9 @@ Dans cette vidéo :
 • Le chiffre d'affaires par catégorie de produit : impossible avec une seule des deux tables
 • Les types de jointure : externe gauche, interne, externe droite, externe complète
 • Lignes sans correspondance : ce que chaque type garde et ce qui reste vide
-• Changer le type de jointure dans l'éditeur et comparer les résultats
 • Quelle jointure choisir selon ce que vous voulez garder
+• Changer le type de jointure dans l'éditeur et comparer les résultats
+• Ne garder que les colonnes utiles : décocher, dans « Choisir des colonnes », celles de la table jointe et du bloc « Données » qui ne servent pas
 • Pour aller plus loin : sans identifiant commun, fabriquer la clé avec une expression personnalisée (concat du prénom et du nom)
 
 À voir avant : « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)

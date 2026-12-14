@@ -1,0 +1,80 @@
+{
+ "_doc": "D = gestes de la démo (scenes.js) : [id de la réplique, regex du mot (début) | null (début de la réplique) | 'fin', décalage s]. Instants = arrivée sur la cible (clic : appui 0,5 s plus tard, voir cliquer() de scenes.js).",
+ "D": {
+  "debut": [
+   "c01",
+   null,
+   -0.6
+  ],
+  "dezoom": [
+   "c01",
+   null,
+   0.1
+  ],
+  "h_id": [
+   "c01",
+   "^toutes",
+   0
+  ],
+  "h_prix": [
+   "c01",
+   "droite",
+   -0.2
+  ],
+  "editeur": [
+   "c02",
+   "éditeur",
+   -0.5
+  ],
+  "fleche": [
+   "c02",
+   "^colonnes",
+   0
+  ],
+  "tout": [
+   "c02",
+   "décoche",
+   -0.5
+  ],
+  "nom": [
+   "c02",
+   "^(nom|non)",
+   -0.3
+  ],
+  "prix": [
+   "c02",
+   "fin",
+   0.05
+  ],
+  "donnees": [
+   "c03",
+   "^«?donn",
+   -0.3
+  ],
+  "id_produit": [
+   "c03",
+   "servi",
+   -0.4
+  ],
+  "visualiser": [
+   "c04",
+   "Visualis",
+   -0.5
+  ],
+  "h_debut": [
+   "c04",
+   "^colonnes",
+   0
+  ],
+  "h_fin": [
+   "c04",
+   "lisible",
+   0.2
+  ],
+  "fin": [
+   "c04",
+   "fin",
+   0.8
+  ]
+ }
+}
