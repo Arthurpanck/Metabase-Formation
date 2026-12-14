@@ -16,7 +16,7 @@ Produit par [`controles.py`](controles.py) sur les 57 vidéos de `playlists.json
 | prérequis | OK |
 | renvois | OK |
 
-Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 25/25/25, `2-intermediaire` 20/20/20, `3-avance` 12/12/12. Liens Markdown vérifiés : 229.
+Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 25/25/25, `2-intermediaire` 20/20/20, `3-avance` 12/12/12. Liens Markdown vérifiés : 230.
 
 ## Mesures par vidéo
 
@@ -51,7 +51,7 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 25/25/25, `
 | 2-intermediaire/02 - Éditeur de colonne calculée Metabase - fonctions et autocomplétion.mp4 | 63.03 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.7 | 1.27 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/03 - Fonction if dans Metabase - conditions, case et le raccourci.mp4 | 155.80 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 3.74 | 1.22 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/04 - Réutiliser ses agrégations dans Metabase - meilleur mois par année.mp4 | 98.63 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.68 | 1.45 | 0.0 / 0.0, 2.8 s |
-| 2-intermediaire/05 - Comprendre ce qu'est une jointure - de RECHERCHEX à la base de données.mp4 | 337.60 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.64 | 1.13 | 0.0 / 0.0, 2.8 s |
+| 2-intermediaire/05 - Comprendre ce qu'est une jointure - de RECHERCHEX à la base de données.mp4 | 375.03 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.64 | 1.13 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/06 - Jointure sur une expression personnalisée dans Metabase.mp4 | 73.00 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.76 | 1.26 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/07 - Modèles Metabase - une source unique de vérité pour vos questions.mp4 | 638.45 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.76 | 1.29 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/08 - Métriques Metabase - un calcul officiel, défini une fois pour tous.mp4 | 85.63 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.68 | 1.65 | 0.0 / 0.0, 2.8 s |

@@ -6,6 +6,9 @@ AAC 48 kHz stéréo, **-16,4 LUFS** (avant : -16,3). Miniature d'ouverture (2,5 
 Sous-projet : `projets/from-xlookup-to-database-joins/types-jointures/` (README : refaire la section et l'insertion).
 Metabase **0.65.6.1** en français (même version que la partie déjà filmée), voix Clémence.
 
+> **14 décembre 2026** : section « ne garder que les colonnes utiles » ajoutée à 5:15 (5:38 → 6:15) : voir
+> [RAPPORT_colonnes.md](RAPPORT_colonnes.md). Les instants ci-dessous sont ceux de la version de 5:38.
+
 ## Demande
 « Rajouter une section en motion design sur les types de jointure et l'illustrer concrètement dans Metabase. Environ
 1 min 30 à 2 min 30 de plus ; sans ça la vidéo est incomplète. » Trois types en détail (externe gauche, interne,

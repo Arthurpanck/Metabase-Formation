@@ -4467,3 +4467,44 @@ Supprimées : « disons une constante », « Je tape 1, puis Terminé », « À 
 ### Reste imparfait
 Mêmes écarts que §46 (pas de face cam, mini-menu « Sample Database », carte de fin en fondu…) ; « Name » choisi sans zoom (dans l'original, Z6 cadrait ce choix, qui tombe dans la coupe) ; la version « formation en entreprise » dérivée de 048 (`videos_fr_entreprise/`, Intermédiaire 06) n'a **pas** été refaite et contient encore la démo « 1 = 1 ».
 
+
+## 94. Section « ne garder que les colonnes utiles » ajoutée à l'Intermédiaire 05 (14 décembre 2026)
+
+Demande : « montrer que parfois on n'a pas besoin de toutes les colonnes et comment on peut les retirer dans l'éditeur
+visuel ». Section de 37,4 s (4 répliques, Metabase 0.65.6.1 rejoué), insérée à 5:15 : **5:38 → 6:15**. Sous-projet
+`projets/from-xlookup-to-database-joins/colonnes/`, rapport `videos_fr_entreprise/_refontes/types-de-jointures/RAPPORT_colonnes.md`.
+ElevenLabs : 4 générations (1 test + 3), 533 caractères, aucune régénération. Chef d'orchestre Opus 5.5 seul (texte,
+scène, montage) ; QA indépendante Opus 5.5 `high` : livrable, 0 bloquant, 0 majeur, 5 mineurs. ≈ 2 h 30 de bout en bout
+(dont 2 prises, 2 rendus de 90 s, 2 insertions de 1 min 45, QA 13 min en parallèle de la documentation).
+
+### Ce qui a marché
+- **Choisir l'emplacement d'après les écrans qui suivent**, pas seulement d'après la pédagogie : après la 1re démo de
+  l'éditeur (emplacement le plus naturel), la démo des types de jointure rouvrait la question avec ses 7 colonnes et
+  avait besoin de « Produits → ID produit ». Placée à la fin de cette démo (plus aucun écran Metabase après), la section
+  ne contredit rien ; la voix la présente comme « un dernier conseil, pour tous les types ».
+- **Repartir du dernier écran de la section précédente au lieu de figer une image** : même question (jointure externe
+  droite), même calcul de la position du curseur (`cellule()` repris tel quel), même zoom déjà en place à t = 0
+  (`[-1, -0,5, sortie…, 520, 390, 1,5]`) : image de départ à PSNR 48-53 dB de la dernière image livrée ; coupe invisible
+  et insertion par simple `concat` à l'image près (`inserer.py`), dans un silence de la voix.
+- **Vérifier la fonction dans la version filmée avant d'écrire** : flèche « Choisir des colonnes » (infobulle) dans le
+  bloc « Données » et dans le bloc de jointure ; « Tout sélectionner » coché **décoche tout** en un clic ; décocher la
+  colonne de la condition de jointure ne casse ni la jointure ni la colonne personnalisée.
+
+### Problèmes nouveaux (PIÈGES « Ajouts v73 »)
+1. **Mesure de vitesse et accélération** : `vitesse_curseur.py` ne compte que la partie rapide d'un trajet ; avec
+   l'easing cubique, la pointe vaut 3× la moyenne et la moyenne mesurée dépasse la cible. Viser 700 px/s a donné un
+   trajet à 1 050 px/s (« RAPIDE ») ; à 500 px/s visés, tout est ≤ 823 px/s.
+2. **Arrêt avant clic ancré de 0,5 s mesuré à 0,34 s** (la décélération finale compte comme du mouvement) : 0,6 s
+   ancrés → 0,44-0,78 s mesurés.
+3. **Survol d'un en-tête de colonne** dans un résultat : la fiche « Aucune description… » s'ouvre. Survoler la 1re ligne.
+4. **Homophones à la transcription** (« Nom »/« non », « Prix »/« pris », « Données »/« donner », « ID produit »/« idée
+   produit ») : pas une erreur de synthèse ; ne pas régénérer, adapter les motifs de mots (`^(nom|non)`, chiffres « 5 »,
+   « 7 » écrits en chiffres par Whisper small).
+5. `i18n/actuel` pointe vers la dernière version extraite (0.65.9.1) : pour une vidéo filmée en 0.65.6.1, passer
+   `--glossaire i18n/metabase-v0.65.6.1/fr.json` à `glossaire.py verifier`.
+6. `.gitignore` ne couvrait pas les fichiers de prise des **sous-projets** (`projets/<slug>/<section>/fresh_user.txt`,
+   `anchors.json`, `debug/`) : motifs `projets/*/*/…` ajoutés.
+
+### Reste imparfait
+Exemple modeste (7 → 5 colonnes : petites tables de la démo) ; dernière phrase (« une colonne retirée revient en la
+recochant ») dite sur la table finale fixe ; quelques trajets à 713-823 px/s ; récapitulatif final non modifié.

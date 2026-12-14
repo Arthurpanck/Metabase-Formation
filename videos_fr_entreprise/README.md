@@ -92,6 +92,12 @@ la branche qui l'a changée ; ordre, renvois « (Débutant, n° …) », `pourqu
   design + démo Metabase) — [rapport](_refontes/types-de-jointures/RAPPORT.md), RETEX §88.
 - Débutant : 26 → **25 vidéos** ; les autres vidéos ne changent que de numéro.
 
+## Mise à jour du 14 décembre 2026
+
+- **Intermédiaire 05** « Comprendre ce qu'est une jointure » (5:38 → 6:15) : section « ne garder que les colonnes
+  utiles » (37 s, Metabase rejoué) à la fin de la démonstration des types de jointure —
+  [rapport](_refontes/types-de-jointures/RAPPORT_colonnes.md), RETEX §94.
+
 ## Playlists
 
 Les 57 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
@@ -101,7 +107,7 @@ sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
 | [1-debutant/](1-debutant/) | Débutant | 25 | 91:21 |
-| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 78:13 |
+| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 78:51 |
 | [3-avance/](3-avance/) | Avancé | 12 | 53:53 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)

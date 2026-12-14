@@ -970,3 +970,14 @@ Pièges propres à chaque refonte : sections « Problèmes nouveaux / Pièges »
 | Repère d'action en avance de 2 s sur le mot voulu | `W(i, 'motif')` prend la 1re occurrence ; le mot revient plus tôt dans la réplique (« Reste à enregistrer… Enregistrer sous ») | vérifier l'unicité du motif dans la réplique, sinon `W(i, motif, k)` |
 | « au plus » entendu « ou plus » (sens inversé) | synthèse : /o/ et /u/ proches, Whisper transcrit « ou » | écrire « maximum » ; contrôler les chiffres et limites dans la transcription Whisper de chaque clip |
 | Image finale bleue figée par `habiller.py` | `composer.py` fond vers le fond bleu (`fondu_fin`) avant la fin de la voix | figer la dernière image de contenu avant le fondu (ffmpeg `tpad`) ou régler `montage.fondu_fin` après la voix |
+
+## Ajouts v73 (section « colonnes utiles » insérée dans l'Intermédiaire 05, Metabase 0.65.6.1, RETEX §94)
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Trajet signalé « RAPIDE » (1 050 px/s) alors que la scène vise 700 px/s | `vitesse_curseur.py` ne mesure que la partie rapide ; easing cubique : pointe = 3× la moyenne | viser 500 px/s (`VMAX = 500 / 1.2` en px CSS) ; mesurer chaque prise |
+| Arrêt avant clic mesuré 0,34 s pour 0,5 s ancrés | la décélération finale compte comme mouvement | ancrer 0,6 s avant l'appui |
+| Fiche « Aucune description… » ouverte pendant un balayage | survol d'un en-tête de colonne du résultat | survoler les cellules de la 1re ligne |
+| Section insérée : saut d'image au raccord | état de départ reconstruit approximativement | même question, même calcul de position du curseur que la section précédente, zoom déjà actif à t = 0 (`[-1, -0.5, …]`) ; contrôler le PSNR avec la dernière image livrée (≥ 45 dB) |
+| « Nom et Prix » transcrit « non épris » ; « Données » → « donner » | homophones (Whisper) | pas de régénération ; motifs de mots tolérants dans `evenements.json` |
+| Glossaire d'une autre version utilisé par défaut | `i18n/actuel` suit la dernière extraction | `--glossaire i18n/metabase-v<version filmée>/fr.json` |
