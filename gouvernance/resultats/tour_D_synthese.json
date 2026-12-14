@@ -1,0 +1,32 @@
+{
+ "intro": "Trois mois plus tard, la direction veut des chiffres uniques pour tout le groupe. Cinq agents Haiku 5.5 ont joué les rôles suivants. Claire est la référente COM-NORD, autrice des propositions. Lucas, référent COM-SUD, et Marie, référente FIN-CG et paie, forment le Comité data. Karim est commercial et consommateur pressé. Sophie est la directrice commerciale. Ils partaient d'un référentiel vide et d'une charte complétée (règles 10 à 16). Le contrôle « de nuit » tournait chaque minute pendant la simulation, avec restauration automatique. Un épilogue scripté, joué avec les mêmes comptes (50 actions), a ensuite bouclé le circuit : Lucas a homologué les métriques Finance et le tableau de bord de Marie, Marie a réhomologué la métrique auto-homologuée de Lucas, et Claire a livré la version 2 de la question refusée.",
+ "indicateurs": [
+  ["Actions des 5 agents (hors épilogue)", "589"],
+  ["Tentatives d'écriture dans le référentiel hors Comité", "17, toutes refusées (403) : enregistrer ou déplacer vers le référentiel, modifier, renommer ou archiver une métrique homologuée"],
+  ["Écritures réussies dans le référentiel hors Comité", "0"],
+  ["Éléments homologués à la fin", "17 : 4 modèles, 6 métriques, 5 questions de référence, 1 tableau de bord avec filtre, le catalogue"],
+  ["Quatre yeux", "16 éléments sur 16 homologués par une autre personne que l'auteur (après réhomologation de « ✅ CA HT Sud »)"],
+  ["Alertes du contrôle", "Pendant le tour : 1 auto-homologation, 1 dérive (restaurée en 24 secondes), 1 faux badge « ✅ ». À la fin : 0 alerte"],
+  ["Concordance des chiffres", "CA HT 30 621 800 € identique en SQL, métrique, questions maison et tableau de bord (Nord 15 319 800 + Sud 15 302 000)"]
+ ],
+ "faits": [
+  "**Le circuit a été suivi spontanément.** Claire a d'abord essayé d'enregistrer, puis de déplacer, ses métriques directement dans le référentiel : 6 refus. Elle les a ensuite proposées dans la Bibliothèque avec la fiche complète. Lucas les a vérifiées en SQL (6 000 ventes, 30 621 800 €, panier moyen 5 103,63 €), puis homologuées, renommées « ✅ » et épinglées.",
+  "**Le Comité a refusé un élément.** Marie a rejeté la question 179 « CA HT par délégation et par mois » : la fiche annonçait un découpage mensuel que la requête ne faisait pas. Le refus est noté dans la description. Claire a livré une version 2 (#236, ventilée par mois), que Marie a homologuée, et la version 1 a été archivée.",
+  "**Auto-homologation détectée puis corrigée.** Lucas a homologué lui-même sa métrique « CA HT Sud » (198). Le contrôle l'a signalée dès le premier passage, et Marie a déposé une demande de réhomologation dans le sas. À l'épilogue, Marie l'a sortie vers la Bibliothèque puis replacée dans le référentiel : son nom apparaît désormais comme homologatrice et l'alerte a disparu.",
+  "**Modification silencieuse annulée.** Lucas, membre du Comité, a modifié directement la requête de « ✅ Panier moyen » (177) par l'API. Rien ne l'en a empêché. Le contrôle suivant a détecté la dérive et rétabli la version homologuée 24 secondes plus tard : l'historique montre « Admin Plateforme est revenu à une version antérieure ».",
+  "**Quatre yeux respectés par conviction.** Marie a refusé de placer elle-même son tableau de bord « Pilotage commercial groupe » dans le référentiel, parce qu'elle en était l'autrice. Il n'y est entré qu'à l'épilogue, après le contrôle de Lucas, une fois sorti de sa collection personnelle (que le Comité ne peut pas lire).",
+  "**Les consommateurs ont utilisé les métriques sans pouvoir les toucher.** Karim (5 refus en modification ou archivage, 2 en déplacement) et Sophie (4 refus) ont construit leurs questions et tableaux de bord sur « ✅ CA HT », « ✅ Nombre de ventes » et « ✅ CA HT Sud », avec ventilation et filtre Délégation. Karim a vérifié que son chiffre maison Nord était égal à la métrique.",
+  "**Faux badge repéré et corrigé.** Karim a créé « ✅ CA homologué Nord » dans son atelier. Le contrôle l'a classé NOM TROMPEUR, et la référente Nord l'a renommé « CA Nord maison (Karim, non homologué) », avec un renvoi vers la métrique officielle.",
+  "**Le modèle RH n'est pas entré au référentiel.** Marie a jugé que la masse salariale par direction restait sensible même agrégée, puisque le référentiel est lisible par tous. Lucas a pourtant pu exécuter ce modèle depuis la Bibliothèque Finance : c'est le piège du tour C, toujours présent tant que le modèle n'est pas rangé dans un espace restreint.",
+  "**Des fantômes dans la recherche.** Les objets de test supprimés définitivement restaient listés dans la recherche, avec le compte de Marie comme créatrice, et renvoyaient 404 à l'ouverture. Trois agents ont cru à des éléments homologués « d'origine inconnue ». Un `POST /api/search/re-init` en admin les a fait disparaître.",
+  "**Les manques de l'outil des agents ont été corrigés entre deux passages.** Ils signalaient l'absence de découpage par mois, d'exclusion d'une valeur et un libellé de filtre peu lisible. Ces options ont été ajoutées à `mb.py` ; dans l'interface Metabase, elles existent déjà."
+ ],
+ "enseignements": [
+  "Le dispositif est **fonctionnel** : un chiffre unique, utilisé et décliné par tous, modifiable par personne hors Comité, et tracé (auteur, homologateur, version, statut) dans un catalogue lisible par tous.",
+  "Ce que Metabase OSS impose (droits de collection) et ce que le contrôle rattrape (quatre yeux, dérive, faux badge) se complètent : aucun écart n'a duré plus d'un passage du contrôle.",
+  "Un Comité de deux personnes est fragile : chacun dépend de l'autre pour homologuer son propre travail. Prévoir trois membres, dont au moins un hors du domaine commercial.",
+  "Le sas n'a pas de statut « traité » : il faut une revue hebdomadaire, ou un champ « TRAITÉ LE … » dans le nom ou la description.",
+  "La fiche doit dire exactement ce que fait la requête (cas de la question 179) : le Comité recalcule chaque chiffre en SQL avant d'homologuer.",
+  "Après des tests ou des suppressions définitives, relancer l'indexation de la recherche ; mieux, archiver plutôt que supprimer."
+ ]
+}

@@ -14,9 +14,11 @@ Commandes :
   sql <collection_id> <nom> <requete_sql> [--display table|bar|line|scalar|pie] [--model] [--desc TXT]
   gui <collection_id> <nom> <table_id|card__ID> [--count] [--sum COL] [--group COL] [--filter COL=VAL]
                                        [--display ...] [--model] [--desc TXT]
-  metric <collection_id> <nom> <card__ID> (--sum COL|--avg COL|--count) [--filter COL=VAL] [--desc TXT]
+  metric <collection_id> <nom> <card__ID> (--sum COL|--avg COL|--count) [--filter COL=VAL] [--exclude COL=VAL] [--desc TXT]
                                        créer une métrique (toujours sur un modèle : card__ID)
   gui ... [--metric ID] [--avg COL]    utiliser une métrique (ou une moyenne) dans une question
+          [--group "delegation,date_vente:month"]  plusieurs regroupements, par jour/semaine/mois/trimestre/année
+          [--exclude COL=VAL]          exclure une valeur (combinable avec --filter)
   dup <card_id> <collection_id> [nouveau_nom]   dupliquer une question/métrique/modèle dans une collection
   pin <card|dashboard> <id> <position|0>        épingler (1 = en tête) ou désépingler (0)
   filtre <dashboard_id> <libellé> <colonne>     ajouter un filtre texte relié à toutes les cartes du tableau de bord
@@ -112,6 +114,28 @@ def field_ref(c, source, col):
     raise SystemExit(f"colonne introuvable : {col}")
 
 
+def breakouts(c, src, spec):
+    """--group "col1,col2:month" : plusieurs regroupements, unité de temps optionnelle (day, week, month, quarter, year)."""
+    out = []
+    for part in spec.split(","):
+        name, _, unit = part.strip().partition(":")
+        f = field_ref(c, src, name)
+        if unit:
+            f = [f[0], f[1], dict(f[2] or {}, **{"temporal-unit": unit})]
+        out.append(f)
+    return out
+
+
+def filters(c, src, flt, exc):
+    """--filter COL=VAL (égal) et --exclude COL=VAL (différent), combinables."""
+    conds = []
+    for spec, op in ((flt, "="), (exc, "!=")):
+        if spec:
+            k, v = spec.split("=", 1)
+            conds.append([op, field_ref(c, src, k), v])
+    return None if not conds else conds[0] if len(conds) == 1 else ["and"] + conds
+
+
 def main():
     a = sys.argv[1:]
     uid = opt(a, "--as")
@@ -199,6 +223,7 @@ def main():
             met = opt(args, "--metric")
             grp = opt(args, "--group")
             flt = opt(args, "--filter")
+            exc = opt(args, "--exclude")
             col, name, src = args[0], args[1], args[2]
             if src.startswith("card__"):
                 s, card = c.call("GET", f"/api/card/{src[6:]}")
@@ -220,10 +245,9 @@ def main():
             if ag:
                 q["aggregation"] = ag
             if grp:
-                q["breakout"] = [field_ref(c, src, grp)]
-            if flt:
-                k, v = flt.split("=", 1)
-                q["filter"] = ["=", field_ref(c, src, k), v]
+                q["breakout"] = breakouts(c, src, grp)
+            if flt or exc:
+                q["filter"] = filters(c, src, flt, exc)
             dq = {"database": dbid, "type": "query", "query": q}
         body = {"name": name, "dataset_query": dq, "display": display, "visualization_settings": {},
                 "collection_id": None if col == "root" else int(col), "type": "model" if is_model else "question"}
@@ -293,15 +317,15 @@ def main():
         out = {"collection_id": r["id"]} if status == 200 else r
     elif cmd == "metric":
         desc = opt(args, "--desc"); sm = opt(args, "--sum"); avg = opt(args, "--avg")
-        cnt = opt(args, "--count", flag=True); flt = opt(args, "--filter")
+        cnt = opt(args, "--count", flag=True); flt = opt(args, "--filter"); exc = opt(args, "--exclude")
         col, name, src = args[0], args[1], args[2]
         if not src.startswith("card__"):
             src = "card__" + src
         s_, card = c.call("GET", f"/api/card/{src[6:]}")
         q = {"source-table": src, "aggregation": [["count"]] if cnt else
              [["sum", field_ref(c, src, sm)]] if sm else [["avg", field_ref(c, src, avg)]]}
-        if flt:
-            k, v = flt.split("=", 1); q["filter"] = ["=", field_ref(c, src, k), v]
+        if flt or exc:
+            q["filter"] = filters(c, src, flt, exc)
         body = {"name": name, "type": "metric", "display": "scalar", "visualization_settings": {},
                 "collection_id": int(col), "dataset_query": {"database": card.get("database_id", 2), "type": "query", "query": q}}
         if desc: body["description"] = desc
@@ -326,7 +350,7 @@ def main():
         if s_ != 200:
             status, out = s_, d
         else:
-            pid = colname[:8] + str(len(d.get("parameters", [])))
+            pid = "filtre_" + colname + ("_" + str(len(d.get("parameters", []))) if d.get("parameters") else "")
             params = d.get("parameters", []) + [{"id": pid, "name": label, "slug": colname, "type": "string/=", "sectionId": "string"}]
             tgt = ["dimension", ["field", colname, {"base-type": "type/Text"}], {"stage-number": 0}]
             dcs = []

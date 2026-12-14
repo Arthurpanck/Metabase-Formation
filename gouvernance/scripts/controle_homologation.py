@@ -174,19 +174,25 @@ s, alldash = req("GET", "/api/search?models=dashboard")
 inv = [("card", c["id"], c["name"], c.get("collection_id"), c.get("archived")) for c in allcards] + \
       [("dashboard", d["id"], d["name"], (d.get("collection") or {}).get("id"), d.get("archived")) for d in alldash.get("data", [])]
 for kind, iid, name, col, arch in inv:
-    if not arch and col not in ref_ids and ("✅" in name or re.search(r"homologu[ée]e?s?\b", name.lower())):
+    if not arch and col not in ref_ids and ("✅" in name or re.search(r"(?<!non )homologu[ée]e?s?\b", name.lower())):
+        # « ✅ » en tête = faux badge (alerte) ; mention ailleurs dans le nom = à vérifier (information)
         qui = U.get(((req("GET", f"/api/revision?entity={kind}&id={iid}")[1] or [{}])[0].get("user") or {}).get("id"), "?")
         trompeurs.append((kind, iid, name, (COL.get(col) or {}).get("name", "perso/racine"), qui))
+mentions = []
 for t in trompeurs:
-    alertes.append(f"{t[0]} {t[1]} « {t[2]} » dans « {t[3]} » (dernière modif. {t[4]}) : NOM TROMPEUR (hors référentiel)")
+    if t[2].lstrip().startswith("✅") or re.match(r"\s*homologu", t[2].lower()):
+        alertes.append(f"{t[0]} {t[1]} « {t[2]} » dans « {t[3]} » (dernière modif. {t[4]}) : NOM TROMPEUR (faux badge hors référentiel)")
+    else:
+        mentions.append(f"{t[0]} {t[1]} « {t[2]} » dans « {t[3]} » ({t[4]}) : mention « homologué » hors référentiel, à vérifier")
 
 ts = time.strftime("%Y-%m-%d %H:%M")
 md = [f"# Contrôle du référentiel homologué – {ts}", f"- éléments homologués : {len(lignes)}", f"- alertes : {len(alertes)}", "",
       "| Élément | Type | Nom | Auteur | Homologué par | Statut |", "|---|---|---|---|---|---|"]
 md += [f"| {abs(l[0])} | {l[1]} | {l[2]} | {l[5]} | {l[6]} | {l[10]} |" for l in lignes]
 md += ["", "## Alertes"] + [f"- {a}" for a in alertes]
+md += ["", "## À vérifier (information)"] + [f"- {m}" for m in mentions]
 open(OUT + "controle_homologation.md", "w").write("\n".join(md))
-json.dump({"horodatage": ts, "elements": [list(map(str, l)) for l in lignes], "alertes": alertes},
+json.dump({"horodatage": ts, "elements": [list(map(str, l)) for l in lignes], "alertes": alertes, "a_verifier": mentions},
           open(OUT + "controle_homologation.json", "w"), ensure_ascii=False, indent=1)
 print("\n".join(md))
 sys.exit(1 if alertes else 0)

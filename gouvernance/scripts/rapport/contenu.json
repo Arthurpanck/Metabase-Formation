@@ -4,7 +4,7 @@
  "meta": [
   "Entreprise fictive : **Groupe Altaïr** (3 directions, 4 délégations, 7 services)",
   "Metabase Community Edition **v0.65.9.3**, OpenLDAP, Postgres 16",
-  "Simulation : 3 tours × 5 agents Claude Haiku 5.5, 1325 actions journalisées",
+  "Simulation : 4 tours × 5 agents Claude Haiku 5.5, 1964 actions journalisées",
   "Décembre 2026"
  ],
  "footer": "Gouvernance Metabase CE – Groupe Altaïr (fictif)",
@@ -22,11 +22,11 @@
   },
   {
    "t": "p",
-   "text": "Ce que j'ai fait : une instance Metabase Community Edition v0.65.9.3 avec Postgres, un annuaire OpenLDAP fictif (10 puis 11 salariés, 3 directions, 4 délégations, 6 puis 7 services), une recherche documentaire (documentation Metabase, forum Discourse, Reddit), 27 tests de droits automatisés, puis **trois tours de simulation de 5 agents Claude Haiku 5.5** jouant des salariés : 1325 actions réelles dans Metabase, avec l'identité LDAP de chaque personnage."
+   "text": "Ce que j'ai fait : une instance Metabase Community Edition v0.65.9.3 avec Postgres, un annuaire OpenLDAP fictif (10 puis 11 salariés, 3 directions, 4 délégations, 6 puis 7 services), une recherche documentaire (documentation Metabase, forum Discourse, Reddit), 54 tests automatisés (27 de droits, 27 d'homologation), puis **quatre tours de simulation de 5 agents Claude Haiku 5.5** jouant des salariés : 1964 actions réelles dans Metabase, avec l'identité LDAP de chaque personnage."
   },
   {
    "t": "h3",
-   "text": "Les 9 conclusions à retenir"
+   "text": "Les 10 conclusions à retenir"
   },
   {
    "t": "numbers",
@@ -40,7 +40,8 @@
     "**Les règles « de bonne conduite » ne sont pas appliquées par l'outil** : dans un espace partagé (atelier), n'importe quel membre peut mettre à la corbeille le travail d'un autre. On ne peut pas non plus annoter l'élément d'un collègue sans droit d'écriture sur sa collection. D'où un sas « Propositions » par délégation et des revues régulières par les référents.",
     "**Quatre pièges techniques réels**, rencontrés en testant : (1) déplacer une collection ne lui applique pas les droits de son nouveau parent ; (2) une collection mise à la corbeille garde ses droits ; (3) poser des droits par schéma ne ferme pas les autres schémas, il faut mettre « Non » partout ; (4) un compte supprimé du LDAP garde ses sessions ouvertes tant qu'on ne le désactive pas dans Metabase.",
     "**Un modèle partagé passe outre les droits de connexion** : au tour C, un modèle RH agrégé publié dans la Bibliothèque a pu être exécuté (et réutilisé) par une personne sans aucun droit sur la connexion RH. C'est ce qui rend la couche sémantique possible, mais le référent qui publie décide de fait qui voit les données : un modèle issu d'une source sensible se range là où son public est voulu.",
-    "**Résultat mesuré** : du tour A au tour B, les modifications du travail d'autrui passent de 6 (dont un tableau de bord et un modèle officiels) à 1 (un brouillon d'atelier), les requêtes réussies sur les salaires de 3 à 0, et les noms non conformes de 10 à 4. Tout le monde a réutilisé le même modèle certifié au lieu de réécrire sa propre requête « CA »."
+    "**Résultat mesuré** : du tour A au tour B, les modifications du travail d'autrui passent de 6 (dont un tableau de bord et un modèle officiels) à 1 (un brouillon d'atelier), les requêtes réussies sur les salaires de 3 à 0, et les noms non conformes de 10 à 4. Tout le monde a réutilisé le même modèle certifié au lieu de réécrire sa propre requête « CA ».",
+    "**Des métriques et questions homologuées, c'est faisable et fonctionnel en OSS** (section 10). Une collection « ✅ Référentiel homologué » en lecture pour tous et en écriture pour un seul Comité data, des **métriques construites sur des modèles**, une fiche normalisée et un contrôle automatique quotidien suffisent. Au tour D, 17 tentatives de modification hors Comité ont été refusées. L'auto-homologation, la modification silencieuse par un membre du Comité et le faux badge « ✅ » ont été détectés, puis corrigés, ou restaurés automatiquement dans le cas de la modification. À la fin, 17 éléments homologués, dont 16 par une autre personne que leur auteur, et 0 alerte. 27 tests automatisés le confirment."
    ]
   },
   {
@@ -51,6 +52,8 @@
    "t": "code",
    "lines": [
     "Notre analyse (racine)                 tous : lecture | admin : écriture",
+    "├── ✅ Référentiel homologué          tous : lecture | Comité data : écriture",
+    "│   └── Modèles / Métriques / Questions / Tableaux de bord de référence  (+ catalogue épinglé)",
     "├── Bibliothèque de données           tous : lecture | référents : écriture",
     "│   └── Commercial / Finance / Opérations   modèles « [Modèle] Domaine – Objet »",
     "├── Direction X  = OFFICIEL            direction : lecture | référents, encadrement",
@@ -94,11 +97,11 @@
     ],
     [
      "Tours",
-     "**A** : la gouvernance que tu as décrite. **B** : la gouvernance proposée, avec une charte. **C** : « un mois plus tard », avec d'autres salariés et des événements de cycle de vie (mutation, départ, nouveau service créé depuis le LDAP)."
+     "**A** : la gouvernance que tu as décrite. **B** : la gouvernance proposée, avec une charte. **C** : « un mois plus tard », avec d'autres salariés et des événements de cycle de vie (mutation, départ, nouveau service créé depuis le LDAP). **D** : « trois mois plus tard », construction d'un référentiel de métriques et de questions homologuées par un Comité data."
     ],
     [
      "Contrôles",
-     "27 tests de droits automatisés (`tests_b.py`), audit de l'état après chaque tour (`audit.py` : historique des révisions, doublons, noms, corbeille), statistiques des journaux (`stats.py`)."
+     "27 tests de droits (`tests_b.py`) et 27 tests d'homologation (`tests_d.py`) automatisés, contrôle quotidien du référentiel (`controle_homologation.py`), audit de l'état après chaque tour (`audit.py` : historique des révisions, doublons, noms, corbeille), statistiques des journaux (`stats.py`)."
     ]
    ],
    "widths": [
@@ -109,7 +112,7 @@
   },
   {
    "t": "callout",
-   "text": "**Limites honnêtes.** (1) Les agents sont rapides : un tour a duré 2 à 3 minutes d'horloge pour 400 à 450 actions, soit plutôt une semaine de travail compressée que 20 minutes de vraie vie. (2) Ils passent par l'API, pas par l'écran : les droits sont identiques, mais pas les erreurs d'ergonomie. (3) Le garde-fou de sécurité de l'environnement d'agents a bloqué quelques archivages destructifs avant qu'ils n'atteignent Metabase (signalé par les agents) ; le fait qu'un collègue puisse archiver ton travail est néanmoins prouvé par le tour A, le tour B et le test T21. (4) Une seule version (0.65.9.3) a été testée.",
+   "text": "**Limites honnêtes.** (1) Les agents sont rapides : un tour a duré 2 à 4 minutes d'horloge pour 400 à 600 actions, soit plutôt une semaine de travail compressée que 20 minutes de vraie vie. (2) Ils passent par l'API, pas par l'écran : les droits sont identiques, mais pas les erreurs d'ergonomie. (3) Le garde-fou de sécurité de l'environnement d'agents a bloqué quelques archivages destructifs avant qu'ils n'atteignent Metabase (signalé par les agents) ; le fait qu'un collègue puisse archiver ton travail est néanmoins prouvé par le tour A, le tour B et le test T21. (4) Une seule version (0.65.9.3) a été testée.",
    "color": "FFF2CC",
    "bar": "BF8F00"
   },
@@ -551,7 +554,7 @@
   },
   {
    "t": "p",
-   "text": "27 tests rejoués par script (`scripts/tests_b.py`) avec les comptes LDAP. Les trois premiers ont échoué à la première exécution (pièges de la section 10) et passent après correction."
+   "text": "27 tests rejoués par script (`scripts/tests_b.py`) avec les comptes LDAP. Les trois premiers ont échoué à la première exécution (pièges de la section 11) et passent après correction."
   },
   {
    "t": "table",
@@ -974,7 +977,629 @@
   },
   {
    "t": "h1",
-   "text": "10. Pièges découverts (à connaître avant de déployer)",
+   "text": "10. Métriques et questions homologuées : un référentiel fonctionnel en OSS",
+   "newpage": true
+  },
+  {
+   "t": "callout",
+   "text": "**Réponse courte.** Oui. On peut mettre à disposition de tous des **métriques et des questions « toutes faites » homologuées** en Community Edition, de façon fonctionnelle : tout le monde les utilise et les décline sans pouvoir les modifier, seul un Comité data peut les publier, et un contrôle automatique quotidien rattrape ce que l'outil ne sait pas empêcher (auto-homologation, faux badges, modification silencieuse). Le badge « vérifié » et les collections officielles de la version payante sont remplacés par **une collection réservée, un préfixe « ✅ », une fiche normalisée et un catalogue** calculé chaque nuit.",
+   "color": "DEEAF6",
+   "bar": "1F4E79"
+  },
+  {
+   "t": "h2",
+   "text": "10.1 Le dispositif"
+  },
+  {
+   "t": "code",
+   "lines": [
+    "✅ Référentiel homologué (66)   tous : lecture | Comité data : écriture",
+    "├── ✅ Catalogue des indicateurs homologués (épinglé)",
+    "├── Modèles homologués (67)      « ✅ [Modèle] Commercial – Ventes »…",
+    "├── Métriques homologuées (68)   « ✅ CA HT », « ✅ Budget »… (sur modèles)",
+    "├── Questions de référence (69)  construites avec les métriques",
+    "└── Tableaux de bord de référence (70)  avec filtre Délégation",
+    "Bibliothèque > Commercial / Finance / Opérations",
+    "    = antichambre : les référents y proposent « À HOMOLOGUER »"
+   ]
+  },
+  {
+   "t": "table",
+   "header": [
+    "Pièce",
+    "Comment c'est fait en OSS"
+   ],
+   "rows": [
+    [
+     "Comité data",
+     "Un groupe LDAP `cn=comite-data` synchronisé vers le groupe Metabase « Comité data » (script de provisionnement, générique pour tout `comite-*`). Membres : un référent commercial et la référente finance."
+    ],
+    [
+     "Collection réservée",
+     "« ✅ Référentiel homologué » et ses 4 sous-collections : lecture pour « All Users », écriture pour le seul Comité. Le Comité a aussi l'écriture sur la Bibliothèque pour pouvoir **déplacer** un candidat vers le référentiel (`gouvernance_d.py`)."
+    ],
+    [
+     "Métriques",
+     "Type de carte « métrique » de Metabase (disponible en OSS) : un agrégat nommé, réutilisable dans l'éditeur graphique, ventilable et filtrable. **Toujours définie sur un modèle**, jamais sur une table brute (sinon inutilisable par les non-initiés, test D06-D08 et piège ci-dessous)."
+    ],
+    [
+     "Fiche",
+     "Description normalisée de chaque élément : `DÉFINITION | CALCUL | SOURCE (modèle #id) | PÉRIMÈTRE | PROPRIÉTAIRE | HOMOLOGUÉ PAR | VERSION`."
+    ],
+    [
+     "Badge",
+     "Préfixe « ✅ » dans le nom, réservé au référentiel, et épinglage des éléments phares."
+    ],
+    [
+     "Circuit",
+     "L'auteur propose dans la Bibliothèque (« À HOMOLOGUER ») ; un **autre** membre du Comité vérifie, complète la fiche, déplace et préfixe. Une modification passe par une nouvelle version, jamais par une retouche directe."
+    ],
+    [
+     "Contrôle quotidien",
+     "`controle_homologation.py` (admin, chaque nuit) : empreinte de chaque définition (dépendances comprises), auteur et homologateur tirés de l'historique des révisions, et 7 contrôles. Il alimente la table `vitrine.catalogue_homologation`, lisible par tous. Option `--restaurer` : remet automatiquement la version homologuée en cas de dérive."
+    ]
+   ],
+   "widths": [
+    1.6,
+    5.4
+   ],
+   "status": false
+  },
+  {
+   "t": "h3",
+   "text": "Les contrôles automatiques"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Statut",
+    "Ce qui est détecté",
+    "Pourquoi l'outil ne l'empêche pas"
+   ],
+   "rows": [
+    [
+     "FICHE INCOMPLÈTE",
+     "Description sans DÉFINITION, SOURCE, PROPRIÉTAIRE ou VERSION",
+     "Aucun champ obligatoire en OSS"
+    ],
+    [
+     "NOM NON PRÉFIXÉ",
+     "Élément du référentiel sans « ✅ »",
+     "Convention de nommage"
+    ],
+    [
+     "AUTO-HOMOLOGATION",
+     "Celui qui a déplacé l'élément dans le référentiel est aussi son auteur",
+     "Pas de circuit de validation à deux personnes"
+    ],
+    [
+     "DÉPENDANCE NON HOMOLOGUÉE",
+     "Métrique, question ou tableau de bord reposant sur un modèle ou une métrique hors référentiel",
+     "Les dépendances ne sont pas gouvernées"
+    ],
+    [
+     "DÉRIVE (puis RESTAURÉ)",
+     "Définition modifiée depuis l'homologation, y compris par cascade (modèle modifié → métriques et tableaux de bord en dérive)",
+     "Un membre du Comité peut modifier sans laisser de trace visible"
+    ],
+    [
+     "SORTI DU RÉFÉRENTIEL",
+     "Élément homologué archivé, supprimé ou déplacé",
+     "Le Comité peut archiver"
+    ],
+    [
+     "NOM TROMPEUR",
+     "« ✅ » ou « homologué » dans un nom hors du référentiel (inventaire complet, car la recherche de Metabase ignore « ✅ »)",
+     "N'importe qui peut nommer sa question comme il veut"
+    ]
+   ],
+   "widths": [
+    1.8,
+    3.4,
+    2.4
+   ],
+   "status": false
+  },
+  {
+   "t": "h2",
+   "text": "10.2 Tests automatisés (27 tests, tous conformes)"
+  },
+  {
+   "t": "p",
+   "text": "Rejoués par script (`scripts/tests_d.py`) avec les comptes LDAP réels : une référente propose, le Comité homologue, des consommateurs utilisent, puis on joue les tricheries et les erreurs. Les objets de test sont supprimés à la fin."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Test",
+    "Description",
+    "Attendu",
+    "Obtenu",
+    "Conforme"
+   ],
+   "rows": [
+    [
+     "D01",
+     "La référente propose un modèle candidat dans Bibliothèque > Commercial",
+     "200",
+     "200",
+     "oui"
+    ],
+    [
+     "D02",
+     "La référente propose une métrique candidate (sur le modèle)",
+     "200",
+     "200",
+     "oui"
+    ],
+    [
+     "D03",
+     "La référente enregistre directement dans le Référentiel homologué",
+     "403",
+     "403",
+     "oui"
+    ],
+    [
+     "D04",
+     "La référente déplace elle-même sa métrique dans le Référentiel",
+     "403",
+     "403",
+     "oui"
+    ],
+    [
+     "D05",
+     "Le Comité data homologue (déplace + préfixe ✅) le modèle et la métrique",
+     "200/200",
+     "200/200",
+     "oui"
+    ],
+    [
+     "D06",
+     "Un commercial (sans droit sur les tables) exécute la métrique homologuée",
+     "OK",
+     "[[30621800.0]]",
+     "oui"
+    ],
+    [
+     "D07",
+     "Il l'utilise dans sa question (découpage délégation + filtre offre)",
+     "OK",
+     "[['COM-NORD', 7663900.0]]",
+     "oui"
+    ],
+    [
+     "D08",
+     "Il enregistre cette question dans son atelier",
+     "200",
+     "200",
+     "oui"
+    ],
+    [
+     "D09",
+     "Il modifie / archive la métrique homologuée",
+     "403/403",
+     "403/403",
+     "oui"
+    ],
+    [
+     "D10",
+     "La référente auteure modifie sa métrique une fois homologuée",
+     "403",
+     "403",
+     "oui"
+    ],
+    [
+     "D11",
+     "Un responsable des opérations (autre direction) utilise la métrique commerciale",
+     "OK (référentiel commun)",
+     "[['COM-NORD', 15319800.0], ['COM-SUD', 1",
+     "oui"
+    ],
+    [
+     "D12",
+     "Le Comité publie une question et un tableau de bord de référence avec filtre « Délégation »",
+     "200",
+     "200",
+     "oui"
+    ],
+    [
+     "D13",
+     "Un commercial filtre le tableau de bord de référence sur COM-SUD",
+     "≈ 15,3 M€",
+     "15302000.0",
+     "oui"
+    ],
+    [
+     "D14",
+     "Le Comité épingle la métrique ; le commercial la voit épinglée",
+     "épinglée",
+     "['✅ TEST-D CA HT']",
+     "oui"
+    ],
+    [
+     "D15",
+     "Un commercial duplique une question homologuée dans son atelier sous un nom « ✅ … »",
+     "possible (pas de verrou)",
+     "copie sur place 403 ; duplication dans l",
+     "oui"
+    ],
+    [
+     "D16",
+     "Lucas (Comité ET référent) homologue sa propre métrique",
+     "techniquement possible",
+     "200",
+     "oui"
+    ],
+    [
+     "D17",
+     "Le contrôle détecte le faux « ✅ » rangé hors référentiel",
+     "NOM TROMPEUR",
+     "détecté",
+     "oui"
+    ],
+    [
+     "D18",
+     "Le contrôle détecte l'auto-homologation (auteur = homologateur)",
+     "AUTO-HOMOLOGATION",
+     "détecté",
+     "oui"
+    ],
+    [
+     "D19",
+     "Métrique homologuée enregistrée au catalogue, homologateur = Marie, sans alerte",
+     "OK / mgarcia",
+     "OK / mgarcia",
+     "oui"
+    ],
+    [
+     "D20",
+     "Un membre du Comité modifie la métrique homologuée sans décision : le chiffre change en silence",
+     "valeur différente",
+     "[[22965900.0]]",
+     "oui"
+    ],
+    [
+     "D21",
+     "Le contrôle détecte la dérive (métrique ET éléments qui en dépendent)",
+     "DÉRIVE",
+     "2 alerte(s)",
+     "oui"
+    ],
+    [
+     "D22",
+     "Le contrôle restaure la révision homologuée (--restaurer) : le chiffre d'origine revient",
+     "[[30621800.0]]",
+     "[[30621800.0]]",
+     "oui"
+    ],
+    [
+     "D23",
+     "Modifier le MODÈLE source (même par un admin) fait dériver les métriques, questions et tableaux qui en dépendent",
+     "DÉRIVE en cascade",
+     "5 éléments",
+     "oui"
+    ],
+    [
+     "D24",
+     "Restauration en cascade : modèle et métrique reviennent",
+     "[[30621800.0]]",
+     "[[30621800.0]]",
+     "oui"
+    ],
+    [
+     "D25",
+     "Mise à la corbeille d'une métrique homologuée : signalée « SORTI DU RÉFÉRENTIEL »",
+     "SORTI",
+     "détecté",
+     "oui"
+    ],
+    [
+     "D26",
+     "Un commercial consulte le catalogue (statuts de contrôle) dans la vitrine",
+     "OK",
+     "[['AUTO-HOMOLOGATION', 2], ['OK', 2], ['",
+     "oui"
+    ],
+    [
+     "D27",
+     "La recherche Metabase trouve-t-elle les éléments préfixés « ✅ » ?",
+     "non (l'emoji est ignoré)",
+     "aucun résultat",
+     "oui"
+    ]
+   ],
+   "widths": [
+    0.6,
+    4.2,
+    1.5,
+    1.6,
+    1.1
+   ],
+   "status": true
+  },
+  {
+   "t": "h2",
+   "text": "10.3 Tour D : le référentiel construit par les agents"
+  },
+  {
+   "t": "p",
+   "text": "Trois mois plus tard, la direction veut des chiffres uniques pour tout le groupe. Cinq agents Haiku 5.5 ont joué les rôles suivants. Claire est la référente COM-NORD, autrice des propositions. Lucas, référent COM-SUD, et Marie, référente FIN-CG et paie, forment le Comité data. Karim est commercial et consommateur pressé. Sophie est la directrice commerciale. Ils partaient d'un référentiel vide et d'une charte complétée (règles 10 à 16). Le contrôle « de nuit » tournait chaque minute pendant la simulation, avec restauration automatique. Un épilogue scripté, joué avec les mêmes comptes (50 actions), a ensuite bouclé le circuit : Lucas a homologué les métriques Finance et le tableau de bord de Marie, Marie a réhomologué la métrique auto-homologuée de Lucas, et Claire a livré la version 2 de la question refusée."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Indicateur",
+    "Tour D"
+   ],
+   "rows": [
+    [
+     "Actions journalisées (agents + épilogue de 50 actions)",
+     "639"
+    ],
+    [
+     "Écritures réussies",
+     "165"
+    ],
+    [
+     "Refus (403)",
+     "74"
+    ],
+    [
+     "Actions des 5 agents (hors épilogue)",
+     "589"
+    ],
+    [
+     "Tentatives d'écriture dans le référentiel hors Comité",
+     "17, toutes refusées (403) : enregistrer ou déplacer vers le référentiel, modifier, renommer ou archiver une métrique homologuée"
+    ],
+    [
+     "Écritures réussies dans le référentiel hors Comité",
+     "0"
+    ],
+    [
+     "Éléments homologués à la fin",
+     "17 : 4 modèles, 6 métriques, 5 questions de référence, 1 tableau de bord avec filtre, le catalogue"
+    ],
+    [
+     "Quatre yeux",
+     "16 éléments sur 16 homologués par une autre personne que l'auteur (après réhomologation de « ✅ CA HT Sud »)"
+    ],
+    [
+     "Alertes du contrôle",
+     "Pendant le tour : 1 auto-homologation, 1 dérive (restaurée en 24 secondes), 1 faux badge « ✅ ». À la fin : 0 alerte"
+    ],
+    [
+     "Concordance des chiffres",
+     "CA HT 30 621 800 € identique en SQL, métrique, questions maison et tableau de bord (Nord 15 319 800 + Sud 15 302 000)"
+    ]
+   ],
+   "widths": [
+    3,
+    5
+   ],
+   "status": false
+  },
+  {
+   "t": "h3",
+   "text": "Contenu homologué à la fin du tour"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Élément",
+    "Type",
+    "Nom",
+    "Auteur",
+    "Homologué par",
+    "Statut du contrôle"
+   ],
+   "rows": [
+    [
+     "171",
+     "question",
+     "✅ Catalogue des indicateurs homologués",
+     "admin",
+     "admin",
+     "OK"
+    ],
+    [
+     "82",
+     "modèle",
+     "✅ [Modèle] Commercial – Clients",
+     "cmartin",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "81",
+     "modèle",
+     "✅ [Modèle] Commercial – Objectifs mensuels",
+     "cmartin",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "76",
+     "modèle",
+     "✅ [Modèle] Commercial – Ventes",
+     "cmartin",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "139",
+     "modèle",
+     "✅ [Modèle] Finance – Budget vs réalisé mensuel",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "178",
+     "métrique",
+     "✅ Budget",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "175",
+     "métrique",
+     "✅ CA HT",
+     "cmartin",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "198",
+     "métrique",
+     "✅ CA HT Sud",
+     "lfournier",
+     "mgarcia",
+     "OK"
+    ],
+    [
+     "176",
+     "métrique",
+     "✅ Nombre de ventes",
+     "cmartin",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "177",
+     "métrique",
+     "✅ Panier moyen",
+     "cmartin",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "186",
+     "métrique",
+     "✅ Réalisé",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "228",
+     "question",
+     "✅ CA HT par délégation",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "236",
+     "question",
+     "✅ CA HT par délégation et par mois",
+     "cmartin",
+     "mgarcia",
+     "OK"
+    ],
+    [
+     "229",
+     "question",
+     "✅ Nombre de ventes par délégation",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "230",
+     "question",
+     "✅ Panier moyen par délégation",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "180",
+     "question",
+     "✅ Top offres",
+     "cmartin",
+     "mgarcia",
+     "OK"
+    ],
+    [
+     "30",
+     "tableau de bord",
+     "✅ Pilotage commercial groupe",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ]
+   ],
+   "widths": [
+    0.7,
+    1.1,
+    2.6,
+    0.9,
+    1.1,
+    2.2
+   ],
+   "status": false
+  },
+  {
+   "t": "h3",
+   "text": "Ce qui s'est passé"
+  },
+  {
+   "t": "bullets",
+   "items": [
+    "**Le circuit a été suivi spontanément.** Claire a d'abord essayé d'enregistrer, puis de déplacer, ses métriques directement dans le référentiel : 6 refus. Elle les a ensuite proposées dans la Bibliothèque avec la fiche complète. Lucas les a vérifiées en SQL (6 000 ventes, 30 621 800 €, panier moyen 5 103,63 €), puis homologuées, renommées « ✅ » et épinglées.",
+    "**Le Comité a refusé un élément.** Marie a rejeté la question 179 « CA HT par délégation et par mois » : la fiche annonçait un découpage mensuel que la requête ne faisait pas. Le refus est noté dans la description. Claire a livré une version 2 (#236, ventilée par mois), que Marie a homologuée, et la version 1 a été archivée.",
+    "**Auto-homologation détectée puis corrigée.** Lucas a homologué lui-même sa métrique « CA HT Sud » (198). Le contrôle l'a signalée dès le premier passage, et Marie a déposé une demande de réhomologation dans le sas. À l'épilogue, Marie l'a sortie vers la Bibliothèque puis replacée dans le référentiel : son nom apparaît désormais comme homologatrice et l'alerte a disparu.",
+    "**Modification silencieuse annulée.** Lucas, membre du Comité, a modifié directement la requête de « ✅ Panier moyen » (177) par l'API. Rien ne l'en a empêché. Le contrôle suivant a détecté la dérive et rétabli la version homologuée 24 secondes plus tard : l'historique montre « Admin Plateforme est revenu à une version antérieure ».",
+    "**Quatre yeux respectés par conviction.** Marie a refusé de placer elle-même son tableau de bord « Pilotage commercial groupe » dans le référentiel, parce qu'elle en était l'autrice. Il n'y est entré qu'à l'épilogue, après le contrôle de Lucas, une fois sorti de sa collection personnelle (que le Comité ne peut pas lire).",
+    "**Les consommateurs ont utilisé les métriques sans pouvoir les toucher.** Karim (5 refus en modification ou archivage, 2 en déplacement) et Sophie (4 refus) ont construit leurs questions et tableaux de bord sur « ✅ CA HT », « ✅ Nombre de ventes » et « ✅ CA HT Sud », avec ventilation et filtre Délégation. Karim a vérifié que son chiffre maison Nord était égal à la métrique.",
+    "**Faux badge repéré et corrigé.** Karim a créé « ✅ CA homologué Nord » dans son atelier. Le contrôle l'a classé NOM TROMPEUR, et la référente Nord l'a renommé « CA Nord maison (Karim, non homologué) », avec un renvoi vers la métrique officielle.",
+    "**Le modèle RH n'est pas entré au référentiel.** Marie a jugé que la masse salariale par direction restait sensible même agrégée, puisque le référentiel est lisible par tous. Lucas a pourtant pu exécuter ce modèle depuis la Bibliothèque Finance : c'est le piège du tour C, toujours présent tant que le modèle n'est pas rangé dans un espace restreint.",
+    "**Des fantômes dans la recherche.** Les objets de test supprimés définitivement restaient listés dans la recherche, avec le compte de Marie comme créatrice, et renvoyaient 404 à l'ouverture. Trois agents ont cru à des éléments homologués « d'origine inconnue ». Un `POST /api/search/re-init` en admin les a fait disparaître.",
+    "**Les manques de l'outil des agents ont été corrigés entre deux passages.** Ils signalaient l'absence de découpage par mois, d'exclusion d'une valeur et un libellé de filtre peu lisible. Ces options ont été ajoutées à `mb.py` ; dans l'interface Metabase, elles existent déjà."
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Enseignements"
+  },
+  {
+   "t": "bullets",
+   "items": [
+    "Le dispositif est **fonctionnel** : un chiffre unique, utilisé et décliné par tous, modifiable par personne hors Comité, et tracé (auteur, homologateur, version, statut) dans un catalogue lisible par tous.",
+    "Ce que Metabase OSS impose (droits de collection) et ce que le contrôle rattrape (quatre yeux, dérive, faux badge) se complètent : aucun écart n'a duré plus d'un passage du contrôle.",
+    "Un Comité de deux personnes est fragile : chacun dépend de l'autre pour homologuer son propre travail. Prévoir trois membres, dont au moins un hors du domaine commercial.",
+    "Le sas n'a pas de statut « traité » : il faut une revue hebdomadaire, ou un champ « TRAITÉ LE … » dans le nom ou la description.",
+    "La fiche doit dire exactement ce que fait la requête (cas de la question 179) : le Comité recalcule chaque chiffre en SQL avant d'homologuer.",
+    "Après des tests ou des suppressions définitives, relancer l'indexation de la recherche ; mieux, archiver plutôt que supprimer."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "10.4 Règles à ajouter à la charte"
+  },
+  {
+   "t": "numbers",
+   "id": 4,
+   "items": [
+    "Les chiffres « officiels groupe » sont dans « ✅ Référentiel homologué », et seulement là. Le catalogue épinglé dit qui a défini et qui a validé chaque chiffre.",
+    "Une métrique s'appuie toujours sur un modèle homologué ; une question de référence s'appuie sur des métriques homologuées.",
+    "Quatre yeux : l'auteur n'homologue jamais son propre travail. Le contrôle quotidien signale toute auto-homologation.",
+    "On ne modifie pas un élément homologué : on propose une version 2 dans la Bibliothèque, un autre membre l'homologue et archive la version 1. Toute retouche directe de la définition est annulée automatiquement la nuit suivante.",
+    "Pour adapter un chiffre homologué : le dupliquer dans sa collection personnelle ou son atelier, **sans** « ✅ » dans le nom.",
+    "Le Comité data passe en revue le catalogue chaque semaine (statuts différents de OK) et les demandes déposées dans la Bibliothèque."
+   ]
+  },
+  {
+   "t": "callout",
+   "text": "**Limites qui restent en OSS.** (1) Entre deux contrôles, un membre du Comité peut modifier un chiffre homologué : la fenêtre dure jusqu'à la nuit suivante (on peut lancer le contrôle toutes les heures). (2) Les quatre yeux sont **détectés**, pas **imposés**. (3) Le « ✅ » n'est pas un vrai badge : n'importe qui peut l'écrire, d'où la détection des noms trompeurs, et la recherche de Metabase ne le trouve pas. (4) Le contrôle porte sur la définition (requête, filtres, dépendances), pas sur la mise en forme ni sur les données elles-mêmes : si la table source change, le chiffre change sans dérive. (5) Avec Pro ou Enterprise, les collections officielles et la vérification de contenu donneraient un vrai badge, visible dans la recherche ; le circuit et le contrôle quotidien resteraient utiles.",
+   "color": "FFF2CC",
+   "bar": "BF8F00"
+  },
+  {
+   "t": "h1",
+   "text": "11. Pièges découverts (à connaître avant de déployer)",
    "newpage": true
   },
   {
@@ -1051,6 +1676,36 @@
      "Racine réservée aux admins, sous-collections par direction"
     ],
     [
+     "La recherche de Metabase ignore l'emoji « ✅ »",
+     "Impossible de retrouver les éléments homologués par « ✅ », ni les faux badges (D27)",
+     "Ranger par collection ; détecter les faux badges par inventaire complet (`controle_homologation.py`)"
+    ],
+    [
+     "Une métrique définie sur une table brute n'est réutilisable que par ceux qui ont droit sur la table",
+     "Exécutable par tous, mais ventilation et réutilisation refusées (403) sans droit sur la table",
+     "Toujours définir les métriques sur un modèle homologué"
+    ],
+    [
+     "« Dupliquer » une question copie dans la même collection",
+     "403 pour un consommateur qui duplique un élément du référentiel (D15)",
+     "Réenregistrer la requête dans sa collection (commande `dup`), sans « ✅ »"
+    ],
+    [
+     "Un membre du Comité peut modifier un élément homologué sans trace visible",
+     "Requête de « ✅ Panier moyen » changée par l'API (tour D)",
+     "Contrôle d'empreinte quotidien (ou horaire) avec restauration automatique"
+    ],
+    [
+     "Modifier un modèle change tous les chiffres qui en dépendent",
+     "Une retouche du modèle Ventes a fait dériver 5 éléments d'un coup (D23)",
+     "Empreinte calculée dépendances comprises ; restauration en cascade (D24)"
+    ],
+    [
+     "Suppression définitive : fantômes dans la recherche",
+     "Objets de test supprimés toujours listés (404 à l'ouverture), pris pour des éléments homologués par trois agents",
+     "Archiver plutôt que supprimer ; sinon `POST /api/search/re-init` en admin"
+    ],
+    [
      "Partage public actif par défaut",
      "Lien public possible pour un admin (pas pour les autres, T25)",
      "Le désactiver si inutile (Admin > Paramètres > Partage public)"
@@ -1065,7 +1720,7 @@
   },
   {
    "t": "h1",
-   "text": "11. Ce qui resterait mieux résolu par Pro ou Enterprise",
+   "text": "12. Ce qui resterait mieux résolu par Pro ou Enterprise",
    "newpage": true
   },
   {
@@ -1081,7 +1736,7 @@
    "rows": [
     [
      "Collections officielles + vérification de contenu",
-     "Préfixes `[Modèle]`, collection « officiel » par convention, badge invisible pour l'utilisateur"
+     "Préfixes `[Modèle]` et « ✅ », référentiel homologué par convention, contrôle quotidien des faux badges ; le badge payant est visible dans la recherche"
     ],
     [
      "Groupe « Data Analysts » / Data Studio",
@@ -1116,7 +1771,7 @@
   },
   {
    "t": "h1",
-   "text": "12. Plan de mise en œuvre conseillé",
+   "text": "13. Plan de mise en œuvre conseillé",
    "newpage": true
   },
   {
@@ -1130,12 +1785,13 @@
     "**Nommer un référent data par délégation**, puis les former : modèles, descriptions, Bibliothèque, traitement du sas.",
     "**Publier la charte** dans la description des collections et à l'accueil.",
     "**Rituels** : sas chaque semaine, purge des ateliers tous les 90 jours, revue des droits chaque trimestre (relancer `tests_b.py` et `audit.py`).",
+    "**Référentiel homologué** : créer le Comité data dans le LDAP (`comite-data`), lancer `gouvernance_d.py`, planifier `controle_homologation.py --restaurer` chaque nuit, homologuer d'abord les modèles, puis 3 à 5 métriques phares (CA, volumes, panier) et un tableau de bord de référence ; rejouer `tests_d.py`.",
     "**Réévaluer Pro** après 3 mois si le nombre de délégations, le besoin de filtrage par ligne ou le volume de contenus périmés le justifient."
    ]
   },
   {
    "t": "h1",
-   "text": "13. Annexes : fichiers fournis",
+   "text": "14. Annexes : fichiers fournis",
    "newpage": true
   },
   {
@@ -1158,6 +1814,18 @@
      "Tests de droits, audit de l'instance, statistiques des journaux"
     ],
     [
+     "`scripts/gouvernance_d.py`",
+     "Référentiel homologué : collections, droits du Comité data, table catalogue"
+    ],
+    [
+     "`scripts/controle_homologation.py`",
+     "Contrôle quotidien (cron admin) : empreintes, quatre yeux, dérive et restauration, faux badges, catalogue"
+    ],
+    [
+     "`scripts/tests_d.py`",
+     "27 tests du circuit d'homologation"
+    ],
+    [
      "`scripts/mb.py`",
      "Client en ligne de commande utilisé par les agents"
     ],
@@ -1166,12 +1834,16 @@
      "Données fictives, rôles Postgres, annuaire fictif"
     ],
     [
-     "`agents/tourA|B|C/<uid>/`",
+     "`agents/tourA|B|C|D/<uid>/`",
      "Consignes, journaux (`journal.jsonl`) et rapports de chaque agent"
     ],
     [
-     "`agents/charte_B.md`",
-     "Charte utilisateur"
+     "`agents/charte_B.md`, `agents/charte_D.md`",
+     "Charte utilisateur, puis charte complétée des règles d'homologation (10 à 16)"
+    ],
+    [
+     "`resultats/controle_homologation.md`",
+     "Dernier compte rendu du contrôle (éléments homologués, alertes)"
     ],
     [
      "`resultats/`",

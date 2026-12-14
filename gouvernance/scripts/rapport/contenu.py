@@ -34,9 +34,9 @@ note("**Réponse courte.** Oui, une gouvernance solide est possible en Community
      "car l'OSS ne sait pas le faire finement.")
 p("Ce que j'ai fait : une instance Metabase Community Edition v0.65.9.3 avec Postgres, un annuaire OpenLDAP fictif (10 puis 11 salariés, "
   "3 directions, 4 délégations, 6 puis 7 services), une recherche documentaire (documentation Metabase, forum Discourse, Reddit), "
-  "27 tests de droits automatisés, puis **trois tours de simulation de 5 agents Claude Haiku 5.5** jouant des salariés : "
-  f"{SA['actions'] + SB['actions'] + (SC['actions'] if SC else 0)} actions réelles dans Metabase, avec l'identité LDAP de chaque personnage.")
-h3("Les 9 conclusions à retenir")
+  "54 tests automatisés (27 de droits, 27 d'homologation), puis **quatre tours de simulation de 5 agents Claude Haiku 5.5** jouant des salariés : "
+  f"{SA['actions'] + SB['actions'] + (SC['actions'] if SC else 0) + (SD['actions'] if SD else 0)} actions réelles dans Metabase, avec l'identité LDAP de chaque personnage.")
+h3("Les 10 conclusions à retenir")
 ol(1,
    "**Ton découpage est juste comme plan de classement, faux comme découpage des droits.** Au tour A, chaque commercial était membre "
    "du groupe de sa direction, donc pouvait modifier la collection de la Direction commerciale. Un commercial a renommé le tableau de bord "
@@ -68,9 +68,16 @@ ol(1,
    "**Résultat mesuré** : du tour A au tour B, les modifications du travail d'autrui passent de 6 (dont un tableau de bord et un modèle "
    f"officiels) à 1 (un brouillon d'atelier), les requêtes réussies sur les salaires de {SA['sql_rh_réussis']} à {SB['sql_rh_réussis']}, "
    "et les noms non conformes de 10 à 4. Tout le monde a réutilisé le même modèle certifié au lieu de réécrire sa propre requête « CA ».",
+   "**Des métriques et questions homologuées, c'est faisable et fonctionnel en OSS** (section 10). Une collection « ✅ Référentiel homologué » "
+   "en lecture pour tous et en écriture pour un seul Comité data, des **métriques construites sur des modèles**, une fiche normalisée et un "
+   "contrôle automatique quotidien suffisent. Au tour D, 17 tentatives de modification hors Comité ont été refusées. L'auto-homologation, la modification "
+   "silencieuse par un membre du Comité et le faux badge « ✅ » ont été détectés, puis corrigés, ou restaurés automatiquement dans le cas de la modification. À la fin, 17 éléments "
+   "homologués, dont 16 par une autre personne que leur auteur, et 0 alerte. 27 tests automatisés le confirment.",
 )
 h3("La gouvernance recommandée en une image")
 code("Notre analyse (racine)                 tous : lecture | admin : écriture",
+     "├── ✅ Référentiel homologué          tous : lecture | Comité data : écriture",
+     "│   └── Modèles / Métriques / Questions / Tableaux de bord de référence  (+ catalogue épinglé)",
      "├── Bibliothèque de données           tous : lecture | référents : écriture",
      "│   └── Commercial / Finance / Opérations   modèles « [Modèle] Domaine – Objet »",
      "├── Direction X  = OFFICIEL            direction : lecture | référents, encadrement",
@@ -96,11 +103,12 @@ tab(["Élément", "Détail"], [
                "contrôleur de gestion, nouvelle arrivée…), se connecte avec son compte LDAP et agit via l'API Metabase (ce que fait "
                "l'interface web, avec ses droits à lui). Chaque action est journalisée ; chaque agent rend un rapport."],
     ["Tours", "**A** : la gouvernance que tu as décrite. **B** : la gouvernance proposée, avec une charte. **C** : « un mois plus tard », "
-              "avec d'autres salariés et des événements de cycle de vie (mutation, départ, nouveau service créé depuis le LDAP)."],
-    ["Contrôles", "27 tests de droits automatisés (`tests_b.py`), audit de l'état après chaque tour (`audit.py` : historique des "
+              "avec d'autres salariés et des événements de cycle de vie (mutation, départ, nouveau service créé depuis le LDAP). "
+              "**D** : « trois mois plus tard », construction d'un référentiel de métriques et de questions homologuées par un Comité data."],
+    ["Contrôles", "27 tests de droits (`tests_b.py`) et 27 tests d'homologation (`tests_d.py`) automatisés, contrôle quotidien du référentiel (`controle_homologation.py`), audit de l'état après chaque tour (`audit.py` : historique des "
                   "révisions, doublons, noms, corbeille), statistiques des journaux (`stats.py`)."],
 ], widths=[1, 4])
-warn("**Limites honnêtes.** (1) Les agents sont rapides : un tour a duré 2 à 3 minutes d'horloge pour 400 à 450 actions, "
+warn("**Limites honnêtes.** (1) Les agents sont rapides : un tour a duré 2 à 4 minutes d'horloge pour 400 à 600 actions, "
      "soit plutôt une semaine de travail compressée que 20 minutes de vraie vie. (2) Ils passent par l'API, pas par l'écran : "
      "les droits sont identiques, mais pas les erreurs d'ergonomie. (3) Le garde-fou de sécurité de l'environnement d'agents a bloqué "
      "quelques archivages destructifs avant qu'ils n'atteignent Metabase (signalé par les agents) ; le fait qu'un collègue puisse "
@@ -294,13 +302,14 @@ note("**Réponse courte.** Oui. On peut mettre à disposition de tous des **mét
      "Le badge « vérifié » et les collections officielles de la version payante sont remplacés par **une collection réservée, un préfixe "
      "« ✅ », une fiche normalisée et un catalogue** calculé chaque nuit.")
 h2("10.1 Le dispositif")
-code("✅ Référentiel homologué (66)        tous : lecture | Comité data : écriture",
-     "├── ✅ Catalogue des indicateurs homologués   (épinglé, lu dans vitrine.catalogue_homologation)",
-     "├── Modèles homologués (67)          « ✅ [Modèle] Commercial – Ventes »…",
-     "├── Métriques homologuées (68)       « ✅ CA HT », « ✅ Nombre de ventes »…  (toujours sur un modèle homologué)",
-     "├── Questions de référence (69)      construites avec les métriques",
-     "└── Tableaux de bord de référence (70)   avec filtres (Délégation…)",
-     "Bibliothèque > Commercial / Finance / Opérations   = antichambre : les référents y proposent « À HOMOLOGUER »")
+code("✅ Référentiel homologué (66)   tous : lecture | Comité data : écriture",
+     "├── ✅ Catalogue des indicateurs homologués (épinglé)",
+     "├── Modèles homologués (67)      « ✅ [Modèle] Commercial – Ventes »…",
+     "├── Métriques homologuées (68)   « ✅ CA HT », « ✅ Budget »… (sur modèles)",
+     "├── Questions de référence (69)  construites avec les métriques",
+     "└── Tableaux de bord de référence (70)  avec filtre Délégation",
+     "Bibliothèque > Commercial / Finance / Opérations",
+     "    = antichambre : les référents y proposent « À HOMOLOGUER »")
 tab(["Pièce", "Comment c'est fait en OSS"], [
     ["Comité data", "Un groupe LDAP `cn=comite-data` synchronisé vers le groupe Metabase « Comité data » (script de provisionnement, générique pour tout `comite-*`). "
                     "Membres : un référent commercial et la référente finance."],
@@ -338,7 +347,7 @@ h2("10.3 Tour D : le référentiel construit par les agents")
 if D:
     p(D["intro"])
     if SD:
-        tab(["Indicateur", "Tour D"], [["Actions", str(SD["actions"])], ["Écritures réussies", str(SD["écritures"])],
+        tab(["Indicateur", "Tour D"], [["Actions journalisées (agents + épilogue de 50 actions)", str(SD["actions"])], ["Écritures réussies", str(SD["écritures"])],
                                        ["Refus (403)", str(SD["refusées"])]] + D.get("indicateurs", []), widths=[3, 5])
     h3("Contenu homologué à la fin du tour")
     if CTRL:
@@ -384,6 +393,12 @@ tab(["Piège", "Conséquence observée", "Parade"], [
     ["Un modèle s'exécute pour quiconque voit sa collection, quelle que soit sa connexion", "Modèle RH agrégé exécutable et réutilisable par une responsable transport sans droit RH (tour C)", "Ranger les modèles issus de sources sensibles dans une collection au public voulu ; n'y mettre que des agrégats"],
     ["Écrire dans une collection = pouvoir y archiver le travail des autres", "Ateliers et sas : dépôts de collègues mis à la corbeille (tours B et C), puis restaurés", "Corbeille restaurable, revue par le référent ; rien de plus en OSS"],
     ["Racine d'une arborescence partagée entre groupes", "La racine « Archives » rendait visibles les archives de toutes les directions (tour C)", "Racine réservée aux admins, sous-collections par direction"],
+    ["La recherche de Metabase ignore l'emoji « ✅ »", "Impossible de retrouver les éléments homologués par « ✅ », ni les faux badges (D27)", "Ranger par collection ; détecter les faux badges par inventaire complet (`controle_homologation.py`)"],
+    ["Une métrique définie sur une table brute n'est réutilisable que par ceux qui ont droit sur la table", "Exécutable par tous, mais ventilation et réutilisation refusées (403) sans droit sur la table", "Toujours définir les métriques sur un modèle homologué"],
+    ["« Dupliquer » une question copie dans la même collection", "403 pour un consommateur qui duplique un élément du référentiel (D15)", "Réenregistrer la requête dans sa collection (commande `dup`), sans « ✅ »"],
+    ["Un membre du Comité peut modifier un élément homologué sans trace visible", "Requête de « ✅ Panier moyen » changée par l'API (tour D)", "Contrôle d'empreinte quotidien (ou horaire) avec restauration automatique"],
+    ["Modifier un modèle change tous les chiffres qui en dépendent", "Une retouche du modèle Ventes a fait dériver 5 éléments d'un coup (D23)", "Empreinte calculée dépendances comprises ; restauration en cascade (D24)"],
+    ["Suppression définitive : fantômes dans la recherche", "Objets de test supprimés toujours listés (404 à l'ouverture), pris pour des éléments homologués par trois agents", "Archiver plutôt que supprimer ; sinon `POST /api/search/re-init` en admin"],
     ["Partage public actif par défaut", "Lien public possible pour un admin (pas pour les autres, T25)", "Le désactiver si inutile (Admin > Paramètres > Partage public)"],
 ], widths=[2.6, 3.4, 3])
 
@@ -392,7 +407,7 @@ h1("12. Ce qui resterait mieux résolu par Pro ou Enterprise")
 p("Pour décider en connaissance de cause : voici ce que chaque fonction payante remplacerait dans le dispositif OSS. "
   "Tarifs non vérifiés ici.")
 tab(["Fonction payante", "Ce qu'elle remplace dans le dispositif OSS"], [
-    ["Collections officielles + vérification de contenu", "Préfixes `[Modèle]`, collection « officiel » par convention, badge invisible pour l'utilisateur"],
+    ["Collections officielles + vérification de contenu", "Préfixes `[Modèle]` et « ✅ », référentiel homologué par convention, contrôle quotidien des faux badges ; le badge payant est visible dans la recherche"],
     ["Groupe « Data Analysts » / Data Studio", "Le référent n'aurait pas besoin d'être admin pour gérer les métadonnées des tables et la Library"],
     ["Sandboxing (filtrage par ligne avec attributs LDAP)", "Un seul modèle filtré par délégation au lieu de modèles ou vues par délégation"],
     ["Attributs utilisateur LDAP, filtre d'appartenance", "Les groupes LDAP à plat et le script de provisionnement"],
@@ -415,6 +430,8 @@ ol(3,
    "**Publier la charte** dans la description des collections et à l'accueil.",
    "**Rituels** : sas chaque semaine, purge des ateliers tous les 90 jours, revue des droits chaque trimestre (relancer `tests_b.py` "
    "et `audit.py`).",
+   "**Référentiel homologué** : créer le Comité data dans le LDAP (`comite-data`), lancer `gouvernance_d.py`, planifier `controle_homologation.py --restaurer` "
+   "chaque nuit, homologuer d'abord les modèles, puis 3 à 5 métriques phares (CA, volumes, panier) et un tableau de bord de référence ; rejouer `tests_d.py`.",
    "**Réévaluer Pro** après 3 mois si le nombre de délégations, le besoin de filtrage par ligne ou le volume de contenus périmés le justifient.")
 
 # ---------------------------------------------------------------- 13. Annexes
@@ -423,10 +440,14 @@ tab(["Fichier (dossier gouvernance/)", "Rôle"], [
     ["`scripts/gouvernance_a.py`, `gouvernance_b.py`, `gouvernance_b_prime.py`, `gouvernance_b_seconde.py`", "Mise en place des gouvernances A, B, B' et B'' (groupes, collections, droits)"],
     ["`scripts/config_ldap.py`, `provisionner_depuis_ldap.py`", "Configuration LDAP et provisionnement depuis l'annuaire"],
     ["`scripts/tests_b.py`, `audit.py`, `stats.py`", "Tests de droits, audit de l'instance, statistiques des journaux"],
+    ["`scripts/gouvernance_d.py`", "Référentiel homologué : collections, droits du Comité data, table catalogue"],
+    ["`scripts/controle_homologation.py`", "Contrôle quotidien (cron admin) : empreintes, quatre yeux, dérive et restauration, faux badges, catalogue"],
+    ["`scripts/tests_d.py`", "27 tests du circuit d'homologation"],
     ["`scripts/mb.py`", "Client en ligne de commande utilisé par les agents"],
     ["`sql/entrepot.sql`, `sql/roles.sql`, `ldap/annuaire.ldif`", "Données fictives, rôles Postgres, annuaire fictif"],
-    ["`agents/tourA|B|C/<uid>/`", "Consignes, journaux (`journal.jsonl`) et rapports de chaque agent"],
-    ["`agents/charte_B.md`", "Charte utilisateur"],
+    ["`agents/tourA|B|C|D/<uid>/`", "Consignes, journaux (`journal.jsonl`) et rapports de chaque agent"],
+    ["`agents/charte_B.md`, `agents/charte_D.md`", "Charte utilisateur, puis charte complétée des règles d'homologation (10 à 16)"],
+    ["`resultats/controle_homologation.md`", "Dernier compte rendu du contrôle (éléments homologués, alertes)"],
     ["`resultats/`", "Audits, tests, statistiques, recherche documentaire (`recherche_forums.md`)"],
 ], widths=[4, 5])
 h3("Sources principales (recherche documentaire)")
@@ -442,7 +463,7 @@ doc = {"title": "Gouvernance Metabase Community Edition",
        "subtitle": "Tests sur une instance réelle, annuaire LDAP fictif et simulation par agents",
        "meta": ["Entreprise fictive : **Groupe Altaïr** (3 directions, 4 délégations, 7 services)",
                 "Metabase Community Edition **v0.65.9.3**, OpenLDAP, Postgres 16",
-                f"Simulation : 3 tours × 5 agents Claude Haiku 5.5, {SA['actions'] + SB['actions'] + (SC['actions'] if SC else 0)} actions journalisées",
+                f"Simulation : 4 tours × 5 agents Claude Haiku 5.5, {SA['actions'] + SB['actions'] + (SC['actions'] if SC else 0) + (SD['actions'] if SD else 0)} actions journalisées",
                 "Décembre 2026"],
        "footer": "Gouvernance Metabase CE – Groupe Altaïr (fictif)",
        "blocks": B}
