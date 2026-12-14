@@ -16,7 +16,7 @@ Produit par [`controles.py`](controles.py) sur les 59 vidéos de `playlists.json
 | prérequis | OK |
 | renvois | OK |
 
-Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 29/29/29, `2-intermediaire` 20/20/20, `3-avance` 10/10/10. Liens Markdown vérifiés : 252.
+Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 28/28/28, `2-intermediaire` 21/21/21, `3-avance` 10/10/10. Liens Markdown vérifiés : 256.
 
 ## Mesures par vidéo
 
@@ -47,10 +47,9 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 29/29/29, `
 | 1-debutant/23 - Alerte Metabase - être prévenu par e-mail quand l'objectif est atteint.mp4 | 80.45 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.62 | 1.38 | 0.0 / 0.14, 2.8 s |
 | 1-debutant/24 - Collections et droits Metabase - ranger et partager son travail.mp4 | 177.80 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.52 | 0.88 | 0.0 / 0.0, 2.8 s |
 | 1-debutant/25 - Documents Metabase - créer, enrichir et partager un rapport.mp4 | 219.73 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.72 | 1.4 | 0.0 / 0.0, 2.8 s |
-| 1-debutant/26 - Mode Recherche de Metabase - l'IA explique une hausse, et on partage.mp4 | 241.90 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.74 | 1.13 | 0.0 / 0.0, 2.8 s |
-| 1-debutant/27 - Metabot dans Metabase - l'assistant IA qui prend le relais.mp4 | 167.73 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.56 | 1.34 | 0.0 / 0.0, 2.8 s |
-| 1-debutant/28 - Trouver ses données dans Metabase - recherche, palette et collections.mp4 | 281.01 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.68 | 1.12 | 0.0 / 0.14, 2.8 s |
-| 1-debutant/29 - Raccourcis clavier Metabase - aller plus vite partout.mp4 | 43.33 | 1920×1080 30 i/s | aac 2 can. | -16.7 | 3.46 | 1.33 | 0.0 / 0.0, 2.8 s |
+| 1-debutant/26 - Metabot dans Metabase - l'assistant IA qui prend le relais.mp4 | 167.73 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.56 | 1.34 | 0.0 / 0.0, 2.8 s |
+| 1-debutant/27 - Trouver ses données dans Metabase - recherche, palette et collections.mp4 | 281.01 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.68 | 1.12 | 0.0 / 0.14, 2.8 s |
+| 1-debutant/28 - Raccourcis clavier Metabase - aller plus vite partout.mp4 | 43.33 | 1920×1080 30 i/s | aac 2 can. | -16.7 | 3.46 | 1.33 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/01 - Expressions personnalisées Metabase - colonnes, filtres, agrégations.mp4 | 438.13 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.72 | 1.27 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/02 - Éditeur de colonne calculée Metabase - fonctions et autocomplétion.mp4 | 63.03 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.7 | 1.27 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/03 - Fonction if dans Metabase - conditions, case et le raccourci.mp4 | 155.80 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 3.74 | 1.22 | 0.0 / 0.0, 2.8 s |
@@ -70,7 +69,8 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 29/29/29, `
 | 2-intermediaire/17 - Filtrage croisé et filtres liés dans un tableau de bord Metabase.mp4 | 272.07 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.7 | 1.28 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/18 - Naviguer entre tableaux de bord Metabase - de la liste à la fiche.mp4 | 182.70 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.34 | 1.46 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/19 - Événements Metabase - expliquer un pic ou un creux sur vos graphiques.mp4 | 270.61 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.68 | 1.93 | 0.0 / 0.14, 2.8 s |
-| 2-intermediaire/20 - Graphiques trompeurs - 6 pièges à éviter et les corriger dans Metabase.mp4 | 558.00 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.7 | 1.7 | 0.0 / 0.0, 2.8 s |
+| 2-intermediaire/20 - Mode Recherche de Metabase - l'IA explique une hausse, et on partage.mp4 | 241.90 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.74 | 1.15 | 0.0 / 0.0, 2.8 s |
+| 2-intermediaire/21 - Graphiques trompeurs - 6 pièges à éviter et les corriger dans Metabase.mp4 | 558.00 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.7 | 1.7 | 0.0 / 0.0, 2.8 s |
 | 3-avance/01 - Metabase et votre base - SQL, cache, modèles et transformations.mp4 | 426.97 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.5 | 1.35 | 0.0 / 0.14, 2.8 s |
 | 3-avance/02 - Éditeur SQL de Metabase - écrire et visualiser sa première requête.mp4 | 82.24 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.68 | 1.02 | 0.0 / 0.14, 2.8 s |
 | 3-avance/03 - Les briques du SQL dans Metabase - WHERE, GROUP BY, JOIN, CASE WHEN.mp4 | 228.30 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.66 | 1.54 | 0.0 / 0.0, 2.8 s |
