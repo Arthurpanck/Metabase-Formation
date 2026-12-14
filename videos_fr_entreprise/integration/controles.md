@@ -16,7 +16,7 @@ Produit par [`controles.py`](controles.py) sur les 57 vidéos de `playlists.json
 | prérequis | OK |
 | renvois | OK |
 
-Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 25/25/25, `2-intermediaire` 20/20/20, `3-avance` 12/12/12. Liens Markdown vérifiés : 229.
+Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 24/24/24, `2-intermediaire` 21/21/21, `3-avance` 12/12/12. Liens Markdown vérifiés : 231.
 
 ## Mesures par vidéo
 
@@ -43,10 +43,9 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 25/25/25, `
 | 1-debutant/19 - Abonnement à un tableau de bord Metabase - recevoir un PDF par e-mail.mp4 | 59.65 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.62 | 1.39 | 0.0 / 0.14, 2.8 s |
 | 1-debutant/20 - Alerte Metabase - être prévenu par e-mail quand l'objectif est atteint.mp4 | 80.45 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.62 | 1.38 | 0.0 / 0.14, 2.8 s |
 | 1-debutant/21 - Documents Metabase - créer, enrichir et partager un rapport.mp4 | 219.73 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.72 | 1.4 | 0.0 / 0.0, 2.8 s |
-| 1-debutant/22 - Mode Recherche de Metabase - l'IA explique une hausse, et on partage.mp4 | 241.90 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.74 | 1.13 | 0.0 / 0.0, 2.8 s |
-| 1-debutant/23 - Metabot dans Metabase - l'assistant IA qui prend le relais.mp4 | 167.73 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.56 | 1.34 | 0.0 / 0.0, 2.8 s |
-| 1-debutant/24 - Trouver ses données dans Metabase - recherche, palette et collections.mp4 | 281.01 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.68 | 1.12 | 0.0 / 0.14, 2.8 s |
-| 1-debutant/25 - Raccourcis clavier Metabase - aller plus vite partout.mp4 | 43.33 | 1920×1080 30 i/s | aac 2 can. | -16.7 | 3.46 | 1.33 | 0.0 / 0.0, 2.8 s |
+| 1-debutant/22 - Metabot dans Metabase - l'assistant IA qui prend le relais.mp4 | 167.73 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.56 | 1.34 | 0.0 / 0.0, 2.8 s |
+| 1-debutant/23 - Trouver ses données dans Metabase - recherche, palette et collections.mp4 | 281.01 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.68 | 1.12 | 0.0 / 0.14, 2.8 s |
+| 1-debutant/24 - Raccourcis clavier Metabase - aller plus vite partout.mp4 | 43.33 | 1920×1080 30 i/s | aac 2 can. | -16.7 | 3.46 | 1.33 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/01 - Expressions personnalisées Metabase - colonnes, filtres, agrégations.mp4 | 438.13 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.72 | 1.27 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/02 - Éditeur de colonne calculée Metabase - fonctions et autocomplétion.mp4 | 63.03 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.7 | 1.27 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/03 - Fonction if dans Metabase - conditions, case et le raccourci.mp4 | 155.80 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 3.74 | 1.22 | 0.0 / 0.0, 2.8 s |
@@ -67,6 +66,7 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 25/25/25, `
 | 2-intermediaire/18 - Combiner des graphiques dans un tableau de bord Metabase.mp4 | 137.00 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.68 | 1.82 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/19 - Tableaux de bord interactifs Metabase - explorer, filtrer, naviguer.mp4 | 482.30 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.66 | 1.96 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/20 - Événements Metabase - expliquer un pic ou un creux sur vos graphiques.mp4 | 270.61 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.68 | 1.93 | 0.0 / 0.14, 2.8 s |
+| 2-intermediaire/21 - Mode Recherche de Metabase - l'IA explique une hausse, et on partage.mp4 | 241.90 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.74 | 1.15 | 0.0 / 0.0, 2.8 s |
 | 3-avance/01 - Metabase et votre base - SQL, cache, modèles et transformations.mp4 | 426.97 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.5 | 1.35 | 0.0 / 0.14, 2.8 s |
 | 3-avance/02 - Éditeur SQL de Metabase - écrire et visualiser sa première requête.mp4 | 68.33 | 1920×1080 30 i/s | aac 2 can. | -16.7 | 3.78 | 1.03 | 0.0 / 0.0, 2.8 s |
 | 3-avance/03 - Requêtes SQL dans Metabase - ordre des clauses, CTE, découpage.mp4 | 417.33 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 3.7 | 1.33 | 0.0 / 0.0, 2.8 s |

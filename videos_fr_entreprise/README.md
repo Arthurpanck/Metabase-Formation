@@ -92,6 +92,20 @@ la branche qui l'a changée ; ordre, renvois « (Débutant, n° …) », `pourqu
   design + démo Metabase) — [rapport](_refontes/types-de-jointures/RAPPORT.md), RETEX §88.
 - Débutant : 26 → **25 vidéos** ; les autres vidéos ne changent que de numéro.
 
+## Déplacement du 14 décembre 2026 : le mode Recherche passe en Intermédiaire
+
+Relecture de l'enchaînement des 57 vidéos : « Mode Recherche de Metabase : l'IA explique une hausse, et on partage »
+s'appuyait sur deux notions vues seulement en Intermédiaire (les métriques, n° 08, et les événements, n° 20), et
+l'événement « Nouvelle grille tarifaire » qu'elle superpose est celui que la vidéo Événements crée. Elle passe de
+**Débutant 22 à Intermédiaire 21**, juste après Événements :
+[`integration/deplacer_recherche_2026-12-14.py`](integration/deplacer_recherche_2026-12-14.py).
+
+- Ouverture de la vidéo (2,5 premières secondes) et miniature refaites avec la pastille « Intermédiaire » (2 points) ;
+  le reste de l'image est réencodé à l'identique (PSNR moyen 63,7 dB), le son est copié tel quel.
+- « À voir avant » : Métriques (Intermédiaire 08) et Événements (Intermédiaire 20).
+- Débutant : 25 → **24 vidéos** (Metabot, Trouver ses données, Raccourcis : 23 → 25 deviennent 22 → 24) ;
+  Intermédiaire : 20 → **21 vidéos**.
+
 ## Playlists
 
 Les 57 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
@@ -100,8 +114,8 @@ sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
-| [1-debutant/](1-debutant/) | Débutant | 25 | 91:21 |
-| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 78:13 |
+| [1-debutant/](1-debutant/) | Débutant | 24 | 87:20 |
+| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 21 | 82:15 |
 | [3-avance/](3-avance/) | Avancé | 12 | 53:53 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)

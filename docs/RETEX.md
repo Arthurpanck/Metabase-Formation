@@ -4467,3 +4467,19 @@ Supprimées : « disons une constante », « Je tape 1, puis Terminé », « À 
 ### Reste imparfait
 Mêmes écarts que §46 (pas de face cam, mini-menu « Sample Database », carte de fin en fondu…) ; « Name » choisi sans zoom (dans l'original, Z6 cadrait ce choix, qui tombe dans la coupe) ; la version « formation en entreprise » dérivée de 048 (`videos_fr_entreprise/`, Intermédiaire 06) n'a **pas** été refaite et contient encore la démo « 1 = 1 ».
 
+
+## 94. Changer une vidéo de playlist sans la rehabiller : pastille refaite sur l'ouverture (14 décembre 2026)
+
+« Mode Recherche » passe de Débutant 22 à Intermédiaire 21 (elle reposait sur les métriques et les événements, vus en
+Intermédiaire) : [`videos_fr_entreprise/integration/deplacer_recherche_2026-12-14.py`](../videos_fr_entreprise/integration/deplacer_recherche_2026-12-14.py).
+La pastille « Débutant » est **incrustée** dans les 2,5 premières secondes de la vidéo (miniature d'ouverture de
+`habiller.py`) : la renumérotation seule laisserait une vidéo « Débutant » dans la playlist Intermédiaire.
+- Relancer `habiller.py` est exclu (garde-fou « déjà habillée », et la fin serait recalculée). On refait seulement l'ouverture :
+  image à 1,0 s extraite en 1920×1080, rectangle de la pastille (x 100-760, y 285-395) repeint en `FOND`, pastille et
+  points redessinés avec le code de `miniature()` (même police, mêmes coordonnées) ; PNG 1280×720 = même image réduite (LANCZOS).
+- Vidéo : `xfade` identique à `monter()` (miniature 2,5 s, fondu 0,4 s à 2,1 s vers la 1re image figée), la suite prise
+  à partir de l'image 75 (`trim=start_frame=75` : à 2,5 s, l'original montre la 1re image de la vidéo d'origine) ;
+  `-c:a copy`. Résultat : même nombre d'images (7 257), son identique à l'octet près, PSNR moyen 63,7 dB après 2,5 s.
+- Le script de déplacement recalcule rangs, noms de fichier (git mv via des noms temporaires), renvois « (Playlist, n° NN) »,
+  « À voir avant » / « Vidéo suivante » comme `integrer.py`, `pourquoi.json`, `renommages.json` ; puis `maj_durees.py`,
+  `generer_docs.py`, `controles.py`.
