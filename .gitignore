@@ -15,3 +15,8 @@ videos_en/rendu_*/
 
 # fichiers temporaires de outils/montage/habiller.py (encodage en cours)
 .habillage_*
+# sous-projets (projets/<slug>/<section>/, ex. types-jointures, colonnes)
+projets/*/*/fresh_user.txt
+projets/*/*/anchors.json
+projets/*/*/anchors.debug.json
+projets/*/*/debug/
