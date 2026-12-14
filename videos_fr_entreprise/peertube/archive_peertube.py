@@ -60,8 +60,10 @@ def charger(filtre):
     return d, sorted(vids, key=lambda v: (list(PLAYLISTS).index(v["playlist"]), v["rang"]))
 
 
-def archive_videos(sortie, filtre):
+def archive_videos(sortie, filtre, rangs=None):
     d, vids = charger(filtre)
+    if rangs:
+        vids = [v for v in vids if rangs[0] <= v["rang"] <= rangs[1]]
     dossiers = {p["playlist"]: p["dossier"] for p in d["playlists"]}
     entrees, fichiers = [], []
     for v in vids:
@@ -163,5 +165,6 @@ if __name__ == "__main__":
     a.add_argument("etape", choices=["videos", "playlists"])
     a.add_argument("--sortie", required=True)
     a.add_argument("--playlist", choices=list(PLAYLISTS))
+    a.add_argument("--rangs", type=int, nargs=2, metavar=("DE", "A"), help="limite aux rangs DE..A (archives < 400 Mo)")
     o = a.parse_args()
-    archive_videos(o.sortie, o.playlist) if o.etape == "videos" else archive_playlists(o.sortie)
+    archive_videos(o.sortie, o.playlist, o.rangs) if o.etape == "videos" else archive_playlists(o.sortie)
