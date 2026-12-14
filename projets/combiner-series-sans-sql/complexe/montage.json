@@ -1,0 +1,106 @@
+{
+ "_doc": "Graphique complexe (Intermédiaire 16) : ouverture motion design + démonstration reprise de la vidéo habillée livrée (contenu à partir de 2,50 s). Écrit par construire.py.",
+ "sortie": "travail/graphique-complexe/remontee.mp4",
+ "segments": [
+  {
+   "id": "ouverture",
+   "source": "projets/combiner-series-sans-sql/complexe/ouverture.mp4",
+   "debut": 0,
+   "fin": 42.36,
+   "son": false
+  },
+  {
+   "id": "tdb",
+   "source": "videos_fr/Répartition et total sur un même graphique Metabase, sans SQL - FR (doublage Clémence).mp4",
+   "debut": 2.5,
+   "fin": 13.1,
+   "son": true,
+   "fondu": 0.5,
+   "geler_avant": 1.9
+  },
+  {
+   "id": "editeur",
+   "source": "videos_fr/Répartition et total sur un même graphique Metabase, sans SQL - FR (doublage Clémence).mp4",
+   "debut": 21.9,
+   "fin": 38.7,
+   "son": true,
+   "muet": [
+    [
+     0,
+     2.94
+    ]
+   ],
+   "geler_apres": 0.4,
+   "son_gel": true
+  },
+  {
+   "id": "suite",
+   "source": "videos_fr/Répartition et total sur un même graphique Metabase, sans SQL - FR (doublage Clémence).mp4",
+   "debut": 44.7,
+   "fin": 56.3,
+   "son": true,
+   "muet": [
+    [
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "suite1b",
+   "source": "videos_fr/Répartition et total sur un même graphique Metabase, sans SQL - FR (doublage Clémence).mp4",
+   "debut": 58.35,
+   "fin": 107.84,
+   "son": true
+  },
+  {
+   "id": "suite2",
+   "source": "videos_fr/Répartition et total sur un même graphique Metabase, sans SQL - FR (doublage Clémence).mp4",
+   "debut": 108.64,
+   "fin": 243.0,
+   "son": true
+  }
+ ],
+ "voix": [
+  {
+   "clip": "travail/graphique-complexe/utiles/o1.wav",
+   "segment": "ouverture",
+   "t": 0.8
+  },
+  {
+   "clip": "travail/graphique-complexe/utiles/o2.wav",
+   "segment": "ouverture",
+   "t": 6.86
+  },
+  {
+   "clip": "travail/graphique-complexe/utiles/o3.wav",
+   "segment": "ouverture",
+   "t": 12.56
+  },
+  {
+   "clip": "travail/graphique-complexe/utiles/o4.wav",
+   "segment": "ouverture",
+   "t": 20.64
+  },
+  {
+   "clip": "travail/graphique-complexe/utiles/o5.wav",
+   "segment": "ouverture",
+   "t": 27.46
+  },
+  {
+   "clip": "travail/graphique-complexe/utiles/o6.wav",
+   "segment": "ouverture",
+   "t": 33.38
+  },
+  {
+   "clip": "travail/graphique-complexe/utiles/t1.wav",
+   "segment": "tdb",
+   "t": 0.25
+  },
+  {
+   "clip": "travail/graphique-complexe/utiles/n4.wav",
+   "segment": "editeur",
+   "t": 0.15
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "_doc": "Intention anglaise de chaque réplique nouvelle (pivot de glossaire.py verifier, comme storyboard.json d'une création).",
+ "phrases": [
+  {"t": 10, "fin": 19, "texte_en": "A number surprises you? Dig into it without leaving the dashboard: drill-through, cross-filtering, linked filters. And as a bonus, apply several filters at once."},
+  {"t": 20, "fin": 29, "texte_en": "I set up the state map the same way: clicking a state updates the State filter."},
+  {"t": 30, "fin": 39, "texte_en": "To finish, a bonus:"},
+  {"t": 40, "fin": 49, "texte_en": "Sales overview is filtered on Texas. How do you open a product's detail page in one click, then come back? Two steps: a custom destination to go there, a link card to come back."},
+  {"t": 50, "fin": 59, "texte_en": "Step one:"},
+  {"t": 60, "fin": 69, "texte_en": "Step two:"},
+  {"t": 70, "fin": 79, "texte_en": "One click, and I'm back on Sales overview."},
+  {"t": 80, "fin": 89, "texte_en": "To sum up: the custom destination opens the detail page of the clicked item; the link card takes you back to the overview."}
+ ]
+}

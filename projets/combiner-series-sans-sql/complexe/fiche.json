@@ -1,0 +1,51 @@
+{
+ "titre": "Graphique complexe dans Metabase : au-delà du graphique combiné",
+ "titre_miniature": "Graphique complexe\nau-delà du combiné",
+ "playlist": "Intermédiaire",
+ "rang": 16,
+ "slug": "combiner-series-sans-sql",
+ "rang_justification": "Même place que l'actuelle Intermédiaire 16 « Répartition et total sur un même graphique Metabase, sans SQL », qu'elle remplace (même vidéo, nouvelle ouverture et nouveau titre).",
+ "pourquoi": "Après les visualisations spécialisées : réunir sur un tableau de bord deux questions (répartition empilée + total en courbe), ou le faire dans une seule question, avant de rendre les tableaux de bord interactifs.",
+ "description": "Un graphique combiné réunit deux indicateurs découpés de la même façon, par exemple le chiffre d'affaires et les commandes par mois : c'est un simple réglage d'affichage. Un graphique complexe va plus loin : des barres empilées qui répartissent un indicateur par catégorie, et par-dessus la courbe d'un autre indicateur, global, sur son propre axe. L'éditeur de requête ne le fait pas directement : voici deux façons de l'obtenir sans SQL.\n\nDans cette vidéo :\n• Graphique combiné ou graphique complexe : la différence, en animation\n• Pourquoi ça bloque : le même regroupement pour toutes les métriques, et un total qui ne s'additionne pas\n• Sur un tableau de bord : « Visualiser autrement », puis « Ajouter plus de données » pour réunir deux questions\n• Régler la série ajoutée : « Type d'affichage » en courbe, pointillés, axe des ordonnées à droite (et pourquoi éviter « Combiné »)\n• Renommer les séries, nommer les deux axes, donner un titre\n• Les conditions : même regroupement temporel, filtre relié à chaque question\n• Dans une seule question : un SumIf par catégorie et Distinct pour le total\n• Empiler sans perdre le second axe\n• Bonnes pratiques du double axe, et quand le SQL reste utile\n\nÀ voir avant : « Personnaliser un graphique Metabase : formats, séries, axes, couleurs » (Débutant, n° 12) ; « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 16) ; « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)\nVidéo suivante conseillée : « Explorer et filtrer un tableau de bord Metabase : clic et filtres liés » (Intermédiaire, n° 17)\nPour aller plus loin : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 20)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/multiple-series\n\n#Metabase #TableauDeBord #DataViz #SansSQL",
+ "hashtags": [
+  "#Metabase",
+  "#TableauDeBord",
+  "#DataViz",
+  "#SansSQL"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/dashboards/multiple-series",
+  "https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts",
+  "https://www.metabase.com/docs/latest/questions/query-builder/expressions-list",
+  "https://www.metabase.com/docs/latest/questions/query-builder/summarizing-and-grouping"
+ ],
+ "prerequis": [
+  "Personnaliser un graphique Metabase : formats, séries, axes, couleurs",
+  "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF",
+  "Expressions personnalisées Metabase : colonnes, filtres, agrégations"
+ ],
+ "version_metabase": "0.65.9.2 (fr), compte administrateur neuf, base d'exemple (champs francisés : Date de commande, Produit → Catégorie, Client)",
+ "voix": "Clémence – Warm E-learning Instructor, ElevenLabs eleven_v4 (API REST), 37 répliques ; 3 612 crédits au compteur (121 424 → 125 036), ≈ 3 790 caractères envoyés au total (6 répliques reformulées après contrôle) ; ouverture et raccords (11 décembre 2026) : 8 répliques nouvelles + 1 fin de réplique régénérée, 786 caractères envoyés",
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/16 - Répartition et total sur un même graphique Metabase, sans SQL.mp4"
+ ],
+ "fichier_livre": "projets/combiner-series-sans-sql/complexe/Graphique complexe dans Metabase - au-delà du graphique combiné.mp4",
+ "duree_s": 272.67,
+ "duree": "4:33",
+ "ecarts_connus": [
+  "Libellés de la base d'exemple en anglais (Sample Database, Orders, questions d'exemple dans « Ajouter plus de données »)",
+  "Courbe des clients en bleu (#227FD2) et non en gris foncé : la palette des séries de Metabase 0.65 n'a que des gris très clairs",
+  "Le visualiseur réattribue les couleurs des catégories (différentes de la question d'origine)",
+  "« Combiné » cité par la voix : à l'écran, c'est une icône de la barre des types (pas d'infobulle)",
+  "Titre automatique de Metabase pendant l'édition (« métriques 5 par Date de commande: Mois »), option « Le » (traduction Metabase) dans « Afficher les points sur les lignes »",
+  "1 à 2 images de chargement à certaines coupes ; quelques gestes jusqu'à ≈ 1 s après leur mot",
+  "Ouverture : graphiques dessinés (vraies données 2026 de la démonstration), pas des captures de Metabase ; l'étape « Résumer » y est simplifiée",
+  "Raccord tableau de bord → éditeur (≈ 57 s) : coupe franche, le curseur change de place d'une image à l'autre"
+ ],
+ "pro_enterprise": false,
+ "miniature": "projets/combiner-series-sans-sql/complexe/miniature.png",
+ "titre_justification": "Mot-clé « graphique complexe » en tête, « Metabase » dedans, 63 caractères ; « au-delà du graphique combiné » nomme la confusion signalée par les spectateurs (vidéo prise pour un simple graphique combiné, vu en Débutant 12) et attire aussi qui cherche « graphique combiné ». Écartés : « Créer un graphique complexe… : répartition et total » (mot-clé pas en tête, ne lève pas l'ambiguïté) ; « … : barres empilées et total sur 2 axes » (70 caractères, « 2 axes » décrit aussi un graphique combiné).",
+ "fichier_non_habille": "projets/combiner-series-sans-sql/complexe/video_non_habillee.mp4",
+ "retouche": "Ouverture motion design de 42 s (graphique combiné / graphique complexe / pourquoi ça bloque / deux méthodes), répliques 3-4, fin de la 7 et 2e phrase de la 10 retirées (redites), 0,8 s de silence retirée sur image fixe, rehabillée (nouvelle miniature) ; QA indépendante corrigée : projets/combiner-series-sans-sql/complexe/RAPPORT.md",
+ "numeros_playlist": "Numéros alignés sur origin/claude/cool-keller-y1bf76 (8d08135), branche d'intégration ; le titre de l'Intermédiaire 17 va changer (recentrée sur « filtrage croisé et filtres liés » par une autre session)"
+}

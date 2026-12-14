@@ -1,0 +1,47 @@
+{
+ "_doc": "Intentions anglaises des répliques nouvelles (pivot du contrôle terminologique ; création sans vidéo d'origine).",
+ "phrases": [
+  {
+   "id": "n1",
+   "t": 0.0,
+   "fin": 7.0,
+   "texte_fr": "Un modèle ne stocke rien : à chaque affichage d'une question ou d'un tableau de bord, sa requête repart vers la base et tout est recalculé.",
+   "texte_en": "A model stores nothing: every time a question or dashboard is displayed, its query goes back to the database and everything is recomputed."
+  },
+  {
+   "id": "n2",
+   "t": 7.0,
+   "fin": 14.0,
+   "texte_fr": "Sur un gros modèle, avec jointures et calculs, le tableau de bord se fait attendre, pour chacun, à chaque ouverture.",
+   "texte_en": "On a big model, with joins and calculations, the dashboard is slow to load, for everyone, every time it opens."
+  },
+  {
+   "id": "n3",
+   "t": 14.0,
+   "fin": 21.0,
+   "texte_fr": "Elle s'exécute une fois, à la demande ou planifiée.",
+   "texte_en": "It runs once, on demand or on a schedule."
+  },
+  {
+   "id": "n4",
+   "t": 21.0,
+   "fin": 28.0,
+   "texte_fr": "Metabase lit cette table déjà calculée : les tableaux de bord s'affichent bien plus vite.",
+   "texte_en": "Metabase reads this already computed table: dashboards display much faster."
+  },
+  {
+   "id": "n5",
+   "t": 28.0,
+   "fin": 35.0,
+   "texte_fr": "Un modèle trop lent ? Refaites-le en transformation.",
+   "texte_en": "A model that is too slow? Rebuild it as a transform."
+  },
+  {
+   "id": "n6",
+   "t": 35.0,
+   "fin": 42.0,
+   "texte_fr": "En contrepartie, la table date de sa dernière exécution : d'où la planification et l'incrémental.",
+   "texte_en": "The trade-off: the table is as fresh as its last run, hence scheduling and incremental runs."
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "titre": "Extraits SQL Metabase : écrire une fois, réutiliser partout (refonte de l'Avancé 09, rang final 08)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1333,
+  "h": 750
+ },
+ "dpr": 1.8,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 76.6,
+  "sortie": [
+   1920,
+   1080
+  ],
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "ecart_ancres_min": 0.02,
+  "zooms": [
+   [
+    1.4,
+    2.0,
+    9.85,
+    10.45,
+    230,
+    197,
+    1.9
+   ],
+   [
+    16.11,
+    16.71,
+    18.91,
+    19.51,
+    230,
+    197,
+    1.9
+   ],
+   [
+    22.4,
+    23.0,
+    25.3,
+    25.9,
+    644,
+    362,
+    1.6
+   ],
+   [
+    34.2,
+    34.8,
+    40.5,
+    41.1,
+    400,
+    230,
+    1.5,
+    {
+     "pan": [
+      [
+       37.6,
+       38.1,
+       716,
+       230
+      ]
+     ]
+    }
+   ],
+   [
+    54.9,
+    55.5,
+    57.6,
+    58.2,
+    666,
+    340,
+    1.5
+   ],
+   [
+    64.13,
+    64.73,
+    76.0,
+    76.6,
+    230,
+    200,
+    1.9
+   ]
+  ],
+  "fondu_fin": [
+   999,
+   1000
+  ],
+  "_zooms": "px CSS du viewport 1333×750 : condition + clic droit (d1-d2) ; balise (d4) ; aperçu de la requête (d5) ; frappe de la 2e requête puis panoramique vers le panneau pour l'insertion (d7-d8) ; fenêtre de modification 100 -> 120 (d11) ; tableau de la 1re question (d13-d14)"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence"
+ },
+ "sans_bulle_url": true
+}

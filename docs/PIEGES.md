@@ -970,3 +970,110 @@ Pièges propres à chaque refonte : sections « Problèmes nouveaux / Pièges »
 | Repère d'action en avance de 2 s sur le mot voulu | `W(i, 'motif')` prend la 1re occurrence ; le mot revient plus tôt dans la réplique (« Reste à enregistrer… Enregistrer sous ») | vérifier l'unicité du motif dans la réplique, sinon `W(i, motif, k)` |
 | « au plus » entendu « ou plus » (sens inversé) | synthèse : /o/ et /u/ proches, Whisper transcrit « ou » | écrire « maximum » ; contrôler les chiffres et limites dans la transcription Whisper de chaque clip |
 | Image finale bleue figée par `habiller.py` | `composer.py` fond vers le fond bleu (`fondu_fin`) avant la fin de la voix | figer la dernière image de contenu avant le fondu (ffmpeg `tpad`) ou régler `montage.fondu_fin` après la voix |
+## Ajouts v73 (Débutant « Visualiser autrement », Metabase 0.65.9.2)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Infobulles de graphique dès que le curseur traverse un graphique | survol ECharts ; un `<style>` injecté est bloqué par la CSP de Metabase | style en ligne `pointer-events: none !important` sur `[_echarts_instance_]` et `[aria-label="Légende"]`, via `MutationObserver` (RETEX §94) |
+| 2 dernières secondes vides (fond uni) d'une vidéo qui finit sur le contenu | `montage.fondu_fin` par défaut = durée − 2,9 s | `"fondu_fin": [99, 100]` |
+| `habiller.py --mode contenu` fige une image antérieure au dernier geste | le curseur ne compte pas comme mouvement | `--mode remplacer --coupe <fin>` puis `ajouter_fin.py --depuis-carte` |
+
+## Ajouts v74 (création « La carte arborescente dans Metabase », prototype sous-titré, Metabase 0.65.9.2, RETEX §95)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Clic sur le libellé « Carte arborescente » du sélecteur sans effet | le libellé n'est pas le bouton | `getByRole('button', {name: 'treemap icon'})` (idem `pie icon`) |
+| Aucune infobulle sur la carte arborescente en `--debug`, de grandes infobulles noires en prise | infobulles absentes en headless ; en fenêtré, elles n'apparaissent que sur les **petits rectangles sans libellé** et listent **tout le groupe** | juger les survols sur la prise (ou un Playwright `headless: false` sous Xvfb) ; conduire le curseur **par-dessous la carte** ou par les bandeaux des parents ; survoler un grand rectangle libellé ne montre rien |
+| Clic sur le bandeau « Premium » qui tombe sur une infobulle | le trajet en arc du curseur traverse de petits rectangles : l'infobulle du groupe recouvre la cible | passer d'abord sous la carte (y ≈ 836 px CSS) puis monter sur le bandeau |
+| Infobulle géante sur la part « Autre » d'un camembert | elle liste tous les éléments regroupés | survoler la légende « Autre » |
+| Clic sur un rectangle : zoom au lieu du menu d'exploration | vue d'ensemble : un clic zoome sur le **parent** ; le menu (« Voir ces enregistrements »…) ne s'ouvre qu'**à l'intérieur** d'un zoom ; retour : `getByRole('button', {name: '<parent>'})` (« ← Premium ») | le montrer tel quel |
+| Changer l'ordre des regroupements sans repasser par l'éditeur | — | réglages, onglet « Données » : `getByRole('textbox', {name: 'Sélectionnez un champ'}).first()` puis `getByRole('option', {name: 'Account → Country'})` : les deux niveaux s'inversent |
+| `glossaire.py --ecran` bloque « Autre », « Catégories parentes », « Feuilles » pourtant visibles | texte SVG du graphique et pastilles de section absents de l'arbre d'accessibilité | reformuler sans « » |
+| Pourcentages « 63.6684% » alors que les montants sont au format français | la carte arborescente 0.65.9.2 ne suit pas `custom-formatting` pour ses % (issue #86840) | écart à noter ; ne pas le masquer |
+| Prototype coupé avant la dernière réplique | phrase ajoutée, `montage.duree` resté à l'ancienne valeur | `outils_projet/montage.py` réécrit `duree` et `fondu_fin` depuis `storyboard.json` |
+| Sous-titre « … menu habituel » puis « : » seul sur la 2ᵉ ligne ; libellé cité coupé « « \NVisualisation » » (bloquant au vérificateur) | `textwrap` coupe à toute espace | espaces insécables entre « et » et devant « : ; ? ! » avant la coupe, rendues normales ensuite (`ecrire_script.py` du projet) |
+| Infobulles de groupe traversées en fin de vidéo malgré des cibles sur les bandeaux | `moveTo` trace un arc : vers la **gauche**, il plonge vers le bas (dans les petits rectangles) | enchaîner les survols vers la droite, ou passer par le panneau ; contrôle : pixels sombres (max RGB < 75) > 1,5 % à 2 i/s |
+| `W(n, /etats-unis/)` introuvable avec la voix | Whisper découpe « États -Unis », « d 'exemple » et garde la ponctuation | joindre les mots en retirant la ponctuation et en recollant « - » / « ' » (`W()` de `projets/carte-arborescente/scenes.js`) ; motifs à racine courte (`/resum/` pour « Résumé ») |
+| `habiller.py --titre "Carte\narborescente"` : `TypeError` dans `couper_titre` | `\n` littéral passé par bash | laisser la coupure automatique (`--titre "Carte arborescente"`) |
+
+
+## Ajouts v75 (création « Répartition et total sur un même graphique, sans SQL », Metabase 0.65.9.2, RETEX §96)
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Visualiseur : la question ajoutée (« Clients par mois ») devient une 5ᵉ tranche des barres empilées | la carte d'origine est empilée ; « Combiné » met en courbe la dernière **catégorie**, pas la série ajoutée | « Paramètres » → bas de l'onglet « Affichage » → flèche de la série → `button "line icon"`, « Style de ligne » = 2ᵉ bouton après le libellé, `button "Droite"` |
+| Carte combinée affichée « <question>: Doohickey ⌄ » sur le tableau de bord | aucun titre enregistré par le visualiseur | retaper le titre : `textbox "Ajouter un titre"` du visualiseur, puis Entrée |
+| Séries du visualiseur nommées « <question>: <valeur> » | nommage par défaut | champ `input[value="<ancien nom>"]` : clic, `Control+A`, frappe, Tab ; le sélecteur par valeur ne marche plus après la frappe (viser à nouveau par le nouveau nom) |
+| Questions supprimées toujours proposées dans « Ajouter plus de données » (doublons « Clients par mois ») | l'index de recherche garde les cartes supprimées | `POST /api/search/re-init` puis attendre que `GET /api/search?q=…` ne les liste plus (`recherche/creer_objets.py --supprimer`) |
+| Point d'une courbe sur l'axe de droite introuvable pendant la prise (trouvé en `--debug`) | le curseur survolait déjà une série : l'autre axe perd ses graduations | relever les positions **au repos**, avant le premier survol de la carte (rappel de v31) |
+| Éditeur : « Empiler » coché d'office sur une question à SumIf | la question modifiée hérite de `stackable.stack_type` de l'originale | le dire dans la voix ; régler la série « Clients » (courbe, « Droite ») dans « Données » → « … » |
+| Pastilles de regroupement / d'agrégation : croix introuvable par `following::` | chaque pastille est un `button "<nom> close icon"` | `getByRole('button', {name: /Catégorie close icon$/}).getByRole('img', {name: 'close icon'})` |
+| `glossaire.py verifier` : bloquant sur le 2ᵉ bloc d'une réplique sous-titrée (création) | intention anglaise rattachée au seul 1er bloc | corrigé : blocs regroupés par phrase du storyboard |
+| Sous-titre incrusté qui masque le champ du nom d'une expression, « Terminé » ou le bouton « Droite » d'un popover | action en bas de l'écran ; un zoom n'y change rien (il bute sur le bas de la page) | 4ᵉ élément `"haut"` d'un sous-titre (`sous_titres.py`, générique) : ce bloc s'affiche en haut |
+| Zoom sur un graphique : haut de l'infobulle coupé (une catégorie manquante alors que la voix les annonce toutes) | l'infobulle s'ouvre au-dessus de la carte | pas de zoom pendant la lecture d'une infobulle, ou centre plus haut et facteur ≤ 1,15 |
+| `posTexte` (recherche d'un texte par script) vise un élément invisible : copie non tronquée d'une légende, titre de la carte DERRIÈRE la fenêtre du visualiseur | le DOM garde ces éléments ; « premier trouvé » ≠ « affiché » | ne retenir qu'un élément visible (`checkVisibility`) et réellement au premier plan (`elementFromPoint` sur son point) |
+| Gestes d'une réplique dense (couleur, courbe, pointillés, droite en 5 s) en retard de 1 à 2 s | règle de lisibilité : trajet ≥ 0,6 s + arrêt 0,4 s par clic, plus un défilement entre chaque | un seul défilement pour tout le bloc ; option `court` (trajet ≥ 0,35 s, arrêt 0,25 s) pour les boutons voisins d'un même panneau |
+| `W(n, /mode edition/)` jamais trouvé dans `mots.json` | Whisper donne des mots isolés | chercher le motif sur la suite des mots de la réplique mis bout à bout (`W()` de `combiner-series-sans-sql/scenes.js`) ; motifs tolérants à l'orthographe de Whisper (`/pointill/`, `/do\W*hick/`) |
+
+
+| Clic parti 1,5-2 s avant le mot qui suit une pause insérée dans la voix | Whisper rattache le silence au mot SUIVANT (début du mot = début du silence) | recaler les mots qui commencent dans un silence connu (`projets/droits-utilisateur-collections/mots.py`) ; pas de règle « mot trop long » (elle décale les fins de phrase) |
+| Fenêtre « Déplacer » ouverte sur la collection perso : « Équipe Ventes » invisible | depuis la page d'une question perso, le sélecteur s'ouvre sur la collection personnelle | cliquer « Collections » d'abord : prévoir ≈ 2,5 s de gestes entre « déplace » et la destination (silence inséré ou créneau) |
+| Échap puis long trajet vers la barre latérale : clic 1 s en retard | le menu « … » est ouvert | cliquer directement le lien de la barre latérale : le menu se ferme et la collection s'ouvre (0.65.9.1) |
+| Vidéo doublée 8 s plus courte que prévu | Clémence (`eleven_v4`) lit ≈ 16 car./s sur des répliques courtes | estimer à 16 car./s ; aérer les enchaînements (0 crédit) plutôt qu'allonger le texte |
+
+## Ajouts v76 (Débutant 19 allongée, 4 types de filtres démontrés, Metabase 0.65.9.3, RETEX §104)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Passages prérendus par `remonter.py` plus sombres de ≈ 2 niveaux que la vidéo d'origine | conversion YUV ↔ BGR par swscale sans arrondi exact (le filtre `scale=…:flags=lanczos` fait aussi la conversion de format) | `accurate_rnd+full_chroma_int` (corrigé dans `remonter.py`) ; contrôler l'écart moyen en YUV entre source et sortie |
+| Trajets du curseur ×1,3 à ×2,5 trop rapides dans une prise calée sur la voix | écarts entre clics mesurés en `--debug` (trajets instantanés) ; l'enregistrement prend du retard et le recalage comprime | écart ≥ trajet + 0,4 s + 0,3 s par clic dans le calage ; sinon `proposer_ralentis.py --recomposer` + `figer_ralentir.py`, voix replacées par `Carte.M` |
+| 6 premières images d'une prise : curseur ailleurs et survol d'une carte | position du curseur avant le 1er `moveTo` | entrer dans la prise à 0,2 s (`debut: 0.2`, `geler_avant: 0.2`) |
+| Squelettes 1 à 4 images après « Sauvegarder », « Ajouter un filtre », « Effacer » | rendu des cartes après l'ancre de fin de chargement | remplacer par la 1re image stable (`types/sans_squelettes.py`) ; une seule carte qui recharge passe sous le seuil : `--plages` |
+| Répliques nouvelles 1,5 LU sous la voix existante, global pourtant à −16,4 LUFS | calage `remonter.py` sur le RMS des fenêtres fortes, pas sur la sonie | mesurer la sonie par réplique (ebur128) et ajuster `gain` dans `voix` |
+| « Booléen » en tête de réplique entendu « D'où les uns » | plosive initiale molle (`eleven_v4`, Clémence) | « Avec « Booléen », … » ; contrôler le 1er mot de chaque clip avant le montage |
+| Filtre Booléen : toutes les cartes affichent « Aucun champ valide » | aucune colonne booléenne dans Orders / People / Products | carte sur Accounts (« Active Subscription ») ; la seule reliable, à montrer comme telle |
+
+## Ajouts v77 (refonte « Jointures Metabase : relier plusieurs tables et choisir le bon type », Intermédiaire 05, Metabase 0.65.6.1, RETEX §105)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Trajets 2 à 3 fois trop rapides au rendu alors que le moteur a bien mis `dur` entre les ancres de départ et d'arrivée | (1) la page encore occupée par le clic précédent ne repeint pas le curseur (élément du DOM) : mouvement absent puis rattrapé ; (2) retard d'affichage constant de la capture (≈ 0,27 s) : la fin du trajet tombe après l'ancre d'arrivée, dans l'intervalle déjà « en retard » que le recalage comprime | attendre que la page soit calme avant le trajet (2 `requestAnimationFrame` + 300 ms, temps réel seulement : la sortie n'est pas allongée) ; mesurer le retard sur la capture brute (1re image où la zone du curseur bouge après chaque ancre de départ, médiane) et rendre avec `--t0` = `raw.mkv.t0` + ce retard. Un décalage trop fort (0,45-0,5 s) fait tomber le début du trajet dans l'attente comprimée : saut au départ |
+| `vitesse_curseur.py` signale « RAPIDE » des trajets pourtant de 0,9 à 1,3 s | courbe cubique du moteur : pointe = 3 × la vitesse moyenne | `config.json > "ease_curseur": "sinus"` (moteur.js, générique : pointe = 1,57 × la moyenne) ; durée = distance à l'écran (zoom compris) / 700 px/s, calculée dans le plan avec les positions relevées en `--debug` |
+| Fiche de colonne (nom, type) qui masque les valeurs au survol d'un en-tête ; infobulle en anglais (« The total billed amount… ») | survol de l'en-tête ; descriptions anglaises de la base d'exemple | survoler une cellule (centre de l'en-tête + 36 px × rang) ; `description: None` sur les champs |
+| Colonne « ID produit » de Commandes affichée avec le titre du produit | remappage `external` de la base d'exemple | `DELETE /api/field/<id>/dimension` |
+| Jointure ajoutée dans l'éditeur : colonnes « Produits - ID produit → Titre » même sans clé étrangère | alias de jointure nommé d'après la colonne de condition (0.65.6.1) | le laisser (la voix dit « les colonnes de Produits ») ; sans clé étrangère, la condition est choisie à la main : la clé est montrée |
+| Survol final d'un graphique en barres : 4 infobulles qui clignotent | le trajet du bouton « Visualiser » à la barre traverse les autres barres ; les trajets du moteur sont des arcs (sommet décalé de 8 % de la longueur) | descendre sous l'axe (y ≈ 845 px CSS), deux demi-trajets horizontaux (l'arc reste sous les barres), puis monter sur la barre visée |
+| Fondus de 0,4 s dans `remonter.py` : tout ce qui suit glisse de 0,4 s par fondu | un segment commence `fondu` s avant la fin du précédent | poser les voix en temps LOCAL du segment (elles suivent) ; le motion design calé en temps final reste juste si chaque bloc est un segment |
+
+## Ajouts v78 (refonte « Métriques Metabase : créer, réutiliser et ventiler un calcul officiel », Intermédiaire 08, Metabase 0.65.9.3, RETEX §116)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Après « Terminé » de la barre « Résumer », le survol d'une barre affiche l'infobulle d'une AUTRE barre (≈ 215 px à gauche) | ECharts garde des coordonnées de pointeur périmées quand le conteneur s'élargit (fermeture de la barre latérale) ; `resize` n'y change rien | survoler pendant que la barre latérale est encore ouverte ; ailleurs, graphiques inertes (`pointer-events: none` en ligne sur `[_echarts_instance_]`, `MutationObserver`), réactivés juste avant un survol voulu |
+| Infobulles parasites quand le curseur traverse un graphique (après un enregistrement, en rouvrant une question) | survol involontaire | même fonction `inerte(true)` ; arriver sur la barre visée par le bas (sous l'axe) puis monter |
+| Page de la métrique : « À propos » garde l'ancien montant après une modification de la « Définition » | résultat en cache côté navigateur | `reload()` dans un intervalle d'ancres de 0,02 s ; la barre latérale réapparaît au rechargement : la refermer dans le même intervalle |
+| Clic sur la pastille « Somme de Total » d'une formule : la liste des colonnes s'ouvre directement ; un clic sur « Somme de … » vise alors l'en-tête « ‹ Somme de … » (retour) | 0.65.9.3 | cliquer directement la colonne (`getByRole('option', {name: /^Sous-total/})`) |
+| Expression personnalisée validée par `Escape` : la formule garde le nom « Nombre » | le champ « Donnez un nom à votre agrégation… » reste à « Nombre » | taper le nom dans ce champ, puis « Mettre à jour » |
+| « Nouvelle métrique » absente du menu « + Nouveau » | 0.65.9.3 | barre latérale « Métriques » > lien « Créer une nouvelle métrique » (ou Ctrl+K) |
+| En-tête de « À propos » avec dimension par défaut : « 30,759.47 », « ↓ 32.67% » (format anglais, mois partiel) | 0.65.9.3 | ne pas définir de dimension par défaut dans la vidéo (montant unique, au format français) |
+| `Share([Remise] > 0)` | — | s'affiche directement en pourcentage (10,21 %) partout : page, explorateur, question à deux axes |
+| Montants du motion design sans séparateur (« 1510622 ») | `toLocaleString('fr-FR')` produit U+202F, que la regex de remplacement (espaces ordinaires) ne voyait pas | `.replace(/[  ]/g, ' ')` |
+| Analyse des retards rattachée à la mauvaise réplique (débordement de 63 s) | réplique trouvée par `max(id)` au lieu de la dernière réplique commencée ; faux dès qu'un id est inséré hors ordre (réplique 47 entre 29 et 30) | `[k for t, k in sorted(ids) if t <= instant][-1]` |
+| En prise réelle seulement, `locator('svg text').filter({hasText: /^Widget$/}).filter({visible:true}).waitFor()` expire (20 s) alors que l'étiquette est à l'écran | non élucidé (charge de la capture ?) ; jamais en `--debug` | lire la position dans le DOM (`page.evaluate` sur `svg text`, `getBoundingClientRect`), avec repli sur une position relative mesurée dans le conteneur `[_echarts_instance_]` |
+| `proposer_ralentis.py` ne trouve aucun clic | il lit des instants littéraux `clickAt(12.3, …)` dans scenes.js ; ici tout est `W()` / `T()` | fichier de clics généré depuis `retards.json` de la prise (`await clickAt(t, x);` par ligne) |
+
+## Ajouts v79 (création « Métadonnées d'un modèle Metabase : noms, descriptions et types », Intermédiaire 07, Metabase 0.65.9.3, RETEX §117)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Clic sur un en-tête de colonne de l'éditeur de métadonnées sans effet (la colonne précédente reste choisie) | clic au centre du bouton d'en-tête (glisser-déposer des colonnes) | cliquer le TEXTE de l'en-tête (`columnheader` → `getByText(nom, {exact})`) et attendre que « Nom d’affichage » vaille le nom |
+| Le nom d'affichage tapé revient à l'ancien quand on tape ensuite la description | valeur validée au `blur` ; la description saisie juste après repart d'un état sans le nom | `Tab` + 0,4-0,7 s après chaque nom ; ne jamais `Escape` après un choix dans la liste des types (annule aussi des saisies) |
+| « Cette colonne doit apparaître dans␃… » (carré) | traduction 0.65.9.3 : `\u0003` | `TreeWalker` qui retire les caractères de contrôle (MutationObserver, `scenes.js`) ; `glossaire.py` voit le libellé propre |
+| Liste « Type de colonne » ouverte sous le curseur : « Clé d’entité » surlignée | la liste se déplie sous le point cliqué | survol immédiat (0,15 s) de l'option visée, puis clic |
+| Champ « Texte du lien » introuvable comme `textbox` | c'est un `combobox "Texte du lien"` | `getByRole('combobox', { name: 'Texte du lien' })` |
+| Image figée de 2 s montrant déjà l'état APRÈS « Échap » (fiche fermée) | prise en retard : l'ancre posée juste avant la touche tombe au même instant réel que l'ancre précédente ; le rendu `--t0 + 0,45` (latence) prend l'image 0,45 s plus tard | attente réelle ≥ 0,8 s avant l'ancre d'une action qui change l'écran sans `clickAt` (touche, navigation) |
+| Frappe très en retard en prise réelle (jusqu'à 20 s cumulées) | `keyboard.type` lettre à lettre sous la charge de la capture | ancres au début ET à la fin de chaque frappe (`taper()`) : le montage remet la frappe à sa vitesse prévue |
+| `habiller.py --mode contenu` fige une image où manque le dernier élément animé | il fige à la « dernière action » détectée (variation > 0,4 niveau de gris) ; un petit fondu juste après passe inaperçu | faire apparaître les derniers éléments du motion design avec leur carte (gros changement), au moins 1 s avant la fin de la parole |
+| 3 « bloquants » de `glossaire.py --ecran` sur une carte animée qui cite « Gérer », « Créer des requêtes », « Métadonnées des tables » | pages d'administration jamais capturées par la prise | capturer ces pages en `--explore` (aria.yml) dans le dossier `ecran/` (sous-dossier `admin/`) ; pas de contournement |
+| Mots-repères introuvables (« ID. », « technique. ») | Whisper colle la ponctuation au mot | normaliser en retirant tout sauf lettres, chiffres, `_` et `'` avant le test du motif |
+
+## Ajouts v80 (intégration du 12 décembre 2026, RETEX §118)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| `controles.py` : « fin animée » écart 11,8 et « fin » 1,7 s après la parole sur une vidéo livrée « habillée » | `habiller.py` pose la carte fixe « Merci d'avoir regardé ! » ; la fin animée commune n'est posée que par `ajouter_fin.py --depuis-carte` | enchaîner `habiller.py` puis `ajouter_fin.py --depuis-carte` ; regarder la dernière image (logo animé, sans texte) et passer `controles.py` avant de livrer |
+| Renvois « RETEX §97 » ambigus après des sessions parallèles (cinq § 97) | chaque session numérote depuis la même base | à l'intégration, renuméroter dans l'ordre du document et rattacher chaque renvoi à sa section **par le contenu** ; mieux : `RETEX_session.md` dans le projet, numéroté à l'intégration |
+

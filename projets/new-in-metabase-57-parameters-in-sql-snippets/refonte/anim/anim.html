@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Motion design · Extraits SQL</title>
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(../../../../outils/montage/polices/Lato-Regular.ttf); }
+@font-face { font-family: Lato; font-weight: 700; src: url(../../../../outils/montage/polices/Lato-Bold.ttf); }
+@font-face { font-family: Lato; font-weight: 900; src: url(../../../../outils/montage/polices/Lato-Black.ttf); }
+:root { --bleu: #509EE3; --bleu-f: #2370C4; --marine: #103A68; --texte: #2E353B; --gris: #69788C; --pale: #CDE2F6;
+  --vert: #88BF4D; --vert-f: #4E8A1E; --rouge: #D64545; --jaune: #FFF1B8; --fond: #EBF4FB; --code: #F7F9FB; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--fond); font-family: Lato, sans-serif; color: var(--texte); }
+.abs { position: absolute; }
+.titre { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-weight: 900; font-size: 54px; color: var(--marine); }
+.carte { position: absolute; background: #fff; border-radius: 22px; box-shadow: 0 10px 34px rgba(16, 58, 104, .13); }
+.carte .nom { font-weight: 700; font-size: 36px; color: var(--marine); padding: 28px 30px 0; }
+.code { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size: 34px; line-height: 60px; color: #2E353B; white-space: pre; }
+.carte .code { margin: 18px 18px 22px; padding: 14px 18px; background: var(--code); border-radius: 12px; }
+.kw { color: #2370C4; font-weight: 700; }
+.surl { background: var(--jaune); border-radius: 6px; padding: 0 6px; margin: 0 -6px; }
+.balise { color: var(--bleu-f); background: #E3EFFC; border-radius: 6px; padding: 0 6px; margin: 0 -6px; font-weight: 700; }
+.pill { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 14px 32px; border-radius: 44px; background: var(--bleu); color: #fff; font-weight: 700; font-size: 38px; white-space: nowrap; }
+.pill.rouge { background: var(--rouge); } .pill.vert { background: var(--vert-f); } .pill.marine { background: var(--marine); }
+.pill.clair { background: #fff; color: var(--marine); box-shadow: 0 4px 14px rgba(16,58,104,.12); }
+.sous { position: absolute; left: 0; right: 0; text-align: center; font-size: 44px; color: var(--gris); }
+.legende { position: absolute; font-size: 40px; font-weight: 700; color: var(--marine); text-align: center; white-space: nowrap; }
+.ligne-num { display: flex; align-items: center; gap: 40px; height: 136px; padding: 0 48px; width: 1300px; font-size: 50px; font-weight: 700; color: var(--marine); }
+.ligne-num .num { width: 124px; height: 80px; border-radius: 40px; background: var(--bleu); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 34px; flex: none; }
+svg.liens { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+</style></head>
+<body>
+<div id="racine"></div>
+<script>
+// Chaque image est une fonction PURE du temps local t de la partie (motion ou renvoi) : window.rendre(t).
+// window.DATA = { partie, temps: {id: début de réplique (temps local)}, mots: [[mot, début, fin]...], duree }.
+const DATA = window.DATA;
+const T = (id, d = 0) => DATA.temps[id] + d;
+const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const IDS = Object.keys(DATA.temps).filter(k => !k.startsWith('_')).sort((a, b) => DATA.temps[a] - DATA.temps[b]);
+const finP = (id) => { const k = IDS.indexOf(id); return k + 1 < IDS.length ? T(IDS[k + 1]) : DATA.duree; };
+function W(id, re, d = 0, k = 0) {   // début du k-ième mot de la réplique id qui correspond à re (+ d)
+  const a = T(id) - 0.3, b = finP(id) + 0.3;
+  const m = (DATA.mots || []).filter(([w, s]) => s >= a && s <= b && re.test(norm(w)));
+  return (m[k] ? m[k][1] : T(id, 0.4)) + d;
+}
+const cl = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
+const ease = (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const P = (t, a, d = 0.5) => ease(cl((t - a) / d));          // 0 -> 1 à partir de a
+const Q = (t, a, d = 0.4) => 1 - P(t, a, d);                  // 1 -> 0 à partir de a
+const R = document.getElementById('racine');
+const el = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; R.appendChild(e); return e; };
+function vis(e, p, dy = 24, sc = 0) {
+  e.style.opacity = p; e.style.visibility = p <= 0.001 ? 'hidden' : 'visible';
+  e.style.transform = (e.dataset.base || '') + ` translateY(${(1 - p) * dy}px)` + (sc ? ` scale(${1 - sc + sc * p})` : '');
+}
+const pos = (e, x, y) => { e.style.left = x + 'px'; e.style.top = y + 'px'; };
+const ICONE_EXTRAIT = (s = 46, c = '#2370C4') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M8 4H7a2 2 0 0 0-2 2v3.5L3.5 12 5 14.5V18a2 2 0 0 0 2 2h1M16 4h1a2 2 0 0 1 2 2v3.5l1.5 2.5-1.5 2.5V18a2 2 0 0 1-2 2h-1"/><path d="M9 9h6M9 12h6M9 15h6"/></svg>`;
+const COCHE = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const kw = (s) => `<span class="kw">${s}</span>`;
+
+if (DATA.partie === 'motion') {
+  // ---------------- scène A : le même SQL recopié (m1, m2) ----------------
+  const titreA = el(`<div class="titre">Le même SQL, recopié partout</div>`);
+  const REQ = [
+    { nom: 'Par catégorie', l1: `${kw('SELECT')} CATEGORY, COUNT(*)`, l2: `${kw('FROM')} ORDERS ${kw('JOIN')} PRODUCTS…`, l4: `${kw('GROUP BY')} CATEGORY` },
+    { nom: 'Nombre total', l1: `${kw('SELECT')} COUNT(*)`, l2: `${kw('FROM')} ORDERS`, l4: '' },
+    { nom: 'Par client', l1: `${kw('SELECT')} USER_ID, COUNT(*)`, l2: `${kw('FROM')} ORDERS`, l4: `${kw('GROUP BY')} USER_ID` },
+  ];
+  const XA = [45, 660, 1275], YA = 300, LA = 600;
+  const cartesA = REQ.map((r, i) => {
+    const c = el(`<div class="carte" style="width:${LA}px"><div class="nom">${r.nom}</div>
+      <div class="code">${r.l1}\n${r.l2}\n${kw('WHERE')} <span class="surl">ORDERS.TOTAL &gt;= <span class="v">100</span></span>\n${r.l4 || ' '}</div></div>`);
+    pos(c, XA[i], YA); return c;
+  });
+  const chips = ['Une jointure', 'Des filtres', 'Une définition métier'].map((s, i) => { const p = el(`<div class="pill clair">${s}</div>`); return p; });
+  const CHX = [390, 770, 1110]; chips.forEach((c, i) => pos(c, CHX[i], 175));
+  const regle = el(`<div class="pill marine" style="font-size:44px;padding:18px 40px">La règle change : 100 → 120</div>`); pos(regle, 610, 880);
+  const etats = cartesA.map((c, i) => { const p = el(`<div class="pill ${i < 2 ? 'vert' : 'rouge'}">${i < 2 ? COCHE + ' corrigée' : 'oubliée !'}</div>`); pos(p, XA[i] + (i < 2 ? 160 : 175), YA + 430); return p; });
+
+  // ---------------- scène B : l'extrait (m3) ----------------
+  const extrait = el(`<div class="carte" style="width:1100px">
+     <div class="nom" style="display:flex;align-items:center;gap:18px;font-size:50px;padding:40px 44px 6px">${ICONE_EXTRAIT(64)}<span>Extrait SQL : <span style="color:#2370C4">grosses commandes</span></span></div>
+     <div class="code" style="text-align:center;font-size:60px;line-height:110px;margin:24px 36px 40px">ORDERS.TOTAL &gt;= <span class="v">100</span></div></div>`);
+  const legB = el(`<div class="sous">Un morceau de SQL, enregistré une fois, sous un nom</div>`);
+
+  // ---------------- scène C : la balise (m4) ----------------
+  const titreC = el(`<div class="titre">Dans une requête : une balise</div>`);
+  const baliseC = el(`<div class="code abs" style="font-size:80px;line-height:120px;left:0;right:0;text-align:center;top:380px"><span style="color:#69788C">{{</span><span class="kb1" style="color:#2370C4;font-weight:700">snippet</span><span class="kb2" style="color:#2E353B;font-weight:700">:</span> <span class="kb3" style="color:#2370C4;font-weight:700">grosses commandes</span><span style="color:#69788C">}}</span></div>`);
+  const legC = ['snippet', 'deux-points', 'son nom'].map((s) => { const l = el(`<div class="legende">${s}</div>`); l.style.width = '320px'; return l; });
+  let legPlacees = false;
+  const flC = el(`<svg class="liens"></svg>`);
+  const accolades = el(`<div class="sous" style="top:720px">entre doubles accolades</div>`);
+
+  // ---------------- scène D : à l'exécution (m5) ----------------
+  const titreD = el(`<div class="titre">À l’exécution</div>`);
+  const qD = el(`<div class="carte" style="width:880px"><div class="nom">Votre requête</div>
+     <div class="code">${kw('SELECT')} COUNT(*)\n${kw('FROM')} ORDERS\n${kw('WHERE')} <span class="balise">{{snippet: grosses commandes}}</span></div></div>`);
+  pos(qD, 30, 280);
+  const bD = el(`<div class="carte" style="width:780px"><div class="nom">Envoyé à la base</div>
+     <div class="code">${kw('SELECT')} COUNT(*)\n${kw('FROM')} ORDERS\n${kw('WHERE')} <span class="surl">ORDERS.TOTAL &gt;= 100</span></div></div>`);
+  pos(bD, 1110, 280);
+  const flD = el(`<svg class="liens"><defs><marker id="pt" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2370C4"/></marker></defs><path d="M 925 480 L 1090 480" stroke="#2370C4" stroke-width="6" fill="none" marker-end="url(#pt)"/></svg>`);
+  const legD = el(`<div class="sous" style="top:740px">Metabase remplace la balise par le SQL de l’extrait</div>`);
+
+  // ---------------- scène E : corrigé une fois, tout suit (m6) ----------------
+  const titreE = el(`<div class="titre">Corrigé une fois, à jour partout</div>`);
+  const extE = el(`<div class="carte" style="width:820px">
+     <div class="nom" style="display:flex;align-items:center;gap:16px;font-size:42px">${ICONE_EXTRAIT(52)}<span>grosses commandes</span></div>
+     <div class="code" style="text-align:center;font-size:46px;line-height:84px">ORDERS.TOTAL &gt;= <span class="vE">100</span></div></div>`);
+  pos(extE, 550, 170);
+  const qE = ['Par catégorie', 'Nombre total', 'Par client'].map((s, i) => {
+    const c = el(`<div class="carte" style="width:580px"><div class="nom">${s}</div><div class="code" style="font-size:31px">${kw('WHERE')} <span class="balise">{{snippet: grosses…}}</span></div></div>`);
+    pos(c, [50, 670, 1290][i], 600); return c;
+  });
+  const okE = qE.map((c, i) => { const p = el(`<div class="pill vert">${COCHE} à jour</div>`); pos(p, [50, 670, 1290][i] + 185, 860); return p; });
+  const flE = el(`<svg class="liens">${[340, 960, 1580].map((x, i) => `<path class="lE" d="M 960 425 C 960 520, ${x} 500, ${x} 590" stroke="#509EE3" stroke-width="5" fill="none" stroke-dasharray="12 10"/>`).join('')}</svg>`);
+
+  window.rendre = (t) => {
+    // A
+    const a1 = W('m1', /jointure/, -0.25), a2 = W('m1', /filtres/, -0.2), a3 = W('m1', /definition/, -0.2);
+    const sortA = T('m3') - 0.5;
+    vis(titreA, P(t, 0.2) * Q(t, sortA));
+    cartesA.forEach((c, i) => vis(c, P(t, 0.5 + i * 0.25) * Q(t, sortA)));
+    [a1, a2, a3].forEach((a, i) => vis(chips[i], P(t, a, 0.4) * Q(t, T('m2') - 0.3)));
+    // surlignage qui pulse sur « les mêmes lignes »
+    const pulse = t > W('m1', /memes/) && t < T('m2') ? 0.5 + 0.5 * Math.sin((t - W('m1', /memes/)) * 6) : 0;
+    document.querySelectorAll('.surl').forEach(s => s.style.boxShadow = `0 0 0 ${4 * pulse}px rgba(242,190,40,.55)`);
+    const tr = W('m2', /regle/, -0.1);
+    vis(regle, P(t, tr, 0.4) * Q(t, sortA));
+    const tc = [W('m2', /corriger/, 0), W('m2', /corriger/, 0.7)];
+    cartesA.forEach((c, i) => { if (i < 2) c.querySelector('.v').textContent = t > tc[i] ? '120' : '100'; });
+    const tou = W('m2', /oublier/, 0);
+    etats.forEach((e, i) => vis(e, P(t, i < 2 ? tc[i] : tou, 0.35) * Q(t, sortA), 12));
+    cartesA[2].style.outline = t > tou && t < sortA + 0.4 ? `5px solid rgba(214,69,69,${P(t, tou, 0.3)})` : 'none';
+    // B
+    const b0 = T('m3', -0.1), sortB = T('m4') - 0.4;
+    pos(extrait, 410, 250); vis(extrait, P(t, b0, 0.5) * Q(t, sortB), 30, 0.06);
+    legB.style.top = '720px'; vis(legB, P(t, W('m3', /morceau/, 0), 0.5) * Q(t, sortB));
+    // C
+    const c0 = T('m4', -0.1), sortC = T('m5') - 0.4;
+    vis(titreC, P(t, c0) * Q(t, sortC)); vis(baliseC, P(t, c0 + 0.3, 0.5) * Q(t, sortC), 20);
+    const tl = [W('m4', /snippet/, -0.1), W('m4', /deux/, -0.1), W('m4', /nom/, -0.1)];
+    legC.forEach((l, i) => vis(l, P(t, tl[i], 0.35) * Q(t, sortC), 14));
+    ['kb1', 'kb2', 'kb3'].forEach((k, i) => { const e = baliseC.querySelector('.' + k); const on = t > tl[i] && t < tl[i] + 1.1; e.style.textDecoration = on ? 'underline' : 'none'; e.style.textDecorationThickness = '5px'; e.style.textUnderlineOffset = '10px'; });
+    if (!legPlacees) { legPlacees = true; ['kb1', 'kb2', 'kb3'].forEach((k, i) => { const r = baliseC.querySelector('.' + k).getBoundingClientRect(); pos(legC[i], r.left + r.width / 2 - 160, 545 + (i === 1 ? 60 : 0)); }); }
+    flC.innerHTML = '';
+    vis(accolades, P(t, tl[2] + 0.6, 0.4) * Q(t, sortC), 12);
+    // D
+    const d0 = T('m5', -0.1), sortD = T('m6') - 0.4;
+    vis(titreD, P(t, d0) * Q(t, sortD)); vis(qD, P(t, d0 + 0.2) * Q(t, sortD));
+    const dr = W('m5', /remplace/, -0.1);
+    vis(bD, P(t, dr, 0.5) * Q(t, sortD)); vis(flD, P(t, dr - 0.2, 0.4) * Q(t, sortD), 0);
+    vis(legD, P(t, dr + 0.4, 0.4) * Q(t, sortD), 12);
+    // E
+    const e0 = T('m6', -0.1);
+    vis(titreE, P(t, e0)); vis(extE, P(t, e0 + 0.1), 24);
+    qE.forEach((c, i) => vis(c, P(t, e0 + 0.3 + i * 0.15)));
+    vis(flE, P(t, e0 + 0.6, 0.5), 0);
+    const te = W('m6', /seul/, 0.1);
+    extE.querySelector('.vE').textContent = t > te ? '120' : '100';
+    extE.style.outline = t > te && t < te + 1.2 ? `5px solid rgba(80,158,227,${Q(t, te + 0.8, 0.4)})` : 'none';
+    const tt = W('m6', /toutes/, 0);
+    okE.forEach((p, i) => vis(p, P(t, tt + i * 0.35, 0.35), 12));
+    flE.querySelectorAll('.lE').forEach((l, i) => { l.setAttribute('stroke', t > tt + i * 0.35 ? '#4E8A1E' : '#509EE3'); l.setAttribute('stroke-dashoffset', String(-t * 40)); });
+  };
+} else {
+  // ---------------- carte de renvois (r1, r2) ----------------
+  const titre = el(`<div class="titre" style="top:110px">Pour aller plus loin</div>`);
+  const L = [['05', 'Filtres de champ, regroupement temporel', /filtres/, 0], ['06', 'Paramètres simples, plusieurs valeurs', /parametres/, 0], ['07', 'Filtre de tableau de bord', /filtre/, 1]];
+  const lignes = L.map(([n, s], i) => { const e = el(`<div class="abs carte ligne-num"><div class="num">${n}</div><span>${s}</span></div>`); pos(e, 310, 240 + i * 160); return e; });
+  const pl = el(`<div class="abs" style="left:0;right:0;top:250px;text-align:right;padding-right:330px;font-size:30px;color:#69788C;font-weight:700"></div>`);
+  const suite = el(`<div class="abs carte ligne-num" style="background:#103A68;color:#fff"><div class="num" style="background:#fff;color:#103A68">09</div><span>À suivre : Metabot et SQL</span></div>`);
+  pos(suite, 310, 800);
+  const etiq = el(`<div class="abs" style="left:0;right:0;text-align:center;top:185px;font-size:34px;font-weight:700;color:#69788C">Playlist Avancé</div>`);
+  window.rendre = (t) => {
+    vis(titre, P(t, 0.1));
+    L.forEach((l, i) => vis(lignes[i], P(t, W('r1', l[2], -0.15, l[3]), 0.4), 20));
+    vis(etiq, P(t, 0.3));
+    vis(suite, P(t, W('r2', /metabot/, -0.3), 0.45), 20);
+  };
+}
+window.PRET = true;
+</script>
+</body></html>

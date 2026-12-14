@@ -1,0 +1,113 @@
+{
+ "titre": "Ranger et partager son travail dans Metabase : perso, équipe ou tout le monde",
+ "source": null,
+ "_creation": "création originale (point de vue utilisateur, non administrateur) : pas de vidéo d'origine ; les sous-titres donnent le tempo (aperçu sans voix)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Durand",
+  "email_prefixe": "camille.durand",
+  "admin": false,
+  "groupes": [
+   "Ventes"
+  ]
+ },
+ "sans_bulle_url": true,
+ "montage": {
+  "duree": 175.03,
+  "sortie": [
+   1920,
+   1080
+  ],
+  "fenetre_largeur": 1500,
+  "fenetre_haut": 30,
+  "cartes": [
+   {
+    "image": "cartes/badge.png",
+    "debut": 44.14,
+    "fin": 56.11,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   }
+  ],
+  "zooms": [
+   [
+    61.13,
+    61.63,
+    63.09,
+    63.59,
+    1430,
+    330,
+    1.5
+   ],
+   [
+    68.13,
+    68.63,
+    70.82,
+    71.32,
+    1400,
+    470,
+    1.5
+   ],
+   [
+    83.21,
+    83.71,
+    94.32,
+    94.82,
+    800,
+    440,
+    1.7
+   ],
+   [
+    134.37,
+    134.87,
+    140.05,
+    140.55,
+    1290,
+    185,
+    1.7
+   ],
+   [
+    142.54,
+    143.04,
+    146.69,
+    147.19,
+    1408,
+    250,
+    1.8
+   ]
+  ],
+  "plans_originaux": [
+   {
+    "debut": 0.0,
+    "fin": 44.09,
+    "fondu_entree": 0,
+    "fondu": 0.4,
+    "decalage": -0.0,
+    "source": "travail/droits-utilisateur/motion/A.mp4"
+   },
+   {
+    "debut": 147.39,
+    "fin": 175.13,
+    "fondu_entree": 0.4,
+    "fondu": 0,
+    "decalage": -146.89,
+    "source": "travail/droits-utilisateur/motion/I.mp4"
+   }
+  ],
+  "fond": "#EBF4FB",
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "_zooms": "×1,5-1,8 à point fixe (px CSS de la page), calés sur les mots (motion.py montage_live) : menu Voir (b4), menu Gérer (b6), fenêtre « Enregistrer la question » (c3-c6), menu « Part » (h1), avertissement de l'abonnement (h4)"
+ }
+}

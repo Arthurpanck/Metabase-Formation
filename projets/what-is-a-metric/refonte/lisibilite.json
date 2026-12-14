@@ -1,0 +1,126 @@
+{
+ "entree": "travail/metriques/v14b.mp4",
+ "sortie": "travail/metriques/v15b.mp4",
+ "gels": [
+  {
+   "t": 119.63,
+   "duree": 0.3
+  },
+  {
+   "t": 223.13,
+   "duree": 0.3
+  },
+  {
+   "t": 230.83,
+   "duree": 0.3
+  }
+ ],
+ "ralentis": [
+  {
+   "debut": 66.27,
+   "fin": 66.73,
+   "facteur": 1.3
+  },
+  {
+   "debut": 68.07,
+   "fin": 69.03,
+   "facteur": 1.38
+  },
+  {
+   "debut": 78.87,
+   "fin": 79.33,
+   "facteur": 1.3
+  },
+  {
+   "debut": 86.17,
+   "fin": 87.63,
+   "facteur": 1.82
+  },
+  {
+   "debut": 89.07,
+   "fin": 90.43,
+   "facteur": 1.33
+  },
+  {
+   "debut": 113.07,
+   "fin": 113.43,
+   "facteur": 1.67
+  },
+  {
+   "debut": 117.47,
+   "fin": 118.43,
+   "facteur": 1.39
+  },
+  {
+   "debut": 120.17,
+   "fin": 121.73,
+   "facteur": 1.46
+  },
+  {
+   "debut": 168.87,
+   "fin": 169.73,
+   "facteur": 1.37
+  },
+  {
+   "debut": 174.47,
+   "fin": 175.43,
+   "facteur": 1.29
+  },
+  {
+   "debut": 176.77,
+   "fin": 177.93,
+   "facteur": 1.36
+  },
+  {
+   "debut": 181.47,
+   "fin": 181.93,
+   "facteur": 1.3
+  },
+  {
+   "debut": 216.67,
+   "fin": 217.53,
+   "facteur": 2.41
+  },
+  {
+   "debut": 220.67,
+   "fin": 222.13,
+   "facteur": 1.43
+  },
+  {
+   "debut": 238.67,
+   "fin": 238.83,
+   "facteur": 3.0
+  },
+  {
+   "debut": 238.87,
+   "fin": 239.33,
+   "facteur": 1.31
+  },
+  {
+   "debut": 242.87,
+   "fin": 243.43,
+   "facteur": 1.35
+  },
+  {
+   "debut": 243.77,
+   "fin": 244.73,
+   "facteur": 1.41
+  }
+ ],
+ "trajets": [
+  {
+   "t0": 101.284,
+   "t1": 101.683,
+   "duree": 0.8,
+   "a": [
+    398,
+    426
+   ],
+   "b": [
+    542,
+    1010
+   ],
+   "sprite": "curseur"
+  }
+ ]
+}

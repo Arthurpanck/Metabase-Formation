@@ -1,0 +1,56 @@
+{
+ "titre": "Jointures dans Metabase (refonte de l'Intermédiaire 05) : démonstration « colonnes de plusieurs tables »",
+ "_creation": "refonte sans vidéo d'origine : la voix donne le tempo (temps.json, mots.json)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "sans_bulle_url": true,
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor"
+ },
+ "montage": {
+  "duree": 122.51,
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "sortie": [
+   1920,
+   1080
+  ],
+  "fondu_fin": [
+   9999,
+   10000
+  ],
+  "zooms": [
+   [
+    85.49,
+    86.29,
+    96.57,
+    97.27,
+    700,
+    480,
+    1.2
+   ],
+   [
+    102.38,
+    103.18,
+    113.91,
+    114.61,
+    640,
+    385,
+    1.2
+   ]
+  ]
+ },
+ "ease_curseur": "sinus"
+}

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Ouverture motion design : « Pourquoi visualiser autrement ? » (une question, plusieurs publics, seule la carte change,
+     une seule source). Rendu image par image : window.render(t) (t en s), voir rendu.js. Minutage : window.T (rendu.js
+     l'injecte depuis timeline.json, débuts des répliques o1-o5 + instants des mots-clés). Style de la série : fond clair,
+     Lato, bleu Metabase #509EE3, texte marine. -->
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(../../../../outils/montage/polices/Lato-Regular.ttf); }
+@font-face { font-family: Lato; font-weight: 700; src: url(../../../../outils/montage/polices/Lato-Bold.ttf); }
+@font-face { font-family: Lato; font-weight: 900; src: url(../../../../outils/montage/polices/Lato-Black.ttf); }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #E9F3F7; }
+svg { display: block; font-family: Lato, sans-serif; }
+</style></head>
+<body>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const C = { bleu: '#509EE3', bleuF: '#2370C4', marine: '#103A68', texte: '#2E353B', gris: '#69788C', pale: '#CDE2F6',
+            fond: '#E9F3F7', vert: '#84BB4C', vertF: '#3F8F2F', rouge: '#ED6E6E',
+            cat: ['#88BF4D', '#F9D45C', '#A989C5', '#F2A86F'] };   // Doohickey, Gadget, Gizmo, Widget (couleurs de la démo)
+const CATS = ['Doohickey', 'Gadget', 'Gizmo', 'Widget'];
+
+// ---------------------------------------------------------------- outils
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = u => { u = clamp(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const back = u => { u = clamp(u); const c = 1.5; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const tw = (t, a, d = .5, f = ease) => f((t - a) / d);          // 0 -> 1 entre a et a + d
+const lerp = (a, b, u) => a + (b - a) * u;
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  (parent || S).appendChild(e); return e;
+}
+function txt(s, x, y, o = {}, parent) {
+  const e = el('text', { x, y, 'font-size': o.size || 24, 'font-weight': o.w || 400, fill: o.fill || C.texte,
+    'text-anchor': o.anchor || 'start', 'dominant-baseline': 'alphabetic', ...(o.attrs || {}) }, parent);
+  e.textContent = s; return e;
+}
+const g = (attrs = {}, parent) => el('g', attrs, parent);
+
+// données (illustration) : 24 mois, 4 catégories, tendance montante ; après correction, valeurs plus basses et lissées
+function rnd(i) { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
+// données réelles de la démo (question « Commandes par mois et par catégorie », déc. 2025 - nov. 2026)
+const N = 12;
+const D0 = [[48, 37, 43, 53, 47, 54, 66, 70, 92, 81, 87, 82], [42, 47, 56, 67, 71, 72, 65, 80, 92, 85, 100, 107],
+            [29, 63, 45, 64, 53, 60, 61, 82, 64, 95, 69, 98], [46, 58, 62, 72, 67, 85, 72, 93, 85, 85, 98, 107]];
+// après « corrigez-la » : un filtre « sans Widget » ajouté à la question (cf. verif/ : un filtre posé sur la question
+// se retrouve sur la carte « Visualiser autrement »)
+const D1 = D0.map((s, c) => s.map(v => c === 3 ? 0 : v));
+const FILTRE = 'Filtre : sans Widget';
+const TOTMAX = Math.max(...D0[0].map((_, m) => D0.reduce((a, c) => a + c[m], 0)));
+const mix = u => D0.map((s, c) => s.map((v, m) => lerp(v, D1[c][m], u)));
+
+// ---------------------------------------------------------------- graphiques
+// barres empilées dans la boîte (x, y, w, h) ; a = opacité, k = croissance (0..1, de la gauche)
+function barres(p, b, D, a = 1, k = 1) {
+  if (a <= 0) return;
+  const G = g({ opacity: a }, p), max = TOTMAX * 1.04, bw = b.w / N;
+  el('line', { x1: b.x, y1: b.y + b.h, x2: b.x + b.w, y2: b.y + b.h, stroke: '#DCE3EA', 'stroke-width': 2 }, G);
+  for (let m = 0; m < N; m++) {
+    const kk = clamp((k * (N + 8) - m) / 8);
+    let y = b.y + b.h;
+    for (let c = 3; c >= 0; c--) {
+      const hh = D[c][m] / max * b.h * kk;
+      el('rect', { x: b.x + m * bw + bw * 0.14, y: y - hh, width: bw * 0.72, height: Math.max(0, hh), fill: C.cat[c] }, G);
+      y -= hh;
+    }
+  }
+}
+// tendance (total par mois) : aire bleue + courbe ; k = tracé de gauche à droite
+function tendance(p, b, D, a = 1, k = 1) {
+  if (a <= 0) return;
+  const G = g({ opacity: a }, p), tot = D[0].map((_, m) => D.reduce((s, c) => s + c[m], 0));
+  const max = TOTMAX * 1.1, pts = tot.map((v, m) => [b.x + (m + 0.5) * b.w / N, b.y + b.h - v / max * b.h]);
+  el('line', { x1: b.x, y1: b.y + b.h, x2: b.x + b.w, y2: b.y + b.h, stroke: '#DCE3EA', 'stroke-width': 2 }, G);
+  const id = 'c' + Math.round(b.x) + '_' + Math.round(b.y);
+  const cp = el('clipPath', { id }, G); el('rect', { x: b.x - 4, y: b.y - 10, width: (b.w + 8) * clamp(k), height: b.h + 14 }, cp);
+  const H = g({ 'clip-path': `url(#${id})` }, G);
+  const ligne = pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
+  el('path', { d: ligne + ` L${pts[N - 1][0]} ${b.y + b.h} L${pts[0][0]} ${b.y + b.h} Z`, fill: C.bleu, opacity: 0.22 }, H);
+  el('path', { d: ligne, fill: 'none', stroke: C.bleu, 'stroke-width': 4, 'stroke-linejoin': 'round' }, H);
+}
+// anneau : part de chaque catégorie ; k = balayage
+function anneau(p, b, D, a = 1, k = 1, legende = true) {
+  if (a <= 0) return;
+  const G = g({ opacity: a }, p), tot = D.map(s => s.reduce((x, y) => x + y, 0)), T = tot.reduce((x, y) => x + y, 0);
+  const r = Math.min(b.h, b.w) / 2 * 0.92, cx = b.x + (legende ? r + 6 : b.w / 2), cy = b.y + b.h / 2, ep = r * 0.36;
+  let a0 = -Math.PI / 2;
+  tot.forEach((v, c) => {
+    const da = v / T * 2 * Math.PI * clamp(k); if (da <= 0.0005) return;
+    const a1 = a0 + da, rr = r - ep / 2;
+    const p0 = [cx + rr * Math.cos(a0), cy + rr * Math.sin(a0)], p1 = [cx + rr * Math.cos(a1), cy + rr * Math.sin(a1)];
+    el('path', { d: `M${p0[0]} ${p0[1]} A${rr} ${rr} 0 ${da > Math.PI ? 1 : 0} 1 ${p1[0]} ${p1[1]}`, fill: 'none',
+                 stroke: C.cat[c], 'stroke-width': ep }, G);
+    a0 = a1;
+  });
+  const brut = tot.map(v => v / T * 100), pc = brut.map(Math.floor);
+  brut.map((v, c) => [v - pc[c], c]).sort((a, b) => b[0] - a[0]).slice(0, 100 - pc.reduce((a, b) => a + b, 0)).forEach(([, c]) => pc[c]++);
+  if (legende) tot.forEach((v, c) => {
+    const y = b.y + b.h / 2 - 42 + c * 28, x = cx + r + 34, o = clamp((k - c * 0.15) * 2) * clamp(v / T * 40);
+    const L = g({ opacity: o }, G);
+    el('circle', { cx: x, cy: y - 6, r: 6, fill: C.cat[c] }, L);
+    txt(CATS[c], x + 14, y, { size: 17, fill: C.gris }, L);
+    txt(pc[c] + ' %', x + 150, y, { size: 17, w: 700, fill: C.texte, anchor: 'end' }, L);
+  });
+}
+
+// ---------------------------------------------------------------- éléments
+function carte(p, x, y, w, h, titre, o = {}) {
+  const G = g({ transform: `translate(${x} ${y})` }, p);
+  el('rect', { x: 0, y: 4, width: w, height: h, rx: 14, fill: '#0B2A4A', opacity: 0.06 }, G);
+  el('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill: '#fff', stroke: o.bord || '#DCE6EE', 'stroke-width': o.bw || 2 }, G);
+  if (titre) txt(titre, 22, o.ty || 38, { size: o.ts || 20, w: 700, fill: C.texte }, G);
+  return G;
+}
+function pastille(p, x, y, s, o = {}) {      // pilule (badge) avec coche
+  const a = o.a ?? 1; if (a <= 0) return;
+  const sc = o.sc ?? 1, f = o.size || 24, w = s.length * f * 0.53 + (o.coche === false ? 44 : 78), h = f * 2;
+  const G = g({ opacity: a, transform: `translate(${x} ${y}) scale(${sc})` }, p);
+  el('rect', { x: 0, y: -h / 2, width: w, height: h, rx: h / 2, fill: o.fond || '#fff', stroke: o.bord || C.vert, 'stroke-width': 3 }, G);
+  let tx = 22;
+  if (o.coche !== false) {
+    el('circle', { cx: 36, cy: 0, r: 15, fill: o.bord || C.vert }, G);
+    el('path', { d: 'M28 0 L34 6 L45 -6', fill: 'none', stroke: '#fff', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, G);
+    tx = 62;
+  }
+  txt(s, tx, f * 0.36, { size: f, w: 700, fill: o.fill || C.marine }, G);
+  return w;
+}
+function personne(p, x, y, col) {
+  el('circle', { cx: x, cy: y - 9, r: 8, fill: col }, p);
+  el('path', { d: `M${x - 14} ${y + 14} Q${x - 14} ${y + 1} ${x} ${y + 1} Q${x + 14} ${y + 1} ${x + 14} ${y + 14} Z`, fill: col }, p);
+}
+// icône « lineandbar » (barres + courbe) de la barre d'outils de la carte
+function iconeLB(p, x, y, col) {
+  const G = g({ transform: `translate(${x} ${y})` }, p);
+  [[0, 10, 6], [9, 4, 12], [18, 8, 8]].forEach(([dx, dy, h]) => el('rect', { x: dx - 10, y: dy - 6, width: 6, height: h, rx: 1, fill: col }, G));
+  el('path', { d: 'M-11 -3 L-2 -9 L7 -5 L14 -11', fill: 'none', stroke: col, 'stroke-width': 2.4, 'stroke-linecap': 'round' }, G);
+}
+
+// ---------------------------------------------------------------- scène
+const S = document.getElementById('s');
+const T = window.T || { o1: 0.9, o2: 4.2, o3: 9.0, o4: 14.5, o5: 19.0, fin: 24.4 };
+const DQ = { x: 110, y: 395, w: 520, h: 330 };                 // la question
+const DB = [                                                   // les trois tableaux de bord
+  { nom: 'Produits', public: 'Équipe produit', y: 300 },
+  { nom: 'Direction', public: 'Comité de direction', y: 535 },
+  { nom: 'Suivi des ventes', public: 'Équipe commerciale', y: 770 },
+];
+const FX = 830, FW = 990, FH = 205, CX = FX + 330, CW = 630;   // cadre de tableau de bord, carte dedans
+
+window.render = function (t) {
+  S.innerHTML = '';
+  const sortie = 0;   // pas de fondu interne : remonter.py enchaîne en fondu vers la démonstration
+  el('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: C.fond });
+  // halo doux (comme la carte de titre)
+  const def = el('defs'); const rg = el('radialGradient', { id: 'h', cx: '70%', cy: '45%', r: '70%' }, def);
+  el('stop', { offset: '0', 'stop-color': '#F4F9FC' }, rg); el('stop', { offset: '1', 'stop-color': C.fond }, rg);
+  el('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#h)' });
+  el('image', { href: 'logo_points.png', x: 86, y: 76, width: 120, height: 130 });
+  const V = g({ opacity: 1 - sortie });
+
+  // ---- en-tête : sur-titre + titre de l'étape (fondu enchaîné)
+  const H = g({ opacity: tw(t, 0.1, 0.6) }, V);
+  txt('Pourquoi « Visualiser autrement » ?', 250, 118, { size: 34, w: 700, fill: C.bleu }, H);
+  const titres = [[-1, 'Une question, plusieurs publics'], [T.o3 - 0.35, 'Seule la carte change'], [T.o5 - 0.35, 'Une seule source']];
+  titres.forEach(([a, s], i) => {
+    const b = i + 1 < titres.length ? titres[i + 1][0] : 1e9;
+    const o = (i === 0 ? 1 : tw(t, a + 0.2, 0.35)) * (1 - tw(t, b - 0.1, 0.25));
+    if (o > 0) txt(s, 250, 186, { size: 58, w: 900, fill: C.marine, attrs: { opacity: o } }, H);
+  });
+
+  // ---- connecteurs question -> cartes (apparaissent avec les tableaux de bord)
+  const kDB = DB.map((d, i) => tw(t, T.o1 + 1.45 + i * 0.22, 0.55));
+  const pulse = t >= T.o5 + 1.9 ? (t - (T.o5 + 1.9)) / 1.1 : -1;   // « corrigez-la » : l'onde part de la question
+  DB.forEach((d, i) => {
+    const k = kDB[i]; if (k <= 0) return;
+    const x0 = DQ.x + DQ.w, y0 = DQ.y + DQ.h / 2, x1 = FX - 14, y1 = d.y + FH / 2;
+    const path = `M${x0} ${y0} C${x0 + 90} ${y0}, ${x1 - 110} ${y1}, ${x1} ${y1}`;
+    const P = el('path', { d: path, fill: 'none', stroke: C.bleu, 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0.85 }, V);
+    const L = P.getTotalLength();
+    P.setAttribute('stroke-dasharray', `${L * k} ${L}`);
+    if (k > 0.97) el('path', { d: `M${x1 - 4} ${y1 - 11} L${x1 + 10} ${y1} L${x1 - 4} ${y1 + 11} Z`, fill: C.bleu, opacity: 0.85 }, V);
+    if (pulse >= 0 && pulse <= 1.15) {
+      const q = P.getPointAtLength(L * clamp(pulse));
+      el('circle', { cx: q.x, cy: q.y, r: 13, fill: C.bleu, opacity: 0.9 * (1 - clamp((pulse - 1) * 8)) }, V);
+      el('circle', { cx: q.x, cy: q.y, r: 24, fill: C.bleu, opacity: 0.25 * (1 - clamp((pulse - 1) * 8)) }, V);
+    }
+  });
+
+  // « sans copie à maintenir » : une copie de la question glisse dessous, est barrée, puis disparaît
+  const kg = tw(t, T.o3 + 3.25, 0.45) * (1 - tw(t, T.o3 + 4.45, 0.4));
+  if (kg > 0) {
+    const u = tw(t, T.o3 + 3.25, 0.45), gx = DQ.x + 70, gy = lerp(DQ.y + 120, DQ.y + DQ.h + 34, u), gw = 380, gh = 150;
+    const Gh = g({ opacity: kg }, V);
+    el('rect', { x: gx, y: gy, width: gw, height: gh, rx: 14, fill: '#fff', stroke: C.gris, 'stroke-width': 3, 'stroke-dasharray': '14 10' }, Gh);
+    txt('Copie de la question', gx + 24, gy + 44, { size: 24, w: 700, fill: C.gris }, Gh);
+    barres(Gh, { x: gx + 24, y: gy + 62, w: gw - 48, h: 70 }, D0, 0.45, 1);
+    const kx = tw(t, T.o3 + 3.8, 0.3), mx = gx + gw / 2, my = gy + 98;
+    if (kx > 0) [[-1, -1, 1, 1], [1, -1, -1, 1]].forEach(([a1, b1, a2, b2]) =>
+      el('path', { d: `M${mx + a1 * 40 * kx} ${my + b1 * 40 * kx} L${mx + a2 * 40 * kx} ${my + b2 * 40 * kx}`, stroke: C.rouge, 'stroke-width': 12, 'stroke-linecap': 'round' }, Gh));
+  }
+  // ---- la question (à gauche)
+  const kq = tw(t, T.o1 - 0.6, 0.7, back);
+  if (kq > 0) {
+    const cxq = DQ.x + DQ.w / 2, cyq = DQ.y + DQ.h / 2;
+    const Q = g({ opacity: clamp(kq * 1.6), transform: `translate(${cxq} ${cyq}) scale(${lerp(0.85, 1, kq)}) translate(${-cxq} ${-cyq})` }, V);
+    // « corrigez-la » : la question est modifiée (crayon, données corrigées)
+    const kc = tw(t, T.o5 + 1.95, 0.9);
+    const enEdition = t >= T.o5 + 1.7 && t < T.o5 + 3.3;
+    const G = carte(Q, DQ.x, DQ.y, DQ.w, DQ.h, null, { bord: enEdition ? C.bleu : '#DCE6EE', bw: enEdition ? 4 : 2 });
+    // étiquette « Question enregistrée »
+    el('rect', { x: 22, y: 20, width: 252, height: 36, rx: 8, fill: '#EEF6FD' }, G);
+    el('rect', { x: 36, y: 30, width: 14, height: 17, rx: 2, fill: 'none', stroke: C.bleu, 'stroke-width': 2.4 }, G);
+    txt('Question enregistrée', 60, 45, { size: 19, w: 700, fill: C.bleuF }, G);
+    txt('Commandes par mois et par catégorie', 22, 94, { size: 25, w: 700, fill: C.texte }, G);
+    const lg = g({}, G); CATS.forEach((c, i) => { const li = g({ opacity: i === 3 ? 1 - kc : 1 }, lg); el('circle', { cx: 30 + i * 118, cy: 122, r: 6, fill: C.cat[i] }, li); txt(c, 42, 128, { size: 16, fill: C.gris, attrs: { transform: `translate(${i * 118} 0)` } }, li); });
+    barres(G, { x: 26, y: 150, w: DQ.w - 52, h: 150 }, mix(kc), 1, tw(t, T.o1 - 0.2, 1.0));
+    // crayon (correction)
+    const kp = tw(t, T.o5 + 1.7, 0.35) * (1 - tw(t, T.o5 + 3.3, 0.4));
+    if (kp > 0) {
+      const P = g({ opacity: kp, transform: `translate(${DQ.w - 8} 4)` }, G);
+      el('circle', { cx: 0, cy: 0, r: 24, fill: C.bleu }, P);
+      el('path', { d: 'M-9 9 L-7 2 L5 -10 L10 -5 L-2 7 Z', fill: '#fff' }, P);
+    }
+  }
+  // étiquette du filtre ajouté (« corrigez-la »), sur la question puis sur chaque carte quand l'onde arrive
+  window.etiquette = (p, x, y, k, f = 18) => {
+    if (k <= 0) return;
+    const w = FILTRE.length * f * 0.5 + 44, E = g({ opacity: k, transform: `translate(${x} ${y})` }, p);
+    el('rect', { x: 0, y: 0, width: w, height: f * 1.9, rx: f * 0.95, fill: '#EEF6FD', stroke: C.bleu, 'stroke-width': 2 }, E);
+    el('path', { d: `M${f * 0.7} ${f * 0.55} H${f * 1.7} L${f * 1.3} ${f * 1.05} V${f * 1.45} L${f * 1.1} ${f * 1.35} V${f * 1.05} Z`, fill: C.bleu }, E);
+    txt(FILTRE, f * 2.1, f * 1.3, { size: f, w: 700, fill: C.bleuF }, E);
+    return w;
+  };
+  etiquette(V, DQ.x + 292, DQ.y + 20, tw(t, T.o5 + 1.85, 0.3), 17);
+  // « la question ne change pas » : halo vert autour de la question
+  const kh = tw(t, T.o4 + 0.15, 0.3) * (1 - tw(t, T.o4 + 1.5, 0.4));
+  if (kh > 0) el('rect', { x: DQ.x - 8, y: DQ.y - 8, width: DQ.w + 16, height: DQ.h + 16, rx: 20, fill: 'none', stroke: C.vert, 'stroke-width': 6, opacity: kh }, V);
+  // pastilles sous la question
+  const pq = [
+    [T.o3 + 4.55, 'Aucune copie à maintenir', C.vert],
+    [T.o4 + 0.20, 'Question inchangée', C.vert],
+    [T.o5 + 0.70, 'Source unique', C.bleu],
+  ];
+  pq.forEach(([a, s, col], i) => {
+    const k = tw(t, a, 0.45, back); if (k <= 0) return;
+    pastille(V, DQ.x + 4, DQ.y + DQ.h + 62 + i * 78, s, { a: clamp(k * 2), sc: lerp(0.8, 1, k), bord: col });
+  });
+
+  // ---- les trois tableaux de bord (à droite)
+  DB.forEach((d, i) => {
+    const k = kDB[i]; if (k <= 0) return;
+    const F = g({ opacity: clamp(k * 1.5), transform: `translate(${lerp(60, 0, k)} 0)` }, V);
+    // focus pendant « Visualiser autrement » : la carte Direction ressort, les autres pâlissent
+    const focus = tw(t, T.o3 - 0.1, 0.4) * (1 - tw(t, T.o3 + 3.55, 0.4));
+    const pale = i === 1 ? 0 : focus * 0.55;
+    const FF = g({ opacity: 1 - pale }, F);
+    el('rect', { x: FX, y: d.y + 4, width: FW, height: FH, rx: 18, fill: '#0B2A4A', opacity: 0.05 }, FF);
+    el('rect', { x: FX, y: d.y, width: FW, height: FH, rx: 18, fill: '#F7FAFC', stroke: '#DCE6EE', 'stroke-width': 2 }, FF);
+    // nom du tableau de bord + public
+    el('rect', { x: FX + 28, y: d.y + 34, width: 30, height: 26, rx: 4, fill: 'none', stroke: C.bleu, 'stroke-width': 3 }, FF);
+    el('line', { x1: FX + 43, y1: d.y + 34, x2: FX + 43, y2: d.y + 60, stroke: C.bleu, 'stroke-width': 3 }, FF);
+    txt('Tableau de bord', FX + 72, d.y + 46, { size: 17, fill: C.gris }, FF);
+    txt(d.nom, FX + 72, d.y + 72, { size: 28, w: 900, fill: C.marine }, FF);
+    personne(FF, FX + 46, d.y + 138, '#8FA3B8');
+    txt(d.public, FX + 72, d.y + 150, { size: 20, w: 700, fill: C.gris }, FF);
+    // la carte
+    const cy = d.y + 16, ch = FH - 32;
+    const K = carte(FF, CX, cy, CW, ch, 'Commandes par mois et par catégorie', { ty: 30, ts: 16 });
+    const box = { x: 22, y: 46, w: CW - 44, h: ch - 62 };
+    const dat = mix(tw(t, T.o5 + 1.9 + 1.0, 0.7));               // les cartes suivent quand l'onde arrive
+    if (i === 0) barres(K, box, dat, 1, tw(t, T.o1 + 1.6, 0.8));
+    if (i === 1) {
+      const u = tw(t, T.o2 + 0.55, 0.9);
+      barres(K, box, dat, 1 - u, tw(t, T.o1 + 1.8, 0.8));
+      tendance(K, box, dat, clamp(u * 1.5), u);
+    }
+    if (i === 2) {
+      const u = tw(t, T.o2 + 2.55, 1.0);
+      barres(K, box, dat, 1 - u, tw(t, T.o1 + 2.0, 0.8));
+      anneau(K, { x: box.x + 120, y: box.y - 6, w: box.w - 120, h: box.h + 10 }, dat, clamp(u * 1.5), u);
+    }
+    etiquette(K, CW - 196, 10, tw(t, T.o5 + 1.9 + 1.0, 0.3), 13);
+    // éclair d'actualisation quand l'onde arrive
+    const fl = tw(t, T.o5 + 1.9 + 1.0, 0.15) * (1 - tw(t, T.o5 + 1.9 + 1.25, 0.5));
+    if (fl > 0) el('rect', { x: CX - 3, y: cy - 3, width: CW + 6, height: ch + 6, rx: 16, fill: 'none', stroke: C.bleu, 'stroke-width': 5, opacity: fl }, FF);
+    // « Visualiser autrement » sur la carte Direction : barre d'outils + infobulle
+    if (i === 1) {
+      const kb = tw(t, T.o3 - 0.15, 0.35) * (1 - tw(t, T.o3 + 3.6, 0.4));
+      if (kb > 0) {
+        el('rect', { x: CX - 3, y: cy - 3, width: CW + 6, height: ch + 6, rx: 16, fill: 'none', stroke: C.bleu, 'stroke-width': 4, opacity: kb }, FF);
+        const B = g({ opacity: kb, transform: `translate(${CX + CW - 196} ${cy - 22})` }, FF);
+        el('rect', { x: 0, y: 0, width: 180, height: 44, rx: 10, fill: '#fff', stroke: '#DCE6EE', 'stroke-width': 2 }, B);
+        // icônes : filtre, lineandbar (active), remplacer, dupliquer, supprimer (silhouettes simples)
+        el('path', { d: 'M18 14 H38 L30 24 V32 L26 30 V24 Z', fill: 'none', stroke: C.gris, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, B);
+        el('rect', { x: 50, y: 6, width: 40, height: 32, rx: 7, fill: '#EEF6FD' }, B);
+        iconeLB(B, 72, 22, C.bleu);
+        el('rect', { x: 104, y: 13, width: 16, height: 18, rx: 2, fill: 'none', stroke: C.gris, 'stroke-width': 2.2 }, B);
+        el('rect', { x: 110, y: 9, width: 16, height: 18, rx: 2, fill: '#fff', stroke: C.gris, 'stroke-width': 2.2 }, B);
+        el('path', { d: 'M146 14 L160 28 M160 14 L146 28', stroke: C.gris, 'stroke-width': 2.4, 'stroke-linecap': 'round' }, B);
+        const ki = tw(t, T.o3 + 0.05, 0.3);
+        if (ki > 0) {
+          const I = g({ opacity: ki, transform: `translate(70 ${-14 - 8 * (1 - ki)})` }, B);
+          el('rect', { x: -126, y: -46, width: 252, height: 42, rx: 8, fill: '#2E353B' }, I);
+          el('path', { d: 'M-8 -4 L0 6 L8 -4 Z', fill: '#2E353B' }, I);
+          txt('Visualiser autrement', 0, -18, { size: 21, w: 700, fill: '#fff', anchor: 'middle' }, I);
+        }
+      }
+      const kl = tw(t, T.o3 + 2.6, 0.4) * (1 - tw(t, T.o3 + 3.6, 0.4));
+      if (kl > 0) pastille(FF, CX + 24, d.y + FH - 6, 'Seule cette carte change', { a: kl, coche: false, bord: C.bleu, fill: C.bleuF, size: 21 });
+    }
+    // « ni les autres tableaux de bord » : Ventes reste en barres
+    if (i === 0) {
+      const kv = tw(t, T.o4 + 1.6, 0.45, back) * (1 - tw(t, T.o5 + 0.2, 0.4));
+      if (kv > 0) pastille(F, CX + CW - 214, d.y + FH - 2, 'Inchangé', { a: clamp(kv * 2), sc: lerp(0.8, 1, kv), size: 22 });
+    }
+  });
+};
+window.render(0);
+</script></body></html>

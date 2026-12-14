@@ -1,0 +1,15 @@
+{
+ "_doc": "Remontage de l'Avancé 02 livrée (déjà habillée : miniature 0-2,5 s conservée, titre inchangé). Coupe après « La voici dans Ventes » (silence 60,06-60,45), carte permissions en deux temps, carte « À suivre » corrigée ; la fin animée commune est ajoutée ensuite par outils/montage/ajouter_fin.py. Clips : NN.wav = clips ElevenLabs rognés à leur parole (travail/, non versionnés).",
+ "sortie": "travail/sqlD/02_sans_fin.mp4",
+ "segments": [
+  {"id": "demo", "source": "videos_fr_entreprise/3-avance/02 - Éditeur SQL de Metabase - écrire et visualiser sa première requête.mp4", "debut": 0, "fin": 60.40, "son": true, "geler_apres": 0.6},
+  {"id": "perm1", "image": "projets/intro-to-the-sql-editor/correctifs/cartes/perm_1.png", "duree": 7.2, "fondu": 0.5},
+  {"id": "perm2", "image": "projets/intro-to-the-sql-editor/correctifs/cartes/perm_2.png", "duree": 8.0, "fondu": 0.3},
+  {"id": "suite", "image": "projets/intro-to-the-sql-editor/correctifs/cartes/suite.png", "duree": 4.6, "fondu": 0.5}
+ ],
+ "voix": [
+  {"clip": "travail/sqlD/clips02/01.wav", "segment": "perm1", "t": 0.7},
+  {"clip": "travail/sqlD/clips02/02.wav", "segment": "perm2", "t": 0.6},
+  {"clip": "travail/sqlD/clips02/03.wav", "segment": "suite", "t": 0.8}
+ ]
+}

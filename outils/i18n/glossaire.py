@@ -156,6 +156,17 @@ def verifier(a, G):
     # accepte script_fr.json {repliques:[{t,texte}]} ou sous_titres_fr.json {sous_titres:[[debut,fin,texte]]}
     rep = d['repliques'] if 'repliques' in d else [{'t': x[0], 'texte': x[2]} for x in d['sous_titres']]
     segs = charger_transcription(a.transcription, par_mot=True)
+    tr = json.load(open(a.transcription, encoding='utf-8'))
+    if 'sous_titres' in d and isinstance(tr, dict) and 'phrases' in tr and 'segments' not in tr:
+        # création (storyboard) : une phrase coupée en plusieurs blocs de sous-titres est contrôlée en entier (sinon
+        # l'intention anglaise n'est rattachée qu'au 1er bloc, et un libellé du 2e bloc passe pour « absent »)
+        debuts = sorted(p['t'] for p in tr['phrases'])
+        grp = {}
+        for x in rep:
+            k = max([i for i, t in enumerate(debuts) if t - 0.3 <= x['t']] or [0])
+            g = grp.setdefault(k, {'t': max(debuts[k], x['t']) if k == 0 else debuts[k], 'texte': ''})
+            g['t'] = min(g['t'], x['t']); g['texte'] = (g['texte'] + ' ' + x['texte']).strip()
+        rep = [grp[k] for k in sorted(grp)]
     # montage.coupes du projet (outils/montage/coupes.py) : la voix d'origine des passages coupés n'a pas d'équivalent FR
     sys.path.insert(0, os.path.join(RACINE, 'outils', 'montage'))
     from coupes import lire_projet

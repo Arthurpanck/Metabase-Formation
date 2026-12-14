@@ -47,7 +47,9 @@ const captures = []; // index des captures --debug : {fichier, t (instant vidéo
 let lastT = 0, sceneCourante = '';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const log = (...a) => console.log(((Date.now() - (T0 || Date.now())) / 1000).toFixed(2), ...a);
-const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+// courbe des trajets du curseur : cubique (défaut : pointe = 3 × la vitesse moyenne) ou config.json > "ease_curseur": "sinus"
+// (pointe = 1,57 × la moyenne : trajets lisibles sans les allonger, refonte des jointures, RETEX)
+const ease = cfg.ease_curseur === 'sinus' ? (p => 0.5 - 0.5 * Math.cos(Math.PI * p)) : (p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 
 /** attend l'instant t (secondes depuis T0). En debug : immédiat. */
 async function at(t) {
@@ -62,7 +64,10 @@ function anchor(t) { if (t >= 0) {  // anchor(0) = début de la vidéo, après u
 /** ancre du début d'un déplacement (t - dur), seulement si elle suit la dernière ancre : un déplacement qui commence
  *  avant l'action précédente (dur trop long) donnerait des ancres non monotones ; composer.py les trie et l'effet du clic
  *  précédent apparaît alors trop tôt (QA vidéo 016 : « Terminé » −0,45 s). Le mouvement est alors un peu plus rapide. */
-function ancreDepart(t, dur) { if (t - dur > lastT + 0.001 || t - dur <= 0) anchor(t - dur); }
+function ancreDepart(t, dur) {
+  if (t - dur > lastT + 0.001 || t - dur <= 0) anchor(t - dur);
+  else if (t - dur < lastT - 0.001) log(`DÉPART COMPRIMÉ t=${t.toFixed(2)} : départ ${(t - dur).toFixed(2)} avant la dernière ancre ${lastT.toFixed(2)} (trajet accéléré au montage)`);
+}
 /** capture horodatée (debug) : PNG + arbre d'accessibilité (--explore), indexée par l'instant de la vidéo d'origine */
 async function capture(n, attente = 700, cible = null) {
   if (!DEBUG) return; await sleep(attente);
@@ -237,7 +242,7 @@ async function main() {
     fs.writeFileSync(RECORD + '.t0', String(t0cap));
   }
 
-  const M = { get page() { return page; }, at, anchor, recaler, shot, moveTo, box, clickAt, hoverAt, dragAt, typeLines, vis, dump, sleep, log, DEBUG, cfg };
+  const M = { get page() { return page; }, get cur() { return { ...cur }; }, at, anchor, recaler, shot, moveTo, box, clickAt, hoverAt, dragAt, typeLines, vis, dump, sleep, log, DEBUG, cfg };
   const SCENES = require(path.join(projet, 'scenes.js'))(M);
   T0 = Date.now();
   let ok = false;

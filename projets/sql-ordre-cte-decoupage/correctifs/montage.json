@@ -1,0 +1,99 @@
+{
+ "_doc": "Remontage de l'Avancé 04 (ex-03) livrée (déjà habillée : miniature et fin animée commune conservées, titre inchangé). Coupe 1 : liste des rôles de l'ordre d'écriture (62,62 → 81,50 : on garde « À l'écriture, l'ordre est toujours le même. » puis la liste complète et « Seuls SELECT et FROM… »). Coupe 2 : étapes JOIN / WHERE / GROUP BY tapées une à une (156,50 → 182,60), remplacées par la réplique « pont » sur la requête complète figée ; « Et GROUP BY fait les groupes » (fin) rendue muette. Carte « Rendre une question SQL explorable » entre le bonus {{#…}} (fin 393,0) et le résumé (394,55). Clips : NN.wav = clips ElevenLabs rognés (travail/, non versionnés). Coupe 3 : 0,5 s de frappe (« ORDER BY depenses.depense ») retirée entre deux images stables 347,13 → 347,63, pour ramener à 3,9 s le blanc de 4,37 s hérité de la livraison (avant « 752 clients »). Après QA : coupe 4 (220,70 → 230,10, fondu 0,4) de « Vous l'avez vu : une clause à la fois, et une exécution à chaque étape. C'est la façon la plus sûre d'écrire du SQL. » (renvoyait à la construction pas à pas coupée) ; pendant l'image figée et jusqu'au rafraîchissement du résultat (source 183,40), le panneau de résultats est celui de SELECT * (source 156,40, cartes/resultat_select_etoile.png) et non le résultat d'une étape coupée ; segment de fin démarré à 394,60 (1re image du fond du résumé ; 394,55 était encore la démo).",
+ "sortie": "travail/sqlD/04_final.mp4",
+ "segments": [
+  {
+   "id": "debut",
+   "source": "videos_fr_entreprise/3-avance/03 - Requêtes SQL dans Metabase - ordre des clauses, CTE, découpage.mp4",
+   "debut": 0,
+   "fin": 62.62,
+   "son": true
+  },
+  {
+   "id": "ordre",
+   "source": "videos_fr_entreprise/3-avance/03 - Requêtes SQL dans Metabase - ordre des clauses, CTE, découpage.mp4",
+   "debut": 81.5,
+   "fin": 156.5,
+   "son": true,
+   "fondu": 0.4,
+   "geler_avant": 0.6
+  },
+  {
+   "id": "suite",
+   "source": "videos_fr_entreprise/3-avance/03 - Requêtes SQL dans Metabase - ordre des clauses, CTE, découpage.mp4",
+   "debut": 182.6,
+   "fin": 220.7,
+   "son": true,
+   "fondu": 0.4,
+   "geler_avant": 6.2,
+   "muet": [
+    [
+     0,
+     0.72
+    ]
+   ]
+  },
+  {
+   "id": "suite_m",
+   "source": "videos_fr_entreprise/3-avance/03 - Requêtes SQL dans Metabase - ordre des clauses, CTE, découpage.mp4",
+   "debut": 230.1,
+   "fin": 347.13,
+   "son": true,
+   "fondu": 0.4
+  },
+  {
+   "id": "suite_b",
+   "source": "videos_fr_entreprise/3-avance/03 - Requêtes SQL dans Metabase - ordre des clauses, CTE, découpage.mp4",
+   "debut": 347.63,
+   "fin": 393.0,
+   "son": true,
+   "fondu": 0
+  },
+  {
+   "id": "modele1",
+   "image": "projets/sql-ordre-cte-decoupage/correctifs/cartes/modele_1.png",
+   "duree": 8.4,
+   "fondu": 0.5
+  },
+  {
+   "id": "modele2",
+   "image": "projets/sql-ordre-cte-decoupage/correctifs/cartes/modele_2.png",
+   "duree": 5.0,
+   "fondu": 0.3
+  },
+  {
+   "id": "fin",
+   "source": "videos_fr_entreprise/3-avance/03 - Requêtes SQL dans Metabase - ordre des clauses, CTE, découpage.mp4",
+   "debut": 394.6,
+   "fin": 417.333,
+   "son": true,
+   "fondu": 0.4
+  }
+ ],
+ "voix": [
+  {
+   "clip": "travail/sqlD/clips04/01.wav",
+   "segment": "suite",
+   "t": 0.6
+  },
+  {
+   "clip": "travail/sqlD/clips04/02.wav",
+   "segment": "modele1",
+   "t": 0.6
+  },
+  {
+   "clip": "travail/sqlD/clips04/03.wav",
+   "segment": "modele2",
+   "t": 0.5
+  }
+ ],
+ "superpositions": [
+  {
+   "image": "projets/sql-ordre-cte-decoupage/correctifs/cartes/resultat_select_etoile.png",
+   "segment": "suite",
+   "debut": 0,
+   "fin": 7.03,
+   "fondu": 0.04
+  }
+ ]
+}

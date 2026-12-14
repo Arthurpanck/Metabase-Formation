@@ -1,0 +1,94 @@
+{
+ "titre": "Répartition et total sur un même graphique Metabase, sans SQL",
+ "_creation": "création originale (déc. 2026), sans vidéo d'origine : tempo estimé par ecrire_script.py, puis la voix (voix_temps.py)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/dashboard/6",
+ "utilisateur": {
+  "prenom": "Claire",
+  "nom": "Moreau",
+  "email_prefixe": "claire.moreau"
+ },
+ "sans_bulle_url": true,
+ "montage": {
+  "duree": 242.22,
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "sortie": [
+   1920,
+   1080
+  ],
+  "cartes": [],
+  "zooms": [
+   [
+    88.17,
+    88.77,
+    99.5,
+    100.1,
+    1000,
+    560,
+    1.2
+   ],
+   [
+    158.45,
+    159.05,
+    171.98,
+    172.58,
+    390,
+    700,
+    1.5
+   ],
+   [
+    175.26,
+    175.86,
+    178.43,
+    179.03,
+    780,
+    680,
+    1.5
+   ]
+  ],
+  "ecart_ancres_min": 0.02,
+  "zooms_phrases": [
+   [
+    16,
+    -0.25,
+    17,
+    "fin",
+    1000,
+    560,
+    1.2
+   ],
+   [
+    27,
+    0.2,
+    28,
+    "fin",
+    390,
+    700,
+    1.5
+   ],
+   [
+    29,
+    1.2,
+    29,
+    "fin",
+    780,
+    680,
+    1.5
+   ]
+  ],
+  "fondu_fin": [
+   999,
+   1000
+  ]
+ }
+}

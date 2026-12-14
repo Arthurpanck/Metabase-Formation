@@ -1,0 +1,25 @@
+{
+ "sans_creer_requetes": {
+  "voir": "ok",
+  "metadonnees_api": "ok",
+  "requete_api": {
+   "_err": 403,
+   "_body": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête."
+  },
+  "metadonnees_table_api": {
+   "_err": 403,
+   "_body": "Vous n’avez pas les autorisations pour faire ça."
+  },
+  "executer_modele": "ok (2000 lignes)"
+ },
+ "avec_creer_requetes": {
+  "voir": "ok",
+  "metadonnees_api": "ok",
+  "requete_api": "ok",
+  "metadonnees_table_api": {
+   "_err": 403,
+   "_body": "Vous n’avez pas les autorisations pour faire ça."
+  },
+  "executer_modele": "ok (2000 lignes)"
+ }
+}

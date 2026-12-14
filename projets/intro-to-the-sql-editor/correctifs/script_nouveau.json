@@ -1,0 +1,21 @@
+{
+ "_doc": "Répliques NOUVELLES des correctifs de l'Avancé 02 (Clémence i21CEl4V2LyRfaESBSjO, eleven_v4, une génération chacune). t = rang (le montage place chaque clip, voir montage.json). Libellés entre « » relevés à l'écran (Metabase 0.65.9.4, Administration > Autorisations > Données) ; texte_oral = ce qui est lu. Les titres de vidéos ne sont pas entre « » (ce ne sont pas des libellés de Metabase ; le contrôle glossaire les exigerait à l'écran).",
+ "repliques": [
+  {
+   "id": "perm_1",
+   "t": 10,
+   "texte": "Pour écrire du SQL, il faut « Constructeur de requêtes et natif » dans « Créer des requêtes ».",
+   "texte_oral": "Pour écrire du SQL, il faut Constructeur de requêtes et natif, dans Créer des requêtes."
+  },
+  {
+   "id": "perm_2",
+   "t": 20,
+   "texte": "En Pro et Enterprise, attention : bloquer une seule table cache toutes les questions SQL de la base."
+  },
+  {
+   "id": "suite",
+   "t": 30,
+   "texte": "La suite : Les briques du SQL."
+  }
+ ]
+}

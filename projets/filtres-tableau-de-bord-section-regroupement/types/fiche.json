@@ -1,0 +1,32 @@
+{
+ "titre": "Filtres de tableau de bord Metabase : les 7 types, créer et relier",
+ "titre_miniature": "Les 7 types de filtres\nde tableau de bord",
+ "fichier_propose": "1-debutant/19 - Filtres de tableau de bord Metabase - les 7 types, créer et relier.mp4",
+ "playlist": "Débutant",
+ "rang": 19,
+ "rang_justification": "Même place que la vidéo qu'elle remplace (« Filtres de tableau de bord Metabase : créer, relier et configurer », Débutant 19) ; rien n'est renuméroté.",
+ "remplace": [
+  "1-debutant/19 - Filtres de tableau de bord Metabase - créer, relier et configurer.mp4 (même vidéo, allongée ; miniature d'ouverture remplacée)"
+ ],
+ "description": "Ajoutez des filtres à vos tableaux de bord Metabase, reliez-les aux cartes et choisissez le bon type : les 7 types de filtres, chacun montré en action, puis récapitulés.\n\nDans cette vidéo :\n• Voir des filtres à l'œuvre, sur tous les onglets\n• Ajouter un filtre et le relier aux cartes (connexion automatique), déconnecter une carte qui doit l'ignorer\n• Sélecteur de date : une période, avec l'apparence « Trimestre et année »\n• Regroupement temporel : tout le tableau de bord au jour, à la semaine, au mois, au trimestre ou à l'année, sans dupliquer les questions\n• Emplacement : un pays, un État ou une ville (ici, le Texas)\n• Texte ou catégorie : une catégorie de produit, ou un titre qui « contient » un mot\n• Nombre : un seuil sur le total, « Supérieur ou égal à » 100 dollars\n• Booléen : vrai ou faux, sur la seule carte qui a une colonne vrai / faux (abonnements actifs)\n• ID : retrouver un client par son identifiant\n• Filtre obligatoire avec valeur par défaut\n• Récapitulatif : chaque type, ce qu'il filtre, un exemple\n\nÀ voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 16)\nVidéo suivante conseillée : « Filtres Metabase à 3 niveaux : tableau de bord, section, question » (Débutant, n° 20)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/filters\n\n#Metabase #TableauDeBord #Filtres",
+ "hashtags": [
+  "#Metabase",
+  "#TableauDeBord",
+  "#Filtres"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/dashboards/filters"
+ ],
+ "prerequis": [
+  "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF"
+ ],
+ "pourquoi_ici": "Base de tous les filtres de tableau de bord qui suivent : les 7 types de filtres, chacun démontré (dont le regroupement temporel, ancienne vidéo 16), liaison aux cartes, logique, filtre obligatoire.",
+ "duree_s": 513.27,
+ "duree": "8:33",
+ "pro_enterprise": false,
+ "slug": "how-to-use-dashboard-filters",
+ "source": "projets/filtres-tableau-de-bord-section-regroupement/types/ (montage.json, RAPPORT.md)",
+ "fusion": "contient depuis le 9 décembre 2026 l'ancienne vidéo Débutant 16 « Regroupement temporel Metabase : un filtre pour changer de période » (section types de filtres et regroupement temporel, maj_debutant/filtres-regroupement.md) ; depuis le 11 décembre 2026, démonstration des 4 autres types (Emplacement, Nombre, Booléen, ID) et diapositive récapitulative des 7 types (types/RAPPORT.md)",
+ "miniature": "projets/filtres-tableau-de-bord-section-regroupement/types/miniature.png",
+ "ancien_nom": "Utiliser les filtres de tableau de bord - FR (doublage Clémence).mp4"
+}

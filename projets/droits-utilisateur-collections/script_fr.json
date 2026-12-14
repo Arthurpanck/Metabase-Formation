@@ -1,0 +1,165 @@
+{
+ "_doc": "« Ranger et partager son travail dans Metabase » : texte écrit en voyant l'écran FR 0.65.9.1 (session de Camille, non administratrice) ; « » = libellés visibles (glossaire.py), retirés à la synthèse.",
+ "repliques": [
+  {
+   "id": "a2",
+   "t": 3.6,
+   "texte": "Dans Metabase, on ne règle pas les droits question par question :"
+  },
+  {
+   "id": "a3",
+   "t": 7.7,
+   "texte": "tout est rangé dans une collection, et c'est elle qui décide qui voit quoi."
+  },
+  {
+   "id": "a5",
+   "t": 12.37,
+   "texte": "Votre groupe a l'un de ces trois accès à chaque collection :"
+  },
+  {
+   "id": "a6",
+   "t": 16.49,
+   "texte": "Gérer : créer, modifier, déplacer."
+  },
+  {
+   "id": "a7",
+   "t": 20.51,
+   "texte": "Voir : consulter, sans rien modifier."
+  },
+  {
+   "id": "a8",
+   "t": 24.23,
+   "texte": "Aucun accès : la collection n'apparaît même pas."
+  },
+  {
+   "id": "a10",
+   "t": 27.8,
+   "texte": "Où ranger ? Votre collection personnelle, que vous seul voyez ;"
+  },
+  {
+   "id": "a11",
+   "t": 32.48,
+   "texte": "celle de votre équipe ;"
+  },
+  {
+   "id": "a12",
+   "t": 34.36,
+   "texte": "ou une collection commune, souvent en lecture seule."
+  },
+  {
+   "id": "a13",
+   "t": 38.2,
+   "texte": "Le bon réflexe : préparer en privé, puis déplacer vers l'équipe."
+  },
+  {
+   "id": "b1",
+   "t": 43.99,
+   "texte": "Voyons-le avec Camille, du service Ventes, qui n'est pas administratrice."
+  },
+  {
+   "id": "b2",
+   "t": 48.88,
+   "texte": "Elle voit sa collection personnelle, « Rapports de direction » et « Équipe Ventes »… mais pas Finance : aucun accès."
+  },
+  {
+   "id": "b4",
+   "t": 56.11,
+   "texte": "Dans « Rapports de direction », accès Voir : pas de cases à cocher, et un menu réduit aux favoris et à « Dupliquer »."
+  },
+  {
+   "id": "b6",
+   "t": 63.74,
+   "texte": "Dans « Équipe Ventes », accès Gérer : elle peut épingler, déplacer ou mettre à la corbeille."
+  },
+  {
+   "id": "c1",
+   "t": 71.47,
+   "texte": "Camille veut voir « Commandes par canal » en anneau, sans rien changer pour ses collègues."
+  },
+  {
+   "id": "c2",
+   "t": 76.87,
+   "texte": "Elle change la visualisation…"
+  },
+  {
+   "id": "c3",
+   "t": 81.77,
+   "texte": "… puis sauvegarde."
+  },
+  {
+   "id": "c4",
+   "t": 84.37,
+   "texte": "Piège : Metabase coche d'office « Remplacer la question d'origine », ce qui la changerait pour tout le service !"
+  },
+  {
+   "id": "c6",
+   "t": 91.34,
+   "texte": "Elle choisit « Enregistrer en tant que nouvelle question », la renomme…"
+  },
+  {
+   "id": "c8",
+   "t": 97.54,
+   "texte": "… et où la ranger : « Rapports de direction » est refusée, car avec l'accès Voir, on n'y enregistre rien."
+  },
+  {
+   "id": "c10",
+   "t": 104.38,
+   "texte": "Ce sera sa collection personnelle : un essai que personne d'autre ne voit."
+  },
+  {
+   "id": "e1",
+   "t": 110.38,
+   "texte": "Pour l'instant, elle est privée : « Ajouter au tableau de bord » ne propose que sa collection personnelle."
+  },
+  {
+   "id": "e2",
+   "t": 116.58,
+   "texte": "Pour la partager, elle la déplace dans « Équipe Ventes », directement dans le tableau de bord « Suivi des ventes »."
+  },
+  {
+   "id": "e4",
+   "t": 127.58,
+   "texte": "Elle sauvegarde : la question prend les droits du tableau de bord, et tout le service la voit."
+  },
+  {
+   "id": "h1",
+   "t": 133.58,
+   "texte": "Bon à savoir : « Copier le lien » donne une adresse interne ; seuls ceux qui ont accès à la collection l'ouvriront."
+  },
+  {
+   "id": "h4",
+   "t": 141.1,
+   "texte": "Et un abonnement envoie les données telles que vous les voyez, quels que soient les droits des destinataires."
+  },
+  {
+   "id": "i1",
+   "t": 147.49,
+   "texte": "À retenir :"
+  },
+  {
+   "id": "i2",
+   "t": 149.01,
+   "texte": "les brouillons, dans votre collection personnelle ;"
+  },
+  {
+   "id": "i3",
+   "t": 152.2,
+   "texte": "une question partagée à modifier : « Enregistrer en tant que nouvelle question » ;"
+  },
+  {
+   "id": "i4",
+   "t": 157.47,
+   "texte": "pour partager, déplacez vers la collection ou le tableau de bord de l'équipe ;"
+  },
+  {
+   "id": "i5",
+   "t": 162.62,
+   "texte": "et avant un lien ou un abonnement, vérifiez qui le reçoit."
+  },
+  {
+   "id": "i6",
+   "t": 166.82,
+   "texte": "Modèles et métriques suivent les mêmes règles ; pour un autre accès, voyez votre administrateur."
+  }
+ ]
+}

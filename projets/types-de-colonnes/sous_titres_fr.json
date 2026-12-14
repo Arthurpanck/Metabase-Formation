@@ -1,0 +1,220 @@
+{
+ "_doc": "[debut, fin, texte] en secondes sur la vidéo finale ; outils_projet/sous_titres.py ; mêmes mots que script_fr.json.",
+ "sous_titres": [
+  [
+   0.6,
+   3.11,
+   "Dans Metabase, chaque colonne a un type."
+  ],
+  [
+   3.15,
+   5.79,
+   "C’est lui qui décide des filtres proposés,"
+  ],
+  [
+   5.83,
+   9.62,
+   "des calculs possibles, du graphique,\\Net même de l’affichage."
+  ],
+  [
+   10.36,
+   12.52,
+   "En fait, une colonne a deux types :"
+  ],
+  [
+   12.56,
+   16.72,
+   "son type de données et son type\\Nsémantique. Voyons-les tour à tour."
+  ],
+  [
+   17.86,
+   20.74,
+   "Le type de données vient de votre base :"
+  ],
+  [
+   20.78,
+   25.05,
+   "texte, nombre, date, ou booléen,\\Nc’est-à-dire vrai ou faux."
+  ],
+  [
+   25.49,
+   27.86,
+   "Une icône le montre\\Ndevant chaque colonne :"
+  ],
+  [
+   27.9,
+   30.99,
+   "un dièse pour les nombres,\\Nun calendrier pour les dates."
+  ],
+  [
+   31.43,
+   35.36,
+   "Et il adapte le filtre.\\NSur un nombre, comme Total :"
+  ],
+  [
+   35.4,
+   38.49,
+   "« Entre », avec un minimum et un maximum."
+  ],
+  [
+   38.93,
+   42.94,
+   "Sur une date : des raccourcis,\\Ncomme les « 30 derniers jours »."
+  ],
+  [
+   43.38,
+   46.0,
+   "Sur un texte, comme l’e-mail d’un compte :"
+  ],
+  [
+   46.04,
+   49.22,
+   "« Contient », « Commence par »,\\N« Se termine par »…"
+  ],
+  [
+   49.78,
+   53.12,
+   "Et sur un booléen :\\Nsimplement « Vrai » ou « Faux »."
+  ],
+  [
+   54.58,
+   57.07,
+   "Le type de données décide\\Naussi des calculs :"
+  ],
+  [
+   57.11,
+   59.99,
+   "« Somme de » ne propose que\\Ndes colonnes numériques."
+  ],
+  [
+   60.98,
+   63.57,
+   "Pour regrouper, une date se découpe :"
+  ],
+  [
+   63.61,
+   66.83,
+   "par jour, par semaine,\\Npar mois, ou par année."
+  ],
+  [
+   67.28,
+   70.29,
+   "Et regroupée par mois,\\Nelle donne d’emblée une courbe."
+  ],
+  [
+   72.17,
+   76.02,
+   "Le type sémantique, lui,\\Ndit ce que contient la colonne :"
+  ],
+  [
+   76.06,
+   79.36,
+   "un montant, un e-mail,\\Nune ville, un identifiant…"
+  ],
+  [
+   79.8,
+   84.45,
+   "Il change l’affichage. Discount\\Nest une remise, donc un montant :"
+  ],
+  [
+   84.49,
+   86.46,
+   "son en-tête porte le dollar."
+  ],
+  [
+   87.1,
+   91.76,
+   "Product ID est une clé étrangère :\\Nson en-tête l’indique au survol."
+  ],
+  [
+   91.8,
+   96.46,
+   "Ici, Metabase affiche le nom du produit,\\Net un clic ouvre sa fiche."
+  ],
+  [
+   98.4,
+   103.02,
+   "Dans People, l’e-mail devient un lien,\\Net la longitude s’écrit en degrés."
+  ],
+  [
+   103.46,
+   104.98,
+   "Et State est un État :"
+  ],
+  [
+   105.02,
+   109.38,
+   "regroupez par State, et Metabase\\Ndessine directement la carte."
+  ],
+  [
+   110.82,
+   113.6,
+   "Mais Total, lui,\\Nn’a aucun type sémantique :"
+  ],
+  [
+   113.64,
+   116.68,
+   "pas de dollar dans son en-tête.\\NCorrigeons cela."
+  ],
+  [
+   117.12,
+   121.03,
+   "Les administrateurs le font dans\\N« Métadonnées des tables » :"
+  ],
+  [
+   121.07,
+   122.71,
+   "table Orders, champ Total."
+  ],
+  [
+   123.15,
+   126.87,
+   "Le type de données,\\NDOUBLE PRECISION, vient de la base."
+  ],
+  [
+   126.91,
+   130.22,
+   "Le type sémantique, lui,\\Nse choisit : « Devise »."
+  ],
+  [
+   130.96,
+   134.73,
+   "Et une date stockée en texte ?\\NCe même écran sait la convertir :"
+  ],
+  [
+   134.77,
+   137.54,
+   "« Convertir en un type de données spécifique »."
+  ],
+  [
+   138.28,
+   139.41,
+   "Retour aux commandes :"
+  ],
+  [
+   139.45,
+   142.33,
+   "Total affiche maintenant le\\Ndollar, pour tout le monde."
+  ],
+  [
+   143.77,
+   148.14,
+   "En résumé : le type de données\\Ndécide des filtres et des calculs ;"
+  ],
+  [
+   148.18,
+   152.14,
+   "le type sémantique, de l’affichage,\\Ndes liens et des cartes."
+  ],
+  [
+   153.18,
+   156.16,
+   "Si une option manque,\\Nou qu’une valeur s’affiche mal,"
+  ],
+  [
+   156.2,
+   158.38,
+   "regardez d’abord le type de la colonne."
+  ]
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "titre": "Une question, plusieurs vues sur un tableau de bord Metabase",
+ "_creation": "création originale (Débutant, déc. 2026), 1re partie de l'ancienne Intermédiaire 15 refaite en nouvelle prise : la voix donne le tempo (voix_temps.py)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/dashboard/2",
+ "utilisateur": {
+  "prenom": "Claire",
+  "nom": "Moreau",
+  "email_prefixe": "claire.moreau"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true,
+ "montage": {
+  "duree": 57.06,
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "sortie": [
+   1920,
+   1080
+  ],
+  "cartes": [],
+  "zooms": [
+   [
+    14.9,
+    15.4,
+    16.95,
+    17.35,
+    800,
+    230,
+    1.7
+   ]
+  ],
+  "plans_originaux": [],
+  "annotations": [],
+  "annotations_style": {
+   "fondu": 0.25,
+   "fond": "#163D6B",
+   "texte": "#FFFFFF"
+  },
+  "ecart_ancres_min": 0.02,
+  "fondu_fin": [
+   99.0,
+   100.0
+  ],
+  "_fondu_fin": "pas de fondu de fenêtre : la vidéo finit sur le tableau de bord (habiller.py --mode contenu)",
+  "_zooms": "[début entrée, fin entrée, début sortie, fin sortie, cx, cy (CSS), facteur] : barre d'outils de la carte et infobulle « Visualiser autrement »"
+ }
+}

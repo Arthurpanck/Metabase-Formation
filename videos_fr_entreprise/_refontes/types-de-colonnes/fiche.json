@@ -1,0 +1,53 @@
+{
+ "titre": "Types de colonnes dans Metabase : type de données et type sémantique",
+ "titre_miniature": "Les types\nde colonnes",
+ "playlist": "Débutant",
+ "rang_propose": 6,
+ "rang_justification": "Débutant 06, entre « Résumer des données » (05) et « Importer un fichier Excel ou CSV » (06 actuelle, qui deviendrait 07) : elle explique pourquoi les options de « Filtrer » (04) et de « Résumer » (05) changent d'une colonne à l'autre, et prépare l'import, où Metabase devine le type de chaque colonne du fichier.",
+ "statut": "production : voix Clémence (ElevenLabs eleven_v4), habillée (miniature + carte et fin animée communes), deux passes de QA indépendante, défauts corrigés",
+ "description": "Dans Metabase, chaque colonne a un type : c'est lui qui décide des filtres proposés, des calculs possibles, du graphique et de l'affichage des valeurs. Voici les deux types d'une colonne, ce qu'ils changent, et comment les régler.\n\nDans cette vidéo :\n• Le type de données (texte, nombre, date, booléen) et son icône\n• Des filtres adaptés : Entre, raccourcis de dates, Contient, Vrai / Faux\n• Les calculs et regroupements possibles : Somme de, par mois, courbe automatique\n• Le type sémantique : montant, e-mail, clé étrangère, État\n• Ce qu'il change : affichage, liens vers une autre table, cartes\n• Régler un type sémantique dans « Métadonnées des tables » (administrateurs)\n\nÀ voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)\nVidéo suivante conseillée : « Importer un fichier Excel ou CSV dans Metabase : préparer ses données » (Débutant)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/semantic-types\n\n#Metabase #AnalyseDeDonnées #NoCode",
+ "hashtags": [
+  "#Metabase",
+  "#AnalyseDeDonnées",
+  "#NoCode"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/data-modeling/semantic-types"
+ ],
+ "prerequis": [
+  "Résumer des données dans Metabase : nombre, somme, cumul, par date"
+ ],
+ "duree_s": 164.6,
+ "version_metabase": "0.65.9.2 (fr, édition libre)",
+ "remplace": [],
+ "pro_enterprise": false,
+ "plan": [
+  "Accroche : table Orders, chaque colonne a un type (filtres, calculs, graphique, affichage)",
+  "Type de données : icônes de la liste « Filtre » ; Total → « Entre » ; Created At → raccourcis ; Email (Accounts) → « Contient »… ; Active Subscription → « Vrai » / « Faux »",
+  "Calculs : « Résumer » → « Somme de » (colonnes numériques seulement) ; Created At « par mois » → courbe",
+  "Type sémantique : fiche d'en-tête de Discount (« Remise », « Discount ($) ») ; Product ID clé étrangère → fiche du produit ; People : lien e-mail, longitude en degrés ; State → carte",
+  "Régler : Total sans type → « Métadonnées des tables » → Orders → Total : DOUBLE PRECISION, type sémantique « Devise », « Convertir en un type de données spécifique » → « Total ($) »",
+  "Récapitulatif (carte fixe)"
+ ],
+ "fichiers": {
+  "video": "videos_fr_entreprise/1-debutant/06 - Types de colonnes dans Metabase - type de données et type sémantique.mp4",
+  "miniature": "miniature.png",
+  "sous_titres": "video.srt"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence",
+  "repliques": 23,
+  "caracteres": 2140
+ },
+ "duree": "2:45",
+ "ecarts_connus": [
+  "« Somme de » entendu « Somme 2 » par Whisper (prononciation non prouvée fautive, non régénéré)",
+  "Champ « Type sémantique » survolé au mot « base », 1,2 s avant « sémantique »",
+  "Textes anglais de la base d'exemple (descriptions de champs, noms de tables et colonnes), formats de date américains de l'instance",
+  "Cellule Quantity surlignée 0,3 s pendant la réplique 5"
+ ],
+ "integration": "Intégrée le 10 décembre 2026 ; la copie de travail de _refontes a été retirée (vidéo dans la playlist)."
+}

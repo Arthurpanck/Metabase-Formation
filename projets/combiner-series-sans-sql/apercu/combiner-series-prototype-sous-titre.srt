@@ -1,0 +1,272 @@
+1
+00:00:00,400 --> 00:00:04,700
+Sur ce tableau de bord, le chiffre d'affaires de chaque mois,
+
+2
+00:00:04,700 --> 00:00:07,030
+réparti par catégorie de produit.
+
+3
+00:00:07,530 --> 00:00:12,300
+À côté, le nombre de clients du mois, toutes catégories confondues.
+
+4
+00:00:12,800 --> 00:00:17,900
+J'aimerais les réunir : la répartition en barres empilées, et par-dessus,
+
+5
+00:00:17,900 --> 00:00:20,900
+les clients en courbe, sur leur propre axe.
+
+6
+00:00:21,400 --> 00:00:26,500
+Mais dans l'éditeur de requête, ce graphique ne se fait pas directement.
+
+7
+00:00:26,500 --> 00:00:27,630
+Voyons pourquoi.
+
+8
+00:00:28,630 --> 00:00:32,520
+Dans l'« Éditeur », la question fait la somme du total,
+
+9
+00:00:32,520 --> 00:00:35,070
+regroupée par mois et par catégorie.
+
+10
+00:00:35,570 --> 00:00:41,070
+J'ajoute le nombre de clients : le nombre de valeurs distinctes de « Client ».
+
+11
+00:00:43,070 --> 00:00:47,120
+Mais un seul regroupement vaut pour toutes les métriques :
+
+12
+00:00:47,120 --> 00:00:50,970
+les clients seraient comptés, eux aussi, par catégorie.
+
+13
+00:00:51,470 --> 00:00:56,170
+Et un client qui achète dans deux catégories compterait deux fois :
+
+14
+00:00:56,170 --> 00:00:58,700
+additionner ne redonne pas le total.
+
+15
+00:00:59,200 --> 00:01:04,700
+D'ailleurs, à l'affichage, Metabase ne trace même pas cette deuxième métrique.
+
+16
+00:01:05,200 --> 00:01:09,430
+En SQL, on s'en sort avec une astuce : deux requêtes réunies,
+
+17
+00:01:09,430 --> 00:01:14,770
+le total glissé comme une fausse catégorie. Voici deux façons de s'en passer.
+
+18
+00:01:15,770 --> 00:01:21,670
+Première façon, sur le tableau de bord : on garde les deux questions telles quelles,
+
+19
+00:01:21,670 --> 00:01:22,930
+et on les combine.
+
+20
+00:01:23,430 --> 00:01:27,850
+En mode édition, je survole le graphique du chiffre d'affaires,
+
+21
+00:01:27,850 --> 00:01:30,800
+et je clique sur « Visualiser autrement ».
+
+22
+00:01:31,300 --> 00:01:36,810
+Dans « Ajouter plus de données », je cherche la question « Clients par mois »,
+
+23
+00:01:36,810 --> 00:01:37,870
+et je l'ajoute.
+
+24
+00:01:39,800 --> 00:01:44,550
+Metabase aligne les deux questions sur le mois. Mais pour l'instant,
+
+25
+00:01:44,550 --> 00:01:47,970
+les clients s'empilent sur le chiffre d'affaires.
+
+26
+00:01:48,470 --> 00:01:53,400
+Plutôt que le type « Combiné », qui choisirait seul la série en courbe,
+
+27
+00:01:53,400 --> 00:01:57,370
+j'ouvre les « Paramètres » : chaque série a ses réglages.
+
+28
+00:01:57,870 --> 00:02:02,750
+Pour les clients : une couleur sombre, « Type d'affichage » en courbe,
+
+29
+00:02:02,750 --> 00:02:06,030
+en pointillés, et l'axe des ordonnées à droite.
+
+30
+00:02:08,370 --> 00:02:13,760
+Les barres restent empilées par catégorie, et la courbe a sa propre échelle,
+
+31
+00:02:13,760 --> 00:02:14,400
+à droite.
+
+32
+00:02:14,900 --> 00:02:19,270
+Les séries portent le nom de la question : je les raccourcis.
+
+33
+00:02:27,400 --> 00:02:33,230
+Onglet « Axes » : je nomme l'axe de gauche, chiffre d'affaires, et celui de droite,
+
+34
+00:02:33,230 --> 00:02:34,500
+nombre de clients.
+
+35
+00:02:36,900 --> 00:02:40,790
+Un titre clair pour le graphique, puis « Sauvegarder »,
+
+36
+00:02:40,790 --> 00:02:43,270
+et j'enregistre le tableau de bord.
+
+37
+00:02:46,400 --> 00:02:52,230
+Et voilà : la répartition et le total sur un même graphique, sans une ligne de SQL.
+
+38
+00:02:52,730 --> 00:02:54,430
+En décembre par exemple,
+
+39
+00:02:54,430 --> 00:02:58,800
+l'infobulle donne le chiffre d'affaires des quatre catégories,
+
+40
+00:02:58,800 --> 00:03:00,700
+et les 360 clients du mois.
+
+41
+00:03:01,200 --> 00:03:06,710
+Une condition : les deux questions doivent être regroupées sur la même période,
+
+42
+00:03:06,710 --> 00:03:09,630
+ici le mois. Sinon, le graphique est faux.
+
+43
+00:03:10,130 --> 00:03:15,100
+Et un filtre du tableau de bord se relie à chacune des deux questions.
+
+44
+00:03:16,130 --> 00:03:21,080
+Deuxième façon, si le graphique doit être une question à part entière :
+
+45
+00:03:21,080 --> 00:03:24,500
+la catégorie passe du regroupement aux métriques.
+
+46
+00:03:25,000 --> 00:03:30,230
+Dans l'« Éditeur », je retire la catégorie du regroupement, puis la somme.
+
+47
+00:03:30,730 --> 00:03:34,660
+Nouvelle métrique, « Expression personnalisée » : SumIf,
+
+48
+00:03:34,660 --> 00:03:38,100
+la somme du total si la catégorie vaut Doohickey.
+
+49
+00:03:45,230 --> 00:03:50,270
+Je la nomme Doohickey, et je fais de même pour Gadget, Gizmo et Widget.
+
+50
+00:03:53,730 --> 00:03:59,500
+Puis le nombre de clients, sans condition : Distinct de « Client », nommé Clients.
+
+51
+00:04:06,230 --> 00:04:10,210
+Je visualise : une colonne par catégorie et les clients,
+
+52
+00:04:10,210 --> 00:04:12,270
+regroupés par mois seulement.
+
+53
+00:04:12,770 --> 00:04:18,080
+L'empilement de la question est conservé : les clients s'empilent eux aussi,
+
+54
+00:04:18,080 --> 00:04:20,670
+en fine tranche au sommet des barres.
+
+55
+00:04:21,170 --> 00:04:27,000
+Et avec l'empilement, Metabase ne sépare plus les axes tout seul. Dans les réglages,
+
+56
+00:04:27,000 --> 00:04:30,270
+onglet « Données », je règle la série Clients :
+
+57
+00:04:30,770 --> 00:04:33,600
+courbe, pointillés, et l'axe à droite.
+
+58
+00:04:37,270 --> 00:04:42,390
+Même graphique, dans une seule question, réutilisable partout. La limite :
+
+59
+00:04:42,390 --> 00:04:47,100
+une expression par catégorie, à compléter si une catégorie s'ajoute.
+
+60
+00:04:48,100 --> 00:04:51,420
+Deux unités différentes sur un même graphique :
+
+61
+00:04:51,420 --> 00:04:54,470
+c'est le cas où un second axe est légitime.
+
+62
+00:04:54,970 --> 00:05:00,020
+Mais nommez toujours les deux axes, et distinguez la courbe des barres :
+
+63
+00:05:00,020 --> 00:05:02,270
+une autre forme, un autre style.
+
+64
+00:05:02,770 --> 00:05:06,410
+Et ne comparez pas les hauteurs d'un axe à l'autre :
+
+65
+00:05:06,410 --> 00:05:10,330
+la vidéo sur les graphiques trompeurs explique pourquoi.
+
+66
+00:05:10,830 --> 00:05:16,600
+Le SQL reste utile quand le total suit une règle que l'éditeur ne sait pas écrire.
+
+67
+00:05:17,100 --> 00:05:21,020
+Sinon : « Visualiser autrement » sur un tableau de bord,
+
+68
+00:05:21,020 --> 00:05:24,930
+ou une expression par catégorie dans une seule question.
+

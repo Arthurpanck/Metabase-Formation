@@ -1,0 +1,199 @@
+{
+ "sortie": "projets/interactive-dashboards-in-depth/en_deux/video_2.mp4",
+ "fin_apres_voix": 0.5,
+ "segments": [
+  {
+   "id": "texas01",
+   "source": "travail/en_deux/livree.mp4",
+   "debut": 241.7,
+   "fin": 248.9,
+   "son": true,
+   "fondu": 0,
+   "geler_avant": 3.05,
+   "geler_apres": 4.32
+  },
+  {
+   "id": "img02",
+   "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v2_plan_0.png",
+   "duree": 1.8,
+   "fondu": 0.4
+  },
+  {
+   "id": "img03",
+   "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v2_plan_1.png",
+   "duree": 2.78,
+   "fondu": 0.3
+  },
+  {
+   "id": "img04",
+   "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v2_plan_2.png",
+   "duree": 2.52,
+   "fondu": 0.3
+  },
+  {
+   "id": "img05",
+   "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v2_e1_tete.png",
+   "duree": 4.57,
+   "fondu": 0.4
+  },
+  {
+   "id": "img06",
+   "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v2_e1_aquoi.png",
+   "duree": 2.94,
+   "fondu": 0.3
+  },
+  {
+   "id": "img07",
+   "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v2_e1_quand.png",
+   "duree": 3.1,
+   "fondu": 0.3
+  },
+  {
+   "id": "img08",
+   "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v2_e1_ou.png",
+   "duree": 3.96,
+   "fondu": 0.3
+  },
+  {
+   "id": "d409",
+   "source": "travail/en_deux/livree.mp4",
+   "debut": 290.95,
+   "fin": 360.35,
+   "son": true,
+   "fondu": 0.4,
+   "son_avant": 0.3,
+   "geler_apres": 7.2
+  },
+  {
+   "id": "img10",
+   "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v2_e2_tete.png",
+   "duree": 4.32,
+   "fondu": 0.4
+  },
+  {
+   "id": "img11",
+   "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v2_e2_aquoi.png",
+   "duree": 2.94,
+   "fondu": 0.3
+  },
+  {
+   "id": "img12",
+   "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v2_e2_quand.png",
+   "duree": 3.1,
+   "fondu": 0.3
+  },
+  {
+   "id": "img13",
+   "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v2_e2_ou.png",
+   "duree": 4.31,
+   "fondu": 0.3
+  },
+  {
+   "id": "d514",
+   "source": "travail/en_deux/livree.mp4",
+   "debut": 378.75,
+   "fin": 414.0,
+   "son": true,
+   "fondu": 0.4,
+   "son_avant": 0.3,
+   "muet": [
+    [
+     20.80000000000001,
+     25.44999999999999
+    ]
+   ],
+   "geler_apres": 6.2
+  },
+  {
+   "id": "img15",
+   "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v2_resume_0.png",
+   "duree": 2.11,
+   "fondu": 0.4
+  },
+  {
+   "id": "img16",
+   "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v2_resume_1.png",
+   "duree": 4.52,
+   "fondu": 0.3
+  },
+  {
+   "id": "img17",
+   "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v2_resume_2.png",
+   "duree": 7.55,
+   "fondu": 0.3
+  }
+ ],
+ "voix": [
+  {
+   "clip": "travail/en_deux/clips/voici.wav",
+   "segment": "texas01",
+   "t": 0.6
+  },
+  {
+   "clip": "travail/en_deux/clips/n_v2_ouverture_b.wav",
+   "segment": "texas01",
+   "t": 10.75
+  },
+  {
+   "clip": "travail/en_deux/clips/n_v2_etape1.wav",
+   "segment": "img05",
+   "t": 0.65
+  },
+  {
+   "clip": "travail/en_deux/clips/e1.wav",
+   "segment": "img05",
+   "t": 1.87
+  },
+  {
+   "clip": "travail/en_deux/clips/bon4.wav",
+   "segment": "d409",
+   "t": 69.75
+  },
+  {
+   "clip": "travail/en_deux/clips/n_v2_etape2.wav",
+   "segment": "img10",
+   "t": 0.65
+  },
+  {
+   "clip": "travail/en_deux/clips/e2.wav",
+   "segment": "img10",
+   "t": 1.87
+  },
+  {
+   "clip": "travail/en_deux/clips/bon5.wav",
+   "segment": "d514",
+   "t": 35.6
+  },
+  {
+   "clip": "travail/en_deux/clips/n_v2_retour.wav",
+   "segment": "d514",
+   "t": 21.07
+  },
+  {
+   "clip": "travail/en_deux/clips/n_v2_resume.wav",
+   "segment": "img15",
+   "t": 0.5
+  },
+  {
+   "clip": "travail/en_deux/clips/fin.wav",
+   "segment": "img15",
+   "t": 9.23
+  }
+ ],
+ "superpositions": [
+  {
+   "image": "projets/interactive-dashboards-in-depth/cartes/p4_bon.png",
+   "segment": "d409",
+   "debut": 69.45,
+   "fin": 76.55,
+   "fondu": 0.3
+  },
+  {
+   "image": "projets/interactive-dashboards-in-depth/cartes/p5_bon.png",
+   "segment": "d514",
+   "debut": 35.3,
+   "fin": 41.4,
+   "fondu": 0.3
+  }
+ ]
+}

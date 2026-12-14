@@ -1,0 +1,41 @@
+{
+ "titre": "Carte arborescente dans Metabase : la part de chaque élément d'un tout",
+ "longueur_titre": 70,
+ "titre_miniature": "Carte arborescente",
+ "playlist": "Intermédiaire",
+ "rang": 15,
+ "slug": "carte-arborescente",
+ "fichier": "videos_fr/La carte arborescente - FR (doublage Clémence).mp4",
+ "miniature": "projets/carte-arborescente/miniature.png",
+ "rang_justification": "Bloc des graphiques spécialisés : juste après « Diagramme de Sankey dans Metabase » (n° 14) et avant « Boîte à moustaches » (qui passerait en n° 16). Rang exact à fixer à l'intégration (décision de la session parente : Intermédiaire, après Sankey).",
+ "pourquoi": "Type de graphique spécialisé de la famille « composition » (annoncée dans « Choisir le bon graphique ») : quand le camembert déborde et que les barres n'en finissent plus.",
+ "pourquoi_ici": "Après le Sankey, autre graphique spécialisé ; ne demande que Résumer (une somme, deux regroupements) et la lecture des familles de graphiques.",
+ "description": "Un camembert à quarante parts, des barres qui n'en finissent plus ? La carte arborescente de Metabase montre la part de chaque élément dans un tout, sur deux niveaux, même avec des dizaines de catégories.\n\nDans cette vidéo :\n• Le bon cas : une composition avec beaucoup de catégories (revenus d'abonnement par formule, puis par pays)\n• Construire la question : une somme, puis deux regroupements, dans le bon ordre\n• Pourquoi les barres et le camembert (et sa part « Autre ») ne suffisent plus\n• Lire la carte : surface, total, parts, infobulle des petits rectangles\n• Explorer : zoomer sur un bloc d'un clic, ouvrir le menu d'un élément, revenir\n• Les réglages : regroupement et sous-regroupement, couleurs, libellés et valeurs\n• Les limites : deux niveaux au plus, valeurs négatives retirées, et quand préférer barres ou camembert\n\nÀ voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 07) ; « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)\nVidéo suivante conseillée : « Boîte à moustaches dans Metabase : voir la distribution des données » (Intermédiaire)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/treemap\n\n#Metabase #DataViz #Treemap #CarteArborescente",
+ "hashtags": [
+  "#Metabase",
+  "#DataViz",
+  "#Treemap",
+  "#CarteArborescente"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/questions/visualizations/treemap"
+ ],
+ "prerequis": [
+  "Résumer des données dans Metabase : nombre, somme, cumul, par date",
+  "Choisir le bon graphique dans Metabase : 4 familles de visualisation",
+  "Camembert lisible dans Metabase : pourcentages, secteurs et couleurs"
+ ],
+ "duree": "3:21",
+ "duree_s": 200.57,
+ "version_metabase": "0.65.9.2 (fr), édition libre, base d'exemple (table Invoices) ; format des nombres de l'instance en français",
+ "voix": "Clémence – Warm E-learning Instructor (i21CEl4V2LyRfaESBSjO), ElevenLabs eleven_v4, 33 répliques, une génération chacune, aucune régénération",
+ "sous_titres": "projets/carte-arborescente/sous_titres_fr.json (sur la vidéo habillée, non incrustés) et carte-arborescente.srt",
+ "remplace": [],
+ "ecarts_connus": [
+  "Pourcentages de la carte au format anglais à 4 décimales (« 63.6684% ») alors que les montants suivent le format français : comportement de Metabase 0.65.9.2 (issue #86840).",
+  "Données de la base d'exemple en anglais : Payment, Plan, Account → Country, Basic / Business / Premium, codes pays ISO ; la voix dit les noms des pays.",
+  "Le triangle d'avertissement des valeurs négatives est dit, pas montré (l'exemple n'a pas de valeur négative).",
+  "Gestes de la phrase 3 (Nouveau › Question › table) jusqu'à 1,3 s après le mot qui les nomme (quatre clics en trois secondes de voix).",
+  "Animation d'ECharts d'une demi-seconde au zoom et au retour à la vue d'ensemble."
+ ]
+}

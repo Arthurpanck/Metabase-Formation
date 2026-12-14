@@ -1,0 +1,45 @@
+{
+ "_doc": "Intention anglaise de chaque réplique nouvelle (pivot de glossaire.py verifier).",
+ "phrases": [
+  {
+   "t": 10,
+   "fin": 19,
+   "texte_en": "At the end of the video, we'll also look at time grouping."
+  },
+  {
+   "t": 20,
+   "fin": 29,
+   "texte_en": "Out of habit,"
+  },
+  {
+   "t": 30,
+   "fin": 39,
+   "texte_en": "This block between double curly braces is a variable."
+  },
+  {
+   "t": 40,
+   "fin": 49,
+   "texte_en": "The most common pitfall: table aliases. With FROM products AS p, the query fails. Then enter p.category in Table and field alias."
+  },
+  {
+   "t": 50,
+   "fin": 59,
+   "texte_en": "Another type of variable linked to a column: time grouping. It doesn't filter: it changes the scale, day, month, quarter or year."
+  },
+  {
+   "t": 60,
+   "fin": 69,
+   "texte_en": "Why twice? Metabase replaces the variable with the truncated date: the SELECT displays it, the GROUP BY makes one group per period."
+  },
+  {
+   "t": 70,
+   "fin": 79,
+   "texte_en": "When the filter isn't on a real column, a calculated column for example, use a basic parameter: that's the next video. Then we'll connect these variables to a dashboard filter."
+  },
+  {
+   "t": 80,
+   "fin": 89,
+   "texte_en": "Indeed, Metabase replaces the block between curly braces with a complete condition, column included. You end up with category = followed by a whole condition: syntax error."
+  }
+ ]
+}

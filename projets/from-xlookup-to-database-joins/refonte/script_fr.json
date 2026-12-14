@@ -1,0 +1,149 @@
+{
+ "_doc": "Répliques NOUVELLES de la refonte (voix Clémence, eleven_v4). Les répliques reprises de la vidéo livrée (types de jointure p01-p19) ne sont pas ici. t = estimation, recalé après la voix.",
+ "repliques": [
+  {
+   "id": "o1",
+   "partie": "ouverture",
+   "texte": "En entreprise, les données sont rarement dans une seule table.",
+   "t": 0.5
+  },
+  {
+   "id": "o2",
+   "partie": "ouverture",
+   "texte": "Les ventes viennent de la boutique en ligne, les clients du CRM, les produits du catalogue.",
+   "t": 5.5
+  },
+  {
+   "id": "o3",
+   "partie": "ouverture",
+   "texte": "Chaque outil a sa propre table. Or, une question simple les mélange souvent : quel chiffre d'affaires par catégorie de produit ?",
+   "t": 12.37
+  },
+  {
+   "id": "o4",
+   "partie": "ouverture",
+   "texte": "Les montants sont dans les commandes, la catégorie dans les produits.",
+   "t": 21.63
+  },
+  {
+   "id": "o5",
+   "partie": "ouverture",
+   "texte": "Aucune table ne répond seule. Mais les deux partagent une colonne : l'ID produit.",
+   "t": 27.08
+  },
+  {
+   "id": "o6",
+   "partie": "ouverture",
+   "texte": "Cette clé commune permet de les relier : c'est le rôle d'une jointure.",
+   "t": 33.31
+  },
+  {
+   "id": "c1",
+   "partie": "concept",
+   "texte": "Imaginons deux petites tables : Commandes et Produits.",
+   "t": 38.82
+  },
+  {
+   "id": "c2",
+   "partie": "concept",
+   "texte": "À chaque commande, on lit son ID produit, et on cherche le produit qui porte le même.",
+   "t": 44.08
+  },
+  {
+   "id": "c3",
+   "partie": "concept",
+   "texte": "On ramène alors ses colonnes à côté : son nom et son prix.",
+   "t": 50.56
+  },
+  {
+   "id": "c4",
+   "partie": "concept",
+   "texte": "Et ainsi pour chaque ligne : une seule table, plus large, réunit les deux.",
+   "t": 55.31
+  },
+  {
+   "id": "c5",
+   "partie": "concept",
+   "texte": "On peut enfin calculer ce qu'aucune table ne permettait seule : prix fois quantité, le total de chaque commande.",
+   "t": 61.08
+  },
+  {
+   "id": "k1",
+   "partie": "concept",
+   "texte": "Une jointure repose sur la clé : une colonne présente des deux côtés, avec des valeurs qui se correspondent.",
+   "t": 61.089999999999996
+  },
+  {
+   "id": "k2",
+   "partie": "concept",
+   "texte": "L'idéal est un identifiant unique, comme l'ID produit : chaque commande trouve alors un seul produit.",
+   "t": 61.089999999999996
+  },
+  {
+   "id": "k3",
+   "partie": "concept",
+   "texte": "Et si cette clé n'existe pas, on peut la fabriquer : nous le verrons à la fin.",
+   "t": 61.089999999999996
+  },
+  {
+   "id": "d1",
+   "partie": "metabase",
+   "texte": "Sur la base d'exemple de Metabase, la table Commandes a des montants, mais aucune catégorie.",
+   "t": 69.31
+  },
+  {
+   "id": "d2",
+   "partie": "metabase",
+   "texte": "Un clic sur « Éditeur », puis sur « Joindre des données », et on choisit « Produits ».",
+   "t": 76.44
+  },
+  {
+   "id": "d3",
+   "partie": "metabase",
+   "texte": "On indique la clé commune : « ID produit », des deux côtés.",
+   "t": 82.34
+  },
+  {
+   "id": "d4",
+   "partie": "metabase",
+   "texte": "« Visualiser » : les colonnes de Produits arrivent à droite, avec la catégorie.",
+   "t": 86.89
+  },
+  {
+   "id": "d5",
+   "partie": "metabase",
+   "texte": "Retour à l'éditeur. Dans « Résumer », on prend la somme du total.",
+   "t": 92.85
+  },
+  {
+   "id": "d6",
+   "partie": "metabase",
+   "texte": "Et on regroupe par « Catégorie », qui vient de Produits.",
+   "t": 97.79
+  },
+  {
+   "id": "d7",
+   "partie": "metabase",
+   "texte": "Voici le chiffre d'affaires par catégorie : impossible à calculer avec une seule des deux tables.",
+   "t": 101.95
+  },
+  {
+   "id": "t1",
+   "partie": "plus_loin",
+   "texte": "Allons plus loin : sans identifiant commun, on fabrique la clé avec une expression personnalisée.",
+   "t": 101.96000000000001
+  },
+  {
+   "id": "f1",
+   "partie": "conclusion",
+   "texte": "Retenez : une jointure relie deux tables par une colonne commune, la clé.",
+   "t": 109.21
+  },
+  {
+   "id": "f2",
+   "partie": "conclusion",
+   "texte": "Elle réunit des colonnes de plusieurs sources dans une même question, et son type décide des lignes gardées.",
+   "t": 114.92
+  }
+ ]
+}

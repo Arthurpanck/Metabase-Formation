@@ -1,0 +1,62 @@
+{
+ "_doc": "Intentions anglaises des répliques nouvelles (pivot du contrôle terminologique). t estimés.",
+ "phrases": [
+  {
+   "id": "o1",
+   "t": 0,
+   "fin": 6.14,
+   "texte_fr": "Le graphique combiné, vous connaissez : deux indicateurs découpés de la même façon, par mois.",
+   "texte_en": "The combo chart, you know it: two metrics broken out the same way, by month."
+  },
+  {
+   "id": "o2",
+   "t": 6.14,
+   "fin": 12.82,
+   "texte_fr": "Chiffre d'affaires en barres, commandes en courbe à droite : un simple réglage d'affichage.",
+   "texte_en": "Revenue as bars, orders as a line on the right axis: just a display setting."
+  },
+  {
+   "id": "o3",
+   "t": 12.82,
+   "fin": 21.02,
+   "texte_fr": "Un graphique complexe va plus loin : le chiffre d'affaires est réparti par catégorie, mais la courbe des clients reste globale.",
+   "texte_en": "A complex chart goes further: revenue is broken out by category, but the customers line stays global."
+  },
+  {
+   "id": "o4",
+   "t": 21.02,
+   "fin": 28.18,
+   "texte_fr": "Les séries n'ont plus le même découpage, or une question applique le même regroupement à toutes les métriques.",
+   "texte_en": "The series no longer share the same breakout, yet a question applies the same grouping to all its metrics."
+  },
+  {
+   "id": "o5",
+   "t": 28.18,
+   "fin": 34.56,
+   "texte_fr": "Et ce total ne s'additionne pas : un client qui achète dans deux catégories compterait deux fois.",
+   "texte_en": "And this total doesn't add up: a customer who buys in two categories would be counted twice."
+  },
+  {
+   "id": "o6",
+   "t": 34.56,
+   "fin": 41.73,
+   "texte_fr": "Voici deux méthodes sans SQL : réunir deux questions sur un tableau de bord, ou SumIf dans une seule question.",
+   "texte_en": "Here are two methods without SQL: combine two questions on a dashboard, or SumIf in a single question."
+  },
+  {
+   "id": "t1",
+   "t": 41.73,
+   "fin": 43.68,
+   "texte_fr": "Voyons-le dans Metabase.",
+   "texte_en": "Let's see it in Metabase."
+  },
+  {
+   "id": "n4",
+   "t": 43.68,
+   "fin": 47.33,
+   "texte_fr": "Ouvrons cette question pour voir le blocage de près.",
+   "texte_en": "Let's open this question to look at the problem up close."
+  }
+ ],
+ "_note_o4": "o4 : 1re phrase de voix/04.mp3 + voix/04b.mp3 (la fin « à toutes ses métriques » était entendue « toutes symétriques ») ; texte = ce qui est dit"
+}

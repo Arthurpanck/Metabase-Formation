@@ -92,39 +92,153 @@ la branche qui l'a changée ; ordre, renvois « (Débutant, n° …) », `pourqu
   design + démo Metabase) — [rapport](_refontes/types-de-jointures/RAPPORT.md), RETEX §88.
 - Débutant : 26 → **25 vidéos** ; les autres vidéos ne changent que de numéro.
 
-## Déplacement du 14 décembre 2026 : le mode Recherche passe en Intermédiaire
+## Retrait du 10 décembre 2026 (Intermédiaire : « Plusieurs regroupements par date »)
 
-Relecture de l'enchaînement des 57 vidéos : « Mode Recherche de Metabase : l'IA explique une hausse, et on partage »
-s'appuyait sur deux notions vues seulement en Intermédiaire (les métriques, n° 08, et les événements, n° 20), et
-l'événement « Nouvelle grille tarifaire » qu'elle superpose est celui que la vidéo Événements crée. Elle passe de
-**Débutant 22 à Intermédiaire 21**, juste après Événements :
-[`integration/deplacer_recherche_2026-12-14.py`](integration/deplacer_recherche_2026-12-14.py).
+- **Intermédiaire, 19 vidéos** : « Plusieurs regroupements par date dans Metabase : année, mois, heure » (1:21) est
+  **supprimée**. C'était une annonce de nouveauté (Metabase 51) dont la mention de nouveauté avait été retirée : il ne
+  restait qu'une démonstration rapide sans le « pourquoi », « métrique » y désignait une simple agrégation juste après
+  la vidéo Métriques, le graphique refait n'était pas celui présenté, et aucune autre vidéo n'y renvoyait. La
+  comparaison d'une année sur l'autre est traitée dans « Graphique d'une année sur l'autre dans Metabase avec Offset ».
+- Les anciennes 10 → 20 deviennent 09 → 19 (vidéos et miniatures) ; la 08 « Métriques » conseille maintenant
+  « Infobulles personnalisées » ; renvois « (Intermédiaire, n° …) », `pourquoi.json` et `renommages.json` mis à jour
+  ([`integration/retrait_inter09.py`](integration/retrait_inter09.py)).
+- La traduction d'origine reste dans `videos_fr/` et le projet dans
+  [`projets/new-in-metabase-51-multiple-time-breakouts/`](../projets/new-in-metabase-51-multiple-time-breakouts/README.md) :
+  rien n'est perdu si on veut la remettre.
+- Seule perte de contenu : la carte de chaleur « jour de la semaine × heure de la journée » (tableau croisé et mise en
+  forme conditionnelle), montrée nulle part ailleurs.
 
-- Ouverture de la vidéo (2,5 premières secondes) et miniature refaites avec la pastille « Intermédiaire » (2 points) ;
-  le reste de l'image est réencodé à l'identique (PSNR moyen 63,7 dB), le son est copié tel quel.
-- « À voir avant » : Métriques (Intermédiaire 08) et Événements (Intermédiaire 20).
-- Débutant : 25 → **24 vidéos** (Metabot, Trouver ses données, Raccourcis : 23 → 25 deviennent 22 → 24) ;
-  Intermédiaire : 20 → **21 vidéos**.
-- Fiches retouchées le même jour, vidéos inchangées ([`integration/retouches_fiches_2026-12-14.py`](integration/retouches_fiches_2026-12-14.py)) :
-  lien vers l'article Metabase sur Markdown (Débutant 14, qui montre une carte de texte en Markdown) ; « Empiler les séries » distingué des barres empilées (Intermédiaire 13) ;
-  « À voir avant » corrigés pour Intermédiaire 17 (Personnaliser un graphique), Avancé 11 (Metabase et votre base,
-  Requêtes SQL) et Avancé 12 (+ Tableaux de bord interactifs) ; renvoi « Vous venez de Power BI ? » dans Débutant 01 et 02.
-  Reste ouvert : Débutant 07 annonce un PDF à télécharger, sans lien dans la fiche.
-- Transcriptions de l'audio livré des 57 vidéos : [`integration/transcriptions_2026-12-14/`](integration/transcriptions_2026-12-14/).
-  Écart repéré : **Intermédiaire 06** contient encore la démo de la constante « 1 = 1 », retirée du projet 048 le
-  10 décembre (RETEX §93) mais pas reportée dans cette playlist.
+## Déplacement du 10 décembre 2026 (« Figer lignes et colonnes » → Débutant 12, nouveau titre)
+
+- **Nouveau titre** : « Tableaux et graphiques lisibles dans Metabase : 2 réglages d'affichage » (ancien : « Figer
+  lignes et colonnes, séparer les séries dans Metabase »). L'ancien titre listait deux noms de réglages sans dire à quoi
+  ils servent, et « séparer les séries » ne correspond pas au libellé à l'écran (« Empiler les séries »). Le titre
+  d'abord retenu, « Tableaux et graphiques plus lisibles… », faisait 75 caractères (règle : 70 au plus) : « plus » retiré.
+- **Nouvelle place** : **Débutant, n° 12**, juste après la 11 « Personnaliser un graphique Metabase » (même geste roue
+  dentée → Affichage ; la 11 ne montre ni Figer, ni Empiler les séries en panneaux séparés) et juste avant le Tableau
+  croisé dynamique. Ses seuls prérequis sont Débutant (graphique en barres, n° 08 ; Personnaliser, n° 11).
+- **Renumérotations** : Débutant 12 → 25 deviennent 13 → 26 (26 vidéos) ; Intermédiaire 13 → 19 deviennent 12 → 18
+  (18 vidéos), vidéos et miniatures. Description réécrite (accroche sur le bénéfice, « Empiler les séries » distingué des
+  barres empilées) ; la Débutant 11 conseille maintenant cette vidéo, l'Intermédiaire 11 « Année sur l'autre » conseille
+  les Cartes géographiques ; renvois « (Débutant / Intermédiaire, n° …) », `pourquoi.json`, `renommages.json` et
+  `_refontes/titres_miniatures.json` mis à jour par
+  [`integration/deplacer_figer_debutant12.py`](integration/deplacer_figer_debutant12.py).
+- **Refait** : la miniature (pastille « Débutant », titre « Tableaux et graphiques / plus lisibles », même vignette
+  qu'avant) et **l'ouverture seule** de la vidéo (2,1 s de miniature + fondu 0,4 s vers la 1re image du contenu, à
+  2,50 s ; le reste de la vidéo, réencodé, est identique image pour image, son copié sans réencodage, même durée 1:10,
+  fin animée intacte). Aucune nouvelle prise, aucun crédit ElevenLabs.
+
+## Déplacement du 10 décembre 2026 (2) : « Graphiques trompeurs » en dernière place de l'Intermédiaire
+
+- « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » passe de l'Intermédiaire 15 au **n° 18,
+  dernière vidéo de la playlist**. C'est une vidéo surtout conceptuelle (≈ 8 min sur les 6 pièges ; le passage dans
+  Metabase ne commence qu'à ~8:04) qui vaut pour tout ce qui a été vu, tableaux de bord compris. Elle vient après
+  « Combiner des graphiques », qui apprend à faire un graphique barres + courbe à deux axes, dont elle montre les dangers,
+  et clôt la playlist par l'esprit critique avant l'Avancé.
+- Fin de playlist : 12 Cartes géographiques, 13 Sankey, 14 Boîte à moustaches, 15 Combiner des graphiques, 16 Tableaux
+  de bord interactifs, 17 Événements, 18 Graphiques trompeurs (vidéos et miniatures renumérotées ; les miniatures ne
+  portent pas de numéro : pas de nouveau rendu). Vidéos suivantes conseillées : Boîte à moustaches → Combiner ;
+  Événements → Graphiques trompeurs ; Graphiques trompeurs → Avancé 01. `pourquoi.json` (Graphiques trompeurs clôt
+  la playlist, plus Événements), `renommages.json` : [`integration/deplacer_trompeurs_inter18.py`](integration/deplacer_trompeurs_inter18.py).
+  Aucun nouveau rendu, aucun crédit ElevenLabs.
+
+## Ajout du 10 décembre 2026 : « Visualiser autrement » en Débutant 17
+
+- **Nouvelle vidéo Débutant n° 17** « Visualiser autrement dans Metabase : une question, plusieurs vues » (1:03),
+  juste après « Enregistrer une question dans un tableau de bord Metabase » (même mode édition) et avant les filtres
+  de tableau de bord. C'est la **1re partie** de l'Intermédiaire 15 « Combiner des graphiques dans un tableau de bord
+  Metabase », qui mélangeait trois démonstrations du même outil sans jamais le nommer : depuis le tableau de bord, en mode
+  édition, « Visualiser autrement » change le type d'une carte (aires, courbe, camembert) et retire une dimension, sans
+  modifier la question ni en créer une nouvelle ; un clic sur le titre de la carte montre ensuite la question d'origine,
+  toujours en barres.
+- **Nouvelle prise** plutôt qu'un remontage (vidéo d'origine regardée image par image) : l'entrée en mode édition n'y
+  était pas montrée, l'interface était rétrécie dans le cadre, chaque vue passait par « Dupliquer », les colonnes étaient
+  en anglais et rien ne montrait que la question restait intacte. Projet
+  [`projets/une-question-plusieurs-vues/`](../projets/une-question-plusieurs-vues/README.md), Metabase 0.65.9.2,
+  voix Clémence (12 répliques, 545 caractères, ≈ 541 crédits ElevenLabs), QA indépendante : livrable.
+- Les Débutant 17 → 26 deviennent 18 → 27 (vidéos et miniatures) ; la 16 conseille maintenant cette vidéo ; renvois,
+  `pourquoi.json`, `renommages.json`, `_refontes/titres_miniatures.json` :
+  [`integration/ajouter_visualiser_debutant17.py`](integration/ajouter_visualiser_debutant17.py).
+- **L'Intermédiaire 15 n'est pas modifiée** : elle reste en place jusqu'à son remplacement par une vidéo « combiner des
+  séries » (autre session) ; l'entonnoir est abandonné.
+
+## Productions du 10 décembre 2026 (soir) : six vidéos en playlist, deux remplacées
+
+Toutes en voix Clémence (ElevenLabs `eleven_v4`), habillées (miniature d'ouverture, carte et fin animée communes),
+QA indépendante faite ; script [`integration/integrer_productions_2026-12-10.py`](integration/integrer_productions_2026-12-10.py)
+(vidéos et miniatures renumérotées, « Vidéo suivante conseillée » des voisines, renvois, prérequis, `pourquoi.json`,
+`renommages.json`, `_refontes/titres_miniatures.json`).
+
+- **Débutant 06** « Types de colonnes dans Metabase : type de données et type sémantique » (2:45, création,
+  [`projets/types-de-colonnes/`](../projets/types-de-colonnes/README.md)) : juste après Filtrer et Résumer, dont elle
+  explique pourquoi les options changent d'une colonne à l'autre ; prépare l'import CSV (06 → 07).
+- **Débutant 24** « Collections et droits Metabase : ranger et partager son travail » (2:58, création, point de vue
+  utilisateur, `projets/droits-utilisateur-collections/`) : clôt le bloc « partager » après l'Alerte ; Documents → 25.
+- **Intermédiaire 14** « Carte arborescente dans Metabase : la part de chaque élément d'un tout » (3:21, création,
+  [`projets/carte-arborescente/`](../projets/carte-arborescente/README.md)) : après Sankey ; Boîte à moustaches → 15.
+- **Intermédiaire 16** « Répartition et total sur un même graphique Metabase, sans SQL » (4:06, création,
+  `projets/combiner-series-sans-sql/`) **remplace** « Combiner des graphiques dans un tableau de bord Metabase » :
+  barres empilées par catégorie + courbe du total sur l'axe de droite, par « Visualiser autrement » puis par SumIf et
+  Distinct dans une seule question. L'ancienne vidéo est retirée (sa 1re partie est la Débutant 18 « Visualiser
+  autrement », l'entonnoir est abandonné).
+- **Intermédiaire 17 et 18** « Explorer et filtrer un tableau de bord Metabase : clic et filtres liés » (5:29) et
+  « Naviguer entre tableaux de bord Metabase : de la liste à la fiche » (3:01) **remplacent** « Tableaux de bord
+  interactifs Metabase : explorer, filtrer, naviguer », coupée en deux par remontage (sans nouvelle prise, 8 courtes
+  répliques nouvelles ; `projets/interactive-dashboards-in-depth/en_deux/RAPPORT.md`).
+- Événements → 19, Graphiques trompeurs → 20. Débutant 29 vidéos, Intermédiaire 20, Avancé 12 : **61 vidéos**.
+- **Intermédiaire 06** « Jointure sur une expression personnalisée dans Metabase » remplacée par le remontage sans la
+  démonstration de la constante « 1 = 1 » (commit deab66e, `montage.coupes`), rehabillé.
+- Crédits ElevenLabs de la soirée : ≈ 2 780 (carte arborescente) + ≈ 3 610 (répartition et total) + ≈ 680
+  (interactifs) + ≈ 2 140 (types de colonnes) + ≈ 2 290 (collections et droits) ; compteur à ≈ 125 000 / 131 000,
+  réinitialisation le 17 décembre 2026.
+
+## Retrait du 11 décembre 2026 (Avancé : « De Power BI à Metabase »)
+
+- **Supprimée** : « De Power BI à Metabase : retrouver vos habitudes étape par étape » (Avancé 12, 7:11), **jugée
+  inutile par l'utilisateur, 11 déc. 2026**. C'était la dernière vidéo de la playlist : aucune autre n'est renumérotée.
+- **Avancé, 11 vidéos** (46:42) ; la 11 « Transformations Metabase » devient la dernière vidéo du parcours ; la
+  description de la playlist ne cite plus le bonus Power BI ; `pourquoi.json` et `renommages.json` mis à jour
+  ([`integration/retrait_avance12.py`](integration/retrait_avance12.py)). Aucun rendu, aucun crédit ElevenLabs.
+- La traduction d'origine reste dans `videos_fr/` et le projet dans
+  [`projets/from-power-bi-to-metabase/`](../projets/from-power-bi-to-metabase/) : rien n'est perdu si on veut la remettre.
+
+## Intégration du 12 décembre 2026 : livraisons des 10, 11 et 12 décembre (61 → 59 vidéos)
+
+Seize livraisons, prises **telles que livrées** (aucun rendu, aucun crédit ElevenLabs à l'intégration) ; script
+[`integration/integrer_productions_2026-12-12.py`](integration/integrer_productions_2026-12-12.py) (fichiers et
+miniatures, « À voir avant » reconstruit depuis les prérequis, « Vidéo suivante conseillée » = vidéo suivante du
+parcours, renvois et titres remplacés partout, `renommages.json`, `pourquoi.json`, `_refontes/titres_miniatures.json`).
+Rapport : [`../projets/_integration/2026-12-12/RAPPORT.md`](../projets/_integration/2026-12-12/RAPPORT.md).
+
+- **Débutant (29)** : 18 « Visualiser autrement » ouverture en motion design (1:03 → 1:23) ; 19 **« Filtres de
+  tableau de bord Metabase : les 7 types, créer et relier »** (version longue, 7:04 → 8:33, nouvelle miniature).
+- **Intermédiaire (20)** : 05 **« Jointures Metabase : relier plusieurs tables et choisir le bon type »** (refonte,
+  4:58) absorbe « Jointure sur une expression personnalisée dans Metabase », **retirée** ; Modèles 07 → 06 ;
+  07 **nouvelle** « Métadonnées d'un modèle Metabase : noms, descriptions et types » (2:21) ; 08 **« Métriques
+  Metabase : créer, réutiliser et ventiler un calcul officiel »** (refonte, 4:59) ; 16 **« Graphique complexe dans
+  Metabase : au-delà du graphique combiné »** (ouverture refaite, 4:33) ; 17 **« Filtrage croisé et filtres liés dans
+  un tableau de bord Metabase »** (4:32) **remplace** « Explorer et filtrer un tableau de bord Metabase ».
+- Fin animée commune posée à l'intégration (`ajouter_fin.py --depuis-carte`) sur Intermédiaire 05, 07, 08 et Avancé 06, 07,
+  livrées avec l'ancienne carte fixe.
+- **Avancé (10)** : 01 motion design refait (même durée) ; 02 Éditeur SQL corrigé (1:22) ; 03 **nouvelle** « Les
+  briques du SQL dans Metabase : WHERE, GROUP BY, JOIN, CASE WHEN » (3:48) ; 04 Requêtes SQL allégée (6:19) ;
+  05 **« Filtres de champ et regroupement temporel en SQL dans Metabase »** (8:24, fusion : « Regroupement temporel en
+  SQL » **retirée**) ; 06 **« Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN »** (7:55, fusion :
+  « Variable SQL à plusieurs valeurs avec IN » **retirée**) ; 07 Relier un filtre de tableau de bord (allégée +
+  regroupement temporel, 5:20) ; 08 **« Extraits SQL Metabase : écrire une fois, réutiliser partout »** (refaite, 2:54) ;
+  09 Metabot et SQL ; 10 Transformations (ouverture enrichie, 4:06).
 
 ## Playlists
 
-Les 57 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
+Les 59 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
 `NN - Titre YouTube.mp4` (NN = rang dans la playlist). Le classement, les titres et les descriptions prêtes à coller
 sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
-| [1-debutant/](1-debutant/) | Débutant | 24 | 87:20 |
-| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 21 | 82:15 |
-| [3-avance/](3-avance/) | Avancé | 12 | 53:53 |
+| [1-debutant/](1-debutant/) | Débutant | 29 | 101:06 |
+| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 84:52 |
+| [3-avance/](3-avance/) | Avancé | 10 | 50:50 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
 renvoie chaque vidéo retouchée vers son fichier actuel.
@@ -162,11 +276,11 @@ Six vidéos ont été **renommées** lors de la retouche (titre sans version), p
 | Avant (`videos_fr/`) | Après (retouche) | Fichier actuel |
 | --- | --- | --- |
 | Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions | L'éditeur d'expressions et ses fonctions | [02 - Éditeur de colonne calculée Metabase - fonctions et autocomplétion](2-intermediaire/02%20-%20%C3%89diteur%20de%20colonne%20calcul%C3%A9e%20Metabase%20-%20fonctions%20et%20autocompl%C3%A9tion.mp4) |
-| Nouveautés de Metabase 55 - de nouvelles façons de visualiser | Modifier et combiner les graphiques d'un tableau de bord | [18 - Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/18%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
-| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [17 - Filtres Metabase à 3 niveaux - tableau de bord, section, question](1-debutant/17%20-%20Filtres%20Metabase%20%C3%A0%203%20niveaux%20-%20tableau%20de%20bord,%20section,%20question.mp4) |
-| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [16 - Filtres de tableau de bord Metabase - créer, relier et configurer](1-debutant/16%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) |
-| Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord | Enregistrer des questions dans les tableaux de bord | [15 - Enregistrer une question dans un tableau de bord Metabase](1-debutant/15%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
-| Améliorations des visualisations | Figer les lignes et séparer les séries | [13 - Figer lignes et colonnes, séparer les séries dans Metabase](2-intermediaire/13%20-%20Figer%20lignes%20et%20colonnes,%20s%C3%A9parer%20les%20s%C3%A9ries%20dans%20Metabase.mp4) |
+| Nouveautés de Metabase 55 - de nouvelles façons de visualiser | Modifier et combiner les graphiques d'un tableau de bord | [16 - Graphique complexe dans Metabase - au-delà du graphique combiné](2-intermediaire/16%20-%20Graphique%20complexe%20dans%20Metabase%20-%20au-del%C3%A0%20du%20graphique%20combin%C3%A9.mp4) |
+| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [20 - Filtres Metabase à 3 niveaux - tableau de bord, section, question](1-debutant/20%20-%20Filtres%20Metabase%20%C3%A0%203%20niveaux%20-%20tableau%20de%20bord,%20section,%20question.mp4) |
+| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [19 - Filtres de tableau de bord Metabase - les 7 types, créer et relier](1-debutant/19%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20les%207%20types,%20cr%C3%A9er%20et%20relier.mp4) |
+| Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord | Enregistrer des questions dans les tableaux de bord | [17 - Enregistrer une question dans un tableau de bord Metabase](1-debutant/17%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
+| Améliorations des visualisations | Figer les lignes et séparer les séries | [13 - Tableaux et graphiques lisibles dans Metabase - 2 réglages d'affichage](1-debutant/13%20-%20Tableaux%20et%20graphiques%20lisibles%20dans%20Metabase%20-%202%20r%C3%A9glages%20d'affichage.mp4) |
 
 ## Contrôles faits
 

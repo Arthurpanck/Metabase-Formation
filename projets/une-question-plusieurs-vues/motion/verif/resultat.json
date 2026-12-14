@@ -1,0 +1,86 @@
+{
+ "nb_questions": 40,
+ "question": {
+  "display": "bar",
+  "visualization_settings": {
+   "stackable.stack_type": "stacked"
+  }
+ },
+ "nb_questions_avant": 40,
+ "question_inchangee": true,
+ "A": [
+  {
+   "dashcard": 37,
+   "card_id": 40,
+   "display_carte": "bar",
+   "visualization": {
+    "display": "area",
+    "columnValuesMapping": {
+     "COLUMN_1": [
+      {
+       "sourceId": "card:40",
+       "originalName": "CREATED_AT",
+       "name": "COLUMN_1"
+      }
+     ],
+     "COLUMN_2": [
+      {
+       "sourceId": "card:40",
+       "originalName": "CATEGORY",
+       "name": "COLUMN_2"
+      }
+     ],
+     "COLUMN_3": [
+      {
+       "sourceId": "card:40",
+       "originalName": "count",
+       "name": "COLUMN_3"
+      }
+     ]
+    },
+    "settings": {
+     "stackable.stack_type": "stacked",
+     "graph.dimensions": [
+      "COLUMN_1",
+      "COLUMN_2"
+     ],
+     "graph.metrics": [
+      "COLUMN_3"
+     ]
+    }
+   }
+  }
+ ],
+ "B": [
+  {
+   "dashcard": 38,
+   "card_id": 40,
+   "display_carte": "bar",
+   "visualization": null
+  }
+ ],
+ "carte_A_avant_modif_question": [
+  193,
+  [
+   "Doohickey",
+   "Gadget",
+   "Gizmo",
+   "Widget"
+  ]
+ ],
+ "carte_A_apres_filtre_sur_la_question": [
+  48,
+  [
+   "Gizmo"
+  ]
+ ],
+ "carte_A_question_remise": [
+  193,
+  [
+   "Doohickey",
+   "Gadget",
+   "Gizmo",
+   "Widget"
+  ]
+ ]
+}
