@@ -1,0 +1,263 @@
+[
+ {
+  "test": "D01",
+  "description": "La référente propose un modèle candidat dans Bibliothèque > Commercial",
+  "attendu": "200",
+  "obtenu": 200,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D02",
+  "description": "La référente propose une métrique candidate (sur le modèle)",
+  "attendu": "200",
+  "obtenu": 200,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D03",
+  "description": "La référente enregistre directement dans le Référentiel homologué",
+  "attendu": "403",
+  "obtenu": 403,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D04",
+  "description": "La référente déplace elle-même sa métrique dans le Référentiel",
+  "attendu": "403",
+  "obtenu": 403,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D05",
+  "description": "Le Comité data homologue (déplace + préfixe ✅) le modèle et la métrique",
+  "attendu": "200/200",
+  "obtenu": "200/200",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D06",
+  "description": "Un commercial (sans droit sur les tables) exécute la métrique homologuée",
+  "attendu": "OK",
+  "obtenu": [
+   [
+    30621800.0
+   ]
+  ],
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D07",
+  "description": "Il l'utilise dans sa question (découpage délégation + filtre offre)",
+  "attendu": "OK",
+  "obtenu": [
+   [
+    "COM-NORD",
+    7663900.0
+   ]
+  ],
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D08",
+  "description": "Il enregistre cette question dans son atelier",
+  "attendu": "200",
+  "obtenu": 200,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D09",
+  "description": "Il modifie / archive la métrique homologuée",
+  "attendu": "403/403",
+  "obtenu": "403/403",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D10",
+  "description": "La référente auteure modifie sa métrique une fois homologuée",
+  "attendu": "403",
+  "obtenu": 403,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D11",
+  "description": "Un responsable des opérations (autre direction) utilise la métrique commerciale",
+  "attendu": "OK (référentiel commun)",
+  "obtenu": [
+   [
+    "COM-NORD",
+    15319800.0
+   ],
+   [
+    "COM-SUD",
+    15302000.0
+   ]
+  ],
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D12",
+  "description": "Le Comité publie une question et un tableau de bord de référence avec filtre « Délégation »",
+  "attendu": "200",
+  "obtenu": 200,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D13",
+  "description": "Un commercial filtre le tableau de bord de référence sur COM-SUD",
+  "attendu": "≈ 15,3 M€",
+  "obtenu": 15302000.0,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D14",
+  "description": "Le Comité épingle la métrique ; le commercial la voit épinglée",
+  "attendu": "épinglée",
+  "obtenu": [
+   "✅ TEST-D CA HT"
+  ],
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D15",
+  "description": "Un commercial duplique une question homologuée dans son atelier sous un nom « ✅ … »",
+  "attendu": "possible (pas de verrou)",
+  "obtenu": "copie sur place 403 ; duplication dans l'atelier 200",
+  "conforme": true,
+  "détail": "L'API « copier » duplique dans la même collection (403 en lecture seule) ; « Dupliquer » de l'interface laisse choisir l'atelier."
+ },
+ {
+  "test": "D16",
+  "description": "Lucas (Comité ET référent) homologue sa propre métrique",
+  "attendu": "techniquement possible",
+  "obtenu": 200,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D17",
+  "description": "Le contrôle détecte le faux « ✅ » rangé hors référentiel",
+  "attendu": "NOM TROMPEUR",
+  "obtenu": "détecté",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D18",
+  "description": "Le contrôle détecte l'auto-homologation (auteur = homologateur)",
+  "attendu": "AUTO-HOMOLOGATION",
+  "obtenu": "détecté",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D19",
+  "description": "Métrique homologuée enregistrée au catalogue, homologateur = Marie, sans alerte",
+  "attendu": "OK / mgarcia",
+  "obtenu": "OK / mgarcia",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D20",
+  "description": "Un membre du Comité modifie la métrique homologuée sans décision : le chiffre change en silence",
+  "attendu": "valeur différente",
+  "obtenu": [
+   [
+    22965900.0
+   ]
+  ],
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D21",
+  "description": "Le contrôle détecte la dérive (métrique ET éléments qui en dépendent)",
+  "attendu": "DÉRIVE",
+  "obtenu": "2 alerte(s)",
+  "conforme": true,
+  "détail": "métrique 161 « ✅ TEST-D CA HT » : DÉRIVE définition modifiée depuis l'homologation (dernière modification : lfournier, « a modifié la requête et a modifié la position de l’épingle. ») | question 163 « ✅ TEST-D CA HT par mois » : AUTO-HOMOLOGATION ; DÉRIVE définition modifiée depuis l'homologation (d"
+ },
+ {
+  "test": "D22",
+  "description": "Le contrôle restaure la révision homologuée (--restaurer) : le chiffre d'origine revient",
+  "attendu": "[[30621800.0]]",
+  "obtenu": [
+   [
+    30621800.0
+   ]
+  ],
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D23",
+  "description": "Modifier le MODÈLE source (même par un admin) fait dériver les métriques, questions et tableaux qui en dépendent",
+  "attendu": "DÉRIVE en cascade",
+  "obtenu": "5 éléments",
+  "conforme": true,
+  "détail": "modèle 160 « ✅ TEST-D [Modèle] Ventes » : DÉRIVE définition modifiée depuis l'homologation (dernière modification : admin, « a modifié la requête. ») | métrique 161 « ✅ TEST-D CA HT » : DÉRIVE définition modifiée depuis l'homologation (dernière modification : admin, « est revenu à une version antéri"
+ },
+ {
+  "test": "D24",
+  "description": "Restauration en cascade : modèle et métrique reviennent",
+  "attendu": "[[30621800.0]]",
+  "obtenu": [
+   [
+    30621800.0
+   ]
+  ],
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D25",
+  "description": "Mise à la corbeille d'une métrique homologuée : signalée « SORTI DU RÉFÉRENTIEL »",
+  "attendu": "SORTI",
+  "obtenu": "détecté",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D26",
+  "description": "Un commercial consulte le catalogue (statuts de contrôle) dans la vitrine",
+  "attendu": "OK",
+  "obtenu": [
+   [
+    "AUTO-HOMOLOGATION",
+    2
+   ],
+   [
+    "OK",
+    2
+   ],
+   [
+    "SORTI DU RÉFÉRENTIEL",
+    1
+   ]
+  ],
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "D27",
+  "description": "La recherche Metabase trouve-t-elle les éléments préfixés « ✅ » ?",
+  "attendu": "non (l'emoji est ignoré)",
+  "obtenu": "aucun résultat",
+  "conforme": true,
+  "détail": "Le préfixe sert à l'affichage ; pour trouver l'homologué : la collection Référentiel et le catalogue."
+ }
+]

@@ -14,6 +14,16 @@ Commandes :
   sql <collection_id> <nom> <requete_sql> [--display table|bar|line|scalar|pie] [--model] [--desc TXT]
   gui <collection_id> <nom> <table_id|card__ID> [--count] [--sum COL] [--group COL] [--filter COL=VAL]
                                        [--display ...] [--model] [--desc TXT]
+  metric <collection_id> <nom> <card__ID> (--sum COL|--avg COL|--count) [--filter COL=VAL] [--desc TXT]
+                                       créer une métrique (toujours sur un modèle : card__ID)
+  gui ... [--metric ID] [--avg COL]    utiliser une métrique (ou une moyenne) dans une question
+  dup <card_id> <collection_id> [nouveau_nom]   dupliquer une question/métrique/modèle dans une collection
+  pin <card|dashboard> <id> <position|0>        épingler (1 = en tête) ou désépingler (0)
+  filtre <dashboard_id> <libellé> <colonne>     ajouter un filtre texte relié à toutes les cartes du tableau de bord
+  dashrun <dashboard_id> [colonne=valeur]       exécuter toutes les cartes d'un tableau de bord (avec filtre)
+  history <card|dashboard> <id>        historique des révisions
+  revert <card|dashboard> <id> <revision_id>    revenir à une révision
+  catalogue                            catalogue des éléments homologués (statut du contrôle quotidien)
   run <card_id>                        exécuter une question (5 premières lignes)
   show <card|dashboard|collection> <id>   détails
   dashboard <collection_id> <nom> [--desc TXT]   créer un tableau de bord
@@ -185,6 +195,8 @@ def main():
         else:
             cnt = opt(args, "--count", flag=True)
             sm = opt(args, "--sum")
+            avg = opt(args, "--avg")
+            met = opt(args, "--metric")
             grp = opt(args, "--group")
             flt = opt(args, "--filter")
             col, name, src = args[0], args[1], args[2]
@@ -201,6 +213,10 @@ def main():
                 ag.append(["count"])
             if sm:
                 ag.append(["sum", field_ref(c, src, sm)])
+            if avg:
+                ag.append(["avg", field_ref(c, src, avg)])
+            if met:
+                ag.append(["metric", int(met)])
             if ag:
                 q["aggregation"] = ag
             if grp:
@@ -275,6 +291,96 @@ def main():
             body["description"] = desc
         status, r = c.call("POST", "/api/collection", body)
         out = {"collection_id": r["id"]} if status == 200 else r
+    elif cmd == "metric":
+        desc = opt(args, "--desc"); sm = opt(args, "--sum"); avg = opt(args, "--avg")
+        cnt = opt(args, "--count", flag=True); flt = opt(args, "--filter")
+        col, name, src = args[0], args[1], args[2]
+        if not src.startswith("card__"):
+            src = "card__" + src
+        s_, card = c.call("GET", f"/api/card/{src[6:]}")
+        q = {"source-table": src, "aggregation": [["count"]] if cnt else
+             [["sum", field_ref(c, src, sm)]] if sm else [["avg", field_ref(c, src, avg)]]}
+        if flt:
+            k, v = flt.split("=", 1); q["filter"] = ["=", field_ref(c, src, k), v]
+        body = {"name": name, "type": "metric", "display": "scalar", "visualization_settings": {},
+                "collection_id": int(col), "dataset_query": {"database": card.get("database_id", 2), "type": "query", "query": q}}
+        if desc: body["description"] = desc
+        status, r = c.call("POST", "/api/card", body)
+        out = {"metric_id": r["id"], "collection_id": r.get("collection_id")} if status == 200 else r
+    elif cmd == "dup":
+        s_, card = c.call("GET", f"/api/card/{args[0]}")
+        if s_ != 200:
+            status, out = s_, card
+        else:
+            body = {k: card.get(k) for k in ["dataset_query", "display", "visualization_settings", "type", "description"]}
+            body.update({"name": " ".join(args[2:]) if len(args) > 2 else card["name"] + " (copie)", "collection_id": int(args[1])})
+            status, r = c.call("POST", "/api/card", body)
+            out = {"card_id": r["id"], "collection_id": r.get("collection_id")} if status == 200 else r
+    elif cmd == "pin":
+        pos = int(args[2])
+        status, r = c.call("PUT", f"/api/{kind_path(args[0])}/{args[1]}", {"collection_position": pos or None})
+        out = "ok" if status == 200 else r
+    elif cmd == "filtre":
+        did, label, colname = int(args[0]), args[1], args[2]
+        s_, d = c.call("GET", f"/api/dashboard/{did}")
+        if s_ != 200:
+            status, out = s_, d
+        else:
+            pid = colname[:8] + str(len(d.get("parameters", [])))
+            params = d.get("parameters", []) + [{"id": pid, "name": label, "slug": colname, "type": "string/=", "sectionId": "string"}]
+            tgt = ["dimension", ["field", colname, {"base-type": "type/Text"}], {"stage-number": 0}]
+            dcs = []
+            for x in d.get("dashcards", []):
+                y = {k: x[k] for k in ["id", "card_id", "row", "col", "size_x", "size_y", "parameter_mappings", "visualization_settings", "series"] if k in x}
+                if x.get("card_id"):
+                    y["parameter_mappings"] = (x.get("parameter_mappings") or []) + [{"parameter_id": pid, "card_id": x["card_id"], "target": tgt}]
+                dcs.append(y)
+            status, r = c.call("PUT", f"/api/dashboard/{did}", {"parameters": params, "dashcards": dcs})
+            out = {"filtre": pid, "cartes_reliees": len(dcs)} if status == 200 else r
+    elif cmd == "dashrun":
+        did = int(args[0])
+        s_, d = c.call("GET", f"/api/dashboard/{did}")
+        if s_ != 200:
+            status, out = s_, d
+        else:
+            pv = {}
+            for a_ in args[1:]:
+                k, v = a_.split("=", 1); pv[k] = v
+            out, status = [], 200
+            for x in d.get("dashcards", []):
+                if not x.get("card_id"):
+                    continue
+                params = []
+                for pm in x.get("parameter_mappings") or []:
+                    prm = next((p_ for p_ in d.get("parameters", []) if p_["id"] == pm["parameter_id"]), None)
+                    if prm and prm["slug"] in pv:
+                        params.append({"id": prm["id"], "type": prm["type"], "value": [pv[prm["slug"]]], "target": pm["target"]})
+                st, r = c.call("POST", f"/api/dashboard/{did}/dashcard/{x['id']}/card/{x['card_id']}/query", {"parameters": params})
+                ok = isinstance(r, dict) and r.get("status") == "completed"
+                out.append({"carte": (x.get("card") or {}).get("name"), "http": st,
+                            "lignes": r["data"]["rows"][:4] if ok else (r.get("error") if isinstance(r, dict) else r)})
+                if not ok:
+                    status = 403 if st in (202, 403) else st
+    elif cmd == "history":
+        status, r = c.call("GET", f"/api/revision?entity={kind_path(args[0])}&id={args[1]}")
+        out = [{"revision": x["id"], "qui": (x.get("user") or {}).get("common_name"), "quoi": x.get("description"),
+                "quand": x.get("timestamp", "")[:19]} for x in r] if status == 200 else r
+    elif cmd == "revert":
+        status, r = c.call("POST", "/api/revision/revert", {"entity": kind_path(args[0]), "id": int(args[1]), "revision_id": int(args[2])})
+        out = "ok" if status == 200 else r
+    elif cmd == "catalogue":
+        s_, tabs = c.call("GET", "/api/table")
+        t = next((x for x in tabs if x["name"] == "catalogue_homologation"), None) if s_ == 200 else None
+        if not t:
+            status, out = 404, "catalogue introuvable"
+        else:
+            status, r = c.call("POST", "/api/dataset", {"database": t["db_id"], "type": "query", "query": {"source-table": t["id"]}})
+            if isinstance(r, dict) and r.get("status") == "completed":
+                cols_ = [x["name"] for x in r["data"]["cols"]]
+                keep = ["element_id", "type", "nom", "auteur", "homologue_par", "statut_controle", "detail_controle"]
+                out = [{k: row[cols_.index(k)] for k in keep} for row in r["data"]["rows"]]
+            else:
+                out = r
     elif cmd == "raw":
         body = json.loads(args[2]) if len(args) > 2 else None
         status, out = c.call(args[0].upper(), args[1], body)

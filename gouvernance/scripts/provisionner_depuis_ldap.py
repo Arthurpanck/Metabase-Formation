@@ -37,6 +37,8 @@ for cn in ldap_groups:
         wanted.add("Référents data " + cn[len("referents-data-"):].upper())
     if cn.startswith("encadrement-"):
         wanted.add("Encadrement " + cn[len("encadrement-"):].upper())
+    if cn.startswith("comite-"):
+        wanted.add("Comité " + cn[len("comite-"):])
 existing = groups()
 for name in sorted(wanted - set(existing)):
     plan.append(f"créer le groupe Metabase « {name} »")
@@ -50,6 +52,8 @@ for cn in ldap_groups:
         mappings[f"cn={cn},ou=groups,{LB}"] = ["Référents data " + cn[15:].upper()]
     if cn.startswith("encadrement-"):
         mappings[f"cn={cn},ou=groups,{LB}"] = ["Encadrement " + cn[12:].upper()]
+    if cn.startswith("comite-"):
+        mappings[f"cn={cn},ou=groups,{LB}"] = ["Comité " + cn[7:]]
     if re.fullmatch(r"dir-[a-z]+", cn):  # membres directs d'une direction (directeurs)
         mappings[f"cn={cn},ou=groups,{LB}"] = [f"Dir {cn[4:].upper()}"]
 for k, v in sorted(mappings.items()):

@@ -269,3 +269,10 @@ objectClass: groupOfNames
 cn: svc-ops-log-transport
 description: Service OPS-LOG-TRANSPORT (nouveau)
 member: uid=nlambert,ou=people,dc=altair,dc=local
+
+dn: cn=comite-data,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: comite-data
+description: Comité data : homologation des métriques, modèles et questions de référence
+member: uid=lfournier,ou=people,dc=altair,dc=local
+member: uid=mgarcia,ou=people,dc=altair,dc=local

@@ -7,6 +7,10 @@ AA, AB = J("audit_A.json"), J("audit_B.json")
 TB = J("tests_B.json")
 C = J("tour_C_synthese.json") if os.path.exists(os.path.join(R, "tour_C_synthese.json")) else None
 SC = J("stats_C.json")["total"] if os.path.exists(os.path.join(R, "stats_C.json")) else None
+TD = J("tests_D.json")
+D = J("tour_D_synthese.json") if os.path.exists(os.path.join(R, "tour_D_synthese.json")) else None
+SD = J("stats_D.json")["total"] if os.path.exists(os.path.join(R, "stats_D.json")) else None
+CTRL = J("controle_homologation.json") if os.path.exists(os.path.join(R, "controle_homologation.json")) else None
 
 B = []
 h1 = lambda t, newpage=True: B.append({"t": "h1", "text": t, "newpage": newpage})
@@ -228,7 +232,7 @@ ol(2, "Toujours partir d'un modèle de la Bibliothèque (`[Modèle] …`) avant 
 # ---------------------------------------------------------------- 7. Tests B
 h1("7. Tests de droits automatisés (gouvernance B)")
 p("27 tests rejoués par script (`scripts/tests_b.py`) avec les comptes LDAP. Les trois premiers ont échoué à la première exécution "
-  "(pièges de la section 10) et passent après correction.")
+  "(pièges de la section 11) et passent après correction.")
 tab(["Test", "Description", "Attendu", "Obtenu", "Conforme"],
     [[t["test"], t["description"], str(t["attendu"]), str(t["obtenu"])[:45], "oui" if t["conforme"] else "NON"] for t in TB],
     widths=[0.6, 4.0, 1.6, 1.7, 1.1], status=True)
@@ -282,8 +286,90 @@ if C:
 else:
     p("(tour C en cours au moment de la génération)")
 
-# ---------------------------------------------------------------- 10. Pièges
-h1("10. Pièges découverts (à connaître avant de déployer)")
+# ---------------------------------------------------------------- 10. Homologation
+h1("10. Métriques et questions homologuées : un référentiel fonctionnel en OSS")
+note("**Réponse courte.** Oui. On peut mettre à disposition de tous des **métriques et des questions « toutes faites » homologuées** en "
+     "Community Edition, de façon fonctionnelle : tout le monde les utilise et les décline sans pouvoir les modifier, seul un Comité data peut les publier, "
+     "et un contrôle automatique quotidien rattrape ce que l'outil ne sait pas empêcher (auto-homologation, faux badges, modification silencieuse). "
+     "Le badge « vérifié » et les collections officielles de la version payante sont remplacés par **une collection réservée, un préfixe "
+     "« ✅ », une fiche normalisée et un catalogue** calculé chaque nuit.")
+h2("10.1 Le dispositif")
+code("✅ Référentiel homologué (66)        tous : lecture | Comité data : écriture",
+     "├── ✅ Catalogue des indicateurs homologués   (épinglé, lu dans vitrine.catalogue_homologation)",
+     "├── Modèles homologués (67)          « ✅ [Modèle] Commercial – Ventes »…",
+     "├── Métriques homologuées (68)       « ✅ CA HT », « ✅ Nombre de ventes »…  (toujours sur un modèle homologué)",
+     "├── Questions de référence (69)      construites avec les métriques",
+     "└── Tableaux de bord de référence (70)   avec filtres (Délégation…)",
+     "Bibliothèque > Commercial / Finance / Opérations   = antichambre : les référents y proposent « À HOMOLOGUER »")
+tab(["Pièce", "Comment c'est fait en OSS"], [
+    ["Comité data", "Un groupe LDAP `cn=comite-data` synchronisé vers le groupe Metabase « Comité data » (script de provisionnement, générique pour tout `comite-*`). "
+                    "Membres : un référent commercial et la référente finance."],
+    ["Collection réservée", "« ✅ Référentiel homologué » et ses 4 sous-collections : lecture pour « All Users », écriture pour le seul Comité. "
+                            "Le Comité a aussi l'écriture sur la Bibliothèque pour pouvoir **déplacer** un candidat vers le référentiel (`gouvernance_d.py`)."],
+    ["Métriques", "Type de carte « métrique » de Metabase (disponible en OSS) : un agrégat nommé, réutilisable dans l'éditeur graphique, "
+                  "ventilable et filtrable. **Toujours définie sur un modèle**, jamais sur une table brute (sinon inutilisable par les non-initiés, test D06-D08 et piège ci-dessous)."],
+    ["Fiche", "Description normalisée de chaque élément : `DÉFINITION | CALCUL | SOURCE (modèle #id) | PÉRIMÈTRE | PROPRIÉTAIRE | HOMOLOGUÉ PAR | VERSION`."],
+    ["Badge", "Préfixe « ✅ » dans le nom, réservé au référentiel, et épinglage des éléments phares."],
+    ["Circuit", "L'auteur propose dans la Bibliothèque (« À HOMOLOGUER ») ; un **autre** membre du Comité vérifie, complète la fiche, déplace et préfixe. "
+                "Une modification passe par une nouvelle version, jamais par une retouche directe."],
+    ["Contrôle quotidien", "`controle_homologation.py` (admin, chaque nuit) : empreinte de chaque définition (dépendances comprises), auteur et homologateur "
+                           "tirés de l'historique des révisions, et 7 contrôles. Il alimente la table `vitrine.catalogue_homologation`, lisible par tous. "
+                           "Option `--restaurer` : remet automatiquement la version homologuée en cas de dérive."],
+], widths=[1.6, 5.4])
+h3("Les contrôles automatiques")
+tab(["Statut", "Ce qui est détecté", "Pourquoi l'outil ne l'empêche pas"], [
+    ["FICHE INCOMPLÈTE", "Description sans DÉFINITION, SOURCE, PROPRIÉTAIRE ou VERSION", "Aucun champ obligatoire en OSS"],
+    ["NOM NON PRÉFIXÉ", "Élément du référentiel sans « ✅ »", "Convention de nommage"],
+    ["AUTO-HOMOLOGATION", "Celui qui a déplacé l'élément dans le référentiel est aussi son auteur", "Pas de circuit de validation à deux personnes"],
+    ["DÉPENDANCE NON HOMOLOGUÉE", "Métrique, question ou tableau de bord reposant sur un modèle ou une métrique hors référentiel", "Les dépendances ne sont pas gouvernées"],
+    ["DÉRIVE (puis RESTAURÉ)", "Définition modifiée depuis l'homologation, y compris par cascade (modèle modifié → métriques et tableaux de bord en dérive)", "Un membre du Comité peut modifier sans laisser de trace visible"],
+    ["SORTI DU RÉFÉRENTIEL", "Élément homologué archivé, supprimé ou déplacé", "Le Comité peut archiver"],
+    ["NOM TROMPEUR", "« ✅ » ou « homologué » dans un nom hors du référentiel (inventaire complet, car la recherche de Metabase ignore « ✅ »)", "N'importe qui peut nommer sa question comme il veut"],
+], widths=[1.8, 3.4, 2.4])
+
+h2("10.2 Tests automatisés (27 tests, tous conformes)")
+p("Rejoués par script (`scripts/tests_d.py`) avec les comptes LDAP réels : une référente propose, le Comité homologue, des consommateurs utilisent, "
+  "puis on joue les tricheries et les erreurs. Les objets de test sont supprimés à la fin.")
+tab(["Test", "Description", "Attendu", "Obtenu", "Conforme"],
+    [[t["test"], t["description"], str(t["attendu"]), str(t["obtenu"])[:40], "oui" if t["conforme"] else "NON"] for t in TD],
+    widths=[0.6, 4.2, 1.5, 1.6, 1.1], status=True)
+
+h2("10.3 Tour D : le référentiel construit par les agents")
+if D:
+    p(D["intro"])
+    if SD:
+        tab(["Indicateur", "Tour D"], [["Actions", str(SD["actions"])], ["Écritures réussies", str(SD["écritures"])],
+                                       ["Refus (403)", str(SD["refusées"])]] + D.get("indicateurs", []), widths=[3, 5])
+    h3("Contenu homologué à la fin du tour")
+    if CTRL:
+        tab(["Élément", "Type", "Nom", "Auteur", "Homologué par", "Statut du contrôle"],
+            [[str(abs(int(e[0]))), e[1], e[2], e[5], e[6], e[10]] for e in CTRL["elements"]],
+            widths=[0.7, 1.1, 2.6, 0.9, 1.1, 2.2])
+    h3("Ce qui s'est passé")
+    ul(*D["faits"])
+    h3("Enseignements")
+    ul(*D["enseignements"])
+else:
+    p("(tour D en cours au moment de la génération)")
+
+h2("10.4 Règles à ajouter à la charte")
+ol(4,
+   "Les chiffres « officiels groupe » sont dans « ✅ Référentiel homologué », et seulement là. Le catalogue épinglé dit qui a défini et qui a validé chaque chiffre.",
+   "Une métrique s'appuie toujours sur un modèle homologué ; une question de référence s'appuie sur des métriques homologuées.",
+   "Quatre yeux : l'auteur n'homologue jamais son propre travail. Le contrôle quotidien signale toute auto-homologation.",
+   "On ne modifie pas un élément homologué : on propose une version 2 dans la Bibliothèque, un autre membre l'homologue et archive la version 1. "
+   "Toute retouche directe de la définition est annulée automatiquement la nuit suivante.",
+   "Pour adapter un chiffre homologué : le dupliquer dans sa collection personnelle ou son atelier, **sans** « ✅ » dans le nom.",
+   "Le Comité data passe en revue le catalogue chaque semaine (statuts différents de OK) et les demandes déposées dans la Bibliothèque.")
+warn("**Limites qui restent en OSS.** (1) Entre deux contrôles, un membre du Comité peut modifier un chiffre homologué : la fenêtre dure jusqu'à la "
+     "nuit suivante (on peut lancer le contrôle toutes les heures). (2) Les quatre yeux sont **détectés**, pas **imposés**. (3) Le « ✅ » n'est pas un vrai badge : "
+     "n'importe qui peut l'écrire, d'où la détection des noms trompeurs, et la recherche de Metabase ne le trouve pas. (4) Le contrôle porte sur la définition "
+     "(requête, filtres, dépendances), pas sur la mise en forme ni sur les données elles-mêmes : si la table source change, le chiffre change sans dérive. "
+     "(5) Avec Pro ou Enterprise, les collections officielles et la vérification de contenu donneraient un vrai badge, visible dans la recherche ; "
+     "le circuit et le contrôle quotidien resteraient utiles.")
+
+# ---------------------------------------------------------------- 11. Pièges
+h1("11. Pièges découverts (à connaître avant de déployer)")
 tab(["Piège", "Conséquence observée", "Parade"], [
     ["Déplacer une collection ne réapplique pas les droits du nouveau parent", "Après la migration, l'ancien contenu « Archives / Tour A » restait accessible et modifiable par les anciens groupes, y compris le faux « restreint » (T01)", "Après chaque déplacement, réappliquer les droits (case « appliquer aussi aux sous-collections » ou script)"],
     ["Une collection mise à la corbeille garde ses droits", "Julien a modifié une carte d'« Examples » à la corbeille (T02)", "Retirer les droits avant de mettre à la corbeille"],
@@ -302,7 +388,7 @@ tab(["Piège", "Conséquence observée", "Parade"], [
 ], widths=[2.6, 3.4, 3])
 
 # ---------------------------------------------------------------- 11. Payant
-h1("11. Ce qui resterait mieux résolu par Pro ou Enterprise")
+h1("12. Ce qui resterait mieux résolu par Pro ou Enterprise")
 p("Pour décider en connaissance de cause : voici ce que chaque fonction payante remplacerait dans le dispositif OSS. "
   "Tarifs non vérifiés ici.")
 tab(["Fonction payante", "Ce qu'elle remplace dans le dispositif OSS"], [
@@ -316,7 +402,7 @@ tab(["Fonction payante", "Ce qu'elle remplace dans le dispositif OSS"], [
 ], widths=[3, 6])
 
 # ---------------------------------------------------------------- 12. Plan
-h1("12. Plan de mise en œuvre conseillé")
+h1("13. Plan de mise en œuvre conseillé")
 ol(3,
    "**Base de données** : créer les rôles Postgres (`sql/roles.sql`) et les vues `vitrine` ; une connexion Metabase par périmètre sensible.",
    "**LDAP** : groupes à plat `svc-`, `referents-data-`, `encadrement-` ; configurer le LDAP et la synchronisation des groupes ; "
@@ -332,7 +418,7 @@ ol(3,
    "**Réévaluer Pro** après 3 mois si le nombre de délégations, le besoin de filtrage par ligne ou le volume de contenus périmés le justifient.")
 
 # ---------------------------------------------------------------- 13. Annexes
-h1("13. Annexes : fichiers fournis")
+h1("14. Annexes : fichiers fournis")
 tab(["Fichier (dossier gouvernance/)", "Rôle"], [
     ["`scripts/gouvernance_a.py`, `gouvernance_b.py`, `gouvernance_b_prime.py`, `gouvernance_b_seconde.py`", "Mise en place des gouvernances A, B, B' et B'' (groupes, collections, droits)"],
     ["`scripts/config_ldap.py`, `provisionner_depuis_ldap.py`", "Configuration LDAP et provisionnement depuis l'annuaire"],
