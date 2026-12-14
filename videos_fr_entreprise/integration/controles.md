@@ -66,7 +66,7 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 28/28/28, `
 | 2-intermediaire/14 - Carte arborescente dans Metabase - la part de chaque élément d'un tout.mp4 | 200.57 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.7 | 1.49 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/15 - Boîte à moustaches dans Metabase - voir la distribution des données.mp4 | 77.87 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.72 | 1.52 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/16 - Graphique complexe dans Metabase - au-delà du graphique combiné.mp4 | 272.67 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.68 | 1.21 | 0.0 / 0.14, 2.8 s |
-| 2-intermediaire/17 - Filtrage croisé et filtres liés dans un tableau de bord Metabase.mp4 | 270.51 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.7 | 1.28 | 0.0 / 0.14, 2.8 s |
+| 2-intermediaire/17 - Filtrage croisé et filtres liés dans un tableau de bord Metabase.mp4 | 270.51 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.7 | 1.28 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/18 - Naviguer entre tableaux de bord Metabase - de la liste à la fiche.mp4 | 182.70 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.34 | 1.46 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/19 - Événements Metabase - expliquer un pic ou un creux sur vos graphiques.mp4 | 270.61 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.68 | 1.93 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/20 - Mode Recherche de Metabase - l'IA explique une hausse, et on partage.mp4 | 241.90 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.74 | 1.15 | 0.0 / 0.0, 2.8 s |
