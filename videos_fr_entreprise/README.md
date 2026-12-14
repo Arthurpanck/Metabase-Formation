@@ -4,8 +4,10 @@ Copie de `videos_fr/`, retouchée pour un public qui veut **apprendre Metabase**
 chaîne YouTube ou à un lancement de version. **Les originaux de `videos_fr/` ne sont pas modifiés.**
 
 Les explications sur les fonctions **Pro / Enterprise** sont gardées à dessein dans la playlist Intermédiaire (mentions
-« avec Metabase Pro »). Les playlists **Débutant** et **Avancé** n'en contiennent plus (voir ci-dessous : Bibliothèque,
-Studio de données et transformations en Python retirés de l'Avancé le 2 décembre 2026).
+« avec Metabase Pro »). La playlist **Débutant** n'en contient plus ; l'**Avancé** n'en garde qu'un avertissement
+(Avancé 02 : le réglage « Bloqué » des droits SQL, en Pro et Enterprise). Bibliothèque, Studio de données et
+transformations en Python ont été retirés de l'Avancé le 2 décembre 2026, et la conversion d'un modèle en transformation
+(Pro et Enterprise) n'est pas montrée dans l'Avancé 10.
 
 ## Mise à jour de la playlist Débutant (décembre 2026)
 

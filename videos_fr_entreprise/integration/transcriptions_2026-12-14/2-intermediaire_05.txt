@@ -1,85 +1,103 @@
-  0    0.00    6.36 En entreprise, les données sont rarement dans une seule table.
-  1    6.36   11.92 Les ventes viennent de la boutique en ligne, les clients du CRM, les produits du catalogue.
-  2   11.92   14.52 Chaque outil a sa propre table.
+  0    0.00    6.32 En entreprise, les données sont rarement dans une seule table.
+  1    6.32   11.88 Les ventes viennent de la boutique en ligne, les clients du CRM, les produits du catalogue.
+  2   11.88   14.52 Chaque outil a sa propre table.
   3   14.52   17.12 Or, une question simple les mélange souvent.
-  4   17.12   20.04 Quel chiffre d'affaires par catégorie de produits ?
-  5   20.04   24.04 Les montants sont dans les commandes, la catégorie dans les produits.
-  6   24.04   26.16 Aucune table ne répond seule.
+  4   17.12   20.04 Quel chiffre d'affaire par catégorie de produits ?
+  5   20.04   24.00 Les montants sont dans les commandes, la catégorie dans les produits.
+  6   24.00   26.16 Aucune table ne répond seule.
   7   26.16   28.20 Mais les deux partagent une colonne.
   8   28.20   29.60 L'idée produit.
-  9   29.60   34.50 Cette clé commune permet de les relier. C'est le rôle d'une jointure.
- 10   34.50   38.60 Imaginons deux petites tables. Commandes et produits.
- 11   38.60   44.00 À chaque commande, on lit son idée produit et on cherche le produit qui porte le même.
- 12   44.00   48.00 On ramène alors ses colonnes à côté, son nom et son prix.
- 13   48.00   49.80 Et ainsi pour chaque ligne.
- 14   49.80   53.40 Une seule table, plus large, réunit les deux.
- 15   53.40   57.20 On peut enfin calculer ce qu'aucune table ne permettait seul.
- 16   57.20   61.20 prix fois quantité, le total de chaque commande.
- 17   61.20   63.64 Une jointure repose sur la clé.
- 18   63.64   67.94 Une colonne présente des deux côtés avec des valeurs qui se correspondent.
- 19   67.94   71.68 L'idéal est un identifiant unique, comme l'idée produit.
- 20   71.68   74.64 Chaque commande trouve alors un seul produit.
- 21   74.64   77.76 Et si cette clé n'existe pas, on peut la fabriquer.
- 22   77.76   80.56 Nous le verrons à la fin.
- 23   80.56   84.76 Sur la base d'exemple de Metabase, la table commande à des montants,
- 24   84.76   86.60 mais aucune catégorie.
- 25   86.60   93.10 Un clic sur Éditeur puis sur Joindre des données et on choisit Produits.
- 26   93.10   97.10 On indique la clé commune, id Produits des deux côtés.
- 27   98.60   99.60 Visualiser.
- 28   99.60  103.60 Les columns de produit arrivent à droite avec la catégorie.
- 29  103.60  105.10 Retour à l'éditeur.
- 30  106.60  109.60 Dans Résumé, on prend la somme du total.
- 31  111.10  116.10 Et on regroupe par catégorie qui vient de Produits.
- 32  116.60  119.60 Voici le chiffre d'affaires par catégorie.
- 33  119.60  122.60 Impossible à calculer avec une seule des deux tables.
- 34  123.60  128.60 Mais si une commande ne trouve pas son produit, tout dépend du type de jointure.
- 35  128.60  132.60 Ajoutons une 11ème commande pour un produit 11 qui n'existe pas.
- 36  132.60  137.60 A l'inverse, les produits 1, 3 et 10 n'ont jamais été commandés.
- 37  138.60  143.60 La jointure externe gauche garde toute la table de gauche, ici les commandes.
- 38  143.60  147.60 La commande 11 y figure, mais sans nom ni prix.
- 39  147.60  149.60 On obtient 11 lignes.
- 40  149.60  153.60 La jointure interne ne garde que ce qui correspond des deux côtés.
- 41  153.60  156.60 10 lignes, sans la commande 11.
- 42  156.60  159.60 La jointure externe droite fait l'inverse.
- 43  159.60  162.60 Elle garde toute la table de droite, les produits.
- 44  162.60  166.60 Les produits 1, 3 et 10 s'ajoutent, sans commande.
- 45  166.60  170.60 La commande 11 reste exclue. 13 lignes.
- 46  170.60  177.08 Enfin, la jointure externe complète garde tout, des deux côtés, 14 lignes.
- 47  177.08  183.52 Pour choisir, que voulez-vous garder ? Toutes les commandes, jointure externe gauche, le
- 48  183.52  184.52 type par défaut.
- 49  184.52  187.88 Seulement les lignes complètes, jointure interne.
- 50  187.88  190.92 Tous les produits, jointure externe droite.
- 51  190.92  195.48 Et tout, pour comparer les deux tables, jointure externe complète.
- 52  195.48  199.52 Dans Metabase, nous avons ajouté la même commande 11.
- 53  199.52  201.60 On clique sur Visualiser.
- 54  201.60  205.36 Jointure externe gauche, 11 lignes.
- 55  205.36  209.40 La commande 11 arrive en dernier, sans prix ni total.
- 56  209.40  211.48 Revenons à l'éditeur.
- 57  211.48  215.68 L'icône entre les deux tables sert à changer le type de jointure.
- 58  215.68  219.72 Le menu propose les quatre types, y compris l'externe complète.
- 59  219.72  222.20 Choisissons Jointure interne.
- 60  222.20  224.32 Un clic sur Visualiser.
- 61  224.32  225.32 10 lignes.
- 62  225.32  226.32 Toutes complètes.
- 63  226.32  228.56 La commande 11 a disparu.
- 64  228.56  230.56 Retour à l'éditeur.
- 65  230.56  235.72 On rouvre le menu et cette fois on choisit « Jointure externe droite ».
- 66  235.72  237.84 Puis Visualiser.
- 67  237.84  239.04 13 lignes.
- 68  239.04  242.40 Les produits 1, 3 et 10 sont là.
- 69  242.40  244.00 100 commandes ni total.
- 70  244.00  245.44 Allons plus loin.
- 71  245.44  250.44 Sans identifier en commun, on fabrique la clé avec une expression personnalisée.
- 72  250.44  253.72 Nouveau, puis question.
- 73  253.72  256.20 Je choisis la table accounts.
- 74  256.20  259.92 Puis Joindre des données et people.
- 75  259.92  262.92 Pour la condition de jointure, côté accounts.
- 76  262.92  266.68 Il n'y a qu'un first name et un last name.
- 77  266.68  269.60 Je choisis expression personnalisée.
- 78  269.60  276.08 Je colle la formule, un concat de first name et last name.
- 79  276.08  279.20 Et côté people, une colonne name.
- 80  279.20  280.20 Je la prends.
- 81  280.20  282.52 Aperçu, la jointure marche.
- 82  282.52  288.20 Retenez, une jointure relie deux tables par une colonne commune, la clé.
- 83  288.20  291.96 Elle réunit des colonnes de plusieurs sources dans une même question,
- 84  291.96  294.48 et son type décide des lignes gardées.
+  9   29.60   34.60 Cette clé commune permet de les relier. C'est le rôle d'une jointure.
+ 10   34.60   38.60 Imaginons deux petites tables. Commandes et produits.
+ 11   38.60   43.60 À chaque commande, on lit son idée produit et on cherche le produit qui porte le même.
+ 12   43.60   47.60 On ramène alors ses colonnes à côté, son nom et son prix.
+ 13   47.60   49.60 Et ainsi pour chaque ligne.
+ 14   49.60   52.60 Une seule table, plus large, réunit les deux.
+ 15   52.60   56.60 On peut enfin calculer ce qu'aucune table ne permettait seul.
+ 16   56.60   60.60 Seule, prix, fois quantité, le total de chaque commande.
+ 17   60.60   63.60 Une jointure repose sur la clé.
+ 18   63.60   67.60 Une colonne présente des deux côtés, avec des valeurs qui se correspondent.
+ 19   67.60   71.60 L'idéal est un identifiant unique, comme l'idée produit.
+ 20   71.60   74.60 Chaque commande trouve alors un seul produit.
+ 21   74.60   77.60 Et si cette clé n'existe pas, on peut la fabriquer.
+ 22   77.60   79.60 Nous le verrons à la fin.
+ 23   80.60   82.60 Sur la base d'exemples de métabase,
+ 24   82.60   86.44 La table commande à des montants, mais aucune catégorie.
+ 25   86.44   93.06 Un clic sur Éditeur, puis sur Joindre des données et on choisit Produits.
+ 26   93.06   95.00 On indique la clé commune.
+ 27   95.00   97.44 Id Produit, des deux côtés.
+ 28   98.44   99.74 Visualiser.
+ 29   99.74  103.46 Les columns de produit arrivent à droite avec la catégorie.
+ 30  103.46  105.24 Retour à l'éditeur.
+ 31  106.74  109.74 Dans Résumé, on prend la somme du total.
+ 32  109.74  115.74 Et on regroupe par catégorie qui vient de produit.
+ 33  115.74  119.74 Voici le chiffre d'affaires par catégorie.
+ 34  119.74  122.74 Impossible à calculer avec une seule des deux tables.
+ 35  122.74  128.74 Mais si une commande ne trouve pas son produit, tout dépend du type de jointure.
+ 36  128.74  132.74 Ajoutons une 11ème commande pour un produit 11 qui n'existe pas.
+ 37  132.74  137.74 A l'inverse, les produits 1, 3 et 10 n'ont jamais été commandés.
+ 38  137.74  143.74 La jointure externe gauche garde toute la table de gauche, ici les commandes.
+ 39  143.74  149.74 La commande 11 y figure, mais sans nom ni prix. On obtient 11 lignes.
+ 40  149.74  153.74 La jointure interne ne garde que ce qui correspond des deux côtés.
+ 41  153.74  156.74 10 lignes, sans la commande 11.
+ 42  156.74  162.74 La jointure externe droite fait l'inverse. Elle garde toute la table de droite, les produits.
+ 43  162.74  167.22 Les produits 1, 3 et 10 s'ajoutent sans commande.
+ 44  167.22  170.74 La commande 11 reste exclu. 13 lignes.
+ 45  170.74  174.94 Enfin, la jointure externe complète garde tout.
+ 46  174.94  177.06 Des deux côtés. 14 lignes.
+ 47  177.06  180.22 Pour choisir, que voulez-vous garder ?
+ 48  180.22  181.34 Toutes les commandes ?
+ 49  181.34  184.46 Jointure externe gauche, le type par défaut.
+ 50  184.46  186.30 Seulement les lignes complètes ?
+ 51  186.30  187.78 Jointure interne.
+ 52  187.78  188.90 Tous les produits ?
+ 53  188.90  190.82 Jointure externe droite.
+ 54  190.82  193.22 Et tout pour comparer les deux tables ?
+ 55  193.22  195.22 Jointure externe complète.
+ 56  195.22  199.22 Dans Metabase, nous avons ajouté la même commande 11.
+ 57  199.22  201.22 On clique sur Visualiser.
+ 58  201.22  205.22 Jointure externe gauche, 11 lignes.
+ 59  205.22  209.22 La commande 11 arrive en dernier, sans prix ni total.
+ 60  209.22  211.22 Revenons à l'éditeur.
+ 61  211.22  215.22 L'icône entre les deux tables sert à changer le type de jointure.
+ 62  215.22  219.22 Le menu propose les quatre types, y compris l'externe complète.
+ 63  219.22  222.22 Choisissons jointure interne.
+ 64  222.22  224.22 Un clic sur Visualiser.
+ 65  224.22  226.22 10 lignes, toutes complètes.
+ 66  226.22  228.22 La commande 11 a disparu.
+ 67  228.22  230.22 Retour à l'éditeur.
+ 68  230.22  233.22 On rouvre le menu et cette fois, on choisit
+ 69  233.22  235.22 jointure externe droite.
+ 70  235.22  237.22 Puis Visualiser.
+ 71  237.22  239.22 13 lignes.
+ 72  239.22  242.22 Les produits 1, 3 et 10 sont là.
+ 73  242.22  244.22 100 commandes, ni totale.
+ 74  244.22  246.22 Dernier conseil.
+ 75  246.22  247.22 Pour tous les types.
+ 76  247.22  250.66 Une jointure ajoute toutes les colonnes de la table jointe
+ 77  250.66  253.22 et le résultat s'allonge vers la droite.
+ 78  253.22  254.86 Gardons l'utile.
+ 79  254.86  258.86 Dans l'éditeur, la flèche à côté de produits liste ces colonnes.
+ 80  258.86  262.14 La case « Tout sélectionné », les décoches toutes,
+ 81  262.14  264.86 puis on recoche « Non et prix ».
+ 82  264.86  268.46 Même sélecteur pour commande dans le bloc « Donner ».
+ 83  268.46  271.42 L'idée produit a servi à relier les tables.
+ 84  271.42  272.94 Inutile de l'afficher.
+ 85  272.94  274.82 Puis « Visualiser ».
+ 86  274.82  277.78 5 colonnes au lieu de 7, c'est plus lisible.
+ 87  277.78  280.78 Et une colonne retirée revient en la recochant.
+ 88  282.06  283.18 Allons plus loin.
+ 89  283.18  284.90 Sans identifier en commun,
+ 90  284.90  288.06 on fabrique la clé avec une expression personnalisée.
+ 91  289.06  291.66 Nouveau, puis question.
+ 92  291.66  294.34 Je choisis la table accounts.
+ 93  294.34  297.50 Puis Joindre des données et people.
+ 94  297.50  300.62 Pour la condition de jointure, côté accounts.
+ 95  300.62  303.66 Il n'y a qu'un first name et un last name.
+ 96  303.66  307.66 Je choisis expression personnalisée.
+ 97  307.66  313.66 Je colle la formule, un concat de first name et last name.
+ 98  313.66  317.66 Et côté people, une colonne name. Je la prends.
+ 99  317.66  320.66 Aperçue. La jointure marche. Retenez.
+100  320.66  325.66 Une jointure relie deux tables par une colonne commune, la clé.
+101  325.66  329.66 Elle réunit des colonnes de plusieurs sources dans une même question
+102  329.66  332.66 et son type décide des lignes gardées.
