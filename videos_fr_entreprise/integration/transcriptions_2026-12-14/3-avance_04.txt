@@ -1,8 +1,8 @@
   0    0.00    7.00 Une requête SQL ne s'exécute pas dans l'ordre où on l'écrit.
   1    7.00   13.56 Au programme, l'ordre des clauses, les CTE, ses étapes nommées, puis découper une requête
   2   13.56   14.80 pour la rendre lisible.
-  3   14.80   18.16 Partons d'une question de l'éditeur graphique.
-  4   18.16   24.20 Les commandes, filtrées sur les produits notés 4 ou plus, résumés par catégorie,
+  3   14.80   18.20 Partons d'une question de l'éditeur graphique.
+  4   18.20   24.20 Les commandes, filtrées sur les produits notés 4 ou plus, résumés par catégorie,
   5   24.20   25.44 puis triés.
   6   25.44   32.08 Le bouton « Afficher le SQL » montre la requête que Metabase envoie à la base.
   7   32.08   34.24 Chaque bloc y retrouve sa clause.
@@ -15,79 +15,68 @@
  14   62.32   66.32 Seuls Select et From sont obligatoires.
  15   66.32   70.32 Les autres clauses sont facultatives, mais elles gardent toujours leur place.
  16   71.32   75.32 À l'exécution, la base commence par From et Join.
- 17   75.32   77.32 Elle rassemble les données.
+ 17   75.32   77.32 Elles rassemblent les données.
  18   77.32   81.32 Ici, 18 760 commandes avec leurs produits.
- 19   81.32   86.78 Puis, where garde les produits bien notés, 10525 commandes.
- 20   86.78   90.52 Group by en fait quatre groupes, un par catégorie.
- 21   90.52   92.96 Et having n'en garde que trois.
- 22   92.96   95.92 Alors seulement, select calcul les colonnes.
- 23   95.92   99.80 Puis order by, tri et limit, coupe.
- 24   99.80  107.68 Consequence, un alias créé dans select comme chiffre à faire n'existe pas encore au moment du where.
- 25  107.68  110.84 Mais il existe pour order by qui vient après.
- 26  110.84  114.84 Et pour filtrer sur une somme, where arrive trop tôt ?
- 27  114.84  116.84 Les groupes n'existent pas encore.
- 28  116.84  118.84 C'est le rôle de having.
- 29  119.84  121.84 Vérifions-le dans Metabase.
- 30  121.84  124.84 Nouveau, puis Request SQL.
- 31  124.84  127.84 On commence toujours par regarder les données.
- 32  129.84  134.84 Select Etoile from Orders Limit 10.
- 33  134.84  136.84 Contrôle entrée pour exécuter.
- 34  136.84  143.32 J'ajoute la jointure, le filtre et le regroupement par catégorie, puis j'exécute.
- 35  143.32  146.20 4 lignes, une par catégorie.
- 36  146.20  150.68 Je ne veux que les catégories au-dessus de 200 nils.
- 37  150.68  154.84 J'essaie dans le where, avec l'alias, erreur.
- 38  154.84  157.40 La colonne chiffre-affaire n'existe pas.
- 39  157.40  160.44 C'est l'ordre d'exécution.
- 40  160.44  162.84 Where passe avant select.
- 41  162.84  168.76 On utilise donc having avec la somme elle-même, trois catégories.
- 42  168.76  175.96 Pour finir, order by chiffre à faire, décroissant.
- 43  175.96  178.04 Ici, l'alias fonctionne.
- 44  178.04  181.32 Le tri vient après select.
- 45  181.32  183.88 Question plus difficile.
- 46  183.88  186.56 Quel client dépense plus que la moyenne ?
- 47  186.56  192.44 Il faut la dépense de chaque client, puis la moyenne de ses dépenses, puis comparer.
- 48  192.44  196.04 Avec des sous-requêtes, tout s'imbrique.
- 49  196.04  201.28 On lit de l'intérieur vers l'extérieur et le calcul des dépenses est écrit deux fois.
- 50  201.28  210.56 Une CTE pour Common Table Expression donne un nom à une étape, with, le nom, as et sa
- 51  210.56  211.96 requête entre parenthèses.
- 52  211.96  217.40 Les étapes se suivent, séparées par des virgules et chacune peut lire les précédentes
- 53  217.40  218.40 comme une table.
- 54  218.40  220.48 La requête finale vient en dernier.
- 55  220.48  225.88 Et l'étape dépense n'est écrite qu'une fois, même si deux étapes s'en servent.
- 56  225.88  228.08 On la corrige à un seul endroit.
- 57  228.08  232.20 Autre avantage, une CTE n'existe que le temps de la requête.
- 58  232.20  234.88 Rien n'est créé ni modifié dans la base.
- 59  234.88  240.60 Pour découper une requête, écrivez la question métier en une phrase.
- 60  240.60  244.52 Lister les étapes, écrivez une CTE par étape.
- 61  244.52  247.60 Et tester chaque étape avant de passer à la suivante.
- 62  247.60  255.88 Nouvelle requête La question métier va en commentaire après
- 63  255.88  258.60 deux tirés, la base lignore.
- 64  258.60  260.48 Étape 1.
- 65  260.48  263.88 Dépense Pour chaque client, le nombre de commande
- 66  263.88  265.08 est le total dépensé.
- 67  265.08  269.60 On la teste.
- 68  269.60  272.64 Sélecte étoile from dépense.
- 69  272.64  274.56 1746 clients.
- 70  274.56  275.72 L'étape est bonne.
- 71  275.72  277.72 Étape 2.
- 72  277.72  278.72 Moyenne.
- 73  278.72  281.72 La dépense moyenne, calculée sur l'étape 1.
- 74  281.72  283.72 On teste.
- 75  283.72  287.72 Environ 865 par client.
- 76  287.72  289.72 Dernière étape.
- 77  289.72  298.72 On garde les clients au-dessus de la moyenne, on ajoute leur nom grâce à la table PIPOL et on trie.
- 78  298.72  305.20 752 clients dépensent plus que la moyenne et chaque étape a été vérifiée en chemin.
- 79  305.20  313.20 Et si un résultat vous surprend plus tard, remplacez la requête finale par Select, Étoile,
- 80  313.20  315.60 From, l'étape a vérifié.
- 81  315.60  318.56 Enfin, le bouton de mise en forme réindante tout.
- 82  318.56  321.28 Close par close.
- 83  321.28  323.84 Pratique pour relire une requête qu'on vous transmet.
- 84  323.84  331.64 Dernière astuce. Une étape qui sert souvent peut devenir une question enregistrée, comme
- 85  331.64  338.24 dépenses par client. Dans une autre requête, on l'appelle entre double accolade, avec un
- 86  338.24  342.28 dièse et son numéro. Elle devient une étape comme les autres.
- 87  342.28  348.96 Pour qu'une question SQL s'explore aussi bien qu'une question graphique, transformez-la
- 88  348.96  354.52 en modèle, puis typez ces colonnes. C'est l'objet de la vidéo métadonnée d'un modèle
- 89  354.52  362.08 metabase. En résumé, on écrit Select en premier, mais la base l'exécute après From,
- 90  362.08  368.40 Where, Group By et Having. Et une requête complexe se découpe en CTE, testée une à
- 91  368.40  374.32 une. À vous de jouer, reprenez une de vos langues requêtes et découpez-la en
- 92  374.32  376.60 étape.
+ 19   81.32   88.88 Puis, where garde les produits bien notés. 10.525 commandes. Group by en fait quatre
+ 20   88.88   94.84 groupes, un par catégorie. Et having n'en garde que trois. Alors seulement, select
+ 21   94.84   99.80 calcule les colonnes. Puis order by, tri et limit, coupe.
+ 22   99.80  106.80 Consequence, un alias créé dans select comme chiffre à faire n'existe pas encore au
+ 23  106.80  110.76 au moment du where. Mais il existe pour order by qui vient après.
+ 24  110.76  116.88 Et pour filtrer sur une somme, where arrive trop tôt. Les groupes n'existent pas encore.
+ 25  116.88  118.56 C'est le rôle de having.
+ 26  118.56  125.12 Vérifions-le dans Metabase. Nouveau, puis Requête SQL.
+ 27  125.12  127.84 On commence toujours par regarder les données.
+ 28  127.84  135.04 Select étoile from orders, limite 10.
+ 29  135.04  136.88 Contrôle entrée pour exécuter.
+ 30  136.88  143.36 J'ajoute la jointure, le filtre et le regroupement par catégorie, puis j'exécute.
+ 31  143.36  146.24 4 lignes, une par catégorie.
+ 32  146.24  150.64 Je ne veux que les catégories au-dessus de 200 000.
+ 33  150.64  154.80 J'essaie dans le where, avec l'alias, erreur.
+ 34  154.80  157.44 La colonne chiffre-affaire n'existe pas.
+ 35  157.44  160.54 C'est l'ordre d'exécution.
+ 36  160.54  162.84 Where passe avant select ?
+ 37  162.84  168.80 On utilise donc having avec la somme elle-même, trois catégories.
+ 38  168.80  176.00 Pour finir, order by chiffre à faire, décroissant.
+ 39  176.00  178.04 Ici, l'alias fonctionne.
+ 40  178.04  181.28 Le tri vient après select.
+ 41  181.28  183.92 Question plus difficile.
+ 42  183.92  186.56 Quel client dépense plus que la moyenne ?
+ 43  186.56  192.40 Il faut la dépense de chaque client, puis la moyenne de ses dépenses, puis comparer.
+ 44  192.40  196.08 Avec des sous-requêtes, tout s'imbrique.
+ 45  196.08  198.56 On lit de l'intérieur vers l'extérieur.
+ 46  198.56  201.24 Et le calcul des dépenses est écrit deux fois.
+ 47  201.24  210.28 Une CTE pour Common Table Expression donne un nom à une étape, with, le nom, as,
+ 48  210.28  212.00 et sa requête entre parenthèses.
+ 49  212.00  218.40 Les étapes se suivent, séparées par des virgules, et chacune peut lire les précédentes comme une table.
+ 50  218.40  221.40 La requête finale vient en dernier.
+ 51  221.40  226.00 Et l'étape dépense n'est écrite qu'une fois, même si deux étapes s'en servent.
+ 52  226.00  228.00 On la corrige à un seul endroit.
+ 53  228.00  232.30 Autre avantage, une CTE n'existe que le temps de la requête.
+ 54  232.30  236.00 Rien n'est créé ni modifié dans la base.
+ 55  236.00  240.60 Pour découper une requête, écrivez la question métier en une phrase.
+ 56  240.60  244.60 Lister les étapes, écrivez une CTE par étape
+ 57  244.60  247.60 et testez chaque étape avant de passer à la suivante.
+ 58  249.60  250.60 Nouvelle requête
+ 59  253.60  256.60 La question métier va en commentaire après 2 tirés
+ 60  256.60  258.60 la base lignore.
+ 61  259.60  261.60 Étape 1. Dépense.
+ 62  261.60  265.60 Pour chaque client, le nombre de commandes est le total dépensé.
+ 63  265.60  275.60 On la teste. Select étoile from dépense. 1746 clients. L'étape est bonne.
+ 64  275.60  282.80 Étape 2 moyenne. La dépense moyenne, calculée sur l'étape 1. On teste.
+ 65  282.80  292.04 Environ 865 par client. Dernière étape. On garde les clients au-dessus de la moyenne,
+ 66  292.04  295.56 on ajoute leur nom grâce à la table PIPOL et on trie.
+ 67  295.56  305.08 752 clients dépensent plus que la moyenne et chaque étape a été vérifiée en chemin.
+ 68  305.08  311.52 Et si un résultat vous surprend plus tard, remplacer la requête finale par SELECT,
+ 69  311.52  314.96 ÉTOIL, FROM, l'étape à vérifier.
+ 70  314.96  318.44 Enfin, le bouton de mise en forme réindante tout.
+ 71  318.44  323.68 Close par close. Pratique pour relire une requête qu'on vous transmet.
+ 72  323.68  330.00 Dernière astuce. Une étape qui sert souvent peut devenir une question enregistrée,
+ 73  330.00  337.00 comme dépense par client. Dans une autre requête, on l'appelle entre double
+ 74  337.00  342.04 acolades, avec un diaise et son numéro. Elle devient une étape comme les autres.
+ 75  342.04  348.92 Pour qu'une question SQL s'explore aussi bien qu'une question graphique, transformez-la
+ 76  348.92  351.16 en modèle puis typez ces colonnes.
+ 77  351.16  358.32 En résumé, on écrit Select en premier, mais la base l'exécute après From, Where, Group
+ 78  358.32  359.48 By et Having.
+ 79  359.48  364.20 Et une requête complexe se découpe en CTE, testé une à une.
+ 80  364.20  370.28 À vous de jouer, reprenez une de vos langues requêtes et découpez-la en étape.
+ 81  370.28  373.28 Sous-titrage ST' 501

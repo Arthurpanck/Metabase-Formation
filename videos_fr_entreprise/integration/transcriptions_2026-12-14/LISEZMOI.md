@@ -15,3 +15,4 @@ Mini-ajustements du 14 décembre (renvois vers d'autres vidéos retirés, PDF du
 Débutant 08, 16, 23, 26 ; Intermédiaire 17 ; Avancé 01, 02, 03, 05, 06, 07.
 
 Passage « partir d'un modèle » ajouté à l'Avancé 10 (14 décembre) : transcription refaite pour Avancé 10.
+3e passe : transcriptions refaites pour Débutant 12, 15, 16 ; Avancé 04, 07.

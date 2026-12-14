@@ -2,69 +2,67 @@
   1    8.08    9.08 la requête.
   2    9.08   14.80 Deux façons, le filtre de champ est le paramètre simple, vu dans les deux vidéos précédentes.
   3   14.80   18.46 Voyons comment chacun se branche sur le tableau de bord.
-  4   18.46   24.08 D'abord, une question SQL à deux filtres de champs, reliés à leur colonne.
+  4   18.46   24.08 D'abord, une question SQL à deux filtres de champs reliés à leur colonne.
   5   24.08   25.84 Je sauvegarde la question.
   6   25.84   28.48 Directement dans le tableau de bord des comptes.
   7   28.48   32.08 Le voici dans la liste.
-  8   32.08   36.16 J'ajoute un filtre, texte ou catégorie.
-  9   36.16   43.68 Metabase me propose le filtre de champ plan de ma question SQL.
+  8   32.08   36.14 J'ajoute un filtre, texte ou catégorie.
+  9   36.14   43.68 Metabase me propose le filtre de champ plan de ma question SQL.
  10   43.68   48.00 J'ai indiqué à Metabase que ce filtre porte sur la colonne plan.
  11   48.00   53.16 Il sait que c'est une colonne de catégorie, donc un filtre de catégorie s'impose.
- 12   53.16   57.96 J'utilise ce filtre.
- 13   57.96   61.96 Les valeurs de la colonne s'affichent en liste déroulante.
- 14   61.96   67.96 Et sans valeur choisie, il ne filtre rien.
- 15   67.96   70.96 Même chose pour la date.
- 16   70.96   73.96 J'ajoute un sélecteur de date.
- 17   73.96   77.96 Il me propose le filtre de champ created.
- 18   77.96   79.96 Relier à une colonne de date.
- 19   79.96   83.96 Résultat, un sélecteur de date très pratique.
- 20   83.96   86.96 Je sauvegarde, puis j'ouvre le filtre.
- 21   86.96   91.56 Son aspect se règle aussi.
- 22   91.56   97.68 En mode édition, dans les paramètres du filtre, je règle l'opérateur de filtre
- 23   97.68  100.88 sur moi et Anne.
- 24  100.88  103.20 Ce changement déconnecte la carte.
- 25  103.20  105.52 Je la relie, puis je sauvegarde.
- 26  105.52  107.36 Et voilà !
- 27  107.36  113.52 Bref, si vous filtrez sur une vraie colonne d'une table, utilisez les filtres de champ.
- 28  113.52  117.52 Mais ta base sera quelle donnée chercher et quelle filtre proposer.
- 29  118.52  122.52 Mais parfois, impossible de relier le filtre à une colonne précise.
- 30  122.52  124.52 Par exemple,
- 31  126.52  130.52 place alors au paramètre SQL simple.
- 32  130.52  133.52 Puis la même avec deux paramètres simples.
- 33  133.52  136.52 Plan en texte created en date.
- 34  138.52  142.52 Je la sauvegarde, elle aussi, dans le tableau de bord des comptes.
- 35  143.52  148.02 Cette carte affiche une erreur tant que ces paramètres n'ont pas de valeur.
- 36  148.02  152.52 Je reprends le filtre plan pour le relier à ma nouvelle question.
- 37  155.02  160.02 On me propose bien la variable plan, mais pas parce qu'elle filtre une colonne plan.
- 38  162.02  166.52 Je l'obtiens seulement parce que j'ai déclaré ce paramètre simple en texte.
- 39  166.52  171.02 Metabase peut donc y relier n'importe quel filtre de texte.
- 40  171.02  177.02 Dates de création, lui, ne se relit pas à cette carte.
- 41  177.02  181.02 J'avais choisi « moi » et « année » pour le filtre de champ.
- 42  181.02  186.02 Or, un paramètre SQL n'accepte qu'une valeur, pas un mois entier.
- 43  186.02  190.02 Je passe l'opérateur de filtre à date unique et je le relis.
- 44  190.02  195.02 L'autre carte aussi. Je la relis, puis je sauvegarde.
- 45  195.02  200.02 Le filtre n'accepte plus qu'une seule valeur, à taper dans un champ de saisis
- 46  200.02  204.02 même s'il est aussi relié à l'autre carte.
- 47  204.02  211.02 On peut saisir des valeurs dans les paramètres du filtre, mais la colonne ne les fournit plus.
- 48  211.02  218.02 Pareil pour date de création. Il n'accepte qu'une date unique.
- 49  218.02  222.02 Voilà deux façons de filtrer les questions SQL.
- 50  222.02  228.02 Une variable peut aussi changer l'échelle de temps d'une carte. C'est le regroupement temporel.
- 51  228.02  235.62 Sur ce tableau de bord, une question SQL compte les commandes par mois grâce à une variable de
- 52  235.62  241.02 regroupement temporel vue dans la vidéo sur les filtres de champ. En ode édition,
- 53  241.02  248.54 j'ajoute un filtre regroupement temporel. Sur la carte SQL, je le connecte à la variable période.
- 54  248.54  254.86 Je lui donne moi comme valeur par défaut. Sans valeur, la carte ne serait plus regroupée du tout.
- 55  254.86  256.86 Je sauvegarde.
- 56  258.86  260.86 Je choisis trimestre.
- 57  260.86  263.86 La carte regroupe les commandes par trimestre.
- 58  263.86  265.86 Puis année.
- 59  267.86  272.86 En résumé, pour relier des filtres de tableau de bord à une question SQL,
- 60  272.86  274.86 il faut des variables SQL.
- 61  275.86  276.86 Deux façons.
- 62  276.86  279.86 Filtre de champ et paramètres simples.
- 63  279.86  286.38 Sur une vraie colonne de la base, un filtre de champ relié à cette colonne offre toute
- 64  286.38  288.42 la puissance des filtres de tableau de bord.
- 65  288.42  296.50 Sinon ajoutez à la requête un paramètre simple qui fonctionne par substitution.
- 66  296.50  302.06 Il se relit encore à un filtre du tableau de bord mais ce filtre sera limité, une
- 67  302.06  303.46 seule valeur à la fois.
- 68  303.46  308.54 Et pour changer l'échelle de temps, un filtre regroupement temporel relié à
- 69  308.54  311.54 à une variable du même type avec une valeur par défaut.
+ 12   53.16   58.00 J'utilise ce filtre.
+ 13   58.00   62.00 Les valeurs de la colonne s'affichent en liste déroulante.
+ 14   64.00   68.00 Et sans valeur choisie, il ne filtre rien.
+ 15   69.00   71.00 Même chose pour la date.
+ 16   72.00   74.00 J'ajoute un sélecteur de date.
+ 17   75.00   77.00 Il me propose le filtre de champ created.
+ 18   78.00   80.00 Relier à une colonne de date.
+ 19   81.00   83.00 Résultat, un sélecteur de date très pratique.
+ 20   84.00   86.00 Je sauvegarde, puis j'ouvre le filtre.
+ 21   88.00   91.46 Son aspect se règle aussi.
+ 22   91.46   97.70 En mode édition, dans les paramètres du filtre, je règle l'opérateur de filtre
+ 23   97.70  100.86 sur moi et Anne.
+ 24  100.86  103.18 Ce changement déconnecte la carte.
+ 25  103.18  105.54 Je la relie, puis je sauvegarde.
+ 26  105.54  107.42 Et voilà !
+ 27  107.42  113.38 Bref, si vous filtrer sur une vraie colonne d'une table, utilisez les filtres de champ.
+ 28  113.38  117.22 Mais ta base saura quelle donnée chercher et quelle filtre proposer.
+ 29  117.22  122.62 Mais parfois, impossible de relier le filtre à une colonne précise.
+ 30  122.62  126.58 Place alors au paramètre SQL simple.
+ 31  126.58  129.62 Puis la même avec deux paramètres simples.
+ 32  129.62  132.54 Plan en texte created en date.
+ 33  132.54  138.38 Je la sauvegarde, elle aussi, dans le tableau de bord des comptes.
+ 34  138.38  143.86 Cette carte affiche une erreur tant que ces paramètres n'ont pas de valeur.
+ 35  143.86  148.26 Je reprends le filtre plan pour le relier à ma nouvelle question.
+ 36  148.26  155.78 On me propose bien la variable plan, mais pas parce qu'elle filtre une colonne plan.
+ 37  155.78  162.66 Je l'obtiens seulement parce que j'ai déclaré ce paramètre simple en texte.
+ 38  162.66  166.54 Metabase peut donc y relier n'importe quel filtre de texte.
+ 39  166.54  172.26 Date de création, lui, ne se relie pas à cette carte.
+ 40  172.26  179.70 J'avais choisi « moi » et « année » pour le filtre de champ. Or, un paramètre SQL n'accepte
+ 41  179.70  185.74 qu'une valeur, pas un mois entier. Je passe l'opérateur de filtre à date unique et je le relie.
+ 42  185.74  194.26 L'autre carte aussi. Je la relie, puis je sauvegarde. Le filtre n'accepte plus qu'une seule valeur,
+ 43  194.26  199.50 à taper dans un champ de saisis, même s'il est aussi relié à l'autre carte.
+ 44  202.26  206.86 On peut saisir des valeurs dans les paramètres du filtre, mais la colonne ne les fournit plus.
+ 45  208.66  210.66 Pareil pour date de création.
+ 46  211.86  213.86 Il n'accepte qu'une date unique.
+ 47  215.46  218.56 Voilà deux façons de filtrer les questions SQL.
+ 48  219.36  222.56 Une variable peut aussi changer l'échelle de temps d'une carte.
+ 49  222.86  224.56 C'est le regroupement temporel.
+ 50  225.86  230.36 Sur ce tableau de bord, une question SQL compte les commandes par mois,
+ 51  230.36  235.36 grâce à une variable de regroupement temporel vu dans la vidéo sur les filtres de champ.
+ 52  235.36  239.36 En mode édition, j'ajoute un filtre regroupement temporel.
+ 53  239.36  244.36 Sur la carte SQL, je le connecte à la variable période.
+ 54  244.36  247.36 Je lui donne moi comme valeur par défaut.
+ 55  247.36  251.36 Sans valeur, la carte ne serait plus regroupée du tout.
+ 56  251.36  253.36 Je sauvegarde.
+ 57  254.36  256.36 Je choisis trimestre.
+ 58  256.36  259.36 La carte regroupe les commandes par trimestre.
+ 59  259.36  261.36 puis année.
+ 60  261.36  270.36 En résumé, pour relier des filtres de tableau de bord à une question SQL, il faut des variables SQL.
+ 61  270.36  272.36 Deux façons.
+ 62  272.36  276.36 Filtre de champ et paramètres simples.
+ 63  276.36  284.36 Sur une vraie colonne de la base, un filtre de champ relié à cette colonne offre toute la puissance des filtres de tableau de bord.
+ 64  284.36  292.56 Sinon, ajoutez à la requête un paramètre simple qui fonctionne par substitution.
+ 65  292.56  298.40 Il se relient encore à un filtre du tableau de bord, mais ce filtre sera limité, une seule
+ 66  298.40  304.60 valeur à la fois. Et pour changer l'échelle de temps, un filtre regroupement temporel relier
+ 67  304.60  307.52 à une variable du même type avec une valeur par défaut.
