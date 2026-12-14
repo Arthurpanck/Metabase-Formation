@@ -16,7 +16,7 @@ Produit par [`controles.py`](controles.py) sur les 59 vidéos de `playlists.json
 | prérequis | OK |
 | renvois | OK |
 
-Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 28/28/28, `2-intermediaire` 21/21/21, `3-avance` 10/10/10. Liens Markdown vérifiés : 257.
+Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 28/28/28, `2-intermediaire` 21/21/21, `3-avance` 10/10/10. Liens Markdown vérifiés : 264.
 
 ## Mesures par vidéo
 
@@ -29,7 +29,7 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 28/28/28, `
 | 1-debutant/05 - Résumer des données dans Metabase - nombre, somme, cumul, par date.mp4 | 266.45 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.7 | 1.3 | 0.0 / 0.14, 2.8 s |
 | 1-debutant/06 - Types de colonnes dans Metabase - type de données et type sémantique.mp4 | 164.60 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.74 | 1.35 | 0.0 / 0.0, 2.8 s |
 | 1-debutant/07 - Importer un fichier Excel ou CSV dans Metabase - préparer ses données.mp4 | 390.17 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.72 | 1.14 | 0.0 / 0.14, 2.8 s |
-| 1-debutant/08 - Choisir le bon graphique dans Metabase - 4 familles de visualisation.mp4 | 286.70 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 3.64 | 1.59 | 0.0 / 0.0, 2.8 s |
+| 1-debutant/08 - Choisir le bon graphique dans Metabase - 4 familles de visualisation.mp4 | 284.37 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 3.66 | 1.59 | 0.0 / 0.25, 2.8 s |
 | 1-debutant/09 - Graphique en barres dans Metabase - créer, trier, régler, empiler.mp4 | 308.20 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.46 | 1.22 | 0.0 / 0.0, 2.8 s |
 | 1-debutant/10 - Graphique en anneau dans Metabase en moins de 45 secondes.mp4 | 45.85 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.62 | 1.65 | 0.0 / 0.14, 2.8 s |
 | 1-debutant/11 - Camembert lisible dans Metabase - pourcentages, secteurs et couleurs.mp4 | 129.47 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.7 | 1.48 | 0.0 / 0.14, 2.8 s |
@@ -37,7 +37,7 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 28/28/28, `
 | 1-debutant/13 - Tableaux et graphiques lisibles dans Metabase - 2 réglages d'affichage.mp4 | 70.00 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.78 | 1.31 | 0.0 / 0.0, 2.8 s |
 | 1-debutant/14 - Tableau croisé dynamique dans Metabase - lignes, colonnes, totaux.mp4 | 151.84 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.64 | 1.15 | 0.0 / 0.14, 2.8 s |
 | 1-debutant/15 - Cartes d'indicateurs Metabase - nombre, tendance, jauge, progression.mp4 | 109.94 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.64 | 1.67 | 0.0 / 0.14, 2.8 s |
-| 1-debutant/16 - Créer un tableau de bord dans Metabase - cartes, texte, onglets, PDF.mp4 | 362.90 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 3.76 | 1.22 | 0.0 / 0.0, 2.8 s |
+| 1-debutant/16 - Créer un tableau de bord dans Metabase - cartes, texte, onglets, PDF.mp4 | 358.20 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 3.76 | 1.22 | 0.0 / 0.0, 2.8 s |
 | 1-debutant/17 - Enregistrer une question dans un tableau de bord Metabase.mp4 | 94.43 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.66 | 1.62 | 0.0 / 0.0, 2.8 s |
 | 1-debutant/18 - Visualiser autrement dans Metabase - une question, plusieurs vues.mp4 | 82.60 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.58 | 2.19 | 0.0 / 0.0, 2.8 s |
 | 1-debutant/19 - Filtres de tableau de bord Metabase - les 7 types, créer et relier.mp4 | 513.27 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.7 | 1.59 | 0.0 / 0.14, 2.8 s |
@@ -47,7 +47,7 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 28/28/28, `
 | 1-debutant/23 - Alerte Metabase - être prévenu par e-mail quand l'objectif est atteint.mp4 | 80.45 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.62 | 1.38 | 0.0 / 0.14, 2.8 s |
 | 1-debutant/24 - Collections et droits Metabase - ranger et partager son travail.mp4 | 177.80 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.52 | 0.88 | 0.0 / 0.0, 2.8 s |
 | 1-debutant/25 - Documents Metabase - créer, enrichir et partager un rapport.mp4 | 219.73 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.72 | 1.4 | 0.0 / 0.0, 2.8 s |
-| 1-debutant/26 - Metabot dans Metabase - l'assistant IA qui prend le relais.mp4 | 167.73 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.56 | 1.34 | 0.0 / 0.0, 2.8 s |
+| 1-debutant/26 - Metabot dans Metabase - l'assistant IA qui prend le relais.mp4 | 163.54 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.86 | 1.34 | 0.0 / 0.14, 2.8 s |
 | 1-debutant/27 - Trouver ses données dans Metabase - recherche, palette et collections.mp4 | 281.01 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.68 | 1.12 | 0.0 / 0.14, 2.8 s |
 | 1-debutant/28 - Raccourcis clavier Metabase - aller plus vite partout.mp4 | 43.33 | 1920×1080 30 i/s | aac 2 can. | -16.7 | 3.46 | 1.33 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/01 - Expressions personnalisées Metabase - colonnes, filtres, agrégations.mp4 | 438.13 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.72 | 1.27 | 0.0 / 0.0, 2.8 s |
@@ -66,18 +66,18 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 28/28/28, `
 | 2-intermediaire/14 - Carte arborescente dans Metabase - la part de chaque élément d'un tout.mp4 | 200.57 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.7 | 1.49 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/15 - Boîte à moustaches dans Metabase - voir la distribution des données.mp4 | 77.87 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.72 | 1.52 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/16 - Graphique complexe dans Metabase - au-delà du graphique combiné.mp4 | 272.67 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.68 | 1.21 | 0.0 / 0.14, 2.8 s |
-| 2-intermediaire/17 - Filtrage croisé et filtres liés dans un tableau de bord Metabase.mp4 | 272.07 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.7 | 1.28 | 0.0 / 0.14, 2.8 s |
+| 2-intermediaire/17 - Filtrage croisé et filtres liés dans un tableau de bord Metabase.mp4 | 270.51 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.7 | 1.28 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/18 - Naviguer entre tableaux de bord Metabase - de la liste à la fiche.mp4 | 182.70 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.34 | 1.46 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/19 - Événements Metabase - expliquer un pic ou un creux sur vos graphiques.mp4 | 270.61 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.68 | 1.93 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/20 - Mode Recherche de Metabase - l'IA explique une hausse, et on partage.mp4 | 241.90 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.74 | 1.15 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/21 - Graphiques trompeurs - 6 pièges à éviter et les corriger dans Metabase.mp4 | 558.00 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.7 | 1.7 | 0.0 / 0.0, 2.8 s |
-| 3-avance/01 - Metabase et votre base - SQL, cache, modèles et transformations.mp4 | 426.97 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.5 | 1.35 | 0.0 / 0.14, 2.8 s |
-| 3-avance/02 - Éditeur SQL de Metabase - écrire et visualiser sa première requête.mp4 | 82.24 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.68 | 1.02 | 0.0 / 0.14, 2.8 s |
-| 3-avance/03 - Les briques du SQL dans Metabase - WHERE, GROUP BY, JOIN, CASE WHEN.mp4 | 228.30 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.66 | 1.54 | 0.0 / 0.0, 2.8 s |
+| 3-avance/01 - Metabase et votre base - SQL, cache, modèles et transformations.mp4 | 426.24 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.8 | 1.35 | 0.0 / 0.14, 2.8 s |
+| 3-avance/02 - Éditeur SQL de Metabase - écrire et visualiser sa première requête.mp4 | 78.33 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.84 | 1.01 | 0.0 / 0.0, 2.8 s |
+| 3-avance/03 - Les briques du SQL dans Metabase - WHERE, GROUP BY, JOIN, CASE WHEN.mp4 | 215.80 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.82 | 1.54 | 0.0 / 0.0, 2.8 s |
 | 3-avance/04 - Requêtes SQL dans Metabase - ordre des clauses, CTE, découpage.mp4 | 378.64 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.7 | 1.33 | 0.0 / 0.14, 2.8 s |
-| 3-avance/05 - Filtres de champ et regroupement temporel en SQL dans Metabase.mp4 | 504.37 | 1920×1080 30 i/s | aac 2 can. | -15.9 | 3.72 | 1.43 | 0.0 / 0.14, 2.8 s |
-| 3-avance/06 - Paramètres SQL simples dans Metabase - listes, filtres facultatifs, IN.mp4 | 475.01 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.66 | 1.19 | 0.0 / 0.14, 2.8 s |
-| 3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4 | 319.87 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.7 | 1.1 | 0.0 / 0.14, 2.8 s |
+| 3-avance/05 - Filtres de champ et regroupement temporel en SQL dans Metabase.mp4 | 499.10 | 1920×1080 30 i/s | aac 2 can. | -15.9 | 3.78 | 1.42 | 0.0 / 0.0, 2.8 s |
+| 3-avance/06 - Paramètres SQL simples dans Metabase - listes, filtres facultatifs, IN.mp4 | 468.67 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.8 | 1.19 | 0.0 / 0.14, 2.8 s |
+| 3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4 | 315.27 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.8 | 1.1 | 0.0 / 0.14, 2.8 s |
 | 3-avance/08 - Extraits SQL Metabase - écrire une fois, réutiliser partout.mp4 | 162.10 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.98 | 1.81 | 0.0 / 0.0, 2.8 s |
 | 3-avance/09 - Metabot et SQL dans Metabase - générer, corriger, expliquer.mp4 | 214.50 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.62 | 1.09 | 0.0 / 0.0, 2.8 s |
 | 3-avance/10 - Transformations Metabase - créer, enchaîner, planifier, accélérer.mp4 | 246.40 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.74 | 0.94 | 0.0 / 1.04, 2.8 s |
