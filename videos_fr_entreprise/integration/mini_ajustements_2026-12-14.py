@@ -55,6 +55,19 @@ MILIEUX = {
 CARTE_A03 = (136.44, 141.02, 0.6, 0.3)
 
 
+# Pastilles de renvoi effacées (2e passe, même jour) : zone (x0, y0, x1, y1, 1920×1080) recouverte par la même zone
+# prise sur une image d'avant la pastille (fond fixe), de `debut` à la fin du contenu. La pastille restant à l'image
+# jusque dans le fondu vers la fin animée, la fin est refaite : contenu jusqu'à D − 3,25 s, dernière image tenue
+# 0,45 s, puis `ajouter_fin.py --coupe` (même durée qu'avant).
+PASTILLES = {
+    # « À suivre : naviguer entre tableaux de bord » (résumé, apparaît à 258,3 s)
+    "inter17_pastille": ("2-intermediaire/17", 257.0, 257.5, (608, 640, 1311, 727)),
+    # « Voir aussi : Abonnements aux tableaux de bord » (résumé ; storyboard de projets/create-an-alert : « Renvoi vers
+    # la vidéo « Abonnements aux tableaux de bord » ») ; apparaît à 73,17 s ; « voyez les abonnements » (la fonction) reste
+    "debutant23_pastille": ("1-debutant/23", 73.0, 72.9, (892, 824, 1547, 935)),
+}
+
+
 def fichier(rang):
     d, n = rang.split("/")
     return next((VFE / d).glob(f"{n} - *.mp4"))
@@ -96,6 +109,27 @@ def fin(cle):
     print(cle, src.name, "coupe", coupe, r.strip())
 
 
+def pastille(cle):
+    rang, t_ref, debut, (x0, y0, x1, y1) = PASTILLES[cle]
+    src = fichier(rang)
+    d = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src))
+    fin_contenu = round(d - 3.25, 3)            # avant le fondu vers le clip de fin (D − 3,2 s)
+    coupe = round(fin_contenu + 0.45, 3)
+    patch = TRAVAIL / f"{cle}.png"
+    sh("ffmpeg", "-v", "error", "-y", "-ss", f"{t_ref}", "-i", src, "-frames:v", "1",
+       "-vf", f"crop={x1 - x0}:{y1 - y0}:{x0}:{y0}", patch)
+    inter = TRAVAIL / f"{cle}.mkv"
+    fc = (f"[0:v]trim=0:{fin_contenu},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=0.95[c];"
+          f"[1:v]loop=loop=-1:size=1,setpts=N/30/TB[p];"
+          f"[c][p]overlay={x0}:{y0}:shortest=1:enable='gte(t,{debut})'[v];"
+          f"[0:a]atrim=0:{coupe + 0.5},asetpts=PTS-STARTPTS[a]")
+    sh("ffmpeg", "-v", "error", "-y", "-i", src, "-i", patch, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
+       "-t", f"{coupe + 0.5:.3f}", "-c:v", "libx264", "-crf", "10", "-preset", "fast", "-pix_fmt", "yuv420p", "-r", "30",
+       "-c:a", "pcm_s16le", "-ar", "48000", inter)
+    sortie = TRAVAIL / f"{cle}.mp4"
+    print(cle, d, sh("python3", RACINE / "outils/montage/ajouter_fin.py", inter, sortie, "--coupe", coupe).strip())
+
+
 def milieu(cle):
     rang, coupes, muets, _ = MILIEUX[cle]
     src = fichier(rang)
@@ -113,5 +147,5 @@ def milieu(cle):
 if __name__ == "__main__":
     TRAVAIL.mkdir(parents=True, exist_ok=True)
     for c in sys.argv[1:] or list(FINS) + list(MILIEUX):
-        (fin if c in FINS else milieu)(c)
+        (fin if c in FINS else pastille if c in PASTILLES else milieu)(c)
         sys.stdout.flush()
