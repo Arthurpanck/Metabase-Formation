@@ -2,23 +2,23 @@
   1    7.64    8.64 base de données.
   2    8.64   13.76 Metabase sert à interroger une base de données et à en visualiser les résultats.
   3   13.76   16.68 Une couche visuelle posée sur votre base.
-  4   16.68   20.64 La requête se crée dans Metabase.
-  5   20.64   25.84 Metabase se connecte à votre base et lui envoie la requête.
-  6   25.84   33.84 La base exécute la requête et renvoie les résultats puis Metabase en fait un graphique.
+  4   16.68   20.88 La requête se crée dans Metabase.
+  5   20.88   25.84 Metabase se connecte à votre base et lui envoie la requête.
+  6   25.84   33.84 La base exécute la requête et renvoie les résultats, puis Metabase en fait un graphique.
   7   33.84   37.84 Vos données restent dans votre base.
-  8   37.84   42.84 Metabase ne les stocke pas. Il ne voit que la requête et les résultats.
+  8   37.84   42.84 Metabase ne les stockent pas. Il ne voit que la requête et les résultats.
   9   42.84   46.84 Il y a deux façons de créer une requête dans Metabase.
- 10   46.84   53.84 En SQL ou en langage de requête MongoDB si vous y êtes connecté et avec l'éditeur graphique.
+ 10   46.84   53.84 En SQL ou en langage de requête MongoDB si vous y êtes connecté, et avec l'éditeur graphique.
  11   53.84   62.84 Quand vous écrivez une requête SQL, Metabase l'envoie telle qu'elle à la base.
  12   62.84   67.84 Pour Metabase, votre requête SQL est une boîte noire.
  13   67.84   70.84 Metabase ne lit pas le code SQL.
  14   70.84   75.84 Il ne sait pas quelle table, quelle colonne, ni quelles agrégations vous utilisez.
- 15   76.84   81.84 Sans comprendre la requête SQL, il ne peut pas en faire grand chose.
+ 15   75.84   81.84 Sans comprendre la requête SQL, il ne peut pas en faire grand-chose.
  16   81.84   88.84 Par exemple, pas de ventilation, pas d'exploration détaillée, pas de graphique automatique.
  17   88.84   93.84 Mais il y a une autre façon, l'éditeur graphique de requêtes.
  18   93.84   97.84 Dans l'éditeur, vous assemblez la requête avec des briques.
  19   99.84  106.84 Table, colonne, jointure, filtre, résumé.
- 20  106.84  114.28 Et comme Metabase c'est exactement ce que fait la requête, il vous offre plein de fonctions
+ 20  106.84  114.28 Et comme Metabase sait exactement ce que fait la requête, il vous offre plein de fonctions
  21  114.28  115.28 utiles.
  22  115.28  121.88 Si vous agrégez vos données, il propose de les détailler avec voir ses enregistrements.
  23  121.88  129.24 Ou si la requête utilise une colonne de date, il vous propose un calendrier comme filtre.
@@ -29,9 +29,9 @@
  28  152.66  157.70 Comme Metabase comprend toute la requête, il peut déployer toute sa magie.
  29  157.70  164.30 Mais alors, comment Metabase sait-il qu'une colonne est une date, ou quelle catégorie elle
  30  164.30  166.14 contient sans stocker vos données ?
- 31  166.14  171.42 Réponse, synchronisation et analyse.
- 32  171.42  176.22 La synchronisation, c'est le processus qui récupère la structure de votre base.
- 33  176.22  182.22 Quel table existe, quelle colonne elle contienne et de quel type sont ces colonnes ?
+ 31  166.14  171.38 Réponse, synchronisation et analyse.
+ 32  171.38  176.22 La synchronisation, c'est le processus qui récupère la structure de votre base.
+ 33  176.22  182.22 Quels tables existent, quelles colonnes elles contiennent et de quel type sont ces colonnes.
  34  183.22  189.22 L'analyse échantillonne les colonnes, par exemple pour pré-remplir les listes des filtres.
  35  190.22  197.22 Seuls des échantillons sont lus, jamais la colonne entière, et l'analyse peut être désactivée.
  36  197.22  199.22 Ça ne se fait pas à chaque requête.
@@ -61,23 +61,20 @@
  60  323.66  331.22 Sur notre schéma, le modèle vit dans le métabase. On y soigne les métadonnées,
  61  331.22  337.24 nom, description, type de colonne. Mais il ne stocke rien. Chaque fois qu'une question
  62  337.24  342.52 l'utilise, sa requête repart vers votre base et tout est recalculé. C'est une sorte
- 63  342.52  348.16 de vue, côté Metabase. Rien n'est écrit dans votre base. Une transformation, c'est
- 64  348.16  353.76 l'inverse. Une requête SQL que Metabase exécute pour écrire une vraie table dans
- 65  353.76  358.60 votre base. Vous la lancez à la demande ou selon une planification. Et elle peut
- 66  358.60  361.88 être incrementale. Seuls les nouvelles lignes sont traitées.
- 67  361.88  365.08 Voici une transformation dans le studio de données.
- 68  365.08  369.20 Sa requête SQL calcule les ventes par mois.
- 69  369.20  377.52 On clique sur « Exécuter maintenant ». Métabase lance la requête et écrit le résultat
- 70  377.52  379.04 dans la base.
- 71  379.04  384.76 Sa cible, c'est la table vente mensuelle. Une question la lit comme n'importe quelle
- 72  384.76  388.20 table. Vos questions lissent donc une table déjà calculée.
- 73  388.20  390.96 C'est rapide, même sur de gros volumes.
- 74  390.96  392.96 Alors, lequel choisir ?
- 75  392.96  393.96 Le modèle.
- 76  393.96  399.28 Pour la simplicité et la souplesse, il est toujours à jour et se modifie en quelques clics.
- 77  399.28  405.96 La transformation pour la rapidité sur de gros volumes ou pour réutiliser la table en dehors de metabays.
- 78  405.96  407.52 Et les deux se combinent.
- 79  407.52  413.56 Une transformation prépare la table, puis un modèle la présente proprement à vos collègues.
- 80  413.56  418.56 Voilà un aperçu rapide des façons dont Metabase travaille avec votre base.
- 81  418.56  422.56 La documentation de Metabase détaille chacun de ces processus.
- 82  422.56  423.56 À bientôt !
+ 63  342.52  346.30 de vue, côté Metabase. Rien n'est écrit dans votre base.
+ 64  346.30  352.32 Une transformation, c'est l'inverse. Une requête SQL que Metabase exécute pour
+ 65  352.32  357.76 écrire une vraie table dans votre base. Vous la lancez à la demande ou selon une planification.
+ 66  357.76  361.76 et elle peut être incrementale. Seules les nouvelles lignes sont traitées.
+ 67  361.76  364.76 Voici une transformation dans le studio de données.
+ 68  364.76  368.76 Sa requête SQL calcule les ventes par mois.
+ 69  371.76  373.76 On clique sur « Exécuter maintenant ».
+ 70  373.76  377.76 Métabase lance la requête et écrit le résultat dans la base.
+ 71  379.76  382.76 Sa cible, c'est la table vente mensuelle.
+ 72  382.76  384.76 Une question la lit comme n'importe quelle table.
+ 73  384.76  390.48 table. Vos questions lissent donc une table déjà calculée. C'est rapide, même sur de gros volume.
+ 74  390.48  397.80 Alors, lequel choisir ? Le modèle. Pour la simplicité et la souplesse, il est toujours à jour et se
+ 75  397.80  403.32 modifie en quelques clics. La transformation, pour la rapidité sur de gros volume ou pour
+ 76  403.32  409.12 réutiliser la table en dehors de Metabase. Et les deux se combinent. Une transformation prépare
+ 77  409.12  413.28 par la table, puis un modèle la présente proprement à vos collègues.
+ 78  413.28  418.28 Voilà mon aperçu rapide des façons dont Metabase travaille avec votre base.
+ 79  418.28  422.44 La documentation de Metabase détaille chacun de ces processus.

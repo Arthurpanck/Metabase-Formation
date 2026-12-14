@@ -12,10 +12,10 @@
  11   60.22   61.22 widget de filtre.
  12   61.22   63.72 Voyons cela.
  13   63.72   67.76 Voici une requête qui affiche la table « accounts ».
- 14   67.76   71.02 J'ajoute une clause « where ».
- 15   71.02   72.02 Plan égal.
- 16   72.02   74.52 Puis double-accolade.
- 17   74.52   76.48 Et le nom de la variable.
+ 14   67.76   71.00 J'ajoute une clause « where ».
+ 15   71.00   72.00 Plan égal.
+ 16   72.00   74.50 Puis double-accolade.
+ 17   74.50   76.48 Et le nom de la variable.
  18   76.48   77.72 Plan param.
  19   77.72   80.48 En haut, un widget de filtre apparaît.
  20   80.48   83.08 A droite, le panneau des variables.
@@ -28,74 +28,87 @@
  27  101.08  102.88 Mais pour montrer le principe,
  28  102.88  104.88 un paramètre simple suffit.
  29  106.08  107.08 Choisir.
- 30  107.08  109.28 Texte, date ou nombre,
- 31  109.28  114.78 détermine l'aspect du widget de filtres et les filtres de tableau de bord auquel relier cette question.
- 32  117.78  120.78 Je choisis Texte, car les noms d'offres sont des chaînes.
- 33  122.78  124.78 Je tape maintenant Basic,
- 34  126.28  129.28 je lance la requête et mes données sont filtrées.
- 35  130.78  133.28 Pour l'instant, un simple champ de saisie.
- 36  134.78  137.78 Pour que vos utilisateurs n'aient pas à retenir les valeurs,
- 37  139.28  145.28 Choisissez « liste déroulante » puis « liste personnalisée avec les valeurs ».
- 38  145.28  150.28 Basic, Premium et Business.
- 39  152.28  155.28 J'ai maintenant une liste déroulante.
- 40  155.28  159.28 Après avoir choisi, pensez à relancer la requête.
- 41  160.28  164.28 Si je laisse ce widget vide et que je lance la requête,
- 42  165.28  167.28 j'obtiens une erreur.
- 43  167.28  170.28 Voici le point-clé de ces paramètres simples.
- 44  171.98  174.98 Il se contente de substituer une valeur.
- 45  175.78  177.58 Quand j'ai tapé Basic,
- 46  177.58  181.08 Metabase a placé cette chaîne dans l'espace réservé.
- 47  183.08  186.48 Mais sans valeur, la requête devient
- 48  186.48  189.38 Where, Plans, Égale, Rien.
- 49  189.38  191.48 Ce qui n'est pas du SQL valide.
- 50  191.48  192.58 Deux parades.
- 51  192.58  197.44 Toujours exiger une valeur ou rendre le filtre facultatif.
- 52  197.44  201.80 D'abord, exiger une valeur dans les paramètres de la variable.
- 53  202.58  207.20 En activant toujours exiger une valeur, il faut une valeur par défaut.
- 54  208.38  210.58 Je ne peux plus vider le widget.
- 55  211.24  213.18 Il y a toujours une valeur.
- 56  215.14  219.44 Ou, à l'inverse, je rends le filtre entièrement facultatif.
- 57  219.44  228.14 Je désactive d'abord toujours exiger une valeur, mais une valeur vide donnerait encore
- 58  228.14  229.64 du SQL invalid.
- 59  229.64  233.60 Metabase a une syntaxe dédiée.
- 60  233.60  237.78 J'entoure toute la clause where de double crochet.
- 61  237.78  243.60 Je retire basic et la requête fonctionne.
- 62  243.60  251.56 A retenir, Metabase ne retire ce qui est entre-croché que si le filtre qu'il contient
- 63  251.56  252.56 est vide.
- 64  252.56  258.16 Et ce qui reste, sans les crochets, doit être du SQL Valide.
- 65  258.16  266.84 Si je mets les crochets autour de la variable Seul, ça ne marche pas.
- 66  266.84  271.64 Metabase retire seulement cette partie et le reste n'est pas du SQL Valide.
- 67  271.64  277.88 Je mets donc entre crochet tout ce qui ne doit pas s'exécuter sans offre choisi.
- 68  277.88  286.84 Ajoutons un autre filtre, sur une date. J'écris « and created at » égal « double
- 69  286.84  296.60 collade created ». Je choisis « date ». Je la rend obligatoire, avec le 3 novembre
- 70  296.60  303.48 2024 par défaut. Il faut d'abord mettre les crochets autour de la première condition et du mot
- 71  303.48  314.48 « end » car la close « where » doit rester quand le filtre d'offre est vide. Il y a encore le filtre de date.
- 72  314.48  322.96 Mais même là, avec une date choisie, je lance la requête. Aucun résultat.
- 73  322.96  333.12 Pourquoi ? Toujours pareil, il ne fait que substituer des valeurs. La valeur est une date,
- 74  333.12  340.12 mais la table contient des orodatages. Donc, pas d'égalité stricte, pour avoir les lignes
- 75  340.12  349.64 d'une date précise. Je convertis created at en date avec cast as date et je la compare à la
- 76  349.64  356.98 date du filtre. Et voilà les trois comptes du 3 novembre 2024.
- 77  356.98  362.48 Voyons comment choisir plusieurs valeurs dans une variable SQL. Je clique sur
- 78  362.48  369.44 nouveau puis requête SQL. Je colle une requête. Elle garde les produits d'une
- 79  369.44  378.18 catégorie donnée. Voici la variable. C'est du texte. Une seule valeur.
- 80  378.18  388.18 Voyons comment ça marche. Je saisis widget, puis entrer. J'exécute, il ne reste que widget.
- 81  388.18  392.18 Et si on veut ajouter une autre valeur ?
- 82  392.18  404.18 Près de plusieurs valeurs, une infobule. Conseille une clause IN. Je choisis plusieurs valeurs. Je remplace égal par IN.
- 83  404.18  407.68 Dans le filtre, j'ajoute une autre catégorie.
- 84  407.68  410.18 Je prends Gizmo.
- 85  410.18  413.18 Puis, mettre à jour le filtre.
- 86  413.18  414.18 J'exécute.
- 87  414.18  417.18 On a bien Gizmo et Widget.
- 88  417.18  419.18 Résumons.
- 89  419.18  426.18 Les paramètres SQL simples servent quand le filtre ne correspond à aucune colonne de la base.
- 90  426.18  433.18 On l'écrit entre doubles à collade dans la requête, avec le type Text, Date ou Nombre.
- 91  433.18  437.18 Les paramètres SQL fonctionnent par simple substitution.
- 92  437.18  441.18 La valeur du filtre remplace l'espace réservé.
- 93  441.18  444.18 On peut rendre un filtre obligatoire dans les paramètres,
- 94  444.18  447.18 ou facultatif en l'entourant de doubles crochets.
- 95  450.18  453.18 Le SQL doit rester valide,
- 96  453.18  457.18 avec la valeur substituée comme sans la clause entre crochets.
- 97  457.18  459.18 Et pour laisser choisir plusieurs valeurs,
- 98  459.18  462.18 on passe la variable en plusieurs valeurs
- 99  462.18  465.18 et on remplace égal par IN.
-100  466.18  471.18 Dans la vidéo suivante, on relit ces questions SQL à un filtre de tableau de bord.
+ 30  107.08  115.08 Texte, date ou nombre, détermine l'aspect du widget de filtre et les filtres de tableau de bord auquel relier cette question.
+ 31  117.58  121.08 Je choisis Texte car les noms d'offres sont des chaînes.
+ 32  122.58  125.08 Je tape maintenant Basic,
+ 33  126.08  129.58 je lance la requête et mes données sont filtrées.
+ 34  130.58  133.58 Pour l'instant, un simple chant de saisis.
+ 35  133.58  141.58 Pour que vos utilisateurs n'aient pas à retenir les valeurs, choisissez liste déroulante,
+ 36  141.58  145.58 puis une liste personnalisée avec les valeurs.
+ 37  145.58  151.58 Basic, Premium et Business
+ 38  151.58  154.58 J'ai maintenant une liste déroulante.
+ 39  154.58  159.58 Après avoir choisi, pensez à relancer la requête.
+ 40  159.58  167.08 Si je laisse ce widget vide et que je lance la requête, j'obtiens une erreur.
+ 41  167.08  170.08 Voici le point-clé de ces paramètres simples.
+ 42  170.08  174.58 Il se contente de substituer une valeur.
+ 43  174.58  180.58 Quand j'ai tapé Basic, Metabase a placé cette chaîne dans l'espace réservé.
+ 44  180.58  189.08 Mais sans valeur, la requête devient Where, Plans, Égales, Rien.
+ 45  189.08  191.08 Ce qui n'est pas du SQL valide.
+ 46  191.08  192.08 2 parades.
+ 47  192.08  197.08 Toujours exiger une valeur ou rendre le filtre facultatif.
+ 48  197.08  201.08 D'abord, exiger une valeur dans les paramètres de la variable.
+ 49  202.08  207.08 En activant toujours exiger une valeur, il faut une valeur par défaut.
+ 50  208.08  210.08 Je ne peux plus vider le widget.
+ 51  211.08  213.08 Il y a toujours une valeur.
+ 52  213.08  219.08 ou à l'inverse, je rend le filtre entièrement facultatif.
+ 53  219.08  229.08 Je désactif d'abord toujours exiger une valeur, mais une valeur vide donnerait encore du SQL
+ 54  229.08  230.08 invalid.
+ 55  230.08  234.08 Metabase a une syntaxe dédiée.
+ 56  234.08  239.08 J'entoure toute la clause where de double crochet.
+ 57  239.08  243.60 Je retire basic et la requête fonctionne.
+ 58  243.60  252.12 A retenir, Metabase ne retire ce qui est entre-croché que si le filtre qu'il contient est vide.
+ 59  252.12  258.16 Et ce qui reste, sans les crochets, doit être du SQL valide.
+ 60  258.16  266.72 Si je mets les crochets autour de la variable seul, ça ne marche pas.
+ 61  266.72  271.72 Metabase retire seulement cette partie et le reste n'est pas du SQL valide.
+ 62  273.32  278.12 Je mets donc entre crochet tout ce qui ne doit pas s'exécuter sans offre choisi.
+ 63  279.92  282.72 Ajoutons un autre filtre sur une date.
+ 64  283.32  288.52 J'écris « and created at » égal « double-accolade created ».
+ 65  290.72  292.32 Je choisis « date ».
+ 66  293.12  294.72 Je la rend obligatoire.
+ 67  294.72  298.72 avec le 3 novembre 2024 par défaut.
+ 68  298.72  303.72 Il faut d'abord mettre les crochets autour de la première condition et du mot
+ 69  303.72  305.72 « end »
+ 70  307.72  312.72 car la close « where » doit rester quand le filtre d'offre est vide.
+ 71  312.72  315.72 Il y a encore le filtre de date.
+ 72  317.72  321.72 Mais même là, avec une date choisie, je lance la requête.
+ 73  321.72  323.72 aucun résultat.
+ 74  325.72  326.72 Pourquoi ?
+ 75  326.72  330.72 Toujours pareil, il ne fait que substituer des valeurs.
+ 76  330.72  335.72 La valeur est une date, mais la table contient des orodatages.
+ 77  335.72  338.72 Donc, pas d'égalité stricte.
+ 78  338.72  341.72 Pour avoir les lignes d'une date précise,
+ 79  341.72  347.72 je convertis created at en date, avec cast as date,
+ 80  347.72  350.72 et je la compare à la date du filtre.
+ 81  351.72  356.72 Et voilà, les trois comptes du 3 novembre 2024.
+ 82  356.72  361.72 Voyons comment choisir plusieurs valeurs dans une variable SQL.
+ 83  361.72  365.72 Je clique sur « Nouveau » puis « Requête SQL ».
+ 84  365.72  367.72 Je colle une requête.
+ 85  367.72  371.72 Elle garde les produits d'une catégorie donnée.
+ 86  371.72  374.72 Voici la variable.
+ 87  374.72  378.72 C'est du texte. Une seule valeur.
+ 88  378.72  380.72 Voyons comment ça marche.
+ 89  380.72  383.72 Je saisis widget, puis entrer.
+ 90  384.52  386.22 J'exécute.
+ 91  386.22  388.22 Il ne reste que widget.
+ 92  388.22  391.22 Et si on veut ajouter une autre valeur ?
+ 93  392.72  396.22 Près de plusieurs valeurs, une infobule.
+ 94  396.22  398.22 Conseille une close IN.
+ 95  398.22  400.22 Je choisis plusieurs valeurs.
+ 96  400.22  404.22 Je remplace égal par IN.
+ 97  404.22  408.22 Dans le filtre, j'ajoute une autre catégorie.
+ 98  408.22  410.22 Je prends Gizmo.
+ 99  410.22  413.22 Puis, mettre à jour le filtre.
+100  413.22  414.22 J'exécute.
+101  414.22  417.22 On a bien Gizmo et Widget.
+102  417.22  419.22 Résumons.
+103  419.22  426.22 Les paramètres SQL simples servent quand le filtre ne correspond à aucune colonne de la base.
+104  426.22  433.22 On l'écrit entre doubles à collade dans la requête, avec le type Text, Date ou Nombre.
+105  433.22  437.22 Les paramètres SQL fonctionnent par simple substitution.
+106  437.22  441.22 La valeur du filtre remplace l'espace réservé.
+107  441.22  444.22 On peut rendre un filtre obligatoire dans les paramètres,
+108  444.22  447.22 ou facultatif en l'entourant de doubles crochets.
+109  450.22  453.22 Le SQL doit rester valide,
+110  453.22  457.22 avec la valeur substituée comme sans la clause entre crochets.
+111  457.22  459.22 Et pour laisser choisir plusieurs valeurs,
+112  459.22  462.22 on passe la variable en plusieurs valeurs
+113  462.22  464.66 et on remplace égal par IN.

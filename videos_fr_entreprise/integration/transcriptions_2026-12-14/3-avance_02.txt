@@ -1,23 +1,20 @@
   0    0.00    7.00 Quand l'éditeur graphique ne suffit plus, place au SQL.
-  1    7.00   13.20 Cliquez sur « Nouveau » puis « Requête SQL ». Simple database est choisi.
-  2   13.20   15.20 Avec ses 8 tables.
-  3   15.20   20.00 Un clic sur « Orders » affiche ses colonnes dont « Quantity ».
-  4   20.00   22.00 Je tape « Select ».
-  5   22.00   25.00 Combien de commande par nombre d'articles ?
-  6   25.00   28.00 L'autocompression suggère « Orders ».
-  7   28.00   32.86 Je filtre, je regroupe, je trie et je limite à 10 lignes.
-  8   32.86   36.96 J'exécute avec ce bouton, ou contrôle entrée.
-  9   36.96   45.26 10 lignes, une par quantité, graphique, visualisation, puis bar, axx, quantité,
- 10   45.26   47.12 et je l'enlève de l'axe y.
- 11   47.12   49.80 Le pic est à deux articles.
- 12   49.80   51.60 J'enregistre.
- 13   51.60   57.20 Je l'appelle commande par quantité. Je la range dans vente,
- 14   57.20   58.64 Puis sauvegarder.
- 15   58.64   60.14 La voici dans Vente.
- 16   61.04   63.56 Pour écrire du SQL, il faut
- 17   63.56   65.84 constructeur de requêtes et natif
- 18   65.84   67.84 dans Créer des requêtes.
- 19   67.84   70.40 En Pro et Enterprise, attention !
- 20   70.40   74.64 Bloquer une seule table cache toutes les questions SQL de la base.
- 21   75.54   76.64 La suite.
- 22   76.64   78.64 Les briques du SQL.
+  1    7.00   11.20 Cliquez sur Nouveau, puis Requête SQL.
+  2   11.20   13.20 Simple Database est choisi.
+  3   13.20   15.20 Avec ses 8 tables.
+  4   15.20   20.20 Un clic sur Orders affiche ses colonnes, dont Quantity.
+  5   20.20   22.20 Je tape Select.
+  6   22.20   25.20 Combien de commande par nombre d'articles ?
+  7   25.20   28.20 L'autocompression suggère Orders.
+  8   28.20   32.80 Je filtre, je regroupe, je trie et je limite à 10 lignes.
+  9   33.00   36.80 J'exécute avec ce bouton, ou contrôle entrée.
+ 10   37.00   45.20 10 lignes, une par quantité, graphique, visualisation, puis bar, axx, quantity.
+ 11   45.40   47.00 Et je l'enlève de l'axe y.
+ 12   47.20   49.20 Le pic est à deux articles.
+ 13   50.00   51.00 J'enregistre.
+ 14   51.80   55.40 Je l'appelle commande par quantité. Je l'arrange dans vente.
+ 15   55.40   58.40 Puis sauvegarder.
+ 16   58.40   60.40 La voici d'en vente.
+ 17   60.40   67.40 Pour écrire du SQL, il faut « constructeur de requêtes » et « natif » dans « créer des requêtes ».
+ 18   67.40   70.40 En pro et enterprise, attention !
+ 19   70.40   74.40 Bloquez une seule table, cache toutes les questions SQL de la base.

@@ -1,72 +1,77 @@
-  0    0.00    8.72 Le filtrage croisé fait d'un graphique un sélecteur. Un clic sur une barre ou un état
-  1    8.72   13.96 filtre toute la page sans chercher le bon filtre. Les filtres liés ne proposent que des
-  2   13.96   19.44 choix cohérents. Les villes de l'état choisies, sans liste interminable ni combinaison vide.
-  3   19.44   25.12 Ils se réglent une fois, en mode édition, par celui qui construit le tableau de bord pour
-  4   25.12   26.86 tous ceux qui le consultent.
-  5   26.86   29.62 En bonus, sur un gros tableau de bord,
-  6   29.62   34.02 réglez plusieurs filtres, puis tout appliquer d'un coup.
-  7   34.02   37.16 Première fonction, le filtrage croisé.
-  8   37.16   40.26 Un clic sur un graphique met à jour un filtre.
-  9   40.26   43.10 Utile quand un graphique sert aussi de sélecteur.
- 10   43.10   47.86 Categorie, région, le filtre doit déjà exister.
- 11   47.86   50.34 Ce réglage se fait en mode édition.
- 12   50.34   52.54 Je clique sur le crayon.
- 13   52.54   57.74 Sur le graphique par catégorie, je clique sur l'icône « comportement » au clic.
- 14   58.94   61.34 Le panneau montre l'action de chaque carte.
- 15   61.94   65.44 Par défaut, ouvrir le menu d'exploration détaillé.
- 16   66.24   71.14 Je choisis « mettre à jour un filtre de tableau de bord »
- 17   73.14   77.94 puis le filtre à piloter, « catégorie » et la colonne qui lui donne sa valeur.
- 18   77.94   87.94 Terminé, puis sauvegarder. Le réglage est en place. Testons. Je clique sur la barre
- 19   87.94   95.46 Gizmo. Le filtre affiche catégorie Gizmo et toutes
- 20   95.46  103.50 les cartes se mettent à jour. Le graphique, lui, reste complet. Il n'est pas relié
- 21  103.50  110.18 au filtre. Il sert de sélecteur. Un second clic sur Guizmo retire le filtre. Tout revient comme avant.
- 22  110.18  115.58 Bon à savoir. Une même carte peut mettre à jour plusieurs filtres à la fois.
- 23  115.58  122.38 J'ai réglé la carte des états de la même façon. Un clic sur un état remplit le filtre état.
- 24  122.38  129.58 Deuxième fonction. Les filtres liés. Un filtre limite les choix d'un autre. Par
- 25  129.58  132.12 Par exemple, les villes de l'État choisies.
- 26  132.12  135.58 Finis les listes interminables et les combinaisons vides.
- 27  135.58  138.12 Pour l'instant, dans « villes »,
- 28  140.62  142.12 je tape « à ».
- 29  142.12  145.12 Mais ta base propose des villes de tous les états.
- 30  145.12  147.62 Lions villes à état.
- 31  147.62  149.62 Mod édition.
- 32  149.62  151.62 Puis clique sur le filtre « villes ».
- 33  153.62  155.62 Onglet filtre lié.
- 34  155.62  157.62 J'active « états ».
- 35  157.62  159.90 Les villes proposées dépendront de l'état.
- 36  160.70  161.46 Terminé.
- 37  161.98  163.46 Puis sauvegarder.
- 38  165.78  168.86 Je descends jusqu'à la carte et clique sur le Texas.
- 39  170.22  172.50 Le filtre État passe au Texas.
- 40  173.26  174.90 Je retappe A dans Ville.
- 41  175.22  177.94 Cette fois, seuls les villes du Texas apparaissent.
- 42  180.06  181.50 Je choisis Abilène.
- 43  182.14  184.82 Tout le tableau de bord se resserre sur cette ville.
- 44  185.86  187.10 Je retire la ville.
- 45  187.62  189.62 Le Texas reste sélectionné.
- 46  189.62  191.62 Une condition.
- 47  191.62  193.62 Des colonnes reliées dans les données.
- 48  193.62  195.62 Ici, la table des clients.
- 49  195.62  197.62 Bon à savoir.
- 50  197.62  201.62 Cela ne fonctionne pas avec une colonne personnalisée ou un résumé.
- 51  201.62  203.62 Pour finir, un bonus.
- 52  203.62  205.62 L'application des filtres.
- 53  205.62  209.62 Par défaut, chaque choix relance tout.
- 54  209.62  212.62 Sur un gros tableau de bord, désactivez-la.
- 55  212.62  216.62 Vous réglez vos filtres, puis un clic sur Appliquer.
- 56  216.62  218.62 Dans le menu au 3 points,
- 57  219.62  221.62 Modifiez les paramètres.
- 58  223.62  226.62 Je désactive appliquer automatiquement les filtres.
- 59  229.62  231.62 Dans Categories,
- 60  231.62  234.62 je coche Widget, puis ajouter un filtre.
- 61  234.62  236.62 Les cartes ne bougent pas.
- 62  236.62  239.62 En bas, un bouton Appliquer apparaît.
- 63  239.62  240.62 Je clique.
- 64  240.62  242.62 Tout se met à jour d'un coup.
- 65  243.62  244.62 Bon à savoir.
- 66  244.62  247.62 Ce réglage ne concerne que ce tableau de bord.
- 67  248.62  253.62 En résumé, le filtrage croisé et les filtres liés pour piloter la page
- 68  254.62  256.62 est appliqué pour les gros tableaux de bord.
- 69  257.62  262.62 Le même panneau de comportement au clic sert aussi à naviguer entre tableaux de bord.
- 70  262.62  263.62 C'est la vidéo suivante.
- 71  264.62  267.62 À vous de jouer, rendez vos tableaux de bord interactifs.
+  0    0.00    6.20 Le filtrage croisé fait d'un graphique un sélecteur.
+  1    6.20   11.60 Un clic sur une barre ou un état filtre toute la page sans chercher le bon filtre.
+  2   11.60   14.80 Les filtres liés ne proposent que des choix cohérents.
+  3   14.80   19.40 Les villes de l'état choisies, sans liste interminable ni combinaison vide.
+  4   19.40   25.00 Il se règle une fois, en mode édition, par celui qui construit le tableau de bord pour
+  5   25.00   26.36 tous ceux qui le consultent.
+  6   26.36   32.26 En bonus, sur un gros tableau de bord, réglez plusieurs filtres, puis tout appliqué d'un
+  7   32.26   33.26 coup.
+  8   33.26   36.82 Première fonction, le filtrage croisé.
+  9   36.82   39.86 Un clic sur un graphique met à jour un filtre.
+ 10   39.86   43.02 Utile quand un graphique sert aussi de sélecteur.
+ 11   43.02   47.02 Categorie, région, le filtre doit déjà exister.
+ 12   47.02   50.02 Ce réglage se fait en mode édition.
+ 13   50.02   52.18 Je clique sur le crayon.
+ 14   52.18   58.18 Sur le graphique par catégorie, je clique sur l'icône « comportement » au clic.
+ 15   58.18   61.18 Le panneau montre l'action de chaque carte.
+ 16   61.18   65.18 Par défaut, ouvrir le menu d'exploration détaillé.
+ 17   65.18   71.18 Je choisis « mettre à jour un filtre de tableau de bord ».
+ 18   72.18   78.18 Puis le filtre à piloter, catégorie, et la colonne qui lui donne sa valeur.
+ 19   78.18   88.18 Terminé, puis sauvegardé. Le réglage est en place. Testons. Je clique sur la barre
+ 20   88.18   96.74 Gizmo. Le filtre affiche catégorie Gizmo et toutes les cartes se mettent à jour.
+ 21   96.74  105.70 Le graphique, lui, reste complet. Il n'est pas relié au filtre, il sert de sélecteur.
+ 22  105.70  109.10 Un second clic sur Guizmo retire le filtre.
+ 23  109.10  110.46 Tout revient comme avant.
+ 24  110.46  112.46 Bon à savoir.
+ 25  112.46  115.78 Une même carte peut mettre à jour plusieurs filtres à la fois.
+ 26  115.78  119.46 J'ai réglé la carte des états de la même façon.
+ 27  119.46  122.54 Un clic sur un état remplit le filtre État.
+ 28  122.54  124.78 Deuxième fonction.
+ 29  124.78  126.30 Les filtres liés.
+ 30  126.30  128.98 Un filtre limite les choix d'un autre.
+ 31  128.98  131.90 Par exemple, les villes de l'État choisies.
+ 32  131.90  135.34 Finis les listes interminables et les combinaisons vides.
+ 33  135.34  142.08 Pour l'instant, dans « ville », je tape « A ».
+ 34  142.08  144.76 Metabase propose des villes de tous les États.
+ 35  144.76  147.00 Lions villes à État.
+ 36  147.00  148.80 Mode Édition.
+ 37  148.80  151.54 Puis clique sur le filtre « ville ».
+ 38  151.54  155.20 Onglais filtre lié.
+ 39  155.20  157.28 J'active État.
+ 40  157.28  159.72 Les villes proposées dépendront de l'État.
+ 41  159.72  161.36 Terminée.
+ 42  161.36  163.40 Puis sauvegardée.
+ 43  163.40  168.80 Je descends jusqu'à la carte et clique sur le Texas.
+ 44  168.80  172.48 Le filtre État passe au Texas.
+ 45  172.48  174.92 Je retappe A dans Ville.
+ 46  174.92  177.92 Cette fois, seul les villes du Texas apparaissent.
+ 47  177.92  181.44 Je choisis à Bylène.
+ 48  181.44  184.80 Tout le tableau de bord se resserre sur cette ville.
+ 49  184.80  187.04 Je retire la ville.
+ 50  187.04  189.72 Le Texas reste sélectionné.
+ 51  189.72  191.32 Une condition.
+ 52  191.32  193.36 Des colonnes reliées dans les données.
+ 53  193.36  195.36 Ici, la table des clients.
+ 54  195.36  197.36 Bon à savoir.
+ 55  197.36  201.36 Cela ne fonctionne pas avec une colonne personnalisée ou un résumé.
+ 56  202.36  204.36 Pour finir, un bonus.
+ 57  204.36  206.36 L'application des filtres.
+ 58  206.36  209.36 Par défaut, chaque choix relance tout.
+ 59  209.36  212.36 Sur un gros tableau de bord, désactivez-la.
+ 60  212.36  216.36 Vous réglez vos filtres, puis un clic sur Appliquer.
+ 61  216.36  218.36 Dans le menu au 3 points,
+ 62  219.36  221.36 Modifier les paramètres.
+ 63  223.36  226.82 Je désactive appliquer automatiquement les filtres.
+ 64  229.52  231.22 Dans Categories,
+ 65  231.96  235.22 je coche Widgets puis ajouter un filtre.
+ 66  235.22  236.96 Les cartes ne bougent pas.
+ 67  237.26  240.02 En bas, un bouton Appliquer apparaît.
+ 68  240.02  241.02 Je clique.
+ 69  241.02  243.02 Tout se met à jour d'un coup.
+ 70  243.72  244.92 Bon à savoir.
+ 71  244.92  247.92 Ce réglage ne concerne que ce tableau de bord.
+ 72  249.12  252.92 En résumé, le filtrage croisé et les filtres liés
+ 73  252.92  254.92 pour piloter la page
+ 74  254.92  257.92 et appliquer pour les gros tableaux de bord.
+ 75  257.92  262.92 Le même panneau de comportement au clic sert aussi à naviguer entre tableaux de bord.
+ 76  262.92  266.92 À vous de jouer, rendez vos tableaux de bord interactifs.
