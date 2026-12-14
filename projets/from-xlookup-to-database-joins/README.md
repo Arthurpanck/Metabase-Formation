@@ -53,3 +53,9 @@ les types de jointure (motion design + démonstration réelle du sélecteur de t
 réplique de transition à 2:59 : 3:30 → 5:38. Tout est dans le sous-dossier [`types-jointures/`](types-jointures/)
 (données : commande 11 ajoutée **uniquement** pour la section ; ce projet-ci reste à 10 commandes). Rapport :
 `videos_fr_entreprise/_refontes/types-de-jointures/RAPPORT.md`.
+
+## Section « retirer les colonnes inutiles » (14 décembre 2026)
+Section de 37,4 s insérée à 5:15, à la fin de la démonstration des types de jointure : sélecteurs de colonnes de la
+jointure (« Tout sélectionner », puis « Nom » et « Prix ») et du bloc « Données » (« ID produit » décoché), résultat à
+5 colonnes au lieu de 7 ; 5:38 → 6:15. Sous-dossier [`colonnes/`](colonnes/) ; rapport :
+`videos_fr_entreprise/_refontes/types-de-jointures/RAPPORT_colonnes.md`.
