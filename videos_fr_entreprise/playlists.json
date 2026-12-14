@@ -3,18 +3,18 @@
   {
    "playlist": "Débutant",
    "dossier": "1-debutant",
-   "description": "Prendre Metabase en main quand on débute, sans SQL : vue d'ensemble, poser une question, filtrer, résumer, types de colonnes, importer et préparer un fichier Excel ou CSV, choisir et personnaliser ses graphiques, construire un tableau de bord et le filtrer (les 7 types de filtres), exporter et partager, abonnements et alertes, collections et droits, documents, mode Recherche de l'IA et Metabot, puis trouver ses données.",
-   "nombre": 29,
-   "duree_s": 6065.56,
-   "duree": "101:06"
+   "description": "Prendre Metabase en main quand on débute, sans SQL : vue d'ensemble, poser une question, filtrer, résumer, types de colonnes, importer et préparer un fichier Excel ou CSV, choisir et personnaliser ses graphiques, construire un tableau de bord et le filtrer (les 7 types de filtres), exporter et partager, abonnements et alertes, collections et droits, documents, l'assistant IA Metabot, puis trouver ses données.",
+   "nombre": 28,
+   "duree_s": 5823.66,
+   "duree": "97:04"
   },
   {
    "playlist": "Intermédiaire",
    "dossier": "2-intermediaire",
-   "description": "Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et leurs métadonnées, métriques, réglages et visualisations avancées, graphique complexe, filtrage croisé et filtres liés, navigation entre tableaux de bord, événements, et esprit critique sur les graphiques.",
-   "nombre": 20,
-   "duree_s": 5091.5,
-   "duree": "84:52"
+   "description": "Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et leurs métadonnées, métriques, réglages et visualisations avancées, graphique complexe, filtrage croisé et filtres liés, navigation entre tableaux de bord, événements, le mode Recherche de l'IA (qui s'appuie sur les métriques et les événements pour expliquer une hausse), et esprit critique sur les graphiques.",
+   "nombre": 21,
+   "duree_s": 5333.4,
+   "duree": "88:53"
   },
   {
    "playlist": "Avancé",
@@ -31,7 +31,7 @@
    "rang": 1,
    "fichier": "1-debutant/01 - Metabase en 3 minutes - des données au tableau de bord partagé.mp4",
    "titre": "Metabase en 3 minutes : des données au tableau de bord partagé",
-   "description": "La visite guidée de Metabase en 3 minutes : de la donnée brute au tableau de bord partagé, sans écrire de SQL.\n\nDans cette vidéo :\n• Ouvrir une table et obtenir un graphique en un clic, puis changer de visualisation\n• Enregistrer une question directement dans un nouveau tableau de bord\n• Joindre deux tables, filtrer et compter les commandes par État : une carte, automatiquement\n• Agrandir les cartes et ajouter un filtre de date relié aux deux graphiques\n• Explorer en cliquant : zoom sur une période, « Ventiler par… », jusqu'aux enregistrements\n• Partager : export PDF, lien public, abonnement par e-mail\n\nÀ voir avant : \nVidéo suivante conseillée : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/start\n\n#Metabase #BusinessIntelligence #TableauDeBord #DataViz",
+   "description": "La visite guidée de Metabase en 3 minutes : de la donnée brute au tableau de bord partagé, sans écrire de SQL.\n\nDans cette vidéo :\n• Ouvrir une table et obtenir un graphique en un clic, puis changer de visualisation\n• Enregistrer une question directement dans un nouveau tableau de bord\n• Joindre deux tables, filtrer et compter les commandes par État : une carte, automatiquement\n• Agrandir les cartes et ajouter un filtre de date relié aux deux graphiques\n• Explorer en cliquant : zoom sur une période, « Ventiler par… », jusqu'aux enregistrements\n• Partager : export PDF, lien public, abonnement par e-mail\n\nÀ voir avant : rien, c'est le point de départ du parcours.\nVidéo suivante conseillée : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/start\n\n#Metabase #BusinessIntelligence #TableauDeBord #DataViz",
    "hashtags": [
     "#Metabase",
     "#BusinessIntelligence",
@@ -390,7 +390,7 @@
    "rang": 16,
    "fichier": "1-debutant/16 - Créer un tableau de bord dans Metabase - cartes, texte, onglets, PDF.mp4",
    "titre": "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF",
-   "description": "Créez un tableau de bord Metabase de A à Z : ajouter des questions, mettre en page, titrer, commenter, organiser en onglets et exporter en PDF.\n\nDans cette vidéo :\n• Visiter un tableau de bord d'exemple : cartes, onglets, filtres, liens\n• Ajouter des questions, déplacer et redimensionner les cartes\n• Titres et texte en Markdown\n• Gagner du temps avec les sections prêtes à l'emploi\n• Options d'une carte : changer d'onglet, de couleur, de question, dupliquer\n• Exporter un onglet en PDF, dupliquer ou déplacer le tableau de bord\n\nÀ voir avant : « Cartes d'indicateurs Metabase : nombre, tendance, jauge, progression » (Débutant, n° 15)\nVidéo suivante conseillée : « Enregistrer une question dans un tableau de bord Metabase » (Débutant, n° 17)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/introduction\n\n#Metabase #TableauDeBord #DataViz #BusinessIntelligence",
+   "description": "Créez un tableau de bord Metabase de A à Z : ajouter des questions, mettre en page, titrer, commenter, organiser en onglets et exporter en PDF.\n\nDans cette vidéo :\n• Visiter un tableau de bord d'exemple : cartes, onglets, filtres, liens\n• Ajouter des questions, déplacer et redimensionner les cartes\n• Titres et texte en Markdown\n• Gagner du temps avec les sections prêtes à l'emploi\n• Options d'une carte : changer d'onglet, de couleur, de question, dupliquer\n• Exporter un onglet en PDF, dupliquer ou déplacer le tableau de bord\n\nÀ voir avant : « Cartes d'indicateurs Metabase : nombre, tendance, jauge, progression » (Débutant, n° 15)\nVidéo suivante conseillée : « Enregistrer une question dans un tableau de bord Metabase » (Débutant, n° 17)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/introduction\nMettre en forme le texte avec Markdown (en anglais) : https://www.metabase.com/learn/metabase-basics/querying-and-dashboards/dashboards/markdown\n\n#Metabase #TableauDeBord #DataViz #BusinessIntelligence",
    "hashtags": [
     "#Metabase",
     "#TableauDeBord",
@@ -402,7 +402,8 @@
    "ancien_nom": "Créer un tableau de bord - FR (doublage Clémence).mp4",
    "slug": "how-to-create-a-dashboard",
    "documentation": [
-    "https://www.metabase.com/docs/latest/dashboards/introduction"
+    "https://www.metabase.com/docs/latest/dashboards/introduction",
+    "https://www.metabase.com/learn/metabase-basics/querying-and-dashboards/dashboards/markdown"
    ],
    "prerequis": [
     "Cartes d'indicateurs Metabase : nombre, tendance, jauge, progression"
@@ -610,7 +611,7 @@
    "rang": 25,
    "fichier": "1-debutant/25 - Documents Metabase - créer, enrichir et partager un rapport.mp4",
    "titre": "Documents Metabase : créer, enrichir et partager un rapport",
-   "description": "Créez un document Metabase pour raconter une analyse avec du texte et de vrais graphiques, puis partagez-le avec vos collègues ou imprimez-le en PDF.\n\nDans cette vidéo :\n• À quoi sert un document : un rapport d'exemple\n• Créer un document : « Nouveau », puis « Document », titre, texte, enregistrement dans une collection\n• Insérer un graphique avec « / » : une question enregistrée ou un nouveau graphique\n• Enrichir : titres, texte d'accompagnement, modifier ou télécharger les résultats d'un graphique\n• Partager et utiliser : collection, commentaires et mentions, impression ou PDF\n• Document ou tableau de bord ? Et l'abonnement : abonnement à un tableau de bord ou alerte\n\nÀ voir avant : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02) ; « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 03)\nVidéo suivante conseillée : « Mode Recherche de Metabase : l'IA explique une hausse, et on partage » (Débutant, n° 26)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/documents/introduction\n\n#Metabase #Reporting #DataStorytelling",
+   "description": "Créez un document Metabase pour raconter une analyse avec du texte et de vrais graphiques, puis partagez-le avec vos collègues ou imprimez-le en PDF.\n\nDans cette vidéo :\n• À quoi sert un document : un rapport d'exemple\n• Créer un document : « Nouveau », puis « Document », titre, texte, enregistrement dans une collection\n• Insérer un graphique avec « / » : une question enregistrée ou un nouveau graphique\n• Enrichir : titres, texte d'accompagnement, modifier ou télécharger les résultats d'un graphique\n• Partager et utiliser : collection, commentaires et mentions, impression ou PDF\n• Document ou tableau de bord ? Et l'abonnement : abonnement à un tableau de bord ou alerte\n\nÀ voir avant : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02) ; « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 03)\nVidéo suivante conseillée : « Metabot dans Metabase : l'assistant IA qui prend le relais » (Débutant, n° 26)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/documents/introduction\n\n#Metabase #Reporting #DataStorytelling",
    "hashtags": [
     "#Metabase",
     "#Reporting",
@@ -635,33 +636,9 @@
   {
    "playlist": "Débutant",
    "rang": 26,
-   "fichier": "1-debutant/26 - Mode Recherche de Metabase - l'IA explique une hausse, et on partage.mp4",
-   "titre": "Mode Recherche de Metabase : l'IA explique une hausse, et on partage",
-   "description": "Un bond inexpliqué sur un tableau de bord ? Le mode Recherche de l'IA de Metabase explore vos métriques, vous aide à trouver la cause, puis vous partagez le résultat avec l'équipe.\n\nDans cette vidéo :\n• Poser la question et créer un plan de recherche\n• Relire le plan : métriques, dimensions, événements repérés\n• Parcourir les graphiques produits, métrique par métrique\n• Superposer les événements pour expliquer un pic\n• Réunir les graphiques clés dans un résumé\n• Partager : déplacer la Recherche dans une collection de l'équipe\n• Copier le lien d'un graphique, commenter pour en discuter\n\nPrérequis : le mode Recherche activé sur votre Metabase et au moins une métrique définie.\n\nÀ voir avant : « Documents Metabase : créer, enrichir et partager un rapport » (Débutant, n° 25)\nVidéo suivante conseillée : « Metabot dans Metabase : l'assistant IA qui prend le relais » (Débutant, n° 27)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/research\n\n#Metabase #IA #AnalyseDeDonnées",
-   "hashtags": [
-    "#Metabase",
-    "#IA",
-    "#AnalyseDeDonnées"
-   ],
-   "duree_s": 241.9,
-   "duree": "4:02",
-   "ancien_nom": "(refonte de « Le mode Recherche de l'IA »)",
-   "slug": "mode-recherche-ia-partager",
-   "documentation": [
-    "https://www.metabase.com/docs/latest/ai/research"
-   ],
-   "prerequis": [
-    "Documents Metabase : créer, enrichir et partager un rapport"
-   ],
-   "pro_enterprise": false,
-   "refonte": "_refontes/mode-recherche-ia-partager/"
-  },
-  {
-   "playlist": "Débutant",
-   "rang": 27,
-   "fichier": "1-debutant/27 - Metabot dans Metabase - l'assistant IA qui prend le relais.mp4",
+   "fichier": "1-debutant/26 - Metabot dans Metabase - l'assistant IA qui prend le relais.mp4",
    "titre": "Metabot dans Metabase : l'assistant IA qui prend le relais",
-   "description": "Vous bloquez sur une tâche dans Metabase ? Metabot, l'assistant IA intégré, prend le relais : vous décrivez ce que vous voulez avec vos mots, il le fait, là où vous êtes.\n\nDans cette vidéo :\n• Ouvrir Metabot (Ctrl+E) depuis l'accueil\n• Découvrir les données disponibles et par où commencer\n• « Comment je fais pour… ? » : Metabot crée le graphique, puis l'Éditeur montre ses étapes\n• Dans l'éditeur graphique : un regroupement auquel on n'aurait pas pensé, puis un filtre\n• Une colonne personnalisée avec une condition sur des dates, et sa formule\n• Changer de graphique en le demandant\n• Le bon réflexe : vérifier les résultats\n\nÀ voir avant : « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 03) ; « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)\nVidéo suivante conseillée : « Trouver ses données dans Metabase : recherche, palette et collections » (Débutant, n° 28)\nPour le SQL : « Metabot et SQL dans Metabase : générer, corriger, expliquer » (Avancé, n° 09)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/metabot\n\n#Metabase #IA #Metabot #AnalyseDeDonnées",
+   "description": "Vous bloquez sur une tâche dans Metabase ? Metabot, l'assistant IA intégré, prend le relais : vous décrivez ce que vous voulez avec vos mots, il le fait, là où vous êtes.\n\nDans cette vidéo :\n• Ouvrir Metabot (Ctrl+E) depuis l'accueil\n• Découvrir les données disponibles et par où commencer\n• « Comment je fais pour… ? » : Metabot crée le graphique, puis l'Éditeur montre ses étapes\n• Dans l'éditeur graphique : un regroupement auquel on n'aurait pas pensé, puis un filtre\n• Une colonne personnalisée avec une condition sur des dates, et sa formule\n• Changer de graphique en le demandant\n• Le bon réflexe : vérifier les résultats\n\nÀ voir avant : « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 03) ; « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)\nVidéo suivante conseillée : « Trouver ses données dans Metabase : recherche, palette et collections » (Débutant, n° 27)\nPour le SQL : « Metabot et SQL dans Metabase : générer, corriger, expliquer » (Avancé, n° 09)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/metabot\n\n#Metabase #IA #Metabot #AnalyseDeDonnées",
    "hashtags": [
     "#Metabase",
     "#IA",
@@ -684,10 +661,10 @@
   },
   {
    "playlist": "Débutant",
-   "rang": 28,
-   "fichier": "1-debutant/28 - Trouver ses données dans Metabase - recherche, palette et collections.mp4",
+   "rang": 27,
+   "fichier": "1-debutant/27 - Trouver ses données dans Metabase - recherche, palette et collections.mp4",
    "titre": "Trouver ses données dans Metabase : recherche, palette et collections",
-   "description": "Vous savez déjà poser une question et créer un tableau de bord ? Voici comment retrouver vite vos tables, questions et tableaux de bord dans Metabase.\n\nDans cette vidéo :\n• La palette de commandes (Ctrl+K ou Cmd+K) : éléments récents, actions, recherche partout\n• Filtrer les résultats de recherche par type de contenu, créateur ou date\n• Parcourir « Bases de données » et « Modèles » dans la barre latérale\n• La fiche d'une table : description, champs, questions qui l'utilisent\n• Ranger son travail dans les collections : épingler une question, l'ajouter aux favoris\n\nÀ voir avant : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02)\nVidéo suivante conseillée : « Raccourcis clavier Metabase : aller plus vite partout » (Débutant, n° 29)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/find-data\n\n#Metabase #AnalyseDeDonnées #BusinessIntelligence",
+   "description": "Vous savez déjà poser une question et créer un tableau de bord ? Voici comment retrouver vite vos tables, questions et tableaux de bord dans Metabase.\n\nDans cette vidéo :\n• La palette de commandes (Ctrl+K ou Cmd+K) : éléments récents, actions, recherche partout\n• Filtrer les résultats de recherche par type de contenu, créateur ou date\n• Parcourir « Bases de données » et « Modèles » dans la barre latérale\n• La fiche d'une table : description, champs, questions qui l'utilisent\n• Ranger son travail dans les collections : épingler une question, l'ajouter aux favoris\n\nÀ voir avant : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02)\nVidéo suivante conseillée : « Raccourcis clavier Metabase : aller plus vite partout » (Débutant, n° 28)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/find-data\n\n#Metabase #AnalyseDeDonnées #BusinessIntelligence",
    "hashtags": [
     "#Metabase",
     "#AnalyseDeDonnées",
@@ -707,8 +684,8 @@
   },
   {
    "playlist": "Débutant",
-   "rang": 29,
-   "fichier": "1-debutant/29 - Raccourcis clavier Metabase - aller plus vite partout.mp4",
+   "rang": 28,
+   "fichier": "1-debutant/28 - Raccourcis clavier Metabase - aller plus vite partout.mp4",
    "titre": "Raccourcis clavier Metabase : aller plus vite partout",
    "description": "Allez plus vite dans Metabase avec les raccourcis clavier : onglets, barre latérale, création de tableaux de bord et de modèles.\n\nDans cette vidéo :\n• Changer d'onglet d'un tableau de bord au clavier\n• Afficher ou masquer la barre latérale\n• Créer un tableau de bord ou un modèle en deux touches\n• Afficher la liste de tous les raccourcis avec « ? »\n\nÀ voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 16)\nVidéo suivante conseillée : « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/exploration-and-organization/keyboard-shortcuts\n\n#Metabase #Productivité #Astuce",
    "hashtags": [
@@ -1108,7 +1085,7 @@
   {
    "playlist": "Intermédiaire",
    "titre": "Graphique complexe dans Metabase : au-delà du graphique combiné",
-   "description": "Un graphique combiné réunit deux indicateurs découpés de la même façon, par exemple le chiffre d'affaires et les commandes par mois : c'est un simple réglage d'affichage. Un graphique complexe va plus loin : des barres empilées qui répartissent un indicateur par catégorie, et par-dessus la courbe d'un autre indicateur, global, sur son propre axe. L'éditeur de requête ne le fait pas directement : voici deux façons de l'obtenir sans SQL.\n\nDans cette vidéo :\n• Graphique combiné ou graphique complexe : la différence, en animation\n• Pourquoi ça bloque : le même regroupement pour toutes les métriques, et un total qui ne s'additionne pas\n• Sur un tableau de bord : « Visualiser autrement », puis « Ajouter plus de données » pour réunir deux questions\n• Régler la série ajoutée : « Type d'affichage » en courbe, pointillés, axe des ordonnées à droite (et pourquoi éviter « Combiné »)\n• Renommer les séries, nommer les deux axes, donner un titre\n• Les conditions : même regroupement temporel, filtre relié à chaque question\n• Dans une seule question : un SumIf par catégorie et Distinct pour le total\n• Empiler sans perdre le second axe\n• Bonnes pratiques du double axe, et quand le SQL reste utile\n\nÀ voir avant : « Personnaliser un graphique Metabase : formats, séries, axes, couleurs » (Débutant, n° 12) ; « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 16) ; « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)\nVidéo suivante conseillée : « Filtrage croisé et filtres liés dans un tableau de bord Metabase » (Intermédiaire, n° 17)\nPour aller plus loin : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 20)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/multiple-series\n\n#Metabase #TableauDeBord #DataViz #SansSQL",
+   "description": "Un graphique combiné réunit deux indicateurs découpés de la même façon, par exemple le chiffre d'affaires et les commandes par mois : c'est un simple réglage d'affichage. Un graphique complexe va plus loin : des barres empilées qui répartissent un indicateur par catégorie, et par-dessus la courbe d'un autre indicateur, global, sur son propre axe. L'éditeur de requête ne le fait pas directement : voici deux façons de l'obtenir sans SQL.\n\nDans cette vidéo :\n• Graphique combiné ou graphique complexe : la différence, en animation\n• Pourquoi ça bloque : le même regroupement pour toutes les métriques, et un total qui ne s'additionne pas\n• Sur un tableau de bord : « Visualiser autrement », puis « Ajouter plus de données » pour réunir deux questions\n• Régler la série ajoutée : « Type d'affichage » en courbe, pointillés, axe des ordonnées à droite (et pourquoi éviter « Combiné »)\n• Renommer les séries, nommer les deux axes, donner un titre\n• Les conditions : même regroupement temporel, filtre relié à chaque question\n• Dans une seule question : un SumIf par catégorie et Distinct pour le total\n• Empiler sans perdre le second axe\n• Bonnes pratiques du double axe, et quand le SQL reste utile\n\nÀ voir avant : « Personnaliser un graphique Metabase : formats, séries, axes, couleurs » (Débutant, n° 12) ; « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 16) ; « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)\nVidéo suivante conseillée : « Filtrage croisé et filtres liés dans un tableau de bord Metabase » (Intermédiaire, n° 17)\nPour aller plus loin : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 21)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/multiple-series\n\n#Metabase #TableauDeBord #DataViz #SansSQL",
    "hashtags": [
     "#Metabase",
     "#TableauDeBord",
@@ -1195,7 +1172,7 @@
    "rang": 19,
    "fichier": "2-intermediaire/19 - Événements Metabase - expliquer un pic ou un creux sur vos graphiques.mp4",
    "titre": "Événements Metabase : expliquer un pic ou un creux sur vos graphiques",
-   "description": "Un pic ou un creux sur une courbe : que s'est-il passé ce mois-là ? Avec les événements Metabase, notez lancements, promotions, incidents et changements de prix directement sur vos graphiques.\n\nDans cette vidéo :\n• Ce qu'est un événement (date, nom, description, icône) et une chronologie\n• Où sont rangées les chronologies et qui voit leurs événements\n• Créer un événement depuis un graphique, puis enregistrer la question\n• Depuis une collection : créer, modifier, archiver un événement\n• Sur un tableau de bord : afficher ou masquer les événements\n• Idées d'événements à noter en entreprise\n\nÀ voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 16)\nVidéo suivante conseillée : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 20)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/exploration-and-organization/events-and-timelines\n\n#Metabase #TableauDeBord #Événements",
+   "description": "Un pic ou un creux sur une courbe : que s'est-il passé ce mois-là ? Avec les événements Metabase, notez lancements, promotions, incidents et changements de prix directement sur vos graphiques.\n\nDans cette vidéo :\n• Ce qu'est un événement (date, nom, description, icône) et une chronologie\n• Où sont rangées les chronologies et qui voit leurs événements\n• Créer un événement depuis un graphique, puis enregistrer la question\n• Depuis une collection : créer, modifier, archiver un événement\n• Sur un tableau de bord : afficher ou masquer les événements\n• Idées d'événements à noter en entreprise\n\nÀ voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 16)\nVidéo suivante conseillée : « Mode Recherche de Metabase : l'IA explique une hausse, et on partage » (Intermédiaire, n° 20)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/exploration-and-organization/events-and-timelines\n\n#Metabase #TableauDeBord #Événements",
    "hashtags": [
     "#Metabase",
     "#TableauDeBord",
@@ -1217,7 +1194,32 @@
   {
    "playlist": "Intermédiaire",
    "rang": 20,
-   "fichier": "2-intermediaire/20 - Graphiques trompeurs - 6 pièges à éviter et les corriger dans Metabase.mp4",
+   "fichier": "2-intermediaire/20 - Mode Recherche de Metabase - l'IA explique une hausse, et on partage.mp4",
+   "titre": "Mode Recherche de Metabase : l'IA explique une hausse, et on partage",
+   "description": "Un bond inexpliqué sur un tableau de bord ? Le mode Recherche de l'IA de Metabase explore vos métriques, vous aide à trouver la cause, puis vous partagez le résultat avec l'équipe.\n\nDans cette vidéo :\n• Poser la question et créer un plan de recherche\n• Relire le plan : métriques, dimensions, événements repérés\n• Parcourir les graphiques produits, métrique par métrique\n• Superposer les événements pour expliquer un pic\n• Réunir les graphiques clés dans un résumé\n• Partager : déplacer la Recherche dans une collection de l'équipe\n• Copier le lien d'un graphique, commenter pour en discuter\n\nPrérequis : le mode Recherche activé sur votre Metabase et au moins une métrique définie.\n\nÀ voir avant : « Métriques Metabase : créer, réutiliser et ventiler un calcul officiel » (Intermédiaire, n° 08) ; « Événements Metabase : expliquer un pic ou un creux sur vos graphiques » (Intermédiaire, n° 19)\nVidéo suivante conseillée : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 21)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/research\n\n#Metabase #IA #AnalyseDeDonnées",
+   "hashtags": [
+    "#Metabase",
+    "#IA",
+    "#AnalyseDeDonnées"
+   ],
+   "duree_s": 241.9,
+   "duree": "4:02",
+   "ancien_nom": "(refonte de « Le mode Recherche de l'IA »)",
+   "slug": "mode-recherche-ia-partager",
+   "documentation": [
+    "https://www.metabase.com/docs/latest/ai/research"
+   ],
+   "prerequis": [
+    "Métriques Metabase : créer, réutiliser et ventiler un calcul officiel",
+    "Événements Metabase : expliquer un pic ou un creux sur vos graphiques"
+   ],
+   "pro_enterprise": false,
+   "refonte": "_refontes/mode-recherche-ia-partager/"
+  },
+  {
+   "playlist": "Intermédiaire",
+   "rang": 21,
+   "fichier": "2-intermediaire/21 - Graphiques trompeurs - 6 pièges à éviter et les corriger dans Metabase.mp4",
    "titre": "Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase",
    "description": "Six pièges qui font mentir les graphiques : double axe, axe tronqué, barres empilées, moyennes trompeuses et paradoxe de Simpson. Puis, dans Metabase, comment retirer ou remettre un second axe et régler chaque série.\n\nDans cette vidéo :\n• Graphiques à double axe : fausse corrélation et croisements arbitraires\n• Barres sur un axe qui ne part pas de zéro\n• Barres empilées : pourquoi on lit mal les segments\n• Une même moyenne pour deux réalités différentes\n• Le paradoxe de Simpson : facteur de confusion ou médiateur\n• Les remèdes simples à appliquer\n• Dans Metabase : « Séparer l'axe des ordonnées si nécessaire » (réglages > Axes)\n• Régler une série : « Type d'affichage », couleur, « Position de l'axe des ordonnées »\n\nÀ voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 08) ; « Tableaux et graphiques lisibles dans Metabase : 2 réglages d'affichage » (Débutant, n° 13)\nVidéo suivante conseillée : « Metabase et votre base : SQL, cache, modèles et transformations » (Avancé, n° 01)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts\n\n#Metabase #DataViz #ParadoxeDeSimpson #AnalyseDeDonnées",
    "hashtags": [
@@ -1296,7 +1298,7 @@
    "rang": 3,
    "fichier": "3-avance/03 - Les briques du SQL dans Metabase - WHERE, GROUP BY, JOIN, CASE WHEN.mp4",
    "titre": "Les briques du SQL dans Metabase : WHERE, GROUP BY, JOIN, CASE WHEN",
-   "description": "Les quatre briques SQL qu'un analyste utilise tous les jours, montrées dans l'éditeur SQL de Metabase avec des résultats réels : filtrer, résumer, joindre et catégoriser. Et, pour chacune, le bloc de l'éditeur graphique qui fait la même chose.\n\nDans cette vidéo :\n• Une requête SQL, c'est une question posée à la base : des tables, des lignes, des colonnes\n• WHERE et ses opérateurs : AND, OR et les parenthèses, IN, LIKE avec %\n• Les valeurs vides : pourquoi = NULL ne renvoie rien, et IS NULL / IS NOT NULL\n• Résumer : COUNT, SUM et AVG avec GROUP BY, une ligne par groupe\n• Joindre : INNER JOIN ou LEFT JOIN, et retrouver les lignes sans correspondance\n• Catégoriser : créer une colonne à la volée avec CASE WHEN, puis la regrouper\n• Le pont avec l'éditeur graphique : Filtre, Résumer, Joindre des données, colonne personnalisée, et « Afficher le SQL »\n\nÀ voir avant : « Éditeur SQL de Metabase : écrire et visualiser sa première requête » (Avancé, n° 02)\nPour le principe des jointures : « Jointures Metabase : relier plusieurs tables et choisir le bon type » (Intermédiaire, n° 05)\nVidéo suivante conseillée : « Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage » (Avancé, n° 04)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/native-editor/writing-sql\nApprendre le SQL avec Metabase (en anglais) : https://www.metabase.com/learn/sql\n\n#Metabase #SQL #AnalyseDeDonnées",
+   "description": "Les quatre briques SQL qu'un analyste utilise tous les jours, montrées dans l'éditeur SQL de Metabase avec des résultats réels : filtrer, résumer, joindre et catégoriser. Et, pour chacune, le bloc de l'éditeur graphique qui fait la même chose.\n\nDans cette vidéo :\n• Une requête SQL, c'est une question posée à la base : des tables, des lignes, des colonnes\n• WHERE et ses opérateurs : AND, OR et les parenthèses, IN, LIKE avec %\n• Les valeurs vides : pourquoi = NULL ne renvoie rien, et IS NULL / IS NOT NULL\n• Résumer : COUNT, SUM et AVG avec GROUP BY, une ligne par groupe\n• Joindre : INNER JOIN ou LEFT JOIN, et retrouver les lignes sans correspondance\n• Catégoriser : créer une colonne à la volée avec CASE WHEN, puis la regrouper\n• Le pont avec l'éditeur graphique : Filtre, Résumer, Joindre des données, colonne personnalisée, et « Afficher le SQL »\n\nÀ voir avant : « Éditeur SQL de Metabase : écrire et visualiser sa première requête » (Avancé, n° 02)\nVidéo suivante conseillée : « Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage » (Avancé, n° 04)\nPour le principe des jointures : « Jointures Metabase : relier plusieurs tables et choisir le bon type » (Intermédiaire, n° 05)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/native-editor/writing-sql\nApprendre le SQL avec Metabase (en anglais) : https://www.metabase.com/learn/sql\n\n#Metabase #SQL #AnalyseDeDonnées",
    "hashtags": [
     "#Metabase",
     "#SQL",
@@ -1450,7 +1452,7 @@
    "rang": 9,
    "fichier": "3-avance/09 - Metabot et SQL dans Metabase - générer, corriger, expliquer.mp4",
    "titre": "Metabot et SQL dans Metabase : générer, corriger, expliquer",
-   "description": "Dans l'éditeur SQL de Metabase, Metabot écrit, modifie, corrige et explique vos requêtes. Rien n'est exécuté sans vous : vous relisez les différences, puis vous acceptez.\n\nDans cette vidéo :\n• Générer une requête depuis une invite (Ctrl + Shift + i) en citant une table avec @\n• Relire la proposition, l'accepter et l'exécuter\n• Modifier une requête existante : ajouter le panier moyen, différences en rouge et vert\n• Faire expliquer une requête étape par étape dans le chat (Ctrl+E)\n• Transformer une valeur fixe en variable SQL, puis changer d'année\n• Corriger une erreur avec « Laissez Metabot le corriger »\n\nÀ voir avant : « Éditeur SQL de Metabase : écrire et visualiser sa première requête » (Avancé, n° 02) ; « Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN » (Avancé, n° 06)\nVidéo suivante conseillée : « Transformations Metabase : créer, enchaîner, planifier, accélérer » (Avancé, n° 10)\nPour débuter avec Metabot sans SQL : « Metabot dans Metabase : l'assistant IA qui prend le relais » (Débutant, n° 27)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/metabot\n\n#Metabase #SQL #IA #Metabot",
+   "description": "Dans l'éditeur SQL de Metabase, Metabot écrit, modifie, corrige et explique vos requêtes. Rien n'est exécuté sans vous : vous relisez les différences, puis vous acceptez.\n\nDans cette vidéo :\n• Générer une requête depuis une invite (Ctrl + Shift + i) en citant une table avec @\n• Relire la proposition, l'accepter et l'exécuter\n• Modifier une requête existante : ajouter le panier moyen, différences en rouge et vert\n• Faire expliquer une requête étape par étape dans le chat (Ctrl+E)\n• Transformer une valeur fixe en variable SQL, puis changer d'année\n• Corriger une erreur avec « Laissez Metabot le corriger »\n\nÀ voir avant : « Éditeur SQL de Metabase : écrire et visualiser sa première requête » (Avancé, n° 02) ; « Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN » (Avancé, n° 06)\nVidéo suivante conseillée : « Transformations Metabase : créer, enchaîner, planifier, accélérer » (Avancé, n° 10)\nPour débuter avec Metabot sans SQL : « Metabot dans Metabase : l'assistant IA qui prend le relais » (Débutant, n° 26)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/metabot\n\n#Metabase #SQL #IA #Metabot",
    "hashtags": [
     "#Metabase",
     "#SQL",
@@ -1476,7 +1478,7 @@
    "rang": 10,
    "fichier": "3-avance/10 - Transformations Metabase - créer, enchaîner, planifier, accélérer.mp4",
    "titre": "Transformations Metabase : créer, enchaîner, planifier, accélérer",
-   "description": "Pourquoi transformer ? Un modèle ne stocke rien : à chaque affichage d'un tableau de bord, sa requête repart vers la base et tout est recalculé. Une transformation exécute la requête une fois et écrit une vraie table dans votre base, que les tableaux de bord lisent directement. Voici comment la créer, l'enchaîner, la planifier et l'accélérer.\n\nDans cette vidéo :\n• Pourquoi transformer, en animation : un gros modèle recalculé à chaque ouverture, ou une table déjà calculée lue directement\n• La contrepartie : la table date de sa dernière exécution (d'où la planification et l'incrémental)\n• Créer une transformation SQL dans le Studio de données, avec une variable de type « Table »\n• L'exécuter, ouvrir la table produite et l'utiliser dans une question\n• Enchaîner deux transformations : Metabase repère la dépendance et les exécute dans le bon ordre\n• Planifier avec un tag et le « Job quotidien »\n• Accélérer : créer un index, rendre la transformation incrémentale (fenêtre de lookback, clé de fusion)\n\nÀ voir avant : « Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN » (Avancé, n° 06)\nDernière vidéo du parcours.\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/transforms/transforms-overview\n\n#Metabase #DataEngineering #SQL #ETL",
+   "description": "Pourquoi transformer ? Un modèle ne stocke rien : à chaque affichage d'un tableau de bord, sa requête repart vers la base et tout est recalculé. Une transformation exécute la requête une fois et écrit une vraie table dans votre base, que les tableaux de bord lisent directement. Voici comment la créer, l'enchaîner, la planifier et l'accélérer.\n\nDans cette vidéo :\n• Pourquoi transformer, en animation : un gros modèle recalculé à chaque ouverture, ou une table déjà calculée lue directement\n• La contrepartie : la table date de sa dernière exécution (d'où la planification et l'incrémental)\n• Créer une transformation SQL dans le Studio de données, avec une variable de type « Table »\n• L'exécuter, ouvrir la table produite et l'utiliser dans une question\n• Enchaîner deux transformations : Metabase repère la dépendance et les exécute dans le bon ordre\n• Planifier avec un tag et le « Job quotidien »\n• Accélérer : créer un index, rendre la transformation incrémentale (fenêtre de lookback, clé de fusion)\n\nÀ voir avant : « Metabase et votre base : SQL, cache, modèles et transformations » (Avancé, n° 01) ; « Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage » (Avancé, n° 04)\nDernière vidéo du parcours.\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/transforms/transforms-overview\n\n#Metabase #DataEngineering #SQL #ETL",
    "hashtags": [
     "#Metabase",
     "#DataEngineering",
@@ -1492,7 +1494,8 @@
     "https://www.metabase.com/docs/latest/data-modeling/models"
    ],
    "prerequis": [
-    "Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN"
+    "Metabase et votre base : SQL, cache, modèles et transformations",
+    "Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage"
    ],
    "pro_enterprise": false,
    "fusion": "apportée par la session « Édition » (claude/bold-curie-xuhtul)",

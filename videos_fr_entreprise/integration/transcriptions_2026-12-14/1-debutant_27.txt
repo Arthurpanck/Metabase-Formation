@@ -1,0 +1,69 @@
+  0    0.00    7.76 Bonjour à tous ! Dans cette vidéo, voyons comment naviguer dans Metabase pour trouver
+  1    7.76    9.24 les données dont vous avez besoin.
+  2    9.24   14.32 D'abord, un de mes outils préférés, la palette de commande.
+  3   14.32   19.72 Ouvrez-la avec Ctrl plus K ou Command plus K sur Mac.
+  4   19.72   21.32 C'est très pratique.
+  5   21.32   26.84 On y retrouve ses récents, les éléments déjà ouverts et, en tapant, des actions.
+  6   26.84   30.44 Nouveaux modèles, nouveaux tableaux de bord, nouvelles questions.
+  7   31.44   34.24 Cherchons la base d'exemple fourni avec Metabase,
+  8   34.24   36.24 si votre admin ne l'a pas désactivé.
+  9   37.04   39.44 Dès la saisie, les résultats apparaissent.
+ 10   40.04   43.44 Ici, un seul résultat, la Simple Database.
+ 11   43.64   47.24 Mais la recherche trouve aussi des tables et les questions qu'il utilise.
+ 12   47.84   51.04 La palette permet de voir et filtrer ces résultats.
+ 13   52.04   54.84 Une nouvelle page s'ouvre pour affiner la recherche.
+ 14   54.84   60.84 À droite, filtrée par type de contenu, tableau de bord, question ou modèle.
+ 15   60.84   67.12 Ou par créateur, vous avez oublié le nom du tableau de bord d'un collègue ? Indiquez
+ 16   67.12   68.12 son nom.
+ 17   68.12   72.28 Ou encore par date de création ou date de dernière modification.
+ 18   72.28   74.16 Ouvrons la base.
+ 19   74.16   77.24 Voici toutes les tables qu'elle contient.
+ 20   77.24   82.40 Dans la barre latérale, la section donnée contient base de données.
+ 21   82.40   86.20 Un clic et voici toutes les bases connectées à Metabase.
+ 22   86.20   88.84 Ici seule la base d'exemple.
+ 23   88.84   91.36 Je n'ai connecté aucune autre source.
+ 24   91.36   94.56 Toujours dans données, il y a les modèles.
+ 25   94.56   97.40 Les modèles sont très utiles.
+ 26   97.40  101.68 Ce sont des données déjà préparées à utiliser sans repartir de zéro.
+ 27  101.68  106.24 Ici, la colonne collection indique où chaque modèle est rangé.
+ 28  106.24  111.92 Revenons à la table Orders pour voir ses détails et gérer ses métadonnées.
+ 29  111.92  114.08 Passons par la palette.
+ 30  114.08  117.76 Ctrl plus K, je tape order et j'ouvre la table.
+ 31  117.76  123.80 Et voilà ! Super rapide avec la palette ! Je vous la recommande !
+ 32  123.80  128.16 Dans cette table Orders, on voit les colonnes et les lignes.
+ 33  128.16  133.40 Mais comment on savoir plus sur cette table, le type de ces colonnes ou lui ajouter une
+ 34  133.40  138.04 description ? Pour cela, allez dans la base qui contient la table.
+ 35  138.04  145.04 Ici, la sample database, puis l'icône livre, en savoir plus sur cette table.
+ 36  145.04  149.04 Une page s'ouvre avec tous les détails de cette table.
+ 37  149.04  152.04 Par exemple, pourquoi cette table est intéressante ?
+ 38  152.04  155.04 Ou, points à connaître à propos de cette table,
+ 39  155.04  161.04 des conseils d'utilisation précieux quand de nouveaux membres arrivent et doivent bien l'utiliser.
+ 40  161.04  166.04 Pour tout modifier, cliquez sur Modifier, puis sauvegarder.
+ 41  166.04  172.04 Vous pouvez aussi voir les métadonnées des champs en cliquant sur « champ » de cette table.
+ 42  172.04  177.04 On y voit le nom du champ, son type et le type de données.
+ 43  177.04  182.04 Pour changer un nom ou un type, cliquez simplement sur « modifier ».
+ 44  182.04  187.04 Par exemple, changez le type d'un champ texte en date s'il contient des dates,
+ 45  187.04  190.04 ou le renommez pour mieux refléter son usage.
+ 46  190.04  192.04 Autre fonction pratique.
+ 47  192.04  195.04 Question sur cette table.
+ 48  195.04  199.44 On y voit toutes les questions ou requêtes faites sur cette table.
+ 49  199.44  203.00 Il y en a beaucoup et ça peut vite devenir le désordre.
+ 50  203.00  206.68 Pour les rangées, on utilise les collections.
+ 51  206.68  211.16 Pour y accéder, ouvrez la barre latérale, voici les collections.
+ 52  211.16  216.68 Pour en créer une, utilisez le bouton « Créer une nouvelle collection » ou la palette.
+ 53  216.68  218.48 C'est bien plus simple et rapide.
+ 54  218.48  224.68 Tapez « Nouvelle collection » puis « Entrez sur nouvelle collection » pour la créer.
+ 55  224.68  228.60 Ouvrons la collection « Exemple » pour l'explorer.
+ 56  228.60  230.10 La voici.
+ 57  230.10  235.76 On y voit un modèle et un tableau de bord épinglé et, plus bas, tous les autres éléments.
+ 58  235.76  238.16 « Question », « Graphique », « Model ».
+ 59  238.16  242.48 Pour l'organiser, épinglez vos éléments ou ajoutez-les aux favoris.
+ 60  242.48  246.16 Prenons la question « Produis les plus vendus ».
+ 61  246.16  248.48 Épinglez-la pour l'avoir sous la main.
+ 62  248.48  252.12 Cliquez sur les trois points, puis épinglez ceci.
+ 63  252.12  254.08 La voici en carte, en haut.
+ 64  254.08  258.08 Elle restera en haut à chaque ouverture de la collection.
+ 65  258.08  264.08 Pour accéder souvent à cette question, ouvrez aussi les trois points et choisissez « Ajouter au favori ».
+ 66  264.08  270.08 La voici dans la barre latérale. Partout dans Metabase, elle est là, sous Favori.
+ 67  270.08  275.08 Voilà comment trouver dans Metabase les données qui vous intéressent.
+ 68  275.08  277.08 À vous d'explorer maintenant !

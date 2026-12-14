@@ -1,0 +1,47 @@
+  0    0.00    8.00 Vous débutez dans Metabase et vous ne savez pas comment faire une tâche ? Metabot, l'assistant
+  1    8.00   10.04 IA intégré peut prendre le relais.
+  2   10.04   15.64 Il répond à vos questions sur vos données, crée un graphique à partir d'une phrase,
+  3   15.64   20.32 ajoute un filtre ou un regroupement, écrit des colonnes personnalisées et change la
+  4   20.32   21.32 visualisation.
+  5   21.32   27.48 Et il travaille là où vous êtes, sur l'accueil ou dans l'éditeur, sur votre question.
+  6   27.48   34.28 Pour l'ouvrir, cliquez sur cet icône à côté de la recherche ou tapez « Control
+  7   34.28   37.32 E ». Première question de débutant.
+  8   37.32   39.52 Quelle donnée puis-je explorer ici ?
+  9   39.52   42.56 Mes tabottes fait le tour des tables.
+ 10   42.56   47.20 Client, commande, produit, avis et me suggèrent des pistes.
+ 11   47.20   52.36 Je lui demande comment je fais pour voir le nombre de commandes par mois ?
+ 12   52.36   56.08 Plutôt qu'un nom discours, il le fait pour moi.
+ 13   56.08   57.28 Voici le graphique.
+ 14   57.28   60.68 Et pour apprendre, j'ouvre l'éditeur.
+ 15   60.68   62.52 Je vois les étapes qu'il a choisi.
+ 16   62.52   65.36 La table commande, puis résumez.
+ 17   65.36   66.88 Le nombre, par mois.
+ 18   66.88   72.12 Je veux maintenant savoir d'où viennent ces commandes, sans savoir quel regroupement
+ 19   72.12   73.12 ajouter.
+ 20   73.12   75.00 Je le demande, depuis l'éditeur.
+ 21   75.00   78.92 Il propose une idée à laquelle je n'aurais pas pensé.
+ 22   78.92   82.12 La source des clients prise dans une autre table.
+ 23   82.12   88.12 Un filtre se demande de la même façon, seulement les commandes de plus de 100 dollars.
+ 24   88.12   94.20 Dans l'éditeur, je retrouve le filtre et le nouveau regroupement, prêt à être modifié
+ 25   94.20   95.20 à la main.
+ 26   95.20   96.84 Plus difficile.
+ 27   96.84  100.72 Une colonne personnalisée, avec une condition sur des dates.
+ 28  100.72  103.64 Je décris simplement la règle.
+ 29  103.64  108.40 Fidèle, si le client était inscrit depuis plus d'un an au moment de la commande,
+ 30  108.40  109.52 sinon, nouveau.
+ 31  109.52  115.00 Metabot écrit la formule à ma place et compte les commandes de chaque type.
+ 32  115.00  122.24 Dans l'éditeur, je clique sur la colonne pour lire sa formule, une condition et un calcul
+ 33  122.24  123.24 entre deux dates.
+ 34  123.24  126.04 Je n'aurais pas su l'écrire seul.
+ 35  126.04  129.16 Maintenant, je peux la relire et la réutiliser.
+ 36  129.16  131.76 Enfin, le graphique.
+ 37  131.76  135.76 Je veux l'évolution par mois avec une courbe par type de client.
+ 38  135.76  137.88 Le graphique est prêt.
+ 39  137.88  140.88 Je peux encore l'ajuster moi-même ou le lui demander.
+ 40  141.88  143.88 Garder un réflexe.
+ 41  143.88  145.88 Metabote n'est pas parfait.
+ 42  145.88  148.88 Vérifiez toujours ses résultats, par exemple dans l'éditeur.
+ 43  150.88  153.88 En résumé, quand vous bloquez, ouvrez Metabote,
+ 44  153.88  156.88 décrivez ce que vous voulez avec vos mots,
+ 45  156.88  159.88 puis regardez dans l'éditeur comment il s'y est pris.
+ 46  160.88  163.88 Et pour le SQL, rendez-vous dans la playlist avancée.

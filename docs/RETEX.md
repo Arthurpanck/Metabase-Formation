@@ -5408,3 +5408,24 @@ Seize branches (10, 11 et 12 décembre) intégrées d'un coup sur `claude/integr
   `controles.py` (ou son contrôle « fin animée ») sur la vidéo livrée avant de la déclarer prête. Corrigé à
   l'intégration (validé par la session parente) : `ajouter_fin.py --depuis-carte` sur les 5, +2,0 s chacune, jonctions
   regardées image par image, puis `controles.py` à 0 écart.
+
+## 119. Changer une vidéo de playlist sans la rehabiller : pastille refaite sur l'ouverture (14 décembre 2026)
+
+« Mode Recherche » passe de Débutant 26 à Intermédiaire 20 (elle reposait sur les métriques et les événements, vus en
+Intermédiaire) : [`videos_fr_entreprise/integration/deplacer_recherche_2026-12-14.py`](../videos_fr_entreprise/integration/deplacer_recherche_2026-12-14.py).
+La pastille « Débutant » est **incrustée** dans les 2,5 premières secondes de la vidéo (miniature d'ouverture de
+`habiller.py`) : la renumérotation seule laisserait une vidéo « Débutant » dans la playlist Intermédiaire.
+- Relancer `habiller.py` est exclu (garde-fou « déjà habillée », et la fin serait recalculée). On refait seulement l'ouverture :
+  image à 1,0 s extraite en 1920×1080, rectangle de la pastille (x 100-760, y 285-395) repeint en `FOND`, pastille et
+  points redessinés avec le code de `miniature()` (même police, mêmes coordonnées) ; PNG 1280×720 = même image réduite (LANCZOS).
+- Vidéo : `xfade` identique à `monter()` (miniature 2,5 s, fondu 0,4 s à 2,1 s vers la 1re image figée), la suite prise
+  à partir de l'image 75 (`trim=start_frame=75` : à 2,5 s, l'original montre la 1re image de la vidéo d'origine) ;
+  `-c:a copy`. Résultat : même nombre d'images (7 257), son identique à l'octet près, PSNR moyen 63,7 dB après 2,5 s.
+- Le script de déplacement recalcule rangs, noms de fichier (git mv via des noms temporaires), renvois « (Playlist, n° NN) »,
+  « À voir avant » / « Vidéo suivante » comme `integrer.py`, `pourquoi.json`, `renommages.json` ; puis `maj_durees.py`,
+  `generer_docs.py`, `controles.py`.
+- **Partir de la bonne base.** Ce travail a d'abord été fait sur `main`, en retard de 135 commits sur l'intégration du
+  12 décembre jamais fusionnée (une vidéo « Avancé 08 » à couper désignait alors une autre vidéo). Avant toute retouche :
+  `git fetch` puis comparer `main` aux branches `claude/integration-*` les plus récentes
+  (`git for-each-ref --sort=-committerdate refs/remotes/origin`, `git merge-base --is-ancestor`).
+

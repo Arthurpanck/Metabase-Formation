@@ -15,16 +15,16 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 
 | Playlist | Vidéos | Durée totale |
 | --- | --- | --- |
-| [Débutant](#debutant) | 29 | 101:06 |
-| [Intermédiaire](#intermediaire) | 20 | 84:52 |
+| [Débutant](#debutant) | 28 | 97:04 |
+| [Intermédiaire](#intermediaire) | 21 | 88:53 |
 | [Avancé](#avance) | 10 | 50:50 |
 | **Total** | 59 | 236:47 |
 
 ## Débutant
 
-**Description de la playlist** : Prendre Metabase en main quand on débute, sans SQL : vue d'ensemble, poser une question, filtrer, résumer, types de colonnes, importer et préparer un fichier Excel ou CSV, choisir et personnaliser ses graphiques, construire un tableau de bord et le filtrer (les 7 types de filtres), exporter et partager, abonnements et alertes, collections et droits, documents, mode Recherche de l'IA et Metabot, puis trouver ses données.
+**Description de la playlist** : Prendre Metabase en main quand on débute, sans SQL : vue d'ensemble, poser une question, filtrer, résumer, types de colonnes, importer et préparer un fichier Excel ou CSV, choisir et personnaliser ses graphiques, construire un tableau de bord et le filtrer (les 7 types de filtres), exporter et partager, abonnements et alertes, collections et droits, documents, l'assistant IA Metabot, puis trouver ses données.
 
-29 vidéos, 101:06.
+28 vidéos, 97:04.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -53,16 +53,15 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 23 | [Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint](1-debutant/23%20-%20Alerte%20Metabase%20-%20%C3%AAtre%20pr%C3%A9venu%20par%20e-mail%20quand%20l'objectif%20est%20atteint.mp4) | 1:20 | Créer une alerte sur une question | Après les abonnements, auxquels la vidéo se compare ; s'appuie sur la ligne d'objectif. |
 | 24 | [Collections et droits Metabase : ranger et partager son travail](1-debutant/24%20-%20Collections%20et%20droits%20Metabase%20-%20ranger%20et%20partager%20son%20travail.mp4) | 2:58 | (nouvelle vidéo) | Clôt le bloc « partager » (export, abonnement, alerte) : qui voit quoi selon la collection où l'on range ; réutilise l'enregistrement dans un tableau de bord. |
 | 25 | [Documents Metabase : créer, enrichir et partager un rapport](1-debutant/25%20-%20Documents%20Metabase%20-%20cr%C3%A9er,%20enrichir%20et%20partager%20un%20rapport.mp4) | 3:40 | (refonte de « Les documents de Metabase ») | Après les tableaux de bord et leur partage : un autre format pour présenter une analyse, texte et graphiques. |
-| 26 | [Mode Recherche de Metabase : l'IA explique une hausse, et on partage](1-debutant/26%20-%20Mode%20Recherche%20de%20Metabase%20-%20l'IA%20explique%20une%20hausse,%20et%20on%20partage.mp4) | 4:02 | (refonte de « Le mode Recherche de l'IA ») | Suit les documents : l'IA enquête sur une hausse et produit un résumé que l'on partage avec l'équipe. |
-| 27 | [Metabot dans Metabase : l'assistant IA qui prend le relais](1-debutant/27%20-%20Metabot%20dans%20Metabase%20-%20l'assistant%20IA%20qui%20prend%20le%20relais.mp4) | 2:48 | — (création) | Après le mode Recherche, l'autre usage de l'IA : Metabot prend le relais dès qu'on bloque (question, filtre, regroupement, colonne, graphique), puis montre ses étapes dans l'éditeur. |
-| 28 | [Trouver ses données dans Metabase : recherche, palette et collections](1-debutant/28%20-%20Trouver%20ses%20donn%C3%A9es%20dans%20Metabase%20-%20recherche,%20palette%20et%20collections.mp4) | 4:41 | Explorer les données dans Metabase | Une fois questions et tableaux de bord créés : les retrouver (palette, recherche, collections). |
-| 29 | [Raccourcis clavier Metabase : aller plus vite partout](1-debutant/29%20-%20Raccourcis%20clavier%20Metabase%20-%20aller%20plus%20vite%20partout.mp4) | 0:43 | Des raccourcis clavier partout | Bonus de fin : les raccourcis portent sur tout ce qui a été vu ; prolonge la palette de commandes. |
+| 26 | [Metabot dans Metabase : l'assistant IA qui prend le relais](1-debutant/26%20-%20Metabot%20dans%20Metabase%20-%20l'assistant%20IA%20qui%20prend%20le%20relais.mp4) | 2:48 | — (création) | Après les documents, l'IA pour débuter : Metabot prend le relais dès qu'on bloque (question, filtre, regroupement, colonne, graphique), puis montre ses étapes dans l'éditeur. |
+| 27 | [Trouver ses données dans Metabase : recherche, palette et collections](1-debutant/27%20-%20Trouver%20ses%20donn%C3%A9es%20dans%20Metabase%20-%20recherche,%20palette%20et%20collections.mp4) | 4:41 | Explorer les données dans Metabase | Une fois questions et tableaux de bord créés : les retrouver (palette, recherche, collections). |
+| 28 | [Raccourcis clavier Metabase : aller plus vite partout](1-debutant/28%20-%20Raccourcis%20clavier%20Metabase%20-%20aller%20plus%20vite%20partout.mp4) | 0:43 | Des raccourcis clavier partout | Bonus de fin : les raccourcis portent sur tout ce qui a été vu ; prolonge la palette de commandes. |
 
 ## Intermédiaire
 
-**Description de la playlist** : Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et leurs métadonnées, métriques, réglages et visualisations avancées, graphique complexe, filtrage croisé et filtres liés, navigation entre tableaux de bord, événements, et esprit critique sur les graphiques.
+**Description de la playlist** : Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et leurs métadonnées, métriques, réglages et visualisations avancées, graphique complexe, filtrage croisé et filtres liés, navigation entre tableaux de bord, événements, le mode Recherche de l'IA (qui s'appuie sur les métriques et les événements pour expliquer une hausse), et esprit critique sur les graphiques.
 
-20 vidéos, 84:52.
+21 vidéos, 88:53.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -84,8 +83,9 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 16 | [Graphique complexe dans Metabase : au-delà du graphique combiné](2-intermediaire/16%20-%20Graphique%20complexe%20dans%20Metabase%20-%20au-del%C3%A0%20du%20graphique%20combin%C3%A9.mp4) | 4:33 | (nouvelle vidéo) | Après les visualisations spécialisées : réunir sur un tableau de bord deux questions (répartition empilée + total en courbe), ou le faire dans une seule question, avant de rendre les tableaux de bord interactifs. |
 | 17 | [Filtrage croisé et filtres liés dans un tableau de bord Metabase](2-intermediaire/17%20-%20Filtrage%20crois%C3%A9%20et%20filtres%20li%C3%A9s%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) | 4:32 | (nouvelle vidéo) | Côté construction d'un tableau de bord : deux réglages d'interactivité posés une fois en mode édition (filtrage croisé, filtres liés) et le bouton « Appliquer » ; la n° 18 utilise le même panneau « Comportement au clic » pour naviguer entre tableaux de bord. L'exploration au clic, côté lecture, est déjà dans la playlist Débutant. |
 | 18 | [Naviguer entre tableaux de bord Metabase : de la liste à la fiche](2-intermediaire/18%20-%20Naviguer%20entre%20tableaux%20de%20bord%20Metabase%20-%20de%20la%20liste%20%C3%A0%20la%20fiche.mp4) | 3:03 | (nouvelle vidéo) | Tableaux de bord avancés, côté construction : relier une liste à une fiche détaillée (destination personnalisée, onglet, valeurs transmises) et revenir (carte de lien), après avoir appris à explorer et filtrer. |
-| 19 | [Événements Metabase : expliquer un pic ou un creux sur vos graphiques](2-intermediaire/19%20-%20%C3%89v%C3%A9nements%20Metabase%20-%20expliquer%20un%20pic%20ou%20un%20creux%20sur%20vos%20graphiques.mp4) | 4:31 | (refonte de « Les événements sur un tableau de bord ») | Du contexte sur les graphiques (événements, chronologies) pour expliquer un pic ou un creux, avant la vidéo de clôture sur l'esprit critique. |
-| 20 | [Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase](2-intermediaire/20%20-%20Graphiques%20trompeurs%20-%206%20pi%C3%A8ges%20%C3%A0%20%C3%A9viter%20et%20les%20corriger%20dans%20Metabase.mp4) | 9:18 | (refonte de « Comment les graphiques nous trompent ») | Clôt la playlist : esprit critique sur tout ce qui a été construit (doubles axes, axes tronqués, moyennes, paradoxe de Simpson), puis les réglages d'axes dans l'interface. |
+| 19 | [Événements Metabase : expliquer un pic ou un creux sur vos graphiques](2-intermediaire/19%20-%20%C3%89v%C3%A9nements%20Metabase%20-%20expliquer%20un%20pic%20ou%20un%20creux%20sur%20vos%20graphiques.mp4) | 4:31 | (refonte de « Les événements sur un tableau de bord ») | Du contexte sur les graphiques (événements, chronologies) pour expliquer un pic ou un creux ; la vidéo suivante, le mode Recherche, part de l'événement posé ici. |
+| 20 | [Mode Recherche de Metabase : l'IA explique une hausse, et on partage](2-intermediaire/20%20-%20Mode%20Recherche%20de%20Metabase%20-%20l'IA%20explique%20une%20hausse,%20et%20on%20partage.mp4) | 4:02 | (refonte de « Le mode Recherche de l'IA ») | Suit Événements : l'IA explore les métriques (n° 08) et superpose les événements (n° 19) pour expliquer le bond de janvier que la vidéo Événements vient d'annoter ; puis on partage le résultat. Déplacée de Débutant 26 le 14 décembre 2026 (en Débutant, elle s'appuyait sur des notions vues plus tard). |
+| 21 | [Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase](2-intermediaire/21%20-%20Graphiques%20trompeurs%20-%206%20pi%C3%A8ges%20%C3%A0%20%C3%A9viter%20et%20les%20corriger%20dans%20Metabase.mp4) | 9:18 | (refonte de « Comment les graphiques nous trompent ») | Clôt la playlist : esprit critique sur tout ce qui a été construit (doubles axes, axes tronqués, moyennes, paradoxe de Simpson), puis les réglages d'axes dans l'interface. |
 
 ## Avancé
 
@@ -123,7 +123,7 @@ Dans cette vidéo :
 • Explorer en cliquant : zoom sur une période, « Ventiler par… », jusqu'aux enregistrements
 • Partager : export PDF, lien public, abonnement par e-mail
 
-À voir avant : 
+À voir avant : rien, c'est le point de départ du parcours.
 Vidéo suivante conseillée : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/start
@@ -430,6 +430,7 @@ Dans cette vidéo :
 Vidéo suivante conseillée : « Enregistrer une question dans un tableau de bord Metabase » (Débutant, n° 17)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/introduction
+Mettre en forme le texte avec Markdown (en anglais) : https://www.metabase.com/learn/metabase-basics/querying-and-dashboards/dashboards/markdown
 
 #Metabase #TableauDeBord #DataViz #BusinessIntelligence
 ```
@@ -616,38 +617,14 @@ Dans cette vidéo :
 • Document ou tableau de bord ? Et l'abonnement : abonnement à un tableau de bord ou alerte
 
 À voir avant : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02) ; « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 03)
-Vidéo suivante conseillée : « Mode Recherche de Metabase : l'IA explique une hausse, et on partage » (Débutant, n° 26)
+Vidéo suivante conseillée : « Metabot dans Metabase : l'assistant IA qui prend le relais » (Débutant, n° 26)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/documents/introduction
 
 #Metabase #Reporting #DataStorytelling
 ```
 
-### Débutant 26 - Mode Recherche de Metabase : l'IA explique une hausse, et on partage
-
-```text
-Un bond inexpliqué sur un tableau de bord ? Le mode Recherche de l'IA de Metabase explore vos métriques, vous aide à trouver la cause, puis vous partagez le résultat avec l'équipe.
-
-Dans cette vidéo :
-• Poser la question et créer un plan de recherche
-• Relire le plan : métriques, dimensions, événements repérés
-• Parcourir les graphiques produits, métrique par métrique
-• Superposer les événements pour expliquer un pic
-• Réunir les graphiques clés dans un résumé
-• Partager : déplacer la Recherche dans une collection de l'équipe
-• Copier le lien d'un graphique, commenter pour en discuter
-
-Prérequis : le mode Recherche activé sur votre Metabase et au moins une métrique définie.
-
-À voir avant : « Documents Metabase : créer, enrichir et partager un rapport » (Débutant, n° 25)
-Vidéo suivante conseillée : « Metabot dans Metabase : l'assistant IA qui prend le relais » (Débutant, n° 27)
-
-Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/research
-
-#Metabase #IA #AnalyseDeDonnées
-```
-
-### Débutant 27 - Metabot dans Metabase : l'assistant IA qui prend le relais
+### Débutant 26 - Metabot dans Metabase : l'assistant IA qui prend le relais
 
 ```text
 Vous bloquez sur une tâche dans Metabase ? Metabot, l'assistant IA intégré, prend le relais : vous décrivez ce que vous voulez avec vos mots, il le fait, là où vous êtes.
@@ -662,7 +639,7 @@ Dans cette vidéo :
 • Le bon réflexe : vérifier les résultats
 
 À voir avant : « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 03) ; « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)
-Vidéo suivante conseillée : « Trouver ses données dans Metabase : recherche, palette et collections » (Débutant, n° 28)
+Vidéo suivante conseillée : « Trouver ses données dans Metabase : recherche, palette et collections » (Débutant, n° 27)
 Pour le SQL : « Metabot et SQL dans Metabase : générer, corriger, expliquer » (Avancé, n° 09)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/metabot
@@ -670,7 +647,7 @@ Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/me
 #Metabase #IA #Metabot #AnalyseDeDonnées
 ```
 
-### Débutant 28 - Trouver ses données dans Metabase : recherche, palette et collections
+### Débutant 27 - Trouver ses données dans Metabase : recherche, palette et collections
 
 ```text
 Vous savez déjà poser une question et créer un tableau de bord ? Voici comment retrouver vite vos tables, questions et tableaux de bord dans Metabase.
@@ -683,14 +660,14 @@ Dans cette vidéo :
 • Ranger son travail dans les collections : épingler une question, l'ajouter aux favoris
 
 À voir avant : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02)
-Vidéo suivante conseillée : « Raccourcis clavier Metabase : aller plus vite partout » (Débutant, n° 29)
+Vidéo suivante conseillée : « Raccourcis clavier Metabase : aller plus vite partout » (Débutant, n° 28)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/find-data
 
 #Metabase #AnalyseDeDonnées #BusinessIntelligence
 ```
 
-### Débutant 29 - Raccourcis clavier Metabase : aller plus vite partout
+### Débutant 28 - Raccourcis clavier Metabase : aller plus vite partout
 
 ```text
 Allez plus vite dans Metabase avec les raccourcis clavier : onglets, barre latérale, création de tableaux de bord et de modèles.
@@ -1041,7 +1018,7 @@ Dans cette vidéo :
 
 À voir avant : « Personnaliser un graphique Metabase : formats, séries, axes, couleurs » (Débutant, n° 12) ; « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 16) ; « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)
 Vidéo suivante conseillée : « Filtrage croisé et filtres liés dans un tableau de bord Metabase » (Intermédiaire, n° 17)
-Pour aller plus loin : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 20)
+Pour aller plus loin : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 21)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/multiple-series
 
@@ -1100,14 +1077,38 @@ Dans cette vidéo :
 • Idées d'événements à noter en entreprise
 
 À voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 16)
-Vidéo suivante conseillée : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 20)
+Vidéo suivante conseillée : « Mode Recherche de Metabase : l'IA explique une hausse, et on partage » (Intermédiaire, n° 20)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/exploration-and-organization/events-and-timelines
 
 #Metabase #TableauDeBord #Événements
 ```
 
-### Intermédiaire 20 - Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase
+### Intermédiaire 20 - Mode Recherche de Metabase : l'IA explique une hausse, et on partage
+
+```text
+Un bond inexpliqué sur un tableau de bord ? Le mode Recherche de l'IA de Metabase explore vos métriques, vous aide à trouver la cause, puis vous partagez le résultat avec l'équipe.
+
+Dans cette vidéo :
+• Poser la question et créer un plan de recherche
+• Relire le plan : métriques, dimensions, événements repérés
+• Parcourir les graphiques produits, métrique par métrique
+• Superposer les événements pour expliquer un pic
+• Réunir les graphiques clés dans un résumé
+• Partager : déplacer la Recherche dans une collection de l'équipe
+• Copier le lien d'un graphique, commenter pour en discuter
+
+Prérequis : le mode Recherche activé sur votre Metabase et au moins une métrique définie.
+
+À voir avant : « Métriques Metabase : créer, réutiliser et ventiler un calcul officiel » (Intermédiaire, n° 08) ; « Événements Metabase : expliquer un pic ou un creux sur vos graphiques » (Intermédiaire, n° 19)
+Vidéo suivante conseillée : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 21)
+
+Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/research
+
+#Metabase #IA #AnalyseDeDonnées
+```
+
+### Intermédiaire 21 - Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase
 
 ```text
 Six pièges qui font mentir les graphiques : double axe, axe tronqué, barres empilées, moyennes trompeuses et paradoxe de Simpson. Puis, dans Metabase, comment retirer ou remettre un second axe et régler chaque série.
@@ -1190,8 +1191,8 @@ Dans cette vidéo :
 • Le pont avec l'éditeur graphique : Filtre, Résumer, Joindre des données, colonne personnalisée, et « Afficher le SQL »
 
 À voir avant : « Éditeur SQL de Metabase : écrire et visualiser sa première requête » (Avancé, n° 02)
-Pour le principe des jointures : « Jointures Metabase : relier plusieurs tables et choisir le bon type » (Intermédiaire, n° 05)
 Vidéo suivante conseillée : « Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage » (Avancé, n° 04)
+Pour le principe des jointures : « Jointures Metabase : relier plusieurs tables et choisir le bon type » (Intermédiaire, n° 05)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/native-editor/writing-sql
 Apprendre le SQL avec Metabase (en anglais) : https://www.metabase.com/learn/sql
@@ -1325,7 +1326,7 @@ Dans cette vidéo :
 
 À voir avant : « Éditeur SQL de Metabase : écrire et visualiser sa première requête » (Avancé, n° 02) ; « Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN » (Avancé, n° 06)
 Vidéo suivante conseillée : « Transformations Metabase : créer, enchaîner, planifier, accélérer » (Avancé, n° 10)
-Pour débuter avec Metabot sans SQL : « Metabot dans Metabase : l'assistant IA qui prend le relais » (Débutant, n° 27)
+Pour débuter avec Metabot sans SQL : « Metabot dans Metabase : l'assistant IA qui prend le relais » (Débutant, n° 26)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/metabot
 
@@ -1346,7 +1347,7 @@ Dans cette vidéo :
 • Planifier avec un tag et le « Job quotidien »
 • Accélérer : créer un index, rendre la transformation incrémentale (fenêtre de lookback, clé de fusion)
 
-À voir avant : « Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN » (Avancé, n° 06)
+À voir avant : « Metabase et votre base : SQL, cache, modèles et transformations » (Avancé, n° 01) ; « Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage » (Avancé, n° 04)
 Dernière vidéo du parcours.
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/transforms/transforms-overview
