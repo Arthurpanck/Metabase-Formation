@@ -248,6 +248,10 @@ reprise telle quelle (59 vidéos, dont l'Intermédiaire corrigé : Jointures 05 
   d'Avancé 10 Transformations : Metabase et votre base (01) et Requêtes SQL (04) au lieu de Paramètres SQL simples.
   Reste ouvert : Débutant 08 « Choisir le bon graphique » annonce un PDF à télécharger, sans lien dans la fiche.
 - **Transcriptions** de l'audio livré des 59 vidéos : [`integration/transcriptions_2026-12-14/`](integration/transcriptions_2026-12-14/).
+- **Intermédiaire 05** « Jointures Metabase : relier plusieurs tables et choisir le bon type » (4:58 → 5:35) : section
+  « ne garder que les colonnes utiles » (37 s, Metabase 0.65.6.1 rejoué, faite ce matin pour l'ancienne 05) reportée à la fin
+  de la démo des 4 types, avant « Allons plus loin » ; image et voix reprises, fondu vers la carte recalculé, aucune
+  nouvelle voix — [rapport](_refontes/types-de-jointures/RAPPORT_colonnes_refonte.md), RETEX §120.
 
 ## Playlists
 
@@ -258,7 +262,7 @@ sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
 | [1-debutant/](1-debutant/) | Débutant | 28 | 97:04 |
-| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 21 | 88:53 |
+| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 21 | 89:31 |
 | [3-avance/](3-avance/) | Avancé | 10 | 50:50 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)

@@ -5429,3 +5429,42 @@ La pastille « Débutant » est **incrustée** dans les 2,5 premières secondes 
   `git fetch` puis comparer `main` aux branches `claude/integration-*` les plus récentes
   (`git for-each-ref --sort=-committerdate refs/remotes/origin`, `git merge-base --is-ancestor`).
 
+
+## 120. Section « ne garder que les colonnes utiles » reportée dans la refonte de l'Intermédiaire 05, sans nouvelle prise (14 décembre 2026)
+
+Demande : montrer que l'on n'a pas toujours besoin de toutes les colonnes et comment les retirer dans l'éditeur visuel.
+La section (37,4 s, 4 répliques, Metabase 0.65.6.1 rejoué) avait été faite le matin même par une autre session, sur
+`main`, donc pour l'**ancienne** Intermédiaire 05 (5:38 → 6:15, branche `claude/inter05-retirer-colonnes`, son RETEX
+« §94 » et ses PIÈGES « v73 », numéros déjà pris sur la base à jour : repris ici et en PIÈGES v81). Entre-temps, la vidéo
+avait été remplacée par la refonte du 12 décembre (4:58). Résultat : **4:58 → 5:35**, section à 4:04,3-4:41,8, à la fin
+de la démo des 4 types, avant « Allons plus loin ». **0 génération ElevenLabs, aucune nouvelle prise.** Rapport :
+`videos_fr_entreprise/_refontes/types-de-jointures/RAPPORT_colonnes_refonte.md`. ≈ 1 h 30 de bout en bout.
+
+### Ce qui a marché
+- **Lire le `montage.json` de la vidéo cible avant de refaire quoi que ce soit.** Le bloc D de la refonte est la vidéo
+  livrée de 5:38, 266,367-315,433 s, image et voix : la démo des types finit donc sur l'image exacte d'où partait la
+  section du matin. Recherche de l'image par PSNR (vignettes 480×270 en niveaux de gris) : image 7329 de la refonte =
+  dernière image pure de la démo, 58-60 dB avec la 1re image de la section. On reprend la section **déjà rendue**
+  (image + voix mixée) dans la vidéo du matin, récupérée par `git show <branche>:<vidéo>` ; aucune voix à régénérer,
+  aucun écart possible entre le texte et l'écran.
+- **Recalculer un fondu enchaîné sans la source de l'autre côté.** La refonte passait de la démo (immobile) à la carte
+  « Pour aller plus loin » par un `xfade` de 12 images : X = w·D + (1−w)·E. Remplacer D par la dernière image de la
+  section S : X' = X + w·(S − D), sans connaître E (pas besoin de re-rendre le motion design). w = 1 − i/12.
+- **Garder la règle « l'écran fait foi » même sans nouvelle prise** : Metabase 0.65.6.1 neuf, données et compte neufs,
+  `moteur.js colonnes --debug --explore` (TERMINÉ, mêmes 5 colonnes), puis `glossaire.py verifier --ecran` à 0 bloquant
+  avec le glossaire de la version filmée.
+
+### Problèmes nouveaux (PIÈGES « Ajouts v81 »)
+1. **Poids du fondu mal estimé sur les niveaux bruts** : le fond de la carte s'anime pendant le fondu, l'estimation par
+   moindres carrés sur le haut de l'image donnait w trop petit (0,95 … 0,03 au lieu de 0,92 … 0) ; fantôme de la table à
+   7 colonnes et de l'ancien curseur, vu sur la planche. Mesurer w sur les **contours** (dérivée horizontale), où un fond
+   lisse ne compte pas : rampe linéaire nette.
+2. Conteneur neuf : `configurer_metabase.py` s'arrête en HTTP 400 sur `PUT /email` (aiosmtpd absent) ; tout ce qui
+   précède est fait. `transcrire.py` : `faster_whisper` absent. `pip install -r requirements.txt` d'abord.
+3. `moteur.js --debug` réécrit `zones.json`, **versionné** dans le sous-projet : le remettre (`git checkout -- …`) quand la
+   prise de référence n'a pas changé.
+4. Numéros de RETEX et de PIÈGES pris en parallèle sur une branche partie de `main` : à renuméroter au report.
+
+### Reste imparfait
+Réserves mineures de la section d'origine (trajets à 713-823 px/s, phrase finale dite sur la table fixe, petit exemple
+7 → 5 colonnes) ; résumé final non retouché ; deux générations d'encodage sur la section (≥ 58 dB).
