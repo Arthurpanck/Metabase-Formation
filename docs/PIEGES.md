@@ -1077,3 +1077,19 @@ Pièges propres à chaque refonte : sections « Problèmes nouveaux / Pièges »
 | `controles.py` : « fin animée » écart 11,8 et « fin » 1,7 s après la parole sur une vidéo livrée « habillée » | `habiller.py` pose la carte fixe « Merci d'avoir regardé ! » ; la fin animée commune n'est posée que par `ajouter_fin.py --depuis-carte` | enchaîner `habiller.py` puis `ajouter_fin.py --depuis-carte` ; regarder la dernière image (logo animé, sans texte) et passer `controles.py` avant de livrer |
 | Renvois « RETEX §97 » ambigus après des sessions parallèles (cinq § 97) | chaque session numérote depuis la même base | à l'intégration, renuméroter dans l'ordre du document et rattacher chaque renvoi à sa section **par le contenu** ; mieux : `RETEX_session.md` dans le projet, numéroté à l'intégration |
 
+
+## Ajouts v81 (section « colonnes utiles » dans l'Intermédiaire 05 : faite pour l'ancienne vidéo puis reportée dans la refonte, Metabase 0.65.6.1, RETEX §120)
+Les six premières lignes viennent de la branche `claude/inter05-retirer-colonnes` (« v73 » là-bas, numéro déjà pris ici).
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Trajet signalé « RAPIDE » (1 050 px/s) alors que la scène vise 700 px/s | `vitesse_curseur.py` ne mesure que la partie rapide ; easing cubique : pointe = 3× la moyenne | viser 500 px/s (`VMAX = 500 / 1.2` en px CSS) ; mesurer chaque prise |
+| Arrêt avant clic mesuré 0,34 s pour 0,5 s ancrés | la décélération finale compte comme mouvement | ancrer 0,6 s avant l'appui |
+| Fiche « Aucune description… » ouverte pendant un balayage | survol d'un en-tête de colonne du résultat | survoler les cellules de la 1re ligne |
+| Section insérée : saut d'image au raccord | état de départ reconstruit approximativement | même question, même calcul de position du curseur que la section précédente, zoom déjà actif à t = 0 (`[-1, -0.5, …]`) ; contrôler le PSNR avec la dernière image livrée (≥ 45 dB) |
+| « Nom et Prix » transcrit « non épris » ; « Données » → « donner » | homophones (Whisper) | pas de régénération ; motifs de mots tolérants dans `evenements.json` |
+| Glossaire d'une autre version utilisé par défaut | `i18n/actuel` suit la dernière extraction | `--glossaire i18n/metabase-v<version filmée>/fr.json` |
+| Section faite pour une vidéo remplacée entre-temps | travail parti de `main`, en retard sur l'intégration | lire le `montage.json` de la nouvelle vidéo : si elle reprend le même passage (source, début, fin), retrouver l'image par PSNR et réinsérer la section **déjà rendue** (`git show <branche>:<vidéo>`), sans prise ni voix |
+| Insertion juste avant un fondu enchaîné : l'ancien écran réapparaît pendant le fondu | le `xfade` mélange l'ancien dernier plan et le plan suivant | si l'ancien plan est immobile : X' = X + w·(S − D) image par image (S = nouvelle dernière image) ; w mesuré sur les **contours** (dérivée horizontale), pas sur les niveaux bruts (fond animé → w sous-estimé → fantôme) ; ici w = 1 − i/12 |
+| `configurer_metabase.py` : HTTP 400 sur `PUT /email` ; `transcrire.py` : `No module named 'faster_whisper'` | conteneur neuf sans `requirements.txt` (aiosmtpd, faster-whisper) | `pip install -r requirements.txt` ; l'erreur SMTP arrive après le reste de la configuration (« analyse ok ») |
+| `zones.json` d'un sous-projet modifié après un simple `--debug` | `scenes.js` l'écrit à chaque passage | `git checkout -- …/zones.json` si la prise de référence ne change pas |

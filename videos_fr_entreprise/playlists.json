@@ -13,8 +13,8 @@
    "dossier": "2-intermediaire",
    "description": "Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et leurs métadonnées, métriques, réglages et visualisations avancées, graphique complexe, filtrage croisé et filtres liés, navigation entre tableaux de bord, événements, le mode Recherche de l'IA (qui s'appuie sur les métriques et les événements pour expliquer une hausse), et esprit critique sur les graphiques.",
    "nombre": 21,
-   "duree_s": 5331.84,
-   "duree": "88:52"
+   "duree_s": 5369.29,
+   "duree": "89:29"
   },
   {
    "playlist": "Avancé",
@@ -815,14 +815,14 @@
    "rang": 5,
    "fichier": "2-intermediaire/05 - Jointures Metabase - relier plusieurs tables et choisir le bon type.mp4",
    "titre": "Jointures Metabase : relier plusieurs tables et choisir le bon type",
-   "description": "Pourquoi a-t-on si souvent besoin d'une jointure ? Parce que les données d'une entreprise sont réparties entre plusieurs outils, chacun avec sa table. Comprenez comment une jointure les relie grâce à une clé commune, faites-la dans Metabase pour obtenir un chiffre qu'aucune table ne donnait seule, puis choisissez le bon type de jointure.\n\nDans cette vidéo :\n• Pourquoi joindre : ventes, clients, produits… chaque outil a sa propre table\n• Le principe : une clé commune, les lignes mises en correspondance, les colonnes de l'autre table ramenées à côté\n• Une bonne clé : présente des deux côtés, des valeurs qui se correspondent, idéalement un identifiant unique\n• Dans Metabase : « Joindre des données » entre Commandes et Produits, sur « ID produit »\n• Le chiffre d'affaires par catégorie de produit : impossible avec une seule des deux tables\n• Les types de jointure : externe gauche, interne, externe droite, externe complète\n• Lignes sans correspondance : ce que chaque type garde et ce qui reste vide\n• Changer le type de jointure dans l'éditeur et comparer les résultats\n• Quelle jointure choisir selon ce que vous voulez garder\n• Pour aller plus loin : sans identifiant commun, fabriquer la clé avec une expression personnalisée (concat du prénom et du nom)\n\nÀ voir avant : « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)\nVidéo suivante conseillée : « Modèles Metabase : une source unique de vérité pour vos questions » (Intermédiaire, n° 06)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/join\n\n#Metabase #Jointure #AnalyseDeDonnées",
+   "description": "Pourquoi a-t-on si souvent besoin d'une jointure ? Parce que les données d'une entreprise sont réparties entre plusieurs outils, chacun avec sa table. Comprenez comment une jointure les relie grâce à une clé commune, faites-la dans Metabase pour obtenir un chiffre qu'aucune table ne donnait seule, puis choisissez le bon type de jointure.\n\nDans cette vidéo :\n• Pourquoi joindre : ventes, clients, produits… chaque outil a sa propre table\n• Le principe : une clé commune, les lignes mises en correspondance, les colonnes de l'autre table ramenées à côté\n• Une bonne clé : présente des deux côtés, des valeurs qui se correspondent, idéalement un identifiant unique\n• Dans Metabase : « Joindre des données » entre Commandes et Produits, sur « ID produit »\n• Le chiffre d'affaires par catégorie de produit : impossible avec une seule des deux tables\n• Les types de jointure : externe gauche, interne, externe droite, externe complète\n• Lignes sans correspondance : ce que chaque type garde et ce qui reste vide\n• Quelle jointure choisir selon ce que vous voulez garder\n• Changer le type de jointure dans l'éditeur et comparer les résultats\n• Ne garder que les colonnes utiles : décocher, dans « Choisir des colonnes », celles de la table jointe et du bloc « Données » qui ne servent pas\n• Pour aller plus loin : sans identifiant commun, fabriquer la clé avec une expression personnalisée (concat du prénom et du nom)\n\nÀ voir avant : « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)\nVidéo suivante conseillée : « Modèles Metabase : une source unique de vérité pour vos questions » (Intermédiaire, n° 06)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/join\n\n#Metabase #Jointure #AnalyseDeDonnées",
    "hashtags": [
     "#Metabase",
     "#Jointure",
     "#AnalyseDeDonnées"
    ],
-   "duree_s": 297.9,
-   "duree": "4:58",
+   "duree_s": 335.35,
+   "duree": "5:35",
    "ancien_nom": "De RECHERCHEX aux jointures - FR (doublage Clémence).mp4",
    "slug": "from-xlookup-to-database-joins",
    "documentation": [
@@ -832,7 +832,7 @@
     "Expressions personnalisées Metabase : colonnes, filtres, agrégations"
    ],
    "pro_enterprise": false,
-   "refonte": "12 décembre 2026 : refonte (pourquoi joindre, la clé, la démonstration, les 4 types) ; absorbe l'ancienne Intermédiaire 06 « Jointure sur une expression personnalisée dans Metabase » (partie « Pour aller plus loin ») ; nouveau titre, nouvelle miniature (projets/from-xlookup-to-database-joins/refonte/) ; avant : _refontes/types-de-jointures/"
+   "refonte": "12 décembre 2026 : refonte (pourquoi joindre, la clé, la démonstration, les 4 types) ; absorbe l'ancienne Intermédiaire 06 « Jointure sur une expression personnalisée dans Metabase » (partie « Pour aller plus loin ») ; nouveau titre, nouvelle miniature (projets/from-xlookup-to-database-joins/refonte/) ; avant : _refontes/types-de-jointures/ ; 14 décembre 2026 : section « ne garder que les colonnes utiles » insérée après la démo des 4 types (projets/from-xlookup-to-database-joins/colonnes/, RAPPORT_colonnes.md)"
   },
   {
    "playlist": "Intermédiaire",
