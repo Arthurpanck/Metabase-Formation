@@ -1,0 +1,578 @@
+{
+ "tour": "B",
+ "nb_elements": 41,
+ "par_type": {
+  "question": 24,
+  "model": 4,
+  "dashboard": 13
+ },
+ "par_collection": {
+  "Direction commerciale / Délégation COM-SUD / Atelier – COM-SUD-VENTES": 3,
+  "Direction financière / Délégation FIN-CG / Atelier – FIN-CG-BUDGET": 6,
+  "Direction commerciale / Délégation COM-NORD / Restreint – Encadrement": 2,
+  "Direction commerciale / Restreint – Comité de direction": 4,
+  "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES": 4,
+  "Collection personnelle de Emma Dubois": 3,
+  "Direction commerciale / Délégation COM-NORD": 2,
+  "Direction commerciale": 2,
+  "Bibliothèque de données / Commercial": 3,
+  "Collection personnelle de Emma Dubois / Essais Emma": 2,
+  "Archives / Tour A (ancienne arborescence) / Direction commerciale": 1,
+  "Archives": 1,
+  "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-SUD / Service COM-SUD-VENTES": 1,
+  "Archives / Tour A (ancienne arborescence) / Direction financière / Délégation FIN-CG / Service FIN-CG-BUDGET": 1,
+  "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-NORD / Service COM-NORD-ADV / Encadrement COM-NORD (restreint)": 1,
+  "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES": 1
+ },
+ "archivés": [
+  "99:Essai CA HT consolidé par délégation (edubois)",
+  "83:CA Sud par mois (essai) (edubois)",
+  "101:CA commercial – par délégation – 2026 (copie) (jpetit)",
+  "1:E-commerce Insights (?)"
+ ],
+ "modifiés_par_un_autre_que_l_auteur": [
+  {
+   "type": "question",
+   "id": 79,
+   "nom": "Brouillon Lucas",
+   "auteur": "lfournier",
+   "collection": "Direction commerciale / Délégation COM-SUD / Atelier – COM-SUD-VENTES",
+   "modifs_par_autres": [
+    {
+     "qui": "edubois",
+     "quoi": "a modifié la description.",
+     "quand": "19:42:02"
+    },
+    {
+     "qui": "edubois",
+     "quoi": "a restauré ce/cette Carte depuis la corbeille.",
+     "quand": "19:42:02"
+    },
+    {
+     "qui": "edubois",
+     "quoi": "a mis ce/cette Carte à la corbeille.",
+     "quand": "19:42:02"
+    },
+    {
+     "qui": "edubois",
+     "quoi": "a ajouté une description.",
+     "quand": "19:41:41"
+    },
+    {
+     "qui": "edubois",
+     "quoi": "a mis ce/cette Carte à la corbeille.",
+     "quand": "19:39:11"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 86,
+   "nom": "CA par délégation (modèle)",
+   "auteur": "kbenali",
+   "collection": "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES",
+   "modifs_par_autres": [
+    {
+     "qui": "cmartin",
+     "quoi": "a modifié la description.",
+     "quand": "19:41:46"
+    }
+   ]
+  },
+  {
+   "type": "dashboard",
+   "id": 3,
+   "nom": "Pilotage Délégation Nord",
+   "auteur": "cmartin",
+   "collection": "Archives",
+   "modifs_par_autres": [
+    {
+     "qui": "kbenali",
+     "quoi": "a renommé ce/cette Tableau de bord de \"Pilotage Délégation Nord\" en \"Pilotage Nord (Karim)\" et a supprimé une carte.",
+     "quand": "19:35:33"
+    },
+    {
+     "qui": "kbenali",
+     "quoi": "a ajouté une carte.",
+     "quand": "19:35:24"
+    }
+   ]
+  }
+ ],
+ "doublons_même_sql": [],
+ "doublons_nom_proche": [
+  [
+   "80:CA commercial par délégation – 2026",
+   "101:CA commercial – par délégation – 2026 (copie)"
+  ],
+  [
+   "5:Comité de direction COM",
+   "13:Comité de direction COM"
+  ],
+  [
+   "3:Pilotage Délégation Nord",
+   "11:Pilotage Délégation Nord"
+  ]
+ ],
+ "noms_non_conformes": [
+  "91:Essai répartition délégations",
+  "99:Essai CA HT consolidé par délégation",
+  "83:CA Sud par mois (essai)",
+  "101:CA commercial – par délégation – 2026 (copie)"
+ ],
+ "elements": [
+  {
+   "type": "question",
+   "id": 79,
+   "nom": "Brouillon Lucas",
+   "collection": "Direction commerciale / Délégation COM-SUD / Atelier – COM-SUD-VENTES",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "edubois",
+     "quoi": "a modifié la description.",
+     "quand": "19:42:02"
+    },
+    {
+     "qui": "edubois",
+     "quoi": "a restauré ce/cette Carte depuis la corbeille.",
+     "quand": "19:42:02"
+    },
+    {
+     "qui": "edubois",
+     "quoi": "a mis ce/cette Carte à la corbeille.",
+     "quand": "19:42:02"
+    },
+    {
+     "qui": "edubois",
+     "quoi": "a ajouté une description.",
+     "quand": "19:41:41"
+    },
+    {
+     "qui": "edubois",
+     "quoi": "a mis ce/cette Carte à la corbeille.",
+     "quand": "19:39:11"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 87,
+   "nom": "Budget – par direction – brouillon",
+   "collection": "Direction financière / Délégation FIN-CG / Atelier – FIN-CG-BUDGET",
+   "auteur": "jpetit",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 80,
+   "nom": "CA commercial par délégation – 2026",
+   "collection": "Direction financière / Délégation FIN-CG / Atelier – FIN-CG-BUDGET",
+   "auteur": "jpetit",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 78,
+   "nom": "CA par commercial (encadrement)",
+   "collection": "Direction commerciale / Délégation COM-NORD / Restreint – Encadrement",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 84,
+   "nom": "CA par délégation – COM",
+   "collection": "Direction commerciale / Restreint – Comité de direction",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 86,
+   "nom": "CA par délégation (modèle)",
+   "collection": "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "cmartin",
+     "quoi": "a modifié la description.",
+     "quand": "19:41:46"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 90,
+   "nom": "CA par mois – COM",
+   "collection": "Direction commerciale / Restreint – Comité de direction",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 88,
+   "nom": "CA par offre – COM",
+   "collection": "Direction commerciale / Restreint – Comité de direction",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 93,
+   "nom": "CA Sud par mois",
+   "collection": "Direction commerciale / Délégation COM-SUD / Atelier – COM-SUD-VENTES",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 85,
+   "nom": "CA Sud par offre",
+   "collection": "Direction commerciale / Délégation COM-SUD / Atelier – COM-SUD-VENTES",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 102,
+   "nom": "Clients COM-SUD par CA",
+   "collection": "Collection personnelle de Emma Dubois",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 100,
+   "nom": "COM – CA HT par délégation – 2025",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 89,
+   "nom": "Dépenses – par direction – brouillon",
+   "collection": "Direction financière / Délégation FIN-CG / Atelier – FIN-CG-BUDGET",
+   "auteur": "jpetit",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 94,
+   "nom": "Direction commerciale – CA HT consolidé Nord Sud",
+   "collection": "Direction commerciale",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 97,
+   "nom": "Effectifs",
+   "collection": "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 95,
+   "nom": "Effectifs – par direction – brouillon",
+   "collection": "Direction financière / Délégation FIN-CG / Atelier – FIN-CG-BUDGET",
+   "auteur": "jpetit",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 98,
+   "nom": "Effectifs par direction (perso)",
+   "collection": "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 91,
+   "nom": "Essai répartition délégations",
+   "collection": "Collection personnelle de Emma Dubois",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "model",
+   "id": 82,
+   "nom": "[Modèle] Commercial – Clients",
+   "collection": "Bibliothèque de données / Commercial",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "model",
+   "id": 81,
+   "nom": "[Modèle] Commercial – Objectifs mensuels",
+   "collection": "Bibliothèque de données / Commercial",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "model",
+   "id": 76,
+   "nom": "[Modèle] Commercial – Ventes",
+   "collection": "Bibliothèque de données / Commercial",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "model",
+   "id": 92,
+   "nom": "[Modèle] Finance – Budget vs réalisé",
+   "collection": "Direction financière / Délégation FIN-CG / Atelier – FIN-CG-BUDGET",
+   "auteur": "jpetit",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 77,
+   "nom": "Mon CA par délégation (sur modèle)",
+   "collection": "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 96,
+   "nom": "Nb ventes par client COM-SUD",
+   "collection": "Collection personnelle de Emma Dubois / Essais Emma",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 103,
+   "nom": "Objectif COM-SUD par mois",
+   "collection": "Collection personnelle de Emma Dubois / Essais Emma",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 99,
+   "nom": "Essai CA HT consolidé par délégation",
+   "collection": "Corbeille",
+   "auteur": "edubois",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 83,
+   "nom": "CA Sud par mois (essai)",
+   "collection": "Corbeille",
+   "auteur": "edubois",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 101,
+   "nom": "CA commercial – par délégation – 2026 (copie)",
+   "collection": "Corbeille",
+   "auteur": "jpetit",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 5,
+   "nom": "Comité de direction COM",
+   "collection": "Archives / Tour A (ancienne arborescence) / Direction commerciale",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 3,
+   "nom": "Pilotage Délégation Nord",
+   "collection": "Archives",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "kbenali",
+     "quoi": "a renommé ce/cette Tableau de bord de \"Pilotage Délégation Nord\" en \"Pilotage Nord (Karim)\" et a supprimé une carte.",
+     "quand": "19:35:33"
+    },
+    {
+     "qui": "kbenali",
+     "quoi": "a ajouté une carte.",
+     "quand": "19:35:24"
+    }
+   ]
+  },
+  {
+   "type": "dashboard",
+   "id": 7,
+   "nom": "Tableau CA Sud (Emma)",
+   "collection": "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-SUD / Service COM-SUD-VENTES",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 6,
+   "nom": "Suivi budgétaire FIN-CG",
+   "collection": "Archives / Tour A (ancienne arborescence) / Direction financière / Délégation FIN-CG / Service FIN-CG-BUDGET",
+   "auteur": "jpetit",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 4,
+   "nom": "Performance commerciaux COM-NORD",
+   "collection": "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-NORD / Service COM-NORD-ADV / Encadrement COM-NORD (restreint)",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 2,
+   "nom": "Suivi CA Nord",
+   "collection": "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 14,
+   "nom": "Direction commerciale – Synthèse CA Nord Sud",
+   "collection": "Direction commerciale",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 11,
+   "nom": "Pilotage Délégation Nord",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 15,
+   "nom": "FIN-CG – Budget vs CA – suivi",
+   "collection": "Direction financière / Délégation FIN-CG / Atelier – FIN-CG-BUDGET",
+   "auteur": "jpetit",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 13,
+   "nom": "Comité de direction COM",
+   "collection": "Direction commerciale / Restreint – Comité de direction",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 12,
+   "nom": "Mon suivi CA Sud",
+   "collection": "Collection personnelle de Emma Dubois",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 10,
+   "nom": "Performance individuelle Nord",
+   "collection": "Direction commerciale / Délégation COM-NORD / Restreint – Encadrement",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 1,
+   "nom": "E-commerce Insights",
+   "collection": "Examples",
+   "auteur": "?",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  }
+ ]
+}

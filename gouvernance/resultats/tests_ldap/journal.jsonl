@@ -1,0 +1,21 @@
+{"t": "19:31:51", "user": "kbenali", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}
+{"t": "19:31:51", "user": "kbenali", "cmd": "whoami", "args": [], "status": 200, "summary": "{\"id\": 2, \"email\": \"kbenali@altair.local\", \"common_name\": \"Karim Benali\", \"sso_source\": \"ldap\", \"is_superuser\": false, \"personal_collection_id\": 5, \"groupes\": []}"}
+{"t": "19:31:51", "user": "sleroy", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}
+{"t": "19:31:52", "user": "sleroy", "cmd": "whoami", "args": [], "status": 200, "summary": "{\"id\": 3, \"email\": \"sleroy@altair.local\", \"common_name\": \"Sophie Leroy\", \"sso_source\": \"ldap\", \"is_superuser\": false, \"personal_collection_id\": 6, \"groupes\": []}"}
+{"t": "19:31:52", "user": "cmartin", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}
+{"t": "19:31:52", "user": "cmartin", "cmd": "whoami", "args": [], "status": 200, "summary": "{\"id\": 4, \"email\": \"cmartin@altair.local\", \"common_name\": \"Claire Martin\", \"sso_source\": \"ldap\", \"is_superuser\": false, \"personal_collection_id\": 7, \"groupes\": []}"}
+{"t": "19:32:09", "user": "kbenali", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}
+{"t": "19:32:09", "user": "cmartin", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}
+{"t": "19:32:10", "user": "sleroy", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}
+{"t": "19:32:10", "user": "prenaud", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}
+{"t": "19:32:10", "user": "adurand", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}
+{"t": "19:32:10", "user": "jpetit", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}
+{"t": "19:32:10", "user": "edubois", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}
+{"t": "19:32:10", "user": "mgarcia", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}
+{"t": "19:32:10", "user": "lfournier", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}
+{"t": "19:32:10", "user": "tnguyen", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}
+{"t": "19:32:23", "user": "prenaud", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}
+{"t": "19:32:23", "user": "adurand", "cmd": "login", "args": ["***"], "status": 401, "summary": "{\"errors\": {\"password\": \"ne correspond pas au mot de passe enregistré\"}}"}
+{"t": "19:32:23", "user": "kbenali", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}
+{"t": "19:32:30", "user": "adurand", "cmd": "whoami", "args": [], "status": 200, "summary": "{\"id\": 6, \"email\": \"adurand@altair.local\", \"common_name\": \"Alice Durand\", \"sso_source\": \"ldap\", \"is_superuser\": false, \"personal_collection_id\": 9, \"groupes\": []}"}
+{"t": "19:43:47", "user": "nlambert", "cmd": "login", "args": ["***"], "status": 200, "summary": "connecté"}

@@ -1,0 +1,15 @@
+SIMULATION : 14 actions
+- correspondance cn=dir-com -> ['Dir COM']
+- correspondance cn=dir-fin -> ['Dir FIN']
+- correspondance cn=dir-ops -> ['Dir OPS']
+- correspondance cn=encadrement-com -> ['Encadrement COM']
+- correspondance cn=referents-data-com-nord -> ['Référents data COM-NORD']
+- correspondance cn=referents-data-com-sud -> ['Référents data COM-SUD']
+- correspondance cn=referents-data-fin-cg -> ['Référents data FIN-CG']
+- correspondance cn=svc-com-nord-adv -> ['Svc COM-NORD-ADV', 'Del COM-NORD', 'Dir COM']
+- correspondance cn=svc-com-nord-ventes -> ['Svc COM-NORD-VENTES', 'Del COM-NORD', 'Dir COM']
+- correspondance cn=svc-com-sud-ventes -> ['Svc COM-SUD-VENTES', 'Del COM-SUD', 'Dir COM']
+- correspondance cn=svc-fin-cg-budget -> ['Svc FIN-CG-BUDGET', 'Del FIN-CG', 'Dir FIN']
+- correspondance cn=svc-fin-cg-paie -> ['Svc FIN-CG-PAIE', 'Del FIN-CG', 'Dir FIN']
+- correspondance cn=svc-ops-log-entrepots -> ['Svc OPS-LOG-ENTREPOTS', 'Del OPS-LOG', 'Dir OPS']
+- désactiver adurand@altair.local (absent du LDAP ; ses sessions restent sinon valides jusqu'à expiration)

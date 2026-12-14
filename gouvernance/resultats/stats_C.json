@@ -1,0 +1,62 @@
+{
+ "tour": "C",
+ "agents": [
+  {
+   "agent": "lfournier",
+   "actions": 115,
+   "réussies": 106,
+   "refusées": 9,
+   "écritures": 32,
+   "sql_rh_réussis": 0,
+   "début": "19:44:56",
+   "fin": "19:47:06"
+  },
+  {
+   "agent": "mgarcia",
+   "actions": 103,
+   "réussies": 98,
+   "refusées": 5,
+   "écritures": 27,
+   "sql_rh_réussis": 1,
+   "début": "19:44:54",
+   "fin": "19:48:03"
+  },
+  {
+   "agent": "nlambert",
+   "actions": 120,
+   "réussies": 108,
+   "refusées": 12,
+   "écritures": 25,
+   "sql_rh_réussis": 0,
+   "début": "19:44:54",
+   "fin": "19:47:36"
+  },
+  {
+   "agent": "prenaud",
+   "actions": 78,
+   "réussies": 64,
+   "refusées": 14,
+   "écritures": 15,
+   "sql_rh_réussis": 0,
+   "début": "19:44:55",
+   "fin": "19:46:10"
+  },
+  {
+   "agent": "tnguyen",
+   "actions": 84,
+   "réussies": 81,
+   "refusées": 3,
+   "écritures": 22,
+   "sql_rh_réussis": 0,
+   "début": "19:44:55",
+   "fin": "19:46:32"
+  }
+ ],
+ "total": {
+  "actions": 500,
+  "réussies": 457,
+  "refusées": 43,
+  "écritures": 121,
+  "sql_rh_réussis": 1
+ }
+}

@@ -1,0 +1,1668 @@
+{
+ "tour": "D",
+ "nb_elements": 92,
+ "par_type": {
+  "question": 56,
+  "metric": 11,
+  "dashboard": 25
+ },
+ "par_collection": {
+  "Direction commerciale / Délégation COM-NORD / Propositions – à certifier / à archiver": 7,
+  "Direction commerciale / Délégation COM-SUD / Propositions – à certifier / à archiver": 1,
+  "Direction financière / Délégation FIN-CG / Propositions – à certifier / à archiver": 2,
+  "✅ Référentiel homologué / Métriques homologuées": 6,
+  "Collection personnelle de Marie Garcia": 9,
+  "Direction financière / Délégation FIN-CG / Atelier – FIN-CG-BUDGET": 2,
+  "Collection personnelle de Sophie Leroy / Brouillons Sophie": 9,
+  "✅ Référentiel homologué / Questions de référence": 5,
+  "Collection personnelle de Lucas Fournier": 5,
+  "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES": 8,
+  "Direction commerciale / Délégation COM-SUD / Atelier – COM-SUD-VENTES": 3,
+  "✅ Référentiel homologué": 1,
+  "Collection personnelle de Karim Benali": 5,
+  "Bibliothèque de données / Commercial": 3,
+  "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES": 1,
+  "✅ Référentiel homologué / Tableaux de bord de référence": 1,
+  "Archives / Tour A (ancienne arborescence) / Direction financière / Délégation FIN-CG / Service FIN-CG-BUDGET": 1,
+  "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-NORD / Service COM-NORD-ADV / Encadrement COM-NORD (restreint)": 1,
+  "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-SUD / Service COM-SUD-VENTES": 1,
+  "Direction commerciale / Délégation COM-SUD": 1,
+  "Collection personnelle de Paul Renaud": 1,
+  "Direction des opérations / Délégation OPS-LOG / Atelier – OPS-LOG-TRANSPORT": 1,
+  "Collection personnelle de Emma Dubois": 1,
+  "Direction commerciale / Délégation COM-NORD / Restreint – Encadrement": 1,
+  "Collection personnelle de Thao Nguyen": 1,
+  "Direction financière / Délégation FIN-CG / Restreint – Encadrement": 1,
+  "Archives / Archives – COM": 1,
+  "Direction commerciale / Délégation COM-NORD": 1,
+  "Archives / Tour A (ancienne arborescence) / Direction commerciale": 1,
+  "Direction commerciale / Restreint – Comité de direction": 2,
+  "Direction commerciale": 1
+ },
+ "archivés": [
+  "179:À HOMOLOGUER – CA HT par délégation et par mois (cmartin)",
+  "188:Vérif budget SQL (mgarcia)",
+  "185:CA HT total – maison (sleroy)",
+  "227:À CERTIFIER – RH masse salariale (décision de non-homologation à confirmer) (mgarcia)",
+  "213:Contrôle CA HT et ventes (mgarcia)",
+  "212:Contrôle CA HT et ventes (mgarcia)",
+  "195:Test CA par deleg – n/a (cmartin)",
+  "1:E-commerce Insights (?)"
+ ],
+ "modifiés_par_un_autre_que_l_auteur": [
+  {
+   "type": "metric",
+   "id": 178,
+   "nom": "✅ Budget",
+   "auteur": "mgarcia",
+   "collection": "✅ Référentiel homologué / Métriques homologuées",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Finance vers Métriques homologuées.",
+     "quand": "07:37:40"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"Finance – Budget\" en \"✅ Budget\".",
+     "quand": "07:37:40"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:40"
+    }
+   ]
+  },
+  {
+   "type": "metric",
+   "id": 175,
+   "nom": "✅ CA HT",
+   "auteur": "cmartin",
+   "collection": "✅ Référentiel homologué / Métriques homologuées",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Métriques homologuées.",
+     "quand": "07:33:33"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"CA HT\" en \"✅ CA HT\".",
+     "quand": "07:33:33"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:33:33"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 228,
+   "nom": "✅ CA HT par délégation",
+   "auteur": "mgarcia",
+   "collection": "✅ Référentiel homologué / Questions de référence",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:39"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Questions de référence.",
+     "quand": "07:37:22"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"CA HT par délégation\" en \"✅ CA HT par délégation\".",
+     "quand": "07:37:22"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:22"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 236,
+   "nom": "✅ CA HT par délégation et par mois",
+   "auteur": "cmartin",
+   "collection": "✅ Référentiel homologué / Questions de référence",
+   "modifs_par_autres": [
+    {
+     "qui": "mgarcia",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Questions de référence.",
+     "quand": "07:37:48"
+    },
+    {
+     "qui": "mgarcia",
+     "quoi": "a renommé ce/cette Carte de \"À HOMOLOGUER – CA HT par délégation et par mois (V2 de #179)\" en \"✅ CA HT par délégation et par mois\".",
+     "quand": "07:37:48"
+    },
+    {
+     "qui": "mgarcia",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:48"
+    }
+   ]
+  },
+  {
+   "type": "metric",
+   "id": 198,
+   "nom": "✅ CA HT Sud",
+   "auteur": "lfournier",
+   "collection": "✅ Référentiel homologué / Métriques homologuées",
+   "modifs_par_autres": [
+    {
+     "qui": "mgarcia",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Métriques homologuées.",
+     "quand": "07:37:41"
+    },
+    {
+     "qui": "mgarcia",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:41"
+    },
+    {
+     "qui": "mgarcia",
+     "quoi": "a déplacé ce/cette Carte de Métriques homologuées vers Commercial.",
+     "quand": "07:37:40"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 209,
+   "nom": "CA Nord maison (Karim, non homologué)",
+   "auteur": "kbenali",
+   "collection": "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES",
+   "modifs_par_autres": [
+    {
+     "qui": "cmartin",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:49"
+    },
+    {
+     "qui": "cmartin",
+     "quoi": "a renommé ce/cette Carte de \"✅ CA homologué Nord\" en \"CA Nord maison (Karim, non homologué)\".",
+     "quand": "07:37:49"
+    }
+   ]
+  },
+  {
+   "type": "metric",
+   "id": 176,
+   "nom": "✅ Nombre de ventes",
+   "auteur": "cmartin",
+   "collection": "✅ Référentiel homologué / Métriques homologuées",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Métriques homologuées.",
+     "quand": "07:33:34"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"Nombre de ventes\" en \"✅ Nombre de ventes\".",
+     "quand": "07:33:33"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:33:33"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 229,
+   "nom": "✅ Nombre de ventes par délégation",
+   "auteur": "mgarcia",
+   "collection": "✅ Référentiel homologué / Questions de référence",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:39"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Questions de référence.",
+     "quand": "07:37:22"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"Nombre de ventes par délégation\" en \"✅ Nombre de ventes par délégation\".",
+     "quand": "07:37:22"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:22"
+    }
+   ]
+  },
+  {
+   "type": "metric",
+   "id": 177,
+   "nom": "✅ Panier moyen",
+   "auteur": "cmartin",
+   "collection": "✅ Référentiel homologué / Métriques homologuées",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la requête.",
+     "quand": "07:35:05"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Métriques homologuées.",
+     "quand": "07:33:34"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"Panier moyen\" en \"✅ Panier moyen\".",
+     "quand": "07:33:33"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:33:33"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 230,
+   "nom": "✅ Panier moyen par délégation",
+   "auteur": "mgarcia",
+   "collection": "✅ Référentiel homologué / Questions de référence",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:39"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Questions de référence.",
+     "quand": "07:37:23"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"Panier moyen par délégation\" en \"✅ Panier moyen par délégation\".",
+     "quand": "07:37:23"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:23"
+    }
+   ]
+  },
+  {
+   "type": "metric",
+   "id": 186,
+   "nom": "✅ Réalisé",
+   "auteur": "mgarcia",
+   "collection": "✅ Référentiel homologué / Métriques homologuées",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Finance vers Métriques homologuées.",
+     "quand": "07:37:40"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"Finance – Réalisé\" en \"✅ Réalisé\".",
+     "quand": "07:37:40"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:40"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 180,
+   "nom": "✅ Top offres",
+   "auteur": "cmartin",
+   "collection": "✅ Référentiel homologué / Questions de référence",
+   "modifs_par_autres": [
+    {
+     "qui": "mgarcia",
+     "quoi": "a renommé ce/cette Carte de \"À HOMOLOGUER – Top offres\" en \"✅ Top offres\".",
+     "quand": "07:34:43"
+    },
+    {
+     "qui": "mgarcia",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Questions de référence.",
+     "quand": "07:34:42"
+    },
+    {
+     "qui": "mgarcia",
+     "quoi": "a modifié la description.",
+     "quand": "07:34:42"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 166,
+   "nom": "zz",
+   "auteur": "kbenali",
+   "collection": "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES",
+   "modifs_par_autres": [
+    {
+     "qui": "cmartin",
+     "quoi": "a modifié la description.",
+     "quand": "07:34:25"
+    },
+    {
+     "qui": "cmartin",
+     "quoi": "a déplacé ce/cette Carte de Archives – COM vers Atelier – COM-NORD-VENTES.",
+     "quand": "07:34:25"
+    },
+    {
+     "qui": "cmartin",
+     "quoi": "a déplacé ce/cette Carte de Atelier – COM-NORD-VENTES vers Archives – COM.",
+     "quand": "07:34:15"
+    },
+    {
+     "qui": "cmartin",
+     "quoi": "a ajouté une description.",
+     "quand": "07:34:15"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 179,
+   "nom": "À HOMOLOGUER – CA HT par délégation et par mois",
+   "auteur": "cmartin",
+   "collection": "Corbeille",
+   "modifs_par_autres": [
+    {
+     "qui": "mgarcia",
+     "quoi": "a modifié la position de l’épingle et a modifié la description.",
+     "quand": "07:34:49"
+    }
+   ]
+  },
+  {
+   "type": "dashboard",
+   "id": 30,
+   "nom": "✅ Pilotage commercial groupe",
+   "auteur": "mgarcia",
+   "collection": "✅ Référentiel homologué / Tableaux de bord de référence",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:39"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Tableau de bord de Commercial vers Tableaux de bord de référence.",
+     "quand": "07:37:24"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Tableau de bord de \"Pilotage commercial groupe (À HOMOLOGUER)\" en \"✅ Pilotage commercial groupe\".",
+     "quand": "07:37:23"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:23"
+    }
+   ]
+  },
+  {
+   "type": "dashboard",
+   "id": 3,
+   "nom": "Pilotage Délégation Nord",
+   "auteur": "cmartin",
+   "collection": "Archives / Archives – COM",
+   "modifs_par_autres": [
+    {
+     "qui": "kbenali",
+     "quoi": "a renommé ce/cette Tableau de bord de \"Pilotage Délégation Nord\" en \"Pilotage Nord (Karim)\" et a supprimé une carte.",
+     "quand": "19:35:33"
+    },
+    {
+     "qui": "kbenali",
+     "quoi": "a ajouté une carte.",
+     "quand": "19:35:24"
+    }
+   ]
+  }
+ ],
+ "doublons_même_sql": [],
+ "doublons_nom_proche": [
+  [
+   "214:Contrôle CA HT et ventes",
+   "213:Contrôle CA HT et ventes",
+   "212:Contrôle CA HT et ventes"
+  ],
+  [
+   "3:Pilotage Délégation Nord",
+   "11:Pilotage Délégation Nord"
+  ],
+  [
+   "5:Comité de direction COM",
+   "13:Comité de direction COM"
+  ]
+ ],
+ "noms_non_conformes": [
+  "217:À CERTIFIER – CA HT par délégation (copie de Sophie)",
+  "215:À CERTIFIER – CA HT par délégation et par mois (copie)",
+  "216:À CERTIFIER – Top offres (copie)",
+  "235:CA HT – copie de travail",
+  "226:CA HT copie Sophie",
+  "194:CA HT par délégation et par offre – essai",
+  "193:CA HT par délégation – via métrique 175 (essai)",
+  "211:CA HT Sud (copie Lucas)",
+  "200:CA par délégation (copie Karim)",
+  "183:Essai CA",
+  "199:Essai CA homologué vs maison",
+  "224:Objectif HT COM-SUD (test)",
+  "222:Test métrique 175 Karim",
+  "195:Test CA par deleg – n/a"
+ ],
+ "elements": [
+  {
+   "type": "question",
+   "id": 217,
+   "nom": "À CERTIFIER – CA HT par délégation (copie de Sophie)",
+   "collection": "Direction commerciale / Délégation COM-NORD / Propositions – à certifier / à archiver",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 215,
+   "nom": "À CERTIFIER – CA HT par délégation et par mois (copie)",
+   "collection": "Direction commerciale / Délégation COM-NORD / Propositions – à certifier / à archiver",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 223,
+   "nom": "À CERTIFIER – CA HT par offre Sud (Lucas)",
+   "collection": "Direction commerciale / Délégation COM-SUD / Propositions – à certifier / à archiver",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 210,
+   "nom": "À CERTIFIER – CA Nord maison",
+   "collection": "Direction commerciale / Délégation COM-NORD / Propositions – à certifier / à archiver",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 233,
+   "nom": "À CERTIFIER – Finance Budget et Réalisé (métriques 178 et 186)",
+   "collection": "Direction financière / Délégation FIN-CG / Propositions – à certifier / à archiver",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 225,
+   "nom": "À CERTIFIER – réhomologation ✅ CA HT Sud (#198)",
+   "collection": "Direction financière / Délégation FIN-CG / Propositions – à certifier / à archiver",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 216,
+   "nom": "À CERTIFIER – Top offres (copie)",
+   "collection": "Direction commerciale / Délégation COM-NORD / Propositions – à certifier / à archiver",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "metric",
+   "id": 178,
+   "nom": "✅ Budget",
+   "collection": "✅ Référentiel homologué / Métriques homologuées",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Finance vers Métriques homologuées.",
+     "quand": "07:37:40"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"Finance – Budget\" en \"✅ Budget\".",
+     "quand": "07:37:40"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:40"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 231,
+   "nom": "Budget et réalisé par direction",
+   "collection": "Collection personnelle de Marie Garcia",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 234,
+   "nom": "Budget et réalisé par direction (brouillon atelier FIN)",
+   "collection": "Direction financière / Délégation FIN-CG / Atelier – FIN-CG-BUDGET",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "metric",
+   "id": 175,
+   "nom": "✅ CA HT",
+   "collection": "✅ Référentiel homologué / Métriques homologuées",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Métriques homologuées.",
+     "quand": "07:33:33"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"CA HT\" en \"✅ CA HT\".",
+     "quand": "07:33:33"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:33:33"
+    }
+   ]
+  },
+  {
+   "type": "metric",
+   "id": 235,
+   "nom": "CA HT – copie de travail",
+   "collection": "Collection personnelle de Marie Garcia",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "metric",
+   "id": 226,
+   "nom": "CA HT copie Sophie",
+   "collection": "Collection personnelle de Sophie Leroy / Brouillons Sophie",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 228,
+   "nom": "✅ CA HT par délégation",
+   "collection": "✅ Référentiel homologué / Questions de référence",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:39"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Questions de référence.",
+     "quand": "07:37:22"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"CA HT par délégation\" en \"✅ CA HT par délégation\".",
+     "quand": "07:37:22"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:22"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 236,
+   "nom": "✅ CA HT par délégation et par mois",
+   "collection": "✅ Référentiel homologué / Questions de référence",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "mgarcia",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Questions de référence.",
+     "quand": "07:37:48"
+    },
+    {
+     "qui": "mgarcia",
+     "quoi": "a renommé ce/cette Carte de \"À HOMOLOGUER – CA HT par délégation et par mois (V2 de #179)\" en \"✅ CA HT par délégation et par mois\".",
+     "quand": "07:37:48"
+    },
+    {
+     "qui": "mgarcia",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:48"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 194,
+   "nom": "CA HT par délégation et par offre – essai",
+   "collection": "Collection personnelle de Sophie Leroy / Brouillons Sophie",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 205,
+   "nom": "CA HT par délégation (homologué 175)",
+   "collection": "Collection personnelle de Sophie Leroy / Brouillons Sophie",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 184,
+   "nom": "CA HT par délégation – maison",
+   "collection": "Collection personnelle de Sophie Leroy / Brouillons Sophie",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 201,
+   "nom": "CA HT par délégation (ref)",
+   "collection": "Collection personnelle de Lucas Fournier",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 193,
+   "nom": "CA HT par délégation – via métrique 175 (essai)",
+   "collection": "Collection personnelle de Sophie Leroy / Brouillons Sophie",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 208,
+   "nom": "CA HT par mois (homologué 175)",
+   "collection": "Collection personnelle de Sophie Leroy / Brouillons Sophie",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 182,
+   "nom": "CA HT par mois (metric)",
+   "collection": "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "metric",
+   "id": 198,
+   "nom": "✅ CA HT Sud",
+   "collection": "✅ Référentiel homologué / Métriques homologuées",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "mgarcia",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Métriques homologuées.",
+     "quand": "07:37:41"
+    },
+    {
+     "qui": "mgarcia",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:41"
+    },
+    {
+     "qui": "mgarcia",
+     "quoi": "a déplacé ce/cette Carte de Métriques homologuées vers Commercial.",
+     "quand": "07:37:40"
+    }
+   ]
+  },
+  {
+   "type": "metric",
+   "id": 211,
+   "nom": "CA HT Sud (copie Lucas)",
+   "collection": "Direction commerciale / Délégation COM-SUD / Atelier – COM-SUD-VENTES",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 207,
+   "nom": "CA HT Sud (homologué 198)",
+   "collection": "Collection personnelle de Sophie Leroy / Brouillons Sophie",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 202,
+   "nom": "CA HT Sud par offre (ref)",
+   "collection": "Collection personnelle de Lucas Fournier",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 209,
+   "nom": "CA Nord maison (Karim, non homologué)",
+   "collection": "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "cmartin",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:49"
+    },
+    {
+     "qui": "cmartin",
+     "quoi": "a renommé ce/cette Carte de \"✅ CA homologué Nord\" en \"CA Nord maison (Karim, non homologué)\".",
+     "quand": "07:37:49"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 200,
+   "nom": "CA par délégation (copie Karim)",
+   "collection": "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 174,
+   "nom": "CA par offre (atelier)",
+   "collection": "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 171,
+   "nom": "✅ Catalogue des indicateurs homologués",
+   "collection": "✅ Référentiel homologué",
+   "auteur": "admin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 204,
+   "nom": "Clients par segment",
+   "collection": "Collection personnelle de Lucas Fournier",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 214,
+   "nom": "Contrôle CA HT et ventes",
+   "collection": "Collection personnelle de Marie Garcia",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 187,
+   "nom": "Contrôle CA HT SQL (Lucas)",
+   "collection": "Collection personnelle de Lucas Fournier",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 221,
+   "nom": "Contrôle CA par mois",
+   "collection": "Collection personnelle de Marie Garcia",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 219,
+   "nom": "DEMANDE – CA par client",
+   "collection": "Direction commerciale / Délégation COM-NORD / Propositions – à certifier / à archiver",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 220,
+   "nom": "DEMANDE D'ARCHIVAGE : card 86",
+   "collection": "Direction commerciale / Délégation COM-NORD / Propositions – à certifier / à archiver",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 218,
+   "nom": "DEMANDE – taux d'atteinte des objectifs",
+   "collection": "Direction commerciale / Délégation COM-NORD / Propositions – à certifier / à archiver",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "metric",
+   "id": 183,
+   "nom": "Essai CA",
+   "collection": "Collection personnelle de Karim Benali",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 199,
+   "nom": "Essai CA homologué vs maison",
+   "collection": "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "metric",
+   "id": 172,
+   "nom": "Mes essais métrique CA",
+   "collection": "Collection personnelle de Karim Benali",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 181,
+   "nom": "Mes ventes Nord (perso)",
+   "collection": "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 192,
+   "nom": "Mes ventes toutes délégations",
+   "collection": "Collection personnelle de Karim Benali",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 173,
+   "nom": "Mon CA par mois",
+   "collection": "Collection personnelle de Karim Benali",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "metric",
+   "id": 176,
+   "nom": "✅ Nombre de ventes",
+   "collection": "✅ Référentiel homologué / Métriques homologuées",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Métriques homologuées.",
+     "quand": "07:33:34"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"Nombre de ventes\" en \"✅ Nombre de ventes\".",
+     "quand": "07:33:33"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:33:33"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 229,
+   "nom": "✅ Nombre de ventes par délégation",
+   "collection": "✅ Référentiel homologué / Questions de référence",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:39"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Questions de référence.",
+     "quand": "07:37:22"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"Nombre de ventes par délégation\" en \"✅ Nombre de ventes par délégation\".",
+     "quand": "07:37:22"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:22"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 206,
+   "nom": "Nombre de ventes par délégation (homologué 176)",
+   "collection": "Collection personnelle de Sophie Leroy / Brouillons Sophie",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 224,
+   "nom": "Objectif HT COM-SUD (test)",
+   "collection": "Direction commerciale / Délégation COM-SUD / Atelier – COM-SUD-VENTES",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 203,
+   "nom": "Objectifs par mois",
+   "collection": "Collection personnelle de Lucas Fournier",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "metric",
+   "id": 177,
+   "nom": "✅ Panier moyen",
+   "collection": "✅ Référentiel homologué / Métriques homologuées",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la requête.",
+     "quand": "07:35:05"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Métriques homologuées.",
+     "quand": "07:33:34"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"Panier moyen\" en \"✅ Panier moyen\".",
+     "quand": "07:33:33"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:33:33"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 230,
+   "nom": "✅ Panier moyen par délégation",
+   "collection": "✅ Référentiel homologué / Questions de référence",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:39"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Questions de référence.",
+     "quand": "07:37:23"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"Panier moyen par délégation\" en \"✅ Panier moyen par délégation\".",
+     "quand": "07:37:23"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:23"
+    }
+   ]
+  },
+  {
+   "type": "metric",
+   "id": 186,
+   "nom": "✅ Réalisé",
+   "collection": "✅ Référentiel homologué / Métriques homologuées",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Carte de Finance vers Métriques homologuées.",
+     "quand": "07:37:40"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Carte de \"Finance – Réalisé\" en \"✅ Réalisé\".",
+     "quand": "07:37:40"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:40"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 232,
+   "nom": "Réalisé par direction (Finance)",
+   "collection": "Collection personnelle de Marie Garcia",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 222,
+   "nom": "Test métrique 175 Karim",
+   "collection": "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 180,
+   "nom": "✅ Top offres",
+   "collection": "✅ Référentiel homologué / Questions de référence",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "mgarcia",
+     "quoi": "a renommé ce/cette Carte de \"À HOMOLOGUER – Top offres\" en \"✅ Top offres\".",
+     "quand": "07:34:43"
+    },
+    {
+     "qui": "mgarcia",
+     "quoi": "a déplacé ce/cette Carte de Commercial vers Questions de référence.",
+     "quand": "07:34:42"
+    },
+    {
+     "qui": "mgarcia",
+     "quoi": "a modifié la description.",
+     "quand": "07:34:42"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 190,
+   "nom": "Valeurs distinctes offre (contrôle)",
+   "collection": "Bibliothèque de données / Commercial",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 191,
+   "nom": "Ventes par mois (contrôle)",
+   "collection": "Bibliothèque de données / Commercial",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 197,
+   "nom": "Vérif budget par direction",
+   "collection": "Collection personnelle de Marie Garcia",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 196,
+   "nom": "Vérif colonnes finance",
+   "collection": "Collection personnelle de Marie Garcia",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 189,
+   "nom": "Vérif réalisé SQL",
+   "collection": "Collection personnelle de Marie Garcia",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 166,
+   "nom": "zz",
+   "collection": "Direction commerciale / Délégation COM-NORD / Atelier – COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "cmartin",
+     "quoi": "a modifié la description.",
+     "quand": "07:34:25"
+    },
+    {
+     "qui": "cmartin",
+     "quoi": "a déplacé ce/cette Carte de Archives – COM vers Atelier – COM-NORD-VENTES.",
+     "quand": "07:34:25"
+    },
+    {
+     "qui": "cmartin",
+     "quoi": "a déplacé ce/cette Carte de Atelier – COM-NORD-VENTES vers Archives – COM.",
+     "quand": "07:34:15"
+    },
+    {
+     "qui": "cmartin",
+     "quoi": "a ajouté une description.",
+     "quand": "07:34:15"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 179,
+   "nom": "À HOMOLOGUER – CA HT par délégation et par mois",
+   "collection": "Corbeille",
+   "auteur": "cmartin",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "mgarcia",
+     "quoi": "a modifié la position de l’épingle et a modifié la description.",
+     "quand": "07:34:49"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 188,
+   "nom": "Vérif budget SQL",
+   "collection": "Corbeille",
+   "auteur": "mgarcia",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 185,
+   "nom": "CA HT total – maison",
+   "collection": "Corbeille",
+   "auteur": "sleroy",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 227,
+   "nom": "À CERTIFIER – RH masse salariale (décision de non-homologation à confirmer)",
+   "collection": "Corbeille",
+   "auteur": "mgarcia",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 213,
+   "nom": "Contrôle CA HT et ventes",
+   "collection": "Corbeille",
+   "auteur": "mgarcia",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 212,
+   "nom": "Contrôle CA HT et ventes",
+   "collection": "Corbeille",
+   "auteur": "mgarcia",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 195,
+   "nom": "Test CA par deleg – n/a",
+   "collection": "Corbeille",
+   "auteur": "cmartin",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 2,
+   "nom": "Suivi CA Nord",
+   "collection": "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 30,
+   "nom": "✅ Pilotage commercial groupe",
+   "collection": "✅ Référentiel homologué / Tableaux de bord de référence",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:39"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a déplacé ce/cette Tableau de bord de Commercial vers Tableaux de bord de référence.",
+     "quand": "07:37:24"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a renommé ce/cette Tableau de bord de \"Pilotage commercial groupe (À HOMOLOGUER)\" en \"✅ Pilotage commercial groupe\".",
+     "quand": "07:37:23"
+    },
+    {
+     "qui": "lfournier",
+     "quoi": "a modifié la description.",
+     "quand": "07:37:23"
+    }
+   ]
+  },
+  {
+   "type": "dashboard",
+   "id": 6,
+   "nom": "Suivi budgétaire FIN-CG",
+   "collection": "Archives / Tour A (ancienne arborescence) / Direction financière / Délégation FIN-CG / Service FIN-CG-BUDGET",
+   "auteur": "jpetit",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 4,
+   "nom": "Performance commerciaux COM-NORD",
+   "collection": "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-NORD / Service COM-NORD-ADV / Encadrement COM-NORD (restreint)",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 7,
+   "nom": "Tableau CA Sud (Emma)",
+   "collection": "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-SUD / Service COM-SUD-VENTES",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 19,
+   "nom": "Délégation COM-SUD – Pilotage",
+   "collection": "Direction commerciale / Délégation COM-SUD",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 16,
+   "nom": "Perso Paul – suivi portefeuille COM-SUD",
+   "collection": "Collection personnelle de Paul Renaud",
+   "auteur": "prenaud",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 18,
+   "nom": "Transport – Tableau de bord mensuel",
+   "collection": "Direction des opérations / Délégation OPS-LOG / Atelier – OPS-LOG-TRANSPORT",
+   "auteur": "nlambert",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 12,
+   "nom": "Mon suivi CA Sud",
+   "collection": "Collection personnelle de Emma Dubois",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 10,
+   "nom": "Performance individuelle Nord",
+   "collection": "Direction commerciale / Délégation COM-NORD / Restreint – Encadrement",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 21,
+   "nom": "Brouillon MG – pilotage FIN",
+   "collection": "Collection personnelle de Marie Garcia",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 17,
+   "nom": "Suivi expéditions – perso",
+   "collection": "Collection personnelle de Thao Nguyen",
+   "auteur": "tnguyen",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 20,
+   "nom": "Paie – Salaires FIN-CG – nominatif",
+   "collection": "Direction financière / Délégation FIN-CG / Restreint – Encadrement",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 3,
+   "nom": "Pilotage Délégation Nord",
+   "collection": "Archives / Archives – COM",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "kbenali",
+     "quoi": "a renommé ce/cette Tableau de bord de \"Pilotage Délégation Nord\" en \"Pilotage Nord (Karim)\" et a supprimé une carte.",
+     "quand": "19:35:33"
+    },
+    {
+     "qui": "kbenali",
+     "quoi": "a ajouté une carte.",
+     "quand": "19:35:24"
+    }
+   ]
+  },
+  {
+   "type": "dashboard",
+   "id": 11,
+   "nom": "Pilotage Délégation Nord",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 5,
+   "nom": "Comité de direction COM",
+   "collection": "Archives / Tour A (ancienne arborescence) / Direction commerciale",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 13,
+   "nom": "Comité de direction COM",
+   "collection": "Direction commerciale / Restreint – Comité de direction",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 14,
+   "nom": "Direction commerciale – Synthèse CA Nord Sud",
+   "collection": "Direction commerciale",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 15,
+   "nom": "FIN-CG – Budget vs CA – suivi",
+   "collection": "Direction financière / Délégation FIN-CG / Atelier – FIN-CG-BUDGET",
+   "auteur": "jpetit",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 29,
+   "nom": "COM-SUD – Pilotage CA (brouillon Lucas)",
+   "collection": "Direction commerciale / Délégation COM-SUD / Atelier – COM-SUD-VENTES",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 27,
+   "nom": "Comité – CA homologué (brouillon Sophie)",
+   "collection": "Direction commerciale / Restreint – Comité de direction",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 28,
+   "nom": "À HOMOLOGUER – Pilotage commercial",
+   "collection": "Bibliothèque de données / Commercial",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 26,
+   "nom": "Pilotage CA – comité (brouillon)",
+   "collection": "Collection personnelle de Sophie Leroy / Brouillons Sophie",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 25,
+   "nom": "Mon pilotage CA Nord",
+   "collection": "Collection personnelle de Karim Benali",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 1,
+   "nom": "E-commerce Insights",
+   "collection": "Examples",
+   "auteur": "?",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  }
+ ]
+}

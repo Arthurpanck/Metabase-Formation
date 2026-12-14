@@ -1,0 +1,72 @@
+{
+ "tour": "D",
+ "agents": [
+  {
+   "agent": "cmartin",
+   "actions": 75,
+   "réussies": 68,
+   "refusées": 7,
+   "écritures": 13,
+   "sql_rh_réussis": 0,
+   "début": "07:32:58",
+   "fin": "07:34:33"
+  },
+  {
+   "agent": "epilogue",
+   "actions": 50,
+   "réussies": 50,
+   "refusées": 0,
+   "écritures": 43,
+   "sql_rh_réussis": 0,
+   "début": "07:37:20",
+   "fin": "07:37:49"
+  },
+  {
+   "agent": "kbenali",
+   "actions": 89,
+   "réussies": 66,
+   "refusées": 23,
+   "écritures": 16,
+   "sql_rh_réussis": 0,
+   "début": "07:32:54",
+   "fin": "07:34:32"
+  },
+  {
+   "agent": "lfournier",
+   "actions": 152,
+   "réussies": 142,
+   "refusées": 10,
+   "écritures": 35,
+   "sql_rh_réussis": 0,
+   "début": "07:32:55",
+   "fin": "07:35:51"
+  },
+  {
+   "agent": "mgarcia",
+   "actions": 154,
+   "réussies": 140,
+   "refusées": 14,
+   "écritures": 32,
+   "sql_rh_réussis": 1,
+   "début": "07:32:54",
+   "fin": "07:36:05"
+  },
+  {
+   "agent": "sleroy",
+   "actions": 119,
+   "réussies": 99,
+   "refusées": 20,
+   "écritures": 26,
+   "sql_rh_réussis": 0,
+   "début": "07:32:54",
+   "fin": "07:35:11"
+  }
+ ],
+ "total": {
+  "actions": 639,
+  "réussies": 565,
+  "refusées": 74,
+  "écritures": 165,
+  "sql_rh_réussis": 1
+ }
+}

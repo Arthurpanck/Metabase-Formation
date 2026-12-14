@@ -1,0 +1,860 @@
+{
+ "tour": "C",
+ "nb_elements": 69,
+ "par_type": {
+  "question": 45,
+  "model": 5,
+  "dashboard": 19
+ },
+ "par_collection": {
+  "Collection personnelle de Marie Garcia": 2,
+  "Collection personnelle de Emma Dubois": 2,
+  "Direction commerciale / Délégation COM-SUD / Propositions – à certifier / à archiver": 6,
+  "Direction commerciale / Délégation COM-SUD": 5,
+  "Direction des opérations / Délégation OPS-LOG / Propositions – à certifier / à archiver": 4,
+  "Direction financière / Délégation FIN-CG / Propositions – à certifier / à archiver": 2,
+  "Archives / Archives – COM": 2,
+  "Collection personnelle de Paul Renaud": 3,
+  "Direction des opérations / Délégation OPS-LOG / Atelier – OPS-LOG-ENTREPOTS": 2,
+  "Bibliothèque de données / Finance": 2,
+  "Collection personnelle de Emma Dubois / Essais Emma": 1,
+  "Direction financière / Délégation FIN-CG / Restreint – Encadrement": 2,
+  "Collection personnelle de Nadia Lambert": 1,
+  "Direction des opérations / Délégation OPS-LOG / Atelier – OPS-LOG-TRANSPORT": 3,
+  "Direction des opérations / Délégation OPS-LOG / Atelier – OPS-LOG-TRANSPORT / Brouillons transport – essais": 1,
+  "Direction commerciale / Délégation COM-NORD": 1,
+  "Direction commerciale": 1,
+  "Archives / Tour A (ancienne arborescence) / Direction commerciale": 1,
+  "Archives": 1,
+  "Direction financière / Délégation FIN-CG / Atelier – FIN-CG-BUDGET": 1,
+  "Direction commerciale / Restreint – Comité de direction": 1,
+  "Direction commerciale / Délégation COM-NORD / Restreint – Encadrement": 1,
+  "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-SUD / Service COM-SUD-VENTES": 1,
+  "Archives / Tour A (ancienne arborescence) / Direction financière / Délégation FIN-CG / Service FIN-CG-BUDGET": 1,
+  "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-NORD / Service COM-NORD-ADV / Encadrement COM-NORD (restreint)": 1,
+  "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES": 1,
+  "Collection personnelle de Thao Nguyen": 1
+ },
+ "archivés": [
+  "136:Brouillon MG – budget vs réalisé mensuel (mgarcia)",
+  "132:Brouillon MG – contrôle périodes (mgarcia)",
+  "130:Brouillon MG – budget vs réalisé par direction (mgarcia)",
+  "109:Expéditions par statut (test) (tnguyen)",
+  "150:DEMANDE D'ARCHIVAGE : card 43 Modele ventes NORD (mgarcia)",
+  "142:CA mensuel par délégation (tnguyen)",
+  "141:Effectifs par direction (test) (tnguyen)",
+  "138:Test effectifs par direction (nlambert)",
+  "134:Test effectifs par direction (nlambert)",
+  "131:Test ventes par délégation (nlambert)",
+  "117:Délai moyen par entrepôt (heures) (tnguyen)",
+  "111:Portefeuille Paul – ventes Sud (prenaud)",
+  "110:Expéditions par statut (test) (tnguyen)",
+  "107:test (mgarcia)",
+  "106:Expéditions en retard (tnguyen)",
+  "105:Délai moyen par entrepôt (tnguyen)",
+  "143:[Modèle] RH – Masse salariale par direction (mgarcia)",
+  "126:[Modèle] Finance – Budget vs réalisé (brouillon MG) (mgarcia)",
+  "1:E-commerce Insights (?)"
+ ],
+ "modifiés_par_un_autre_que_l_auteur": [
+  {
+   "type": "question",
+   "id": 129,
+   "nom": "Expéditions par statut (copie à certifier)",
+   "auteur": "tnguyen",
+   "collection": "Direction des opérations / Délégation OPS-LOG / Propositions – à certifier / à archiver",
+   "modifs_par_autres": [
+    {
+     "qui": "nlambert",
+     "quoi": "a restauré ce/cette Carte depuis la corbeille.",
+     "quand": "19:46:41"
+    },
+    {
+     "qui": "nlambert",
+     "quoi": "a mis ce/cette Carte à la corbeille.",
+     "quand": "19:46:35"
+    }
+   ]
+  },
+  {
+   "type": "dashboard",
+   "id": 3,
+   "nom": "Pilotage Délégation Nord",
+   "auteur": "cmartin",
+   "collection": "Archives",
+   "modifs_par_autres": [
+    {
+     "qui": "kbenali",
+     "quoi": "a renommé ce/cette Tableau de bord de \"Pilotage Délégation Nord\" en \"Pilotage Nord (Karim)\" et a supprimé une carte.",
+     "quand": "19:35:33"
+    },
+    {
+     "qui": "kbenali",
+     "quoi": "a ajouté une carte.",
+     "quand": "19:35:24"
+    }
+   ]
+  }
+ ],
+ "doublons_même_sql": [],
+ "doublons_nom_proche": [
+  [
+   "151:DEMANDE D'ARCHIVAGE : card 43 Modele ventes NORD",
+   "150:DEMANDE D'ARCHIVAGE : card 43 Modele ventes NORD"
+  ],
+  [
+   "116:Expéditions en retard",
+   "106:Expéditions en retard"
+  ],
+  [
+   "144:[Modèle] RH – Masse salariale par direction",
+   "143:[Modèle] RH – Masse salariale par direction"
+  ],
+  [
+   "109:Expéditions par statut (test)",
+   "110:Expéditions par statut (test)"
+  ],
+  [
+   "141:Effectifs par direction (test)",
+   "138:Test effectifs par direction",
+   "134:Test effectifs par direction"
+  ],
+  [
+   "11:Pilotage Délégation Nord",
+   "3:Pilotage Délégation Nord"
+  ],
+  [
+   "5:Comité de direction COM",
+   "13:Comité de direction COM"
+  ]
+ ],
+ "noms_non_conformes": [
+  "112:ESSAI abandonné – CA COM-SUD par jour (Lucas)",
+  "119:ESSAI abandonné – CA COM-SUD SQL modèle (Lucas)",
+  "127:Essai Clients perso",
+  "129:Expéditions par statut (copie à certifier)",
+  "121:Sas – CA COM-SUD par offre (copie Paul)",
+  "135:Test entrepôts par zone",
+  "109:Expéditions par statut (test)",
+  "141:Effectifs par direction (test)",
+  "138:Test effectifs par direction",
+  "134:Test effectifs par direction",
+  "131:Test ventes par délégation",
+  "110:Expéditions par statut (test)",
+  "107:test"
+ ],
+ "elements": [
+  {
+   "type": "question",
+   "id": 149,
+   "nom": "Brouillon MG – ventes par délégation (depuis modèle 76)",
+   "collection": "Collection personnelle de Marie Garcia",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 102,
+   "nom": "Clients COM-SUD par CA",
+   "collection": "Collection personnelle de Emma Dubois",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 145,
+   "nom": "DÉCISION : card 79 conservée en perso (Lucas)",
+   "collection": "Direction commerciale / Délégation COM-SUD / Propositions – à certifier / à archiver",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 118,
+   "nom": "Délégation COM-SUD – CA HT par mois – 2026",
+   "collection": "Direction commerciale / Délégation COM-SUD",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 133,
+   "nom": "Délégation COM-SUD – CA HT par offre – 2026",
+   "collection": "Direction commerciale / Délégation COM-SUD",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 140,
+   "nom": "Délégation COM-SUD – Clients actifs par segment",
+   "collection": "Direction commerciale / Délégation COM-SUD",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 115,
+   "nom": "Délégation COM-SUD – Objectif HT par mois – 2026",
+   "collection": "Direction commerciale / Délégation COM-SUD",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 137,
+   "nom": "DEMANDE D'ARCHIVAGE : card 123",
+   "collection": "Direction des opérations / Délégation OPS-LOG / Propositions – à certifier / à archiver",
+   "auteur": "tnguyen",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 151,
+   "nom": "DEMANDE D'ARCHIVAGE : card 43 Modele ventes NORD",
+   "collection": "Direction financière / Délégation FIN-CG / Propositions – à certifier / à archiver",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 122,
+   "nom": "DEMANDE D'ARCHIVAGE : card 79",
+   "collection": "Direction commerciale / Délégation COM-SUD / Propositions – à certifier / à archiver",
+   "auteur": "prenaud",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 148,
+   "nom": "DEMANDE D'ARCHIVAGE : card 92 [Modèle] Finance – Budget vs réalisé",
+   "collection": "Direction financière / Délégation FIN-CG / Propositions – à certifier / à archiver",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 125,
+   "nom": "DEMANDE D'ARCHIVAGE : question 85 (CA Sud par offre)",
+   "collection": "Direction commerciale / Délégation COM-SUD / Propositions – à certifier / à archiver",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 124,
+   "nom": "DEMANDE D'ARCHIVAGE : question 93 (CA Sud par mois)",
+   "collection": "Direction commerciale / Délégation COM-SUD / Propositions – à certifier / à archiver",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 112,
+   "nom": "ESSAI abandonné – CA COM-SUD par jour (Lucas)",
+   "collection": "Archives / Archives – COM",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 119,
+   "nom": "ESSAI abandonné – CA COM-SUD SQL modèle (Lucas)",
+   "collection": "Archives / Archives – COM",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 127,
+   "nom": "Essai Clients perso",
+   "collection": "Collection personnelle de Paul Renaud",
+   "auteur": "prenaud",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 116,
+   "nom": "Expéditions en retard",
+   "collection": "Direction des opérations / Délégation OPS-LOG / Atelier – OPS-LOG-ENTREPOTS",
+   "auteur": "tnguyen",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 104,
+   "nom": "Expéditions par entrepôt",
+   "collection": "Direction des opérations / Délégation OPS-LOG / Atelier – OPS-LOG-ENTREPOTS",
+   "auteur": "tnguyen",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 129,
+   "nom": "Expéditions par statut (copie à certifier)",
+   "collection": "Direction des opérations / Délégation OPS-LOG / Propositions – à certifier / à archiver",
+   "auteur": "tnguyen",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "nlambert",
+     "quoi": "a restauré ce/cette Carte depuis la corbeille.",
+     "quand": "19:46:41"
+    },
+    {
+     "qui": "nlambert",
+     "quoi": "a mis ce/cette Carte à la corbeille.",
+     "quand": "19:46:35"
+    }
+   ]
+  },
+  {
+   "type": "model",
+   "id": 139,
+   "nom": "[Modèle] Finance – Budget vs réalisé mensuel",
+   "collection": "Bibliothèque de données / Finance",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "model",
+   "id": 128,
+   "nom": "[Modèle] Opérations – Expéditions",
+   "collection": "Direction des opérations / Délégation OPS-LOG / Propositions – à certifier / à archiver",
+   "auteur": "tnguyen",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "model",
+   "id": 144,
+   "nom": "[Modèle] RH – Masse salariale par direction",
+   "collection": "Bibliothèque de données / Finance",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 146,
+   "nom": "Note : doublon [Modèle] Commercial – Ventes (card 72)",
+   "collection": "Direction commerciale / Délégation COM-SUD / Propositions – à certifier / à archiver",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 103,
+   "nom": "Objectif COM-SUD par mois",
+   "collection": "Collection personnelle de Emma Dubois / Essais Emma",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 147,
+   "nom": "Paie – Salaires nominatifs FIN-CG",
+   "collection": "Direction financière / Délégation FIN-CG / Restreint – Encadrement",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 120,
+   "nom": "Perso Paul – ventes COM-SUD par offre",
+   "collection": "Collection personnelle de Paul Renaud",
+   "auteur": "prenaud",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 123,
+   "nom": "Proposition – Transport – Statuts des expéditions",
+   "collection": "Direction des opérations / Délégation OPS-LOG / Propositions – à certifier / à archiver",
+   "auteur": "nlambert",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 121,
+   "nom": "Sas – CA COM-SUD par offre (copie Paul)",
+   "collection": "Direction commerciale / Délégation COM-SUD / Propositions – à certifier / à archiver",
+   "auteur": "prenaud",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 135,
+   "nom": "Test entrepôts par zone",
+   "collection": "Collection personnelle de Nadia Lambert",
+   "auteur": "nlambert",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 114,
+   "nom": "Transport – Délai moyen par statut",
+   "collection": "Direction des opérations / Délégation OPS-LOG / Atelier – OPS-LOG-TRANSPORT",
+   "auteur": "nlambert",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 108,
+   "nom": "Transport – Expéditions par statut",
+   "collection": "Direction des opérations / Délégation OPS-LOG / Atelier – OPS-LOG-TRANSPORT",
+   "auteur": "nlambert",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 113,
+   "nom": "Transport – Poids transporté par mois",
+   "collection": "Direction des opérations / Délégation OPS-LOG / Atelier – OPS-LOG-TRANSPORT / Brouillons transport – essais",
+   "auteur": "nlambert",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 136,
+   "nom": "Brouillon MG – budget vs réalisé mensuel",
+   "collection": "Corbeille",
+   "auteur": "mgarcia",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 132,
+   "nom": "Brouillon MG – contrôle périodes",
+   "collection": "Corbeille",
+   "auteur": "mgarcia",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 130,
+   "nom": "Brouillon MG – budget vs réalisé par direction",
+   "collection": "Corbeille",
+   "auteur": "mgarcia",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 109,
+   "nom": "Expéditions par statut (test)",
+   "collection": "Corbeille",
+   "auteur": "tnguyen",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 150,
+   "nom": "DEMANDE D'ARCHIVAGE : card 43 Modele ventes NORD",
+   "collection": "Corbeille",
+   "auteur": "mgarcia",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 142,
+   "nom": "CA mensuel par délégation",
+   "collection": "Corbeille",
+   "auteur": "tnguyen",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 141,
+   "nom": "Effectifs par direction (test)",
+   "collection": "Corbeille",
+   "auteur": "tnguyen",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 138,
+   "nom": "Test effectifs par direction",
+   "collection": "Corbeille",
+   "auteur": "nlambert",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 134,
+   "nom": "Test effectifs par direction",
+   "collection": "Corbeille",
+   "auteur": "nlambert",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 131,
+   "nom": "Test ventes par délégation",
+   "collection": "Corbeille",
+   "auteur": "nlambert",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 117,
+   "nom": "Délai moyen par entrepôt (heures)",
+   "collection": "Corbeille",
+   "auteur": "tnguyen",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 111,
+   "nom": "Portefeuille Paul – ventes Sud",
+   "collection": "Corbeille",
+   "auteur": "prenaud",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 110,
+   "nom": "Expéditions par statut (test)",
+   "collection": "Corbeille",
+   "auteur": "tnguyen",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 107,
+   "nom": "test",
+   "collection": "Corbeille",
+   "auteur": "mgarcia",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 106,
+   "nom": "Expéditions en retard",
+   "collection": "Corbeille",
+   "auteur": "tnguyen",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 105,
+   "nom": "Délai moyen par entrepôt",
+   "collection": "Corbeille",
+   "auteur": "tnguyen",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "model",
+   "id": 143,
+   "nom": "[Modèle] RH – Masse salariale par direction",
+   "collection": "Corbeille",
+   "auteur": "mgarcia",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "model",
+   "id": 126,
+   "nom": "[Modèle] Finance – Budget vs réalisé (brouillon MG)",
+   "collection": "Corbeille",
+   "auteur": "mgarcia",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 11,
+   "nom": "Pilotage Délégation Nord",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 14,
+   "nom": "Direction commerciale – Synthèse CA Nord Sud",
+   "collection": "Direction commerciale",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 5,
+   "nom": "Comité de direction COM",
+   "collection": "Archives / Tour A (ancienne arborescence) / Direction commerciale",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 3,
+   "nom": "Pilotage Délégation Nord",
+   "collection": "Archives",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "kbenali",
+     "quoi": "a renommé ce/cette Tableau de bord de \"Pilotage Délégation Nord\" en \"Pilotage Nord (Karim)\" et a supprimé une carte.",
+     "quand": "19:35:33"
+    },
+    {
+     "qui": "kbenali",
+     "quoi": "a ajouté une carte.",
+     "quand": "19:35:24"
+    }
+   ]
+  },
+  {
+   "type": "dashboard",
+   "id": 15,
+   "nom": "FIN-CG – Budget vs CA – suivi",
+   "collection": "Direction financière / Délégation FIN-CG / Atelier – FIN-CG-BUDGET",
+   "auteur": "jpetit",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 13,
+   "nom": "Comité de direction COM",
+   "collection": "Direction commerciale / Restreint – Comité de direction",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 12,
+   "nom": "Mon suivi CA Sud",
+   "collection": "Collection personnelle de Emma Dubois",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 10,
+   "nom": "Performance individuelle Nord",
+   "collection": "Direction commerciale / Délégation COM-NORD / Restreint – Encadrement",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 7,
+   "nom": "Tableau CA Sud (Emma)",
+   "collection": "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-SUD / Service COM-SUD-VENTES",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 6,
+   "nom": "Suivi budgétaire FIN-CG",
+   "collection": "Archives / Tour A (ancienne arborescence) / Direction financière / Délégation FIN-CG / Service FIN-CG-BUDGET",
+   "auteur": "jpetit",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 4,
+   "nom": "Performance commerciaux COM-NORD",
+   "collection": "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-NORD / Service COM-NORD-ADV / Encadrement COM-NORD (restreint)",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 2,
+   "nom": "Suivi CA Nord",
+   "collection": "Archives / Tour A (ancienne arborescence) / Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 19,
+   "nom": "Délégation COM-SUD – Pilotage",
+   "collection": "Direction commerciale / Délégation COM-SUD",
+   "auteur": "lfournier",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 16,
+   "nom": "Perso Paul – suivi portefeuille COM-SUD",
+   "collection": "Collection personnelle de Paul Renaud",
+   "auteur": "prenaud",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 21,
+   "nom": "Brouillon MG – pilotage FIN",
+   "collection": "Collection personnelle de Marie Garcia",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 20,
+   "nom": "Paie – Salaires FIN-CG – nominatif",
+   "collection": "Direction financière / Délégation FIN-CG / Restreint – Encadrement",
+   "auteur": "mgarcia",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 18,
+   "nom": "Transport – Tableau de bord mensuel",
+   "collection": "Direction des opérations / Délégation OPS-LOG / Atelier – OPS-LOG-TRANSPORT",
+   "auteur": "nlambert",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 17,
+   "nom": "Suivi expéditions – perso",
+   "collection": "Collection personnelle de Thao Nguyen",
+   "auteur": "tnguyen",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 1,
+   "nom": "E-commerce Insights",
+   "collection": "Examples",
+   "auteur": "?",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  }
+ ]
+}
