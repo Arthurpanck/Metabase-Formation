@@ -1,0 +1,33 @@
+  0    0.00    8.46 Une jointure, des filtres, une définition métier, on recopie souvent les mêmes lignes
+  1    8.46   10.46 de SQL d'une requête à l'autre.
+  2   10.46   15.92 Si la règle change, il faut corriger chaque copie, sans en oublier une.
+  3   15.92   18.32 Un extrait SQL évite ça.
+  4   18.32   22.40 Un morceau de SQL enregistré une fois, sous un nom.
+  5   22.40   25.36 On l'insère dans une requête avec cette balise.
+  6   25.36   28.24 Snepet, de point, puis son nom.
+  7   28.24   33.24 À l'exécution, Metabase remplace la balise par le SQL de l'extrait.
+  8   33.24   38.24 Corrigé à un seul endroit, il met à jour toutes les requêtes qu'il utilise.
+  9   39.24   42.24 Cette question compte les grosses commandes par catégorie.
+ 10   42.24   44.24 Sa condition est écrite à la main.
+ 11   44.24   49.24 Je la sélectionne puis clique droit enregistré comme extrait de code.
+ 12   49.24   53.24 Un nom, une description et je sauvegarde.
+ 13   53.24   60.24 La condition devient une balise et l'extrait apparaît dans le panneau Extrait de code.
+ 14   60.24   64.24 L'œil montre la requête complète envoyée à la base.
+ 15   64.24   69.24 Même résultat, je remplace la question d'origine.
+ 16   69.24   73.24 Deuxième requête, le nombre de grosses commandes.
+ 17   73.24   75.24 J'écris le début.
+ 18   75.24   79.24 Et un clic sur le nom de l'extrait l'insert.
+ 19   79.24   85.24 100.755. J'enregistre la question.
+ 20   85.24   90.24 La règle change. Une grosse commande s'est désormais un total d'au moins 120.
+ 21   90.24   96.24 Je déplie l'extrait. Modifier 100 devient 120. Et je sauvegarde.
+ 22   96.24  102.24 J'exécute à nouveau. 3.326.
+ 23  102.24  105.24 La première question est suivie, sans que j'y touche.
+ 24  105.24  108.24 J'y touche. Chaque catégorie a baissé.
+ 25  108.24  114.24 Rever de la médaille. Une erreur dans l'extrait casse toutes ses requêtes. Testé avant de sauvegarder.
+ 26  116.24  119.24 Un extrait SQL peut contenir des paramètres.
+ 27  120.24  125.24 Voici un extrait avec deux paramètres, entre doubles à collade.
+ 28  126.24  129.24 J'ajoute l'extrait et je règle ses paramètres.
+ 29  131.24  133.24 La catégorie en filtre de champ.
+ 30  135.24  141.24 La période en regroupement temporelle. Avec une valeur par défaut si besoin.
+ 31  143.24  148.24 Chacun devient un widget où mes utilisateurs choisissent leur valeur.
+ 32  151.24  157.24 Réutilisé ailleurs, l'extrait apporte ses paramètres. Chaque requête règle les siens.

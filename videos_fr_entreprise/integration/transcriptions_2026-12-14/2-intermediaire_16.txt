@@ -1,0 +1,54 @@
+  0    0.00    8.44 Le graphique combiné, vous connaissez. Deux indicateurs découpés de la même façon,
+  1    8.44    9.44 par mois.
+  2    9.44   12.36 Chiffre d'affaires en barre, commande en courbe à droite.
+  3   12.36   14.36 Un simple réglage d'affichage.
+  4   14.36   16.88 Un graphique complexe va plus loin.
+  5   16.88   22.48 Le chiffre d'affaires est réparti par catégorie, mais la courbe des clients reste globale.
+  6   22.48   25.08 Les séries n'ont plus le même découpage.
+  7   25.08   29.36 Or, une question applique le même regroupement à toutes les métriques.
+  8   29.36   31.64 Et ce total ne s'additionne pas.
+  9   31.64   35.32 Un client qui achète dans deux catégories contrait deux fois.
+ 10   35.32   38.08 Voici deux méthodes sans SQL.
+ 11   38.08   40.96 Réunir deux questions sur un tableau de bord.
+ 12   40.96   44.00 Ou SOME-F dans une seule question.
+ 13   44.00   46.12 Voyons-le dans Metabase.
+ 14   46.12   51.92 Sur ce tableau de bord, le chiffre d'affaires de chaque mois répartit par catégories de produits.
+ 15   51.92   56.40 À côté, le nombre de clients du mois, toute catégorie confondue.
+ 16   56.40   59.68 Ouvrons cette question pour voir le blocage de prêt.
+ 17   59.68   64.96 Dans l'éditeur, la question fait la somme du total, par moi et par catégorie.
+ 18   64.96   69.64 J'ajoute le nombre de clients, le nombre de valeurs distinctes de clients.
+ 19   69.64   73.80 Mais le regroupement vaut pour toutes les métriques.
+ 20   73.80   78.52 D'ailleurs, Metabase ne trace même pas cette deuxième métrique.
+ 21   78.52   82.36 En SQL, on s'en sort avec une astuce.
+ 22   82.36   85.20 Le total glissé comme une fausse catégorie.
+ 23   85.20   88.66 Première façon, sur le tableau de bord.
+ 24   88.66   91.60 On garde les deux questions et on les combine.
+ 25   91.60   97.84 En mode édition, je survole le graphique du chiffre d'affaires et je clique sur « Visualiser
+ 26   97.84  103.76 autrement ». Dans « Ajouter plus de données », je cherche « Client par mois » et je l'ajoute.
+ 27  103.76  109.32 Les deux questions sont alignées mois par mois, mais les clients s'empilent sur les
+ 28  109.32  110.32 bars.
+ 29  110.32  115.32 Plutôt que le type combiné qui choisirait seul la courbe, j'ouvre les paramètres.
+ 30  115.32  117.32 Chaque série a ses réglages.
+ 31  117.32  124.32 Pour les clients, du bleu, type d'affichage en courbe, en pointillé, et l'axe à droite.
+ 32  124.32  129.32 Les bars restent empilés, et la courbe a sa propre échelle, à droite.
+ 33  129.32  133.32 Les séries portent le nom de la question. Je raccourcie ces noms.
+ 34  133.32  142.20 Onglet axe. Je nomme l'axe de gauche, chiffre d'affaires, et celui de droite,
+ 35  142.20  148.12 nombre de clients. Un titre clair, sauvegardé, et j'enregistre le tableau de bord.
+ 36  148.12  155.20 Et voilà, la répartition est le total sur un même graphique, sans SQL.
+ 37  155.20  160.84 En décembre, l'infobule donne les quatre catégories et les 360 clients du mois.
+ 38  160.84  166.84 Une condition. Les deux questions doivent être regroupées sur la même période, ici par
+ 39  166.84  173.14 moi, sinon le graphique est faux. Et un filtre du tableau de bord doit être relié à chacune
+ 40  173.14  179.40 des deux questions. Deuxième façon, pour en faire une question à part entière. La catégorie
+ 41  179.40  185.12 passe du regroupement au métrique. Dans l'éditeur, je retire la catégorie du regroupement,
+ 42  185.12  192.88 puis la somme. Nouvelle métrique, expression personnalisée, sumf, la somme du total si la
+ 43  192.88  200.80 catégorie vaut du Hickey. Je la nomme du Hickey et de même pour gadget, gizmo et widget.
+ 44  200.80  207.36 Puis le nombre de clients, distincts de clients, nommés clients.
+ 45  207.36  215.76 Je visualise une colonne par catégorie plus les clients par moins seulement.
+ 46  215.76  221.68 L'empilement de la question est conservé. Les clients s'empilent aussi en fines tranches au sommet.
+ 47  221.68  228.04 Et en empilant, mes tabaises ne séparent plus les axes. Dans les réglages onglet « donner »
+ 48  228.04  233.52 je règle la série client, courbe, pointillée et l'axe à droite.
+ 49  233.52  241.72 Même graphique, dans une seule question. La limite. Une expression par catégorie a
+ 50  241.72  248.50 complété si une catégorie s'ajoute. Deux unités différentes. C'est le cas où un second axe est
+ 51  248.50  254.70 légitime. Mais nommez toujours les deux axes et distinguez la courbe des bars. Une autre forme,
+ 52  254.70  261.04 un autre style. Le SQL reste utile quand le total suit une règle que l'éditeur ne sait
+ 53  261.04  268.84 pas écrire. Sinon, visualisez autrement sur un tableau de bord ou une expression par catégorie dans une seule question.

@@ -247,6 +247,10 @@ reprise telle quelle (59 vidéos, dont l'Intermédiaire corrigé : Jointures 05 
   lien vers l'article Metabase sur Markdown (Débutant 16, qui montre une carte de texte en Markdown) ; « À voir avant »
   d'Avancé 10 Transformations : Metabase et votre base (01) et Requêtes SQL (04) au lieu de Paramètres SQL simples.
   Reste ouvert : Débutant 08 « Choisir le bon graphique » annonce un PDF à télécharger, sans lien dans la fiche.
+- **Avancé 08** « Extraits SQL Metabase » : carte de renvois retirée (« Filtre de champ. Paramètres simples. Filtre de
+  tableau de bord. Chacun a sa vidéo dans cette playlist. Prochaine vidéo, Metabot et SQL. ») ; coupe à 159,3 s, 1,1 s
+  après « Chaque requête règle les siens. », puis fin animée commune (`ajouter_fin.py --coupe 159.3`) ; 2:54 → 2:42,
+  −16,2 LUFS ; aucun crédit ElevenLabs (branche `claude/avance08-coupe-240`).
 - **Transcriptions** de l'audio livré des 59 vidéos : [`integration/transcriptions_2026-12-14/`](integration/transcriptions_2026-12-14/).
 
 ## Playlists
@@ -259,7 +263,7 @@ sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 | --- | --- | --- | --- |
 | [1-debutant/](1-debutant/) | Débutant | 28 | 97:04 |
 | [2-intermediaire/](2-intermediaire/) | Intermédiaire | 21 | 88:53 |
-| [3-avance/](3-avance/) | Avancé | 10 | 50:50 |
+| [3-avance/](3-avance/) | Avancé | 10 | 50:38 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
 renvoie chaque vidéo retouchée vers son fichier actuel.

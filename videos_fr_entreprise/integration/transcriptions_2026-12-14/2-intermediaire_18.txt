@@ -1,0 +1,48 @@
+  0    0.00    5.00 Voici pilotage commercial.
+  1    5.00    9.00 Je descends jusqu'à la carte et clique sur le Texas.
+  2    9.00   12.00 Le filtre État passe au Texas.
+  3   12.00   16.00 Comment ouvrir la fiche d'un produit d'un clic, puis revenir ?
+  4   16.00   18.00 Deux étapes.
+  5   18.00   22.00 Une destination personnalisée pour l'aller, une carte de lien pour le retour.
+  6   22.00   24.00 Première étape.
+  7   24.00   27.00 La destination personnalisée.
+  8   27.00   29.00 Le clic ouvre un autre contenu.
+  9   29.00   33.94 Parfait pour passer d'une liste à une fiche détaillée avec la valeur cliquée et les
+ 10   33.94   34.94 filtres en cours.
+ 11   34.94   39.94 Mod édition
+ 12   39.94   44.26 Sur meilleur produit, l'icône comportement au clic.
+ 13   44.26   48.26 Sur un tableau, chaque colonne a son propre comportement.
+ 14   48.26   50.22 Je choisis celle du produit.
+ 15   50.22   53.94 Puis, allez vers une destination personnalisée.
+ 16   53.94   57.02 Tableau de bord, question ou URL.
+ 17   57.02   63.02 Ce sera un tableau de bord. Dans équipe commerciale, fiche produit.
+ 18   63.02   68.02 On peut même viser un onglet précis. Ici, vente.
+ 19   68.02   75.02 Reste à transmettre des valeurs. Le filtre produit reçoit la colonne du produit cliqué.
+ 20   75.02   81.02 Et le filtre état reprend la valeur du filtre état de ce tableau de bord.
+ 21   81.02   85.02 Terminé, sauvegarder.
+ 22   85.02   87.02 Les produits deviennent des liens.
+ 23   87.82   89.82 Le Texas est toujours choisi.
+ 24   89.82   93.02 Je clique sur Aérodynamic Linencote.
+ 25   93.62   96.32 La fiche produit s'ouvre sur l'onglet Vente.
+ 26   97.02   99.82 Filtrée sur ce produit et sur le Texas.
+ 27  101.12  103.72 Les avis des clients sont dans l'onglet Voisin.
+ 28  103.72  104.72 Avis.
+ 29  105.82  107.02 Bon à savoir.
+ 30  107.22  111.52 Une URL externe s'ouvre dans un nouvel onglet du navigateur.
+ 31  112.72  114.02 Deuxième étape.
+ 32  114.02  118.44 Les cartes de lien posées sur la page vers un autre contenu.
+ 33  118.44  124.68 Elles guide la navigation, vue d'ensemble rapport voisin, mais sans transmettre de filtre.
+ 34  125.18  127.68 Sur la fiche, ajoutons un retour.
+ 35  127.68  131.68 Mode édition, icône de lien, puis lien.
+ 36  132.32  134.32 Je tape pilotage
+ 37  134.82  137.52 et je choisis pilotage commercial.
+ 38  139.32  140.52 Sauvegarder
+ 39  141.62  143.92 La carte de lien est en place.
+ 40  144.02  149.38 Un clic et je retrouve pilotage commercial.
+ 41  149.38  155.26 Le Texas est resté choisi.
+ 42  155.26  157.46 Metabase retient vos derniers filtres.
+ 43  157.46  160.54 La carte de lien, elle, n'a rien transmis.
+ 44  160.54  165.90 Bon à savoir, une carte de lien peut aussi pointer vers une adresse web.
+ 45  165.90  172.06 En résumé, la destination personnalisée ouvre la fiche de l'élément cliqué.
+ 46  172.06  175.06 La carte de lien ramène à la vue d'ensemble.
+ 47  176.06  179.06 À vous de jouer. Rendez vos tableaux de bord interactifs.

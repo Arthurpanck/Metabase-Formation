@@ -1,0 +1,62 @@
+  0    0.00    8.12 Les métriques comptent parmi les notions les plus importantes de Metabase. Trois collègues
+  1    8.12   14.96 calculent le chiffre d'affaires, trois résultats différents. Chacun a fait ses choix, avec
+  2   14.96   21.92 ou sans les taxes, avant ou après les remises. Une métrique règle ça. Un calcul officiel
+  3   21.92   28.16 définit une fois réutilisé par tous. Elle réunit trois choses, des données, une
+  4   28.16   34.00 formule et des dimensions pour l'analyser. La formule peut être une simple somme ou
+  5   34.00   40.86 un ratio, un panier moyen, un tout de remise avec sa condition intégrée. Ensuite, tout
+  6   40.86   45.10 le monde l'utilise de la même façon, dans ses questions et ses tableaux de bord, et
+  7   45.10   51.54 l'aventile comme il veut, par moi, par catégorie, par région, le calcul lui ne bouge pas.
+  8   51.54   54.28 Créais-en une.
+  9   54.28   57.34 Ouvrez maitrisques, puis cliquez sur le plus.
+ 10   57.34   59.34 Les données.
+ 11   59.34   61.02 La table commande.
+ 12   61.02   66.02 Dans la formule, choisissez Somme de la colonne totale.
+ 13   66.02   69.94 Le filtre, lui, reste facultatif.
+ 14   69.94   76.74 Sauf gardez-la sous le nom chiffre d'affaires dans une collection.
+ 15   76.74   78.82 Ajoutez une description.
+ 16   78.82   82.82 ce que ce chiffre compte et ce qu'il ne compte pas.
+ 17   83.82   85.82 Elle a sa propre page.
+ 18   86.82   91.82 Deuxième métrique, un taux, la part des commandes qui ont une remise.
+ 19   94.82   99.82 Même table, mais dans la formule « Choisissez expression personnalisée ».
+ 20  100.82  105.82 Tapper la formule « La part des commandes dont la remise est supérieure à zéro ».
+ 21  105.82  110.72 La condition fait partie de la formule « pas besoin de filtre ».
+ 22  110.72  115.92 Nommez-la « taux de commande remisées ».
+ 23  115.92  118.52 Et sauvegarder.
+ 24  118.52  122.64 Un peu plus de 10 % des commandes.
+ 25  122.64  125.60 Elles sont à la disposition de tous.
+ 26  125.60  127.94 Nouvelle question.
+ 27  127.94  129.52 Surcommande.
+ 28  129.52  133.00 Dans résumé sous-métrique.
+ 29  133.00  134.00 La voilà !
+ 30  135.00  139.00 Elle s'utilise comme une fonction de base, sans réécrire le calcul.
+ 31  140.00  144.00 Ventilons-là, c'est-à-dire découpons-là selon un axe.
+ 32  144.00  146.00 D'abord par moi, une courbe.
+ 33  148.00  149.00 Par catégorique produit,
+ 34  151.00  153.00 changez simplement le regroupement.
+ 35  155.00  157.00 Par région, l'état du client.
+ 36  160.00  161.00 Et deux axes à la fois.
+ 37  161.00  164.00 Chaque mois par catégorie.
+ 38  168.00  170.00 Ajoutez le taux de commande remisée.
+ 39  171.00  174.00 Deux métriques côte à côte par catégorie.
+ 40  177.00  181.00 Retenez le chiffre d'affaires de Widget. On y reviendra.
+ 41  181.00  190.44 Sauf garder la question, elle pointe vers les métriques sans recopier leur calcul.
+ 42  190.44  197.72 Autre façon de la ventiler depuis la page de la métrique.
+ 43  197.72  203.34 Dans Dimensions, choisissez les axes proposés.
+ 44  203.34  208.34 La catégorie « L'état du client ».
+ 45  209.34  212.34 Puis cliquez sur « Explorer ».
+ 46  212.34  214.34 Changer d'axe en un clic.
+ 47  214.34  218.34 Par catégorie, par état.
+ 48  218.34  221.34 Ou ajoutez une deuxième dimension.
+ 49  221.34  224.34 Chaque mois, par catégorie.
+ 50  224.34  230.34 Sous tous les angles, c'est toujours le même chiffre officiel.
+ 51  230.34  233.34 Un jour, la finance tranche.
+ 52  233.34  238.34 Le chiffre d'affaires se compte hors-tax avant remise sur le sous-total.
+ 53  238.34  240.34 Onglet définition.
+ 54  240.34  245.34 Remplacez total par sous-total et sauvegarder.
+ 55  250.34  252.34 Mettez aussi la description un jour.
+ 56  252.34  264.86 Rouvrez la question. Elle a déjà suivi. Une seule modification et tout est à jour.
+ 57  264.86  273.46 Quatre bonnes pratiques. Un nom clair compris par tous. Une description. Ce qui est compté et ce
+ 58  273.46  279.42 qui ne l'est pas. Une collection partagée où chacun la trouve. Et une vérification avant de
+ 59  279.42  282.82 la diffuser. Comparez-la à un chiffre que vous connaissez.
+ 60  282.82  290.46 En résumé, une métrique, c'est un calcul officiel, défini une fois. On la retrouve
+ 61  290.46  295.22 dans résumé, on la ventile dans tous les sens, et une modification suit partout.

@@ -78,6 +78,6 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 28/28/28, `
 | 3-avance/05 - Filtres de champ et regroupement temporel en SQL dans Metabase.mp4 | 504.37 | 1920×1080 30 i/s | aac 2 can. | -15.9 | 3.72 | 1.43 | 0.0 / 0.14, 2.8 s |
 | 3-avance/06 - Paramètres SQL simples dans Metabase - listes, filtres facultatifs, IN.mp4 | 475.01 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.66 | 1.19 | 0.0 / 0.14, 2.8 s |
 | 3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4 | 319.87 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.7 | 1.1 | 0.0 / 0.14, 2.8 s |
-| 3-avance/08 - Extraits SQL Metabase - écrire une fois, réutiliser partout.mp4 | 173.78 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.72 | 1.81 | 0.0 / 0.14, 2.8 s |
+| 3-avance/08 - Extraits SQL Metabase - écrire une fois, réutiliser partout.mp4 | 162.10 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.98 | 1.81 | 0.0 / 0.0, 2.8 s |
 | 3-avance/09 - Metabot et SQL dans Metabase - générer, corriger, expliquer.mp4 | 214.50 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.62 | 1.09 | 0.0 / 0.0, 2.8 s |
 | 3-avance/10 - Transformations Metabase - créer, enchaîner, planifier, accélérer.mp4 | 246.40 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.74 | 0.94 | 0.0 / 1.04, 2.8 s |

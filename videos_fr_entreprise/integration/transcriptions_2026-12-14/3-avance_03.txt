@@ -1,0 +1,63 @@
+  0    0.00    7.12 Une requête SQL, c'est une question posée à votre base de données.
+  1    7.12    9.60 La base range ses données en table.
+  2    9.60   14.72 Une ligne par commande, une colonne par information, comme le total ou la remise.
+  3   14.72   17.20 Une requête s'assemble avec quelques briques.
+  4   17.20   21.04 Filtrer, résumer, joindre et catégoriser.
+  5   21.04   23.36 Commençons par filtrer.
+  6   23.36   24.88 Voici les produits.
+  7   24.88   26.08 200 lignes.
+  8   26.08   29.28 Where garde les lignes qui remplissent une condition ?
+  9   29.28   32.28 Les guise mots 51 lignes
+ 10   33.28   37.28 End ajoute une condition. Les deux doivent être vrais.
+ 11   37.28   40.28 Guise mots à moins de 30, 9 lignes.
+ 12   40.28   44.28 Avec OR, une seule suffit. J'ajoute les widgets.
+ 13   44.28   48.28 56 lignes, des guise mots à plus de 30 sont revenus.
+ 14   48.28   51.28 Car end passe avant or.
+ 15   51.28   55.28 Des parenthèses imposent l'ordre voulu. 14 lignes.
+ 16   55.28   60.92 Plus court, IN, et une liste de valeurs remplacent ses ors.
+ 17   60.92   61.92 Même résultat.
+ 18   61.92   64.32 Like cherche un motif.
+ 19   64.32   67.84 Le signe pour 100 remplace n'importe quel caractère.
+ 20   67.84   70.76 Ici, les titres contenant wallets.
+ 21   70.76   72.76 Dernier piège.
+ 22   72.76   74.12 Les valeurs vides.
+ 23   74.12   75.12 Nul.
+ 24   75.12   78.12 Discount est vide quand il n'y a pas de remise.
+ 25   78.12   80.16 Égal nul, ne renvoie rien.
+ 26   80.16   82.92 Une valeur vide n'est égale à rien.
+ 27   82.92   85.00 Même pas à une autre valeur vide.
+ 28   85.00   90.32 Il faut «is nulle» ou «is not nulle» pour l'inverse.
+ 29   92.32   94.42 Deuxième brique, résumé.
+ 30   94.42   99.04 Group by range les lignes en groupe et rend une ligne par groupe.
+ 31   99.04  106.58 Dans chaque groupe, count compte, summe additionne, AVG fait la moyenne, par client.
+ 32  106.58  110.20 Nombre de commandes, total dépensé, panier moyen.
+ 33  110.20  114.20 Une ligne par client, 1746 au total.
+ 34  114.20  120.20 À retenir, chaque colonne du select est soit dans le group-by soit dans un calcul.
+ 35  120.20  123.20 Troisième brique, joindre.
+ 36  123.20  128.20 Join relie deux tables par une colonne commune, comme le produit d'un avis.
+ 37  128.20  131.20 Inner Join garde les lignes qui se correspondent.
+ 38  131.20  136.20 Left Join garde toute la table de gauche avec nul quand rien ne correspond.
+ 39  136.20  141.20 Tout est détaillé dans la vidéo sur les jointures, playlist intermédiaire.
+ 40  141.20  145.20 Produits et avis en Inner Join, 1112 lignes.
+ 41  145.20  148.20 En Left Join, 1136.
+ 42  148.20  152.20 Les 24 de plus sont des produits sans aucun avis.
+ 43  152.20  157.20 Pour les isoler, where-reviews.id is null.
+ 44  159.20  162.20 Dernière brique, catégorisé.
+ 45  162.20  165.20 Case when crée une catégorie à la volée.
+ 46  165.20  170.20 La première condition vraie donne la valeur, else, le reste, and termine.
+ 47  170.20  173.20 Chaque commande reçoit une taille selon son total.
+ 48  173.20  178.20 Grande des 100, moyenne des 50, sinon petite.
+ 49  178.20  181.20 Et la nouvelle colonne se regroupe comme une autre.
+ 50  181.20  184.20 Trois tailles, trois lignes.
+ 51  186.20  189.20 L'éditeur graphique utilise les mêmes briques.
+ 52  189.20  191.20 Filter, c'est Where.
+ 53  191.20  195.20 Résumé, Group By avec Count, Somme ou AVG.
+ 54  195.20  198.20 Joindre des données, Join.
+ 55  198.20  201.40 une colonne personnalisée avec case, case when.
+ 56  201.40  203.96 Afficher le SQL le prouve.
+ 57  203.96  206.40 Taille devient case when.
+ 58  206.40  208.92 Evide devient esnole.
+ 59  208.92  212.76 Et le résumer count a group by.
+ 60  212.76  216.36 Ces quatre briques répondent déjà à beaucoup de questions.
+ 61  216.36  220.08 Vidéo suivante, requête SQL dans metabase.
+ 62  220.08  224.64 L'ordre d'exécution des clauses et le découpage d'une longue requête.

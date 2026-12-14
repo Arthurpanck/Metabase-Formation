@@ -1,0 +1,55 @@
+  0    0.00    8.06 D'où viennent nos revenus d'abonnement ? De quelle formule et de quel pays ? Trois
+  1    8.06   14.64 formules, plus de 130 pays. Un travail pour la carte arborécente. Construisons-la pas à pas.
+  2   14.64   20.88 Nouveau. Question. Puis la table Invoices de la base d'exemple. Les factures.
+  3   20.88   26.72 Dans résumé, je choisis une somme. Celle de Payment. Le montant facturé.
+  4   26.72   34.16 Je regroupe d'abord par plan la formule, puis par pays, dans account la colonne country.
+  5   34.16   40.64 L'ordre compte. Le premier regroupement fera les grands blocs, le second les rectangles à l'intérieur.
+  6   40.64   49.64 Je clique sur Visualiser. Metabase propose des bars, plus de 130 pays, trois couleurs, illisibles.
+  7   49.64   55.64 Un camembert alors? Je l'essaye dans Visualisation. Il regroupe tous les petits pays dans une
+  8   55.64   59.60 une seule par grise, plus d'un tiers du total noyé.
+  9   59.60   63.64 Je choisis donc carte arborécente, puis terminée.
+ 10   63.64   67.76 Chaque rectangle a une surface proportionnelle à son montant.
+ 11   67.76   69.68 En haut, le total.
+ 12   69.68   74.84 Les grands blocs sont les formules « bésic pèse près des deux tiers », « business
+ 13   74.84   77.96 un tiers » et « premium » à peine 3%.
+ 14   77.96   81.64 À l'intérieur, les pays, du plus gros au plus petit.
+ 15   81.64   85.84 les États-Unis, la Roumanie, l'Italie, le Mexique,
+ 16   85.84   90.12 sur chaque rectangle, le montant et sa part du total.
+ 17   90.12   91.48 D'un coup d'œil.
+ 18   91.48   95.24 La composition du tout est les plus gros contributeurs.
+ 19   95.24   97.48 Les petits pays n'ont pas de libellés.
+ 20   97.48  100.88 Au survol, une infobule détaille tout le groupe.
+ 21  100.88  103.84 Le bandeau premium est trop fin pour être lu ?
+ 22  103.84  107.44 Je clique dessus, la carte zoom sur cette formule.
+ 23  107.44  110.68 Les pourcentages portent maintenant sur premium seul.
+ 24  110.68  114.52 Surprise ! Le Guatemala passe devant les États-Unis.
+ 25  114.52  117.48 Un clic sur un pays ouvre le menu habituel.
+ 26  117.48  121.02 Voir les enregistrements filtrés par cette valeur.
+ 27  121.02  125.18 La flèche en haut à gauche ramène à la vue d'ensemble.
+ 28  125.18  126.52 Côté réglage.
+ 29  126.52  129.52 L'engrenage à côté de visualisation.
+ 30  129.52  130.92 Onglet donné.
+ 31  130.92  134.12 Regroupement sous regroupement valeur.
+ 32  134.12  137.48 Chaque formule à sa couleur, modifiable ici.
+ 33  137.48  139.22 Et l'ordre compte vraiment.
+ 34  139.22  141.32 Si je mets les pays en premier,
+ 35  141.32  143.92 j'obtiens plus de 100 blocs multicolores,
+ 36  143.92  145.52 impossible à comparer.
+ 37  145.52  146.92 Je reviens à plan.
+ 38  147.72  149.32 Onglet affichage,
+ 39  149.32  150.92 libellé et valeur,
+ 40  150.92  153.62 pour les catégories parentes comme pour les feuilles.
+ 41  153.62  155.52 Je masque les valeurs des feuilles.
+ 42  155.52  157.52 Il ne reste que le nom des pays.
+ 43  157.52  160.32 Je les réaffiche, puis terminais.
+ 44  160.82  162.62 Quelques limites à connaître.
+ 45  162.62  164.62 2 niveaux au maximum.
+ 46  164.62  167.42 Un regroupement et un sous-regroupement.
+ 47  167.42  171.38 Les valeurs négatives, une perte, par exemple, sont retirées.
+ 48  171.38  174.62 Seule un petit triangle d'avertissement le signale.
+ 49  174.62  177.66 Et l'œil juge mieux une longueur qu'une surface.
+ 50  177.66  180.46 Pour comparer des valeurs proches, des bars.
+ 51  180.46  183.26 Pour trois ou quatre parts, un camembert.
+ 52  183.86  189.98 En résumé, la carte arborescente montre la part de chaque élément dans un tout sur deux niveaux,
+ 53  189.98  192.38 même avec des dizaines de catégories.
+ 54  192.38  197.02 Tant saisis dès qu'un camembert déborde, ou que vos bars n'en finissent plus.

@@ -1,0 +1,41 @@
+  0    0.00    8.44 Dans Metabase, chaque colonne a un type. C'est lui qui décide des filtres proposés,
+  1    8.44   14.26 des calculs possibles, du graphique et même de l'affichage. En fait, une colonne a deux
+  2   14.26   19.24 types. Son type de données et son type sémantique. Voyons-les tout à tour.
+  3   19.24   26.64 Le type de données vient de votre base. Texte, nombre, date ou boulet 1, c'est-à-dire
+  4   26.64   31.96 vrai ou faux. Une icône le montre devant chaque colonne, un dièse pour les nombres,
+  5   31.96   38.94 un calendrier pour les dates. Et il adapte le filtre sur un nombre comme total, entre
+  6   38.94   45.98 avec un minimum et un maximum, sur une date, des raccourcis comme les 30 derniers jours,
+  7   45.98   52.36 sur un texte comme l'email d'un compte, contient, commence par, se termine par, et
+  8   52.36   55.44 sur un boulet 1 simplement vrai ou faux.
+  9   56.64   59.60 Le type de données décide aussi des calculs.
+ 10   59.60   62.92 Somme 2 ne propose que des colonnes numériques.
+ 11   62.92   65.92 Pour regrouper, une date se découpe.
+ 12   65.92   69.56 Par jour, par semaine, par mois ou par année.
+ 13   69.56   73.24 Et regroupé par mois, elle donne d'emblée une courbe.
+ 14   74.24   78.20 Le type sémantique, lui, dit ce que contient la colonne.
+ 15   78.20   83.68 Un montant, un email, une ville, un identifiant, il change l'affichage.
+ 16   83.68   86.96 Discount est une remise, donc un montant.
+ 17   86.96   89.08 Son entête porte le dollar.
+ 18   89.08   91.88 Product-idée est une clé étrangère.
+ 19   91.88   93.88 Son entête l'indique au survol.
+ 20   93.88   97.08 Ici, Metabase affiche le nom du produit
+ 21   97.08   99.08 et un clic ouvre sa fiche.
+ 22  100.68  103.28 Dans People, l'email devient un lien
+ 23  103.28  105.68 et la longitude s'écrit en degré.
+ 24  105.68  107.68 Et State est un état,
+ 25  107.68  109.08 regroupé par State
+ 26  109.08  112.08 et Metabase dessine directement la carte.
+ 27  112.08  116.56 Mais Total lui n'a aucun type sémantique.
+ 28  116.56  118.48 Pas de dollars dans son en tête.
+ 29  118.48  119.48 Corrigeons-le.
+ 30  119.48  122.68 Les administrateurs le font dans Métadonnais des tables.
+ 31  122.68  125.20 Table orders, champs, Total.
+ 32  125.20  129.20 Le type de données, double précision, vient de la base.
+ 33  129.20  131.96 Le type sémantique, lui, se choisit.
+ 34  131.96  132.96 De vise.
+ 35  132.96  134.96 Et une date stockée en texte ?
+ 36  134.96  137.00 Ce même écran, c'est la convertir.
+ 37  137.00  140.04 Convertir en un type de données spécifique.
+ 38  140.04  145.04 Retour au commande. Total affiche maintenant le dollar pour tout le monde.
+ 39  145.04  155.04 En résumé, le type de données décide des filtres et des calculs. Le type sémantique de l'affichage, des liens et des cartes.
+ 40  155.04  161.04 Si une option manque ou qu'une valeur s'affiche mal, regardez d'abord le type de la colonne.

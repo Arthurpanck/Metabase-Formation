@@ -1,0 +1,73 @@
+  0    0.00    8.20 Un modèle ne stocke rien. À chaque affichage d'une question ou d'un tableau de bord, sa
+  1    8.20   15.00 requête repart vers la base et tout est recalculé. Sur un gros modèle, avec jointure et calcul,
+  2   15.00   21.08 le tableau de bord se fait attendre pour chacun à chaque ouverture. Une transformation, c'est
+  3   21.08   27.16 une requête SQL que Metabase exécute pour remplir une vraie table. Elle s'exécute
+  4   27.16   30.20 Une fois à la demande ou planifiée.
+  5   30.20   33.08 Metabase lit cette table déjà calculée.
+  6   33.08   36.04 Les tables au-de-bord s'affichent bien plus vite.
+  7   36.04   40.40 Un modèle trop lent refaitent-le en transformation.
+  8   40.40   44.20 En contrepartie, la table date de sa dernière exécution,
+  9   44.20   47.60 d'où la planification et l'incrémentale.
+ 10   47.60   49.92 Voyons comment en créer une.
+ 11   49.92   52.16 Dans le menu en haut à droite,
+ 12   52.16   54.08 Studio de données,
+ 13   54.08   57.12 puis Transformation des données.
+ 14   57.12   59.12 Voici la liste des transformations.
+ 15   59.66   64.46 Nouveau, puis Requête SQL.
+ 16   66.30   67.54 On colle la requête.
+ 17   67.74   71.64 Elle relie chaque commande à son produit pour ajouter la catégorie.
+ 18   72.00   74.98 Entre double zacolade, la source.
+ 19   76.30   81.66 Une variable de type table reliée à orders, utile pour l'incrémentale.
+ 20   82.10   83.12 On exécute.
+ 21   83.68   84.82 Voici la perçu.
+ 22   84.82   87.38 Chaque commande avec sa catégorie.
+ 23   87.38   88.88 Sauf garder.
+ 24   88.88   90.88 Un nom.
+ 25   90.88   95.88 Commande nettoyer, puis le nom de la table à créer dans la base.
+ 26   95.88   97.88 Pas encore de table.
+ 27   97.88  101.88 Exécuter, puis exécuter maintenant.
+ 28  101.88  105.88 Metabase exécute la requête et écrit la table.
+ 29  105.88  110.88 Dans paramètres, la cible de la transformation est la table créée.
+ 30  110.88  111.88 Ouvrons-la.
+ 31  111.88  115.88 C'est une table comme les autres avec la catégorie de chaque commande.
+ 32  115.88  118.88 Elle s'utilise donc dans une question.
+ 33  118.88  122.88 Résumé, regroupé par catégorie.
+ 34  122.88  125.88 Voici les commandes par catégorie.
+ 35  125.88  128.88 Enchaînant maintenant des transformations.
+ 36  128.88  131.88 Une transformation peut partir de la table d'une autre.
+ 37  131.88  134.88 Vente par jour, lit commande nettoyé.
+ 38  134.88  137.88 Metabase repère seul ce lien.
+ 39  137.88  142.34 Sous «exécuter», on peut lancer aussi les transformations en amont.
+ 40  142.74  147.34 Dans le bon ordre, «commande nettoyer» puis «vente par jour».
+ 41  147.74  148.94 Tout exécuter.
+ 42  149.28  152.98 Pour planifier des tags, on ajoute «cotidien».
+ 43  153.48  155.74 «Commande nettoyer le» porte aussi.
+ 44  156.84  163.04 Dans «exécution», le «job quotidien» lance chaque jour les transformations de ce tag.
+ 45  163.74  165.04 On règle l'heure.
+ 46  165.64  167.04 «6 heures du matin».
+ 47  167.88  171.38 En bas, l'ordre d'exécution suit les dépendances.
+ 48  171.38  173.38 Retour à commande nettoyée.
+ 49  173.38  176.38 Pour accélérer les requêtes sur une grosse table.
+ 50  176.38  177.38 Un index.
+ 51  177.38  179.38 Un nom.
+ 52  179.38  180.88 Le type Btui.
+ 53  180.88  182.38 Adapté à la plupart des cas.
+ 54  182.38  184.38 Et la colonne n'a plus filtré.
+ 55  184.38  186.38 La date de commande.
+ 56  188.38  189.38 En attente.
+ 57  189.38  192.38 Il sera créé à la prochaine exécution.
+ 58  192.38  195.38 On clique sur « Exécuter maintenant »
+ 59  195.38  200.02 Et dans Index, le statut passe à Réussi.
+ 60  200.02  203.58 Dans Paramètres, on active Traité.
+ 61  203.58  205.74 Uniquement les nouvelles données.
+ 62  205.74  207.74 Plus besoin de tout recalculer.
+ 63  207.74  210.24 Le champ qui signale les nouvelles lignes.
+ 64  210.24  212.48 Ici, la date de commande.
+ 65  212.48  214.88 Certaines données arrivent en retard.
+ 66  214.88  218.34 La fenêtre de Lookback retraitent aussi les derniers jours.
+ 67  218.34  220.24 Ici, trois jours.
+ 68  220.24  223.54 Et la clé de fusion, l'identifiant.
+ 69  223.54  226.54 Une commande déjà présente est remplacée.
+ 70  226.54  227.54 Pas dupliqué.
+ 71  227.54  233.54 Désormais, chaque exécution ne traite que les nouvelles données.
+ 72  233.54  242.54 En résumé, une table préparée une fois, exécutée dans le bon ordre, planifiée par TAG, accélérée par index et incrementale.
