@@ -121,6 +121,8 @@ Dans cette vidéo :
 • Explorer en cliquant : zoom sur une période, « Ventiler par… », jusqu'aux enregistrements
 • Partager : export PDF, lien public, abonnement par e-mail
 
+Vous venez de Power BI ? Voir aussi « De Power BI à Metabase : retrouver vos habitudes étape par étape » (Avancé, n° 12)
+
 À voir avant : rien, c'est le point de départ du parcours.
 Vidéo suivante conseillée : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02)
 
@@ -140,6 +142,8 @@ Dans cette vidéo :
 • Explorer un graphique avec « Voir ces enregistrements »
 • Les modèles, jeux de données préparés, et les métriques, calculs réutilisables
 • Ranger son travail dans les collections, dont « Votre collection personnelle »
+
+Vous venez de Power BI ? Voir aussi « De Power BI à Metabase : retrouver vos habitudes étape par étape » (Avancé, n° 12)
 
 À voir avant : « Metabase en 3 minutes : des données au tableau de bord partagé » (Débutant, n° 01)
 Vidéo suivante conseillée : « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 03)
@@ -389,6 +393,7 @@ Dans cette vidéo :
 Vidéo suivante conseillée : « Enregistrer une question dans un tableau de bord Metabase » (Débutant, n° 15)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/introduction
+Mettre en forme le texte avec Markdown (en anglais) : https://www.metabase.com/learn/metabase-basics/querying-and-dashboards/dashboards/markdown
 
 #Metabase #TableauDeBord #DataViz #BusinessIntelligence
 ```
@@ -847,7 +852,7 @@ Deux réglages Metabase qui changent la lecture : figer lignes et colonnes d'un 
 
 Dans cette vidéo :
 • Figer des colonnes et des lignes d'un tableau très large
-• « Empiler les séries » : un espace et un axe Y par série
+• « Empiler les séries » : un espace et un axe Y par série (à ne pas confondre avec les barres empilées)
 • Afficher une série en barres, une autre en aires
 
 À voir avant : « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 08)
@@ -931,7 +936,7 @@ Dans cette vidéo :
 • Dans Metabase : « Séparer l'axe des ordonnées si nécessaire » (réglages > Axes)
 • Régler une série : « Type d'affichage », couleur, « Position de l'axe des ordonnées »
 
-À voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 07) ; « Figer lignes et colonnes, séparer les séries dans Metabase » (Intermédiaire, n° 13)
+À voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 07) ; « Personnaliser un graphique Metabase : formats, séries, axes, couleurs » (Débutant, n° 11)
 Vidéo suivante conseillée : « Combiner des graphiques dans un tableau de bord Metabase » (Intermédiaire, n° 18)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts
@@ -1245,7 +1250,7 @@ Dans cette vidéo :
 • Planifier avec un tag et le « Job quotidien »
 • Accélérer : créer un index, rendre la transformation incrémentale (fenêtre de lookback, clé de fusion)
 
-À voir avant : « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » (Avancé, n° 04)
+À voir avant : « Metabase et votre base : SQL, cache, modèles et transformations » (Avancé, n° 01) ; « Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage » (Avancé, n° 03)
 Vidéo suivante conseillée : « De Power BI à Metabase : retrouver vos habitudes étape par étape » (Avancé, n° 12)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/transforms/transforms-overview
@@ -1265,7 +1270,7 @@ Dans cette vidéo :
 • Calculs : du DAX aux expressions personnalisées (Share)
 • Rapports : tableau de bord, filtre et comportement au clic
 
-À voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 16)
+À voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 16) ; « Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer » (Intermédiaire, n° 19)
 Dernière vidéo du parcours.
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/concepts

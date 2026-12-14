@@ -105,6 +105,11 @@ l'événement « Nouvelle grille tarifaire » qu'elle superpose est celui que la
 - « À voir avant » : Métriques (Intermédiaire 08) et Événements (Intermédiaire 20).
 - Débutant : 25 → **24 vidéos** (Metabot, Trouver ses données, Raccourcis : 23 → 25 deviennent 22 → 24) ;
   Intermédiaire : 20 → **21 vidéos**.
+- Fiches retouchées le même jour, vidéos inchangées ([`integration/retouches_fiches_2026-12-14.py`](integration/retouches_fiches_2026-12-14.py)) :
+  lien Markdown promis par la voix (Débutant 14) ; « Empiler les séries » distingué des barres empilées (Intermédiaire 13) ;
+  « À voir avant » corrigés pour Intermédiaire 17 (Personnaliser un graphique), Avancé 11 (Metabase et votre base,
+  Requêtes SQL) et Avancé 12 (+ Tableaux de bord interactifs) ; renvoi « Vous venez de Power BI ? » dans Débutant 01 et 02.
+  Reste ouvert : Débutant 07 annonce un PDF à télécharger, sans lien dans la fiche.
 
 ## Playlists
 
