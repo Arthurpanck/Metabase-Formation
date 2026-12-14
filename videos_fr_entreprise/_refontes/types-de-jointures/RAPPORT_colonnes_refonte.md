@@ -64,7 +64,8 @@ différé ; la consigne en annonçait ≈ 6 000 restants).
   « Allons plus loin »).
 - **Transcription** (Whisper small, 236-291 s) : tout le texte, dans l'ordre ; seuls écarts, les homophones déjà notés
   (« non / Nom », « pris / Prix », « donné / Données », « idée produit / ID produit », « tout sélectionnée »).
-- **Intégration** : `maj_durees.py`, `generer_docs.py`, `controles.py -j 4` (résultat ci-dessous).
+- **Intégration** : `maj_durees.py` (Intermédiaire 05 297,9 → 335,35 s ; playlist 88:53 → 89:31), `generer_docs.py`,
+  `controles.py -j 4` : **0 écart** (59 vidéos, 28/21/10, 257 liens ; ligne de la 05 : −16,2 LUFS, fin animée en place).
 - **QA indépendante** (Opus 5.5, `high`) : voir [`qa/QA_colonnes_refonte.md`](qa/QA_colonnes_refonte.md).
 
 ## Écarts connus
