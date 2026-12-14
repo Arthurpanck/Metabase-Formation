@@ -252,10 +252,10 @@ reprise telle quelle (59 vidéos, dont l'Intermédiaire corrigé : Jointures 05 
   après « Chaque requête règle les siens. », puis fin animée commune (`ajouter_fin.py --coupe 159.3`) ; 2:54 → 2:42,
   −16,2 LUFS ; aucun crédit ElevenLabs (branche `claude/avance08-coupe-240`).
 - **Avancé 10** « Transformations Metabase » : passage « partir d'un modèle » ajouté à 2:06, entre la question sur
-  `commandes_nettoyees` et « Enchaînons… » (22,1 s, 4 répliques) : « Nouveau » → « Constructeur de requêtes » → le modèle
+  `commandes_nettoyees` et « Enchaînons… » (22,7 s, 4 répliques) : « Nouveau » → « Constructeur de requêtes » → le modèle
   « Commandes avec catégorie » comme source, sans recopier son SQL ; le modèle reste en place. Metabase v0.65.8 rejoué
   (édition libre : la conversion automatique, réservée à Pro et Enterprise, n'est ni montrée ni citée) ; insertion à
-  l'image près dans un silence, entre deux fondus (`projets/transformations-avance/modele/`) ; 4:06 → 4:28, −16,4 LUFS ;
+  l'image près dans un silence, entre deux fondus (`projets/transformations-avance/modele/`) ; 4:06 → 4:29, −16,4 LUFS ;
   285 caractères ElevenLabs (branche `claude/avance10-modele-transformation`). Récapitulatif final inchangé.
 - **Transcriptions** de l'audio livré des 59 vidéos : [`integration/transcriptions_2026-12-14/`](integration/transcriptions_2026-12-14/).
 
@@ -269,7 +269,7 @@ sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 | --- | --- | --- | --- |
 | [1-debutant/](1-debutant/) | Débutant | 28 | 97:04 |
 | [2-intermediaire/](2-intermediaire/) | Intermédiaire | 21 | 88:53 |
-| [3-avance/](3-avance/) | Avancé | 10 | 50:38 |
+| [3-avance/](3-avance/) | Avancé | 10 | 51:01 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
 renvoie chaque vidéo retouchée vers son fichier actuel.

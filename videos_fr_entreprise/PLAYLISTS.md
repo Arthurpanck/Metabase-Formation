@@ -17,8 +17,8 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | --- | --- | --- |
 | [Débutant](#debutant) | 28 | 97:04 |
 | [Intermédiaire](#intermediaire) | 21 | 88:53 |
-| [Avancé](#avance) | 10 | 50:38 |
-| **Total** | 59 | 236:35 |
+| [Avancé](#avance) | 10 | 51:01 |
+| **Total** | 59 | 236:58 |
 
 ## Débutant
 
@@ -91,7 +91,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 
 **Description de la playlist** : Pour le SQL et l'équipe data : comment Metabase parle à votre base (modèles et transformations compris), l'éditeur SQL, les briques du SQL (WHERE, GROUP BY, JOIN, CASE WHEN), l'ordre des clauses et les CTE, les filtres de champ et le regroupement temporel, les paramètres simples, les filtres de tableau de bord et les extraits, Metabot pour écrire et corriger le SQL, puis les transformations.
 
-10 vidéos, 50:38.
+10 vidéos, 51:01.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -104,7 +104,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 07 | [Relier un filtre de tableau de bord à une question SQL Metabase](3-avance/07%20-%20Relier%20un%20filtre%20de%20tableau%20de%20bord%20%C3%A0%20une%20question%20SQL%20Metabase.mp4) | 5:20 | Filtres de tableau de bord pour les questions SQL | Après les deux vidéos qui posent la syntaxe des variables SQL (05, 06) : celle-ci montre le branchement côté tableau de bord, dont le regroupement temporel, avant les extraits SQL (08) qui réutilisent les mêmes paramètres. |
 | 08 | [Extraits SQL Metabase : écrire une fois, réutiliser partout](3-avance/08%20-%20Extraits%20SQL%20Metabase%20-%20%C3%A9crire%20une%20fois,%20r%C3%A9utiliser%20partout.mp4) | 2:42 | Paramètres dans les extraits SQL | Une fois les paramètres et filtres connus, l'extrait apprend à ne plus recopier le même SQL : il se corrige à un seul endroit, et peut porter lui-même des paramètres (filtre réutilisable). |
 | 09 | [Metabot et SQL dans Metabase : générer, corriger, expliquer](3-avance/09%20-%20Metabot%20et%20SQL%20dans%20Metabase%20-%20g%C3%A9n%C3%A9rer,%20corriger,%20expliquer.mp4) | 3:34 | Metabot, votre assistant IA pour vos données + Générer du SQL avec l'IA | Après tout le bloc SQL : Metabot génère, modifie, explique et corrige les requêtes (fusion des anciennes « Metabot » et « Générer du SQL avec l'IA »). |
-| 10 | [Transformations Metabase : créer, enchaîner, planifier, accélérer](3-avance/10%20-%20Transformations%20Metabase%20-%20cr%C3%A9er,%20encha%C3%AEner,%20planifier,%20acc%C3%A9l%C3%A9rer.mp4) | 4:06 | Les transformations + Index et fenêtre de lookback des transformations | Écrire de vraies tables dans la base, les enchaîner, les planifier et les accélérer (fusion des deux anciennes vidéos) ; clôt la playlist. |
+| 10 | [Transformations Metabase : créer, enchaîner, planifier, accélérer](3-avance/10%20-%20Transformations%20Metabase%20-%20cr%C3%A9er,%20encha%C3%AEner,%20planifier,%20acc%C3%A9l%C3%A9rer.mp4) | 4:29 | Les transformations + Index et fenêtre de lookback des transformations | Écrire de vraies tables dans la base, les enchaîner, les planifier et les accélérer (fusion des deux anciennes vidéos) ; clôt la playlist. |
 
 ## Descriptions YouTube
 
@@ -1343,6 +1343,7 @@ Dans cette vidéo :
 • La contrepartie : la table date de sa dernière exécution (d'où la planification et l'incrémental)
 • Créer une transformation SQL dans le Studio de données, avec une variable de type « Table »
 • L'exécuter, ouvrir la table produite et l'utiliser dans une question
+• Sans recopier le SQL d'un modèle : partir du modèle lui-même dans le constructeur de requêtes
 • Enchaîner deux transformations : Metabase repère la dépendance et les exécute dans le bon ordre
 • Planifier avec un tag et le « Job quotidien »
 • Accélérer : créer un index, rendre la transformation incrémentale (fenêtre de lookback, clé de fusion)

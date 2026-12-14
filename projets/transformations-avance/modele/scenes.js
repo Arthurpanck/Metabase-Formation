@@ -51,6 +51,8 @@ module.exports = (M) => {
       document.querySelectorAll('[role=region][aria-label="Outils"], section[aria-label="Outils"]').forEach(e => { e.style.display = 'none'; });
       document.querySelectorAll('button,a').forEach(b => { if (/Metabot/.test(b.getAttribute('aria-label') || '')) b.style.visibility = 'hidden'; });
       document.querySelectorAll('[aria-label="undo-list"]').forEach(e => { e.style.visibility = 'hidden'; });
+      // infobulle « Créer une transformation » au-dessus de « Nouveau », restée visible sur le menu ouvert (QA)
+      document.querySelectorAll('.mb-mantine-Tooltip-tooltip').forEach(e => { e.style.display = 'none'; });
       document.querySelectorAll('[role=row]').forEach(r => {
         const nom = Object.keys(DATES).find(n => r.textContent.includes(n)); if (!nom) return;
         const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT);
@@ -82,9 +84,8 @@ module.exports = (M) => {
       anchor(D.debut);
       await shot('depart');
 
-      // m1 : « la requête » -> survol de « Commandes nettoyées » (la transformation SQL qu'on vient de créer)
-      { const b = await M.box(ligne('Commandes nettoyées').getByText('Commandes nettoyées', { exact: true }));
-        await survoler(D.h_requete, { x: b.x + 10, y: b.y }, { min: 1.2 }); }
+      // m1 : curseur immobile, puis trajet lent vers « Nouveau » (QA : survoler « Commandes nettoyées » pendant « modèle »
+      // laissait croire que c'était le modèle)
 
       // m2 : « Nouveau » -> « Constructeur de requêtes » -> « Nos analyses » -> le modèle
       const nouveau = page.getByRole('button', { name: 'Créer une transformation' });
@@ -93,17 +94,18 @@ module.exports = (M) => {
       await constructeur.waitFor({ timeout: 10000 }); anchor(D.nouveau + 0.9);
       await shot('menu_nouveau');
       await relever('menu', page.getByRole('menu').first());
-      await cliquer(D.constructeur, constructeur, { min: 0.7 });
+      await cliquer(D.constructeur, constructeur, { min: 0.7, zoom: 1.4 });
+      anchor(D.constructeur + 0.63);                      // chargement de « Nouvelle transformation » comprimé (PIÈGES v66)
       const analyses = page.getByText('Nos analyses', { exact: true }).filter({ visible: true }).first();
-      await analyses.waitFor({ timeout: 20000 }); anchor(D.constructeur + 0.95);
-      await sleep(300);
+      await analyses.waitFor({ timeout: 20000 }); await sleep(250); anchor(D.constructeur + 0.69);
       await shot('selecteur');
       await relever('selecteur', pop());
-      await cliquer(D.analyses, analyses, { min: 1.0 });
+      await cliquer(D.analyses, analyses, { min: 1.0 });   // trajet hors zoom (Z1 sorti pendant le chargement)
+      anchor(D.analyses + 0.63);
       const modele = page.getByText('Commandes avec catégorie', { exact: true }).filter({ visible: true }).first();
-      await modele.waitFor({ timeout: 10000 });
+      await modele.waitFor({ timeout: 10000 }); await sleep(250); anchor(D.analyses + 0.69);   // squelette de la liste comprimé
       await shot('collection');
-      await cliquer(D.modele, modele, { min: 0.7 });
+      await cliquer(D.modele, modele, { min: 0.7, zoom: 1.4 });
       const obtenir = page.getByRole('button', { name: 'Obtenir une réponse' }).filter({ visible: true }).last();
       await obtenir.waitFor({ timeout: 15000 }); anchor(D.modele + 0.9);
       await shot('modele_choisi');
@@ -111,16 +113,17 @@ module.exports = (M) => {
 
       // m3 : aperçu (le modèle lu tel quel : ses colonnes, dont la catégorie)
       await cliquer(D.apercu, obtenir, { min: 0.9 });
+      anchor(D.apercu + 0.63);
       const cat = page.locator('[data-testid=cell-data]').filter({ hasText: /^(Gizmo|Widget|Gadget|Doohickey)$/ }).nth(1);
-      await cat.waitFor({ timeout: 30000 }); anchor(D.apercu + 0.9);
-      await sleep(200);
+      await cat.waitFor({ timeout: 30000 }); await sleep(250); anchor(D.apercu + 0.69);   // « On fait de la science… » comprimé
       await shot('apercu');
       await relever('apercu', page.locator('[data-testid=cell-data]').first());
-      { const b = await M.box(cat); await survoler(D.h_table, { x: b.x + 30, y: b.y }, { min: 1.0 }); }
+      // le curseur s'écarte du bouton (infobulle), à vitesse lente : Z2 entre pendant ce trajet
+      await survoler(D.h_table, { x: pos.x + 300, y: pos.y + 40 }, { min: 0.9, zoom: 1.4 });   // à droite du tableau (pas de cellule surlignée)
 
       // m4 : « Sauvegarder » survolé (pas enregistré : la liste qui suit, dans la vidéo livrée, n'a que deux transformations)
       const sauver = page.getByRole('button', { name: 'Sauvegarder', exact: true }).filter({ visible: true }).first();
-      { const b = await M.box(sauver); await survoler(D.sauver, b, { min: 1.0 }); }
+      { const b = await M.box(sauver); await survoler(D.sauver, b, { min: 1.0 }); }   // hors zoom (Z2 sorti avant)
       await shot('sauvegarder');
       await relever('sauvegarder', sauver);
       await at(D.fin); anchor(D.fin);

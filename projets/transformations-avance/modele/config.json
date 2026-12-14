@@ -22,7 +22,7 @@
  },
  "sans_bulle_url": true,
  "montage": {
-  "duree": 22.11,
+  "duree": 22.71,
   "fond": "#4F9CE2",
   "fenetre_largeur": 1600,
   "fenetre_haut": 100,
@@ -32,46 +32,35 @@
    [
     6.149,
     6.649,
-    12.588,
-    13.088,
+    7.889,
+    8.389,
     1200,
     280,
-    1.4,
-    {
-     "pan": [
-      [
-       7.919,
-       8.419,
-       560,
-       330
-      ]
-     ]
-    }
+    1.4
+   ],
+   [
+    10.529,
+    11.029,
+    12.588,
+    13.088,
+    560,
+    330,
+    1.4
    ],
    [
     14.878,
     15.378,
-    20.91,
-    21.41,
+    17.125,
+    17.625,
     560,
     700,
-    1.4,
-    {
-     "pan": [
-      [
-       18.026,
-       18.526,
-       1200,
-       250
-      ]
-     ]
-    }
+    1.4
    ]
   ],
   "cartes": [],
   "fondu_fin": [
-   27.11,
-   28.11
+   27.71,
+   28.71
   ],
   "zoom_auto_marge": 60,
   "_doc": "écrit par montage.py (temps.json) : zooms en px CSS ; pas de fondu ici (fondus d'entrée et de sortie posés par inserer.py)"

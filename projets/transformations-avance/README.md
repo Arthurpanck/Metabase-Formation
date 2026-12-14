@@ -16,7 +16,7 @@ Livrée : `videos_fr_entreprise/_livraisons/avance-transformations.mp4` (fiche `
 | `config.json` | viewport 1600×900 dpr 1,5, `theme`/`color_scheme` clair, fond `#4F9CE2`, 7 zooms ×1,4, cartes calées sur les mots |
 | `anchors_reference.json`, `raw_reference.t0` | ancres et décalage de capture de la prise livrée |
 | `motion_ouverture/` | ouverture en motion design « pourquoi transformer » (11 décembre, 3:35 → 4:06) |
-| `modele/` | section « partir d'un modèle » (constructeur de requêtes, sans recopier le SQL), insérée à 2:06 le 14 décembre (4:06 → 4:28) |
+| `modele/` | section « partir d'un modèle » (constructeur de requêtes, sans recopier le SQL), insérée à 2:06 le 14 décembre (4:06 → 4:29) |
 
 Refaire une prise (Xvfb `:99 -screen 0 2400x1600x24`) :
 ```bash

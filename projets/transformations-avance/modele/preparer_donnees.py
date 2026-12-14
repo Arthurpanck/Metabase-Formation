@@ -30,6 +30,18 @@ FROM
   orders
   JOIN products ON orders.product_id = products.id"""
 SQL_NETTOYEES = SQL_MODELE.replace('FROM\n  orders\n', 'FROM\n  {{orders}}\n')
+# en-têtes de l'aperçu comme ceux de la table « Commandes nettoyées » vue juste avant (ID, Created At, Category…) ;
+# sans alias, un modèle SQL affiche les noms bruts (id, created_at…) (QA)
+SQL_MODELE = """SELECT
+  orders.id AS "ID",
+  orders.created_at AS "Created At",
+  products.category AS "Category",
+  products.title AS "Product",
+  orders.quantity AS "Quantity",
+  orders.total AS "Total"
+FROM
+  orders
+  JOIN products ON orders.product_id = products.id"""
 
 
 def api(m, p, b=None):

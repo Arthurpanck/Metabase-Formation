@@ -1,8 +1,8 @@
 # Section « partir d'un modèle » (ajout du 14 décembre 2026 à l'Avancé 10 « Transformations Metabase »)
 
 Demande de l'utilisateur : « dire que pas besoin de copier coller le SQL, on peut aussi transformer un modèle en
-transformation ». Section de **22,1 s** (4 répliques, Metabase **v0.65.8**, l'édition libre filmée pour la
-démonstration), insérée à 2:06 : **4:06 → 4:28**.
+transformation ». Section de **22,7 s** (4 répliques, Metabase **v0.65.8**, l'édition libre filmée pour la
+démonstration), insérée à 2:06 : **4:06 → 4:29**.
 
 **Pas de « conversion »** : « Convertir en transformation » (menu d'un modèle) et la migration des modèles sont réservées
 aux offres Pro et Enterprise (`doc_fr/data-modeling/transforms/query.html`, « Convertir des modèles en transformations ») ;
@@ -13,10 +13,10 @@ est la source (`source-card`). Vérifié aussi : la transformation enregistrée 
 
 | # | Réplique (Clémence `i21CEl4V2LyRfaESBSjO`, `eleven_v4`) | À l'écran |
 |---|---|---|
-| m1 | Et si la requête existe déjà dans un modèle ? Inutile de recopier son SQL. | liste « Transformation des données » (fondu depuis la question « Nombre par Category »), survol de « Commandes nettoyées » |
-| m2 | « Nouveau », puis « Constructeur de requêtes » : on part directement du modèle. | « Nouveau » → « Constructeur de requêtes » → « Nos analyses » → « Commandes avec catégorie » (zoom ×1,4 avec panoramique) |
-| m3 | Le modèle reste en place : la transformation le lit et écrit sa propre table. | « Obtenir une réponse » : aperçu des colonnes du modèle (zoom) |
-| m4 | Il ne reste qu'à sauvegarder et exécuter, comme la précédente. | survol de « Sauvegarder » (pas d'enregistrement), dézoom, fondu vers la liste d'origine |
+| m1 | Et si la requête existe déjà dans un modèle ? Inutile de recopier son SQL. | liste « Transformation des données » (fondu depuis la question « Nombre par Category »), curseur immobile puis trajet lent vers « Nouveau » |
+| m2 | « Nouveau », puis « Constructeur de requêtes » : on part directement du modèle. | « Nouveau » → « Constructeur de requêtes » (zoom ×1,4 sur le menu) → « Nos analyses » → « Commandes avec catégorie » (zoom ×1,4 sur le sélecteur) |
+| m3 | Le modèle reste en place : la transformation le lit et écrit sa propre table. | « Obtenir une réponse » : aperçu des colonnes du modèle (ID, Created At, Category…, zoom ×1,4) |
+| m4 | Il ne reste qu'à sauvegarder et exécuter, comme la précédente. | dézoom, puis survol de « Sauvegarder » (pas d'enregistrement), fondu vers la liste d'origine |
 
 Puis, sur la liste filmée dans la vidéo livrée : « Enchaînons maintenant des transformations. » (voix d'origine).
 
@@ -27,11 +27,11 @@ contredits : rien n'est enregistré.
 
 | Fichier | Rôle |
 |---|---|
-| `preparer_donnees.py` | `../preparer_donnees.py` (entrepôt, « Ventes par jour »), puis « Commandes nettoyées » (même SQL, créée après) et le modèle « Commandes avec catégorie » ; collection d'exemples « Examples » archivée |
+| `preparer_donnees.py` | `../preparer_donnees.py` (entrepôt, « Ventes par jour »), puis « Commandes nettoyées » (même SQL, créée après) et le modèle « Commandes avec catégorie » (colonnes nommées « ID », « Created At »… comme la table vue juste avant) ; collection d'exemples « Examples » archivée |
 | `script_fr.json`, `storyboard.json` | 4 répliques (`t` écrit par `temps.py plan`) ; storyboard minimal pour `glossaire.py verifier … --ecran` (0 bloquant, glossaire v0.65.8) |
 | `evenements.json`, `temps.py`, `mots.json`, `temps.json` | gestes `[réplique, mot, décalage]` → instants (Whisper sur chaque clip rogné) ; `temps.py voix` = piste de la section à −16 LUFS (copie de `projets/from-xlookup-to-database-joins/colonnes/temps.py`) |
-| `scenes.js` | scène `demo` : masques du projet parent, dates de la liste remplacées par celles de la prise livrée (« décembre 2, 2026, 6:19 PM » / « 6:20 PM ») ; curseur de départ à la position de l'image livrée ; `cliquer()` : trajets ≤ 500 px/s, arrêt ancré de 0,6 s |
-| `montage.py` | `config.json > montage` : 2 zooms ×1,4 avec panoramique, aucun au début ni à la fin (les fondus raccordent des écrans non zoomés) |
+| `scenes.js` | scène `demo` : masques du projet parent, dates de la liste remplacées par celles de la prise livrée (« décembre 2, 2026, 6:19 PM » / « 6:20 PM ») ; infobulles masquées ; curseur de départ à la position de l'image livrée ; `cliquer()`/`survoler()` : trajets à 500 px/s **à l'image** (`zoom: 1.4` sous zoom), arrêt ancré de 0,6 s ; chargements comprimés (ancres juste après le clic et juste après l'affichage) |
+| `montage.py` | `config.json > montage` : 3 zooms ×1,4 sans panoramique (menu, sélecteur, aperçu), les longs trajets hors zoom ; aucun au début ni à la fin (les fondus raccordent des écrans non zoomés) |
 | `inserer.py` | insertion à l'image 3780 (126,000 s, silence) : fondu de 10 images depuis la question, section, fondu de 10 images vers la liste livrée (image 3876) tenue 3,2 s à la place de la question et du fondu d'origine ; son d'origine inchangé autour de la voix de la section |
 | `voix/01-04.mp3` | clips ElevenLabs payés (285 caractères) |
 | `anchors_reference.json`, `raw_reference.t0` | calage de la prise livrée |
@@ -49,3 +49,7 @@ DISPLAY=:99 node outils/enregistrement/moteur.js $SP --record travail/av10/raw.m
 python3 outils/montage/rendu_parallele.py --projet $SP --raw travail/av10/raw.mkv --audio travail/av10/voix_section.wav --sortie travail/av10/section.mp4
 python3 $SP/inserer.py <vidéo livrée de 4:06> travail/av10/section.mp4 <sortie.mp4>
 ```
+
+QA indépendante (Opus, `high`) : 1ʳᵉ version à corriger (trois trajets trop rapides sous zoom, survol de « Commandes
+nettoyées » pendant « modèle », infobulle, chargements, en-têtes `id`/`created_at`) ; refilmée avec les corrections
+ci-dessus (même voix), puis contre-QA.

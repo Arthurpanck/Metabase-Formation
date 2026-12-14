@@ -21,8 +21,8 @@
    "dossier": "3-avance",
    "description": "Pour le SQL et l'équipe data : comment Metabase parle à votre base (modèles et transformations compris), l'éditeur SQL, les briques du SQL (WHERE, GROUP BY, JOIN, CASE WHEN), l'ordre des clauses et les CTE, les filtres de champ et le regroupement temporel, les paramètres simples, les filtres de tableau de bord et les extraits, Metabot pour écrire et corriger le SQL, puis les transformations.",
    "nombre": 10,
-   "duree_s": 3038.4,
-   "duree": "50:38"
+   "duree_s": 3061.1,
+   "duree": "51:01"
   }
  ],
  "videos": [
@@ -1485,8 +1485,8 @@
     "#SQL",
     "#ETL"
    ],
-   "duree_s": 246.4,
-   "duree": "4:06",
+   "duree_s": 269.1,
+   "duree": "4:29",
    "ancien_nom": "Les transformations + Index et fenêtre de lookback des transformations",
    "slug": "transformations-avance",
    "documentation": [
@@ -1499,7 +1499,7 @@
    ],
    "pro_enterprise": false,
    "fusion": "apportée par la session « Édition » (claude/bold-curie-xuhtul)",
-   "refonte": "12 décembre 2026 (livrée le 11) : ouverture en motion design (pourquoi transformer, la contrepartie) à la place de la carte de titre ; reste inchangé, même miniature ; 3:35 → 4:06 (projets/transformations-avance/motion_ouverture/) ; 14 décembre 2026 : passage « partir d'un modèle » ajouté à 2:06 (« Nouveau » → « Constructeur de requêtes » → le modèle comme source, sans recopier le SQL ; Metabase v0.65.8 rejoué), 4:06 → 4:28 (projets/transformations-avance/modele/)"
+   "refonte": "12 décembre 2026 (livrée le 11) : ouverture en motion design (pourquoi transformer, la contrepartie) à la place de la carte de titre ; reste inchangé, même miniature ; 3:35 → 4:06 (projets/transformations-avance/motion_ouverture/) ; 14 décembre 2026 : passage « partir d'un modèle » ajouté à 2:06 (« Nouveau » → « Constructeur de requêtes » → le modèle comme source, sans recopier le SQL ; Metabase v0.65.8 rejoué), 4:06 → 4:29 (projets/transformations-avance/modele/)"
   }
  ]
 }
