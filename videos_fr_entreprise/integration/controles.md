@@ -80,4 +80,4 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 28/28/28, `
 | 3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4 | 319.87 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.7 | 1.1 | 0.0 / 0.14, 2.8 s |
 | 3-avance/08 - Extraits SQL Metabase - écrire une fois, réutiliser partout.mp4 | 162.10 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.98 | 1.81 | 0.0 / 0.0, 2.8 s |
 | 3-avance/09 - Metabot et SQL dans Metabase - générer, corriger, expliquer.mp4 | 214.50 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.62 | 1.09 | 0.0 / 0.0, 2.8 s |
-| 3-avance/10 - Transformations Metabase - créer, enchaîner, planifier, accélérer.mp4 | 246.40 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.74 | 0.94 | 0.0 / 1.04, 2.8 s |
+| 3-avance/10 - Transformations Metabase - créer, enchaîner, planifier, accélérer.mp4 | 269.10 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.74 | 0.94 | 0.0 / 1.05, 2.8 s |
