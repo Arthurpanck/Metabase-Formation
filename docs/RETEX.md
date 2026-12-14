@@ -5429,3 +5429,130 @@ La pastille « Débutant » est **incrustée** dans les 2,5 premières secondes 
   `git fetch` puis comparer `main` aux branches `claude/integration-*` les plus récentes
   (`git for-each-ref --sort=-committerdate refs/remotes/origin`, `git merge-base --is-ancestor`).
 
+
+## 120. Section « ne garder que les colonnes utiles » reportée dans la refonte de l'Intermédiaire 05, sans nouvelle prise (14 décembre 2026)
+
+Demande : montrer que l'on n'a pas toujours besoin de toutes les colonnes et comment les retirer dans l'éditeur visuel.
+La section (37,4 s, 4 répliques, Metabase 0.65.6.1 rejoué) avait été faite le matin même par une autre session, sur
+`main`, donc pour l'**ancienne** Intermédiaire 05 (5:38 → 6:15, branche `claude/inter05-retirer-colonnes`, son RETEX
+« §94 » et ses PIÈGES « v73 », numéros déjà pris sur la base à jour : repris ici et en PIÈGES v81). Entre-temps, la vidéo
+avait été remplacée par la refonte du 12 décembre (4:58). Résultat : **4:58 → 5:35**, section à 4:04,3-4:41,8, à la fin
+de la démo des 4 types, avant « Allons plus loin ». **0 génération ElevenLabs, aucune nouvelle prise.** Rapport :
+`videos_fr_entreprise/_refontes/types-de-jointures/RAPPORT_colonnes_refonte.md`. QA indépendante Opus 5.5 `high` :
+**livrable**, 0 bloquant, 0 majeur, 3 mineurs (trace de l'ancien tableau dans le fondu en arrêt sur image, gardée ;
+chiffres PSNR du rapport et ordre des puces de la fiche, corrigés). `controles.py` : 0 écart. ≈ 1 h 45 de bout en bout.
+
+### Ce qui a marché
+- **Lire le `montage.json` de la vidéo cible avant de refaire quoi que ce soit.** Le bloc D de la refonte est la vidéo
+  livrée de 5:38, 266,367-315,433 s, image et voix : la démo des types finit donc sur l'image exacte d'où partait la
+  section du matin. Recherche de l'image par PSNR (vignettes 480×270 en niveaux de gris) : image 7329 de la refonte =
+  dernière image pure de la démo, 58-60 dB avec la 1re image de la section. On reprend la section **déjà rendue**
+  (image + voix mixée) dans la vidéo du matin, récupérée par `git show <branche>:<vidéo>` ; aucune voix à régénérer,
+  aucun écart possible entre le texte et l'écran.
+- **Recalculer un fondu enchaîné sans la source de l'autre côté.** La refonte passait de la démo (immobile) à la carte
+  « Pour aller plus loin » par un `xfade` de 12 images : X = w·D + (1−w)·E. Remplacer D par la dernière image de la
+  section S : X' = X + w·(S − D), sans connaître E (pas besoin de re-rendre le motion design). w = 1 − i/12.
+- **Garder la règle « l'écran fait foi » même sans nouvelle prise** : Metabase 0.65.6.1 neuf, données et compte neufs,
+  `moteur.js colonnes --debug --explore` (TERMINÉ, mêmes 5 colonnes), puis `glossaire.py verifier --ecran` à 0 bloquant
+  avec le glossaire de la version filmée.
+
+### Problèmes nouveaux (PIÈGES « Ajouts v81 »)
+1. **Poids du fondu mal estimé sur les niveaux bruts** : le fond de la carte s'anime pendant le fondu, l'estimation par
+   moindres carrés sur le haut de l'image donnait w trop petit (0,95 … 0,03 au lieu de 0,92 … 0) ; fantôme de la table à
+   7 colonnes et de l'ancien curseur, vu sur la planche. Mesurer w sur les **contours** (dérivée horizontale), où un fond
+   lisse ne compte pas : rampe linéaire nette. Même juste, la formule recopie le bruit de compression de l'ancien fondu :
+   trace de l'ancien plan en arrêt sur image (écart ≈ 8 niveaux) ; pour l'effacer, re-rendre le début du plan suivant.
+5. **PSNR sur vignettes ≠ PSNR pleine résolution** : 58-60 dB en 480×270 gris, 47 dB en 1920×1080 pour la même paire
+   (lissage du texte). Dans un rapport, dire sur quoi la mesure est faite.
+2. Conteneur neuf : `configurer_metabase.py` s'arrête en HTTP 400 sur `PUT /email` (aiosmtpd absent) ; tout ce qui
+   précède est fait. `transcrire.py` : `faster_whisper` absent. `pip install -r requirements.txt` d'abord.
+3. `moteur.js --debug` réécrit `zones.json`, **versionné** dans le sous-projet : le remettre (`git checkout -- …`) quand la
+   prise de référence n'a pas changé.
+4. Numéros de RETEX et de PIÈGES pris en parallèle sur une branche partie de `main` : à renuméroter au report.
+
+### Reste imparfait
+Réserves mineures de la section d'origine (trajets à 713-823 px/s, phrase finale dite sur la table fixe, petit exemple
+7 → 5 colonnes) ; résumé final non retouché ; deux générations d'encodage sur la section (≥ 58 dB).
+
+
+## 121. Retirer les renvois vers d'autres vidéos sans nouvelle voix : fins coupées, cartes « À suivre », intonation (14 décembre 2026)
+
+Dix vidéos coupées, aucun crédit ElevenLabs : [`videos_fr_entreprise/integration/mini_ajustements_2026-12-14.py`](../videos_fr_entreprise/integration/mini_ajustements_2026-12-14.py)
+(détail dans la section « Mini-ajustements du 14 décembre » du [README](../videos_fr_entreprise/README.md)).
+- **Fin réelle du dernier mot** : la transcription (segments) et même les mots horodatés de Whisper se trompent de 0,2 à
+  0,6 s ; on prend l'enveloppe RMS par 10 ms (dernier bloc au-dessus de −45/−50 dB avant le plancher), puis la voix est
+  coupée par un fondu de 20 ms **dans le silence** qui suit, et `ajouter_fin.py --coupe fin_mot + 1,0`. L'écart entre deux
+  phrases peut ne faire que 0,25 s (Avancé 05) : c'est pour cela que le son est coupé avant, et non par le fondu de 0,25 s
+  d'`ajouter_fin.py` (qui mordrait sur la phrase retirée).
+- **Une carte « À suivre » / « Vidéo suivante » apparaît souvent juste après le dernier mot gardé** (Avancé 02, 03), ou
+  pendant (bloc « À SUIVRE » du résumé de l'Avancé 05, à 493,90 s, au milieu de « on prend un paramètre simple ») : le
+  mouvement de l'image (écart entre images à 30 i/s) donne l'instant exact ; la dernière image propre est **tenue**
+  (`tpad=stop_mode=clone`) jusqu'à la coupe, invisible sur une diapositive fixe. Regarder aussi la dernière image de
+  contenu des 59 vidéos (D − 3,9 s) : les renvois écrits (« Pour le SQL : playlist Avancé », « À suivre : … ») ne sont
+  pas dans les transcriptions.
+- **Phrase gardée sans sa suite : mesurer l'intonation.** F0 par autocorrélation (fenêtre 40 ms, pas 20 ms, voisé si
+  r > 0,6) sur le dernier mot gardé, comparée à une vraie fin de phrase de la même vidéo : « …tableau de bord, » (suivi de
+  « téléchargeable en PDF ») descend 262 → 155 Hz comme « graphique. » (→ 151 Hz) : la virgule était déjà dite comme
+  une fin ; « paramètre simple. » descend à 140 Hz. Une F0 qui remonte sur la dernière syllabe = intonation suspendue :
+  ne pas livrer.
+- **Séparer deux mots liés** (« Téléchargez le PDF, et | à vos graphiques ! ») : creux de 80 ms à −63 dB entre « et » et
+  « à » ; coupe dans ce creux, contrôle par Whisper sur la sortie (« À vos graphiques ! », sans « et ») et F0 identique.
+- **Image + son ou voix seule, au cas par cas sur un même passage** : pendant « Téléchargez le PDF » le curseur va au
+  bouton (voix seule), mais l'image est fixe avant et après (image + son) ; trois intervalles et une plage muette
+  réduisent le blanc de 2,5 à 1,8 s.
+- **Carte au milieu, encadrée de fondus** (carte « Jointures… Playlist Intermédiaire » de l'Avancé 03) : couper du début
+  du fondu d'entrée à la fin du fondu de sortie donne un saut sec ; on tient la dernière image 0,6 s et on refait un
+  fondu de 0,3 s vers l'image d'après (`xfade`), son = avant + 0,3 s de silence + après (pause de 0,55 s).
+- `pkill -P <pid>` ne tue pas les petits-enfants : le ffmpeg lancé par `ajouter_fin.py` continue et finit son fichier.
+- **Effacer une pastille restée jusqu'à la fin** (2e passe : « À suivre : … » de l'Intermédiaire 17, « Voir aussi : … » du
+  Débutant 23) : zone recouverte par la même zone d'une image d'avant la pastille (vérifier que le bord de la zone ne
+  change pas dans le temps : ≤ 2 à 7 niveaux) ; mais la pastille est aussi dans le fondu vers la fin animée, qu'une
+  incrustation ne peut pas corriger : contenu jusqu'à D − 3,25 s, dernière image tenue 0,45 s, incrustation, puis
+  `ajouter_fin.py --coupe` (même durée). Pour savoir si une pastille vise la fonction ou une autre vidéo, le
+  `storyboard.json` du projet le dit (« intention_fr »).
+
+## 122. Passage « partir d'un modèle » ajouté à l'Avancé 10 « Transformations » : vérifier l'édition avant d'écrire, raccorder par deux fondus (14 décembre 2026)
+
+Demande : « dire que pas besoin de copier coller le SQL, on peut aussi transformer un modèle en transformation ».
+Section de 22,7 s (4 répliques, 285 caractères ElevenLabs, aucune relance), Metabase **v0.65.8** rejoué, insérée à
+2:06 : **4:06 → 4:29**. Sous-projet [`projets/transformations-avance/modele/`](../projets/transformations-avance/modele/README.md).
+- **Vérifier l'édition filmée avant d'écrire.** Les libellés « Convertir en transformation » et « Convertissez vos modèles en
+  transformations » existent dans `i18n/*/fr.json`, mais la conversion est réservée à Pro et Enterprise
+  (`doc_fr/data-modeling/transforms/query.html`). Sur l'édition libre, le menu « … » d'un modèle ne la propose pas :
+  la chaîne n'est que dans le paquet de traductions chargé par la page (`page.content()` la contient, `getByText` ne
+  la trouve pas). Une chaîne présente dans `fr.json` ne prouve donc pas qu'une fonction est visible. Arrêt, compte rendu,
+  puis piste de l'édition libre : dans « Nouveau », « Constructeur de requêtes » accepte un **modèle** comme source
+  (`source-card`), et la transformation enregistrée s'exécute et écrit sa table. Le passage ne parle pas de « conversion » :
+  le modèle reste, la transformation en part. (« Copie d'une question enregistrée », dans le même menu, recopie la requête
+  au lieu de la lire.)
+- **Choisir le raccord d'après le son et les fondus existants.** Entre la question et « Enchaînons… », la vidéo livrée passe
+  par un fondu (question → liste des transformations, 128,87-129,17 s), mais « Enchaînons… » est dite **avant** ce fondu,
+  et la parole suivante commence 0,04 s avant sa fin : aucune coupe nette n'existe après le fondu. Solution sans toucher au
+  son d'origine : couper à 126,0 s (silence, question immobile), entrer dans la section par un fondu de 10 images depuis
+  l'image de la question, en sortir par un fondu de 10 images vers l'image nette de la liste (129,2 s), **tenue** à la place
+  de la question et du fondu d'origine (3,2 s), puis reprendre la vidéo à cette image. Le son d'origine continue à 126,0 s
+  sans couture ; « Enchaînons… » est dite sur la liste. Durée ajoutée = durée de la section, suite décalée de 22,7 s
+  exactement (PSNR 55-66 dB, corrélation du son : décalage 0).
+- **Filmer un écran qui réapparaît ensuite.** La liste des transformations est filmée au début de la section et revient
+  juste après, tirée de la prise du 2 décembre. Les dates « Dernière modification » trahiraient le raccord : elles sont
+  remplacées dans le DOM par celles de la prise livrée (comme les masques du projet), et rien n'est enregistré à l'écran,
+  pour que la liste garde deux transformations.
+- **Rejouer dans la version filmée, pas dans la dernière.** L'instance de vérification était en v0.65.9.4 ; la section est
+  filmée en v0.65.8 (image `mirror.gcr.io/metabase/metabase:v0.65.8`), comme la démonstration, avec le glossaire v0.65.8.
+- **`ffmpeg` : un `split` sur la vidéo source garde les images en mémoire.** `[0:v]split` (ou deux `[0:v]` dans le même graphe)
+  avec des `trim` éloignés (0-126 s et 129 s-fin) bufferise toutes les images décodées en attendant que `concat` lise le
+  morceau suivant (≈ 100 s de 1080p brut). Donner la source en **plusieurs entrées** `-i` (une par morceau). `xfade` exige
+  en plus la même base de temps des deux côtés (`fps=30,settb=1/30` sur l'image tenue et sur la section).
+- **Redémarrage du processus pendant une prise** : `dockerd` arrêté sans arrêt propre de Metabase, base H2 abîmée (« Unique
+  index or primary key violation » sur `COLLECTION` à la création d'un compte : `POST /api/user` en 500). Recréer l'instance
+  (`demarrer_metabase.sh --neuf`, `configurer_metabase.py`, `preparer_donnees.py`) : 5 min. Lancer les prises longues en
+  arrière-plan avec un journal ; dans ce conteneur, `opencv` et `faster-whisper` étaient à réinstaller (`pip install -r requirements.txt`).
+- **QA : trajets trop rapides sous zoom.** `trajet()` (repris de `colonnes/`) calcule la durée en px CSS ; sous un zoom ×1,4,
+  le même trajet va 1,4 fois plus vite à l'image (≈ 1 200 px/s mesurés). Passer `zoom: 1.4` aux gestes faits sous zoom ;
+  faire les **longs trajets hors zoom** (zoom sorti pendant un chargement, puis un 2ᵉ zoom sur la nouvelle cible) ; ne pas
+  enchaîner un panoramique et un trajet. Deux autres points : un curseur qui survole la transformation « Commandes
+  nettoyées » pendant « …dans un modèle ? » désigne le mauvais objet ; un modèle SQL affiche ses colonnes brutes (`id`,
+  `created_at`) : alias `AS "Created At"` pour retrouver les en-têtes de la table vue juste avant. Refilmé avec la même
+  voix (0 crédit).
+- Reste imparfait : récapitulatif final inchangé (il aurait fallu régénérer la carte « En résumé » et sa voix) ; la phrase
+  « Enchaînons maintenant des transformations » passe désormais sur la liste figée 3,2 s au lieu de la question.

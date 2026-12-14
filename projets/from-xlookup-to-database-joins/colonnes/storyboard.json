@@ -1,0 +1,34 @@
+{
+ "_doc": "Storyboard minimal (création sans vidéo d'origine) pour glossaire.py verifier : une phrase par réplique de script_fr.json, même id et même t ; texte_en = intention en anglais avec les libellés officiels anglais.",
+ "duree": 46.731,
+ "phrases": [
+  {
+   "id": "c01",
+   "t": 0.6,
+   "fin": 11.292,
+   "texte_en": "One last tip, for every join type: a join adds every column of the joined table, and the result grows to the right.",
+   "texte_fr": "Dernier conseil, pour tous les types : une jointure ajoute toutes les colonnes de la table jointe, et le résultat s'allonge vers la droite."
+  },
+  {
+   "id": "c02",
+   "t": 11.892,
+   "fin": 25.2,
+   "texte_en": "Keep only what you need. In the editor, the arrow next to Products lists its columns: the Select all checkbox clears them all, then we check Name and Price again.",
+   "texte_fr": "Gardons l'utile. Dans l'éditeur, la flèche à côté de « Produits » liste ses colonnes : la case « Tout sélectionner » les décoche toutes, puis on recoche « Nom » et « Prix »."
+  },
+  {
+   "id": "c03",
+   "t": 25.8,
+   "fin": 35.8,
+   "texte_en": "Same picker for Orders, in the Data step: the Product ID was used to link the tables, no need to display it.",
+   "texte_fr": "Même sélecteur pour « Commandes », dans le bloc « Données » : l'« ID produit » a servi à relier les tables, inutile de l'afficher."
+  },
+  {
+   "id": "c04",
+   "t": 36.4,
+   "fin": 45.631,
+   "texte_en": "Then Visualize: five columns instead of seven, easier to read. And a removed column comes back when you check it again.",
+   "texte_fr": "Puis « Visualiser » : cinq colonnes au lieu de sept, c'est plus lisible. Et une colonne retirée revient en la recochant."
+  }
+ ]
+}

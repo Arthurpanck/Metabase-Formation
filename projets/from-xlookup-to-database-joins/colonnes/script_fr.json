@@ -1,0 +1,33 @@
+{
+ "_doc": "Section « retirer les colonnes inutiles » de « 05 - Comprendre ce qu'est une jointure » (ajout du 14 décembre 2026), insérée à la fin de la démonstration des types de jointure (écran : résultat de la jointure externe droite, 13 lignes, 7 colonnes), avant « Au fond, RECHERCHEX se comporte comme une jointure externe gauche ». t = début de la réplique dans la section (temps.py plan).",
+ "repliques": [
+  {
+   "id": "c01",
+   "partie": "metabase",
+   "texte": "Dernier conseil, pour tous les types : une jointure ajoute toutes les colonnes de la table jointe, et le résultat s'allonge vers la droite.",
+   "apres": 0.6,
+   "t": 0.6
+  },
+  {
+   "id": "c02",
+   "partie": "metabase",
+   "texte": "Gardons l'utile. Dans l'éditeur, la flèche à côté de « Produits » liste ses colonnes : la case « Tout sélectionner » les décoche toutes, puis on recoche « Nom » et « Prix ».",
+   "apres": 0.6,
+   "t": 9.426
+  },
+  {
+   "id": "c03",
+   "partie": "metabase",
+   "texte": "Même sélecteur pour « Commandes », dans le bloc « Données » : l'« ID produit » a servi à relier les tables, inutile de l'afficher.",
+   "apres": 0.6,
+   "t": 20.986
+  },
+  {
+   "id": "c04",
+   "partie": "metabase",
+   "texte": "Puis « Visualiser » : cinq colonnes au lieu de sept, c'est plus lisible. Et une colonne retirée revient en la recochant.",
+   "apres": 0.8,
+   "t": 28.97
+  }
+ ]
+}

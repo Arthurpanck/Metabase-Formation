@@ -53,3 +53,18 @@ python3 $SP/inserer.py <vidéo livrée de 4:06> travail/av10/section.mp4 <sortie
 QA indépendante (Opus, `high`) : 1ʳᵉ version à corriger (trois trajets trop rapides sous zoom, survol de « Commandes
 nettoyées » pendant « modèle », infobulle, chargements, en-têtes `id`/`created_at`) ; refilmée avec les corrections
 ci-dessus (même voix), puis contre-QA.
+
+## Écarts connus (mineurs, contre-QA « livrable »)
+- Dates « Dernière modification » de la liste remplacées dans le DOM par celles de la prise du 2 décembre (raccord avec la
+  liste livrée, qui suit) ; rien n'est enregistré à l'écran.
+- « Enchaînons maintenant des transformations. » est dite sur la liste tenue 3,2 s (image 3876 de la vidéo livrée) au lieu
+  de la question « Nombre par Category ».
+- Chargements brefs : 1 image vide puis 3 images d'un sélecteur incomplet (≈ 134,0 s), squelette de la liste « Nos
+  analyses » 3 images (≈ 136,6 s), étape « Données » vide 3 images après le choix du modèle (≈ 138,4 s).
+- Arrêt de 0,2 à 0,3 s seulement avant le clic « Obtenir une réponse » ; quelques à-coups du curseur (130,8 s ; 144,7-144,95 s) ;
+  une cellule de l'aperçu surlignée ≈ 0,5 s sous le curseur.
+- Intonation de la question « …dans un modèle ? » peu marquée ; blancs de 1,65 à 1,7 s entre m2/m3 et m3/m4.
+- Zooms : barre latérale et bas de page coupés (même style que les zooms d'origine).
+- Récapitulatif final (« En résumé ») inchangé : il aurait fallu régénérer la carte et sa voix.
+- `../LIVRAISON.md` (fiche de la première livraison, 3:02) n'est pas mise à jour : la fiche à jour est dans
+  `videos_fr_entreprise/playlists.json`.

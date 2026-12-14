@@ -5,24 +5,24 @@
    "dossier": "1-debutant",
    "description": "Prendre Metabase en main quand on débute, sans SQL : vue d'ensemble, poser une question, filtrer, résumer, types de colonnes, importer et préparer un fichier Excel ou CSV, choisir et personnaliser ses graphiques, construire un tableau de bord et le filtrer (les 7 types de filtres), exporter et partager, abonnements et alertes, collections et droits, documents, l'assistant IA Metabot, puis trouver ses données.",
    "nombre": 28,
-   "duree_s": 5823.66,
-   "duree": "97:04"
+   "duree_s": 5812.44,
+   "duree": "96:52"
   },
   {
    "playlist": "Intermédiaire",
    "dossier": "2-intermediaire",
    "description": "Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et leurs métadonnées, métriques, réglages et visualisations avancées, graphique complexe, filtrage croisé et filtres liés, navigation entre tableaux de bord, événements, le mode Recherche de l'IA (qui s'appuie sur les métriques et les événements pour expliquer une hausse), et esprit critique sur les graphiques.",
    "nombre": 21,
-   "duree_s": 5333.4,
-   "duree": "88:53"
+   "duree_s": 5369.29,
+   "duree": "89:29"
   },
   {
    "playlist": "Avancé",
    "dossier": "3-avance",
    "description": "Pour le SQL et l'équipe data : comment Metabase parle à votre base (modèles et transformations compris), l'éditeur SQL, les briques du SQL (WHERE, GROUP BY, JOIN, CASE WHEN), l'ordre des clauses et les CTE, les filtres de champ et le regroupement temporel, les paramètres simples, les filtres de tableau de bord et les extraits, Metabot pour écrire et corriger le SQL, puis les transformations.",
    "nombre": 10,
-   "duree_s": 3061.1,
-   "duree": "51:01"
+   "duree_s": 3027.75,
+   "duree": "50:28"
   }
  ],
  "videos": [
@@ -76,7 +76,7 @@
    "rang": 3,
    "fichier": "1-debutant/03 - Poser une question dans Metabase avec l'éditeur graphique.mp4",
    "titre": "Poser une question dans Metabase avec l'éditeur graphique",
-   "description": "Posez votre première question dans Metabase, sans SQL : choisir des données, filtrer, résumer, visualiser et explorer le résultat.\n\nDans cette vidéo :\n• L'éditeur graphique, un assemblage de blocs : données, filtre, résumé…\n• Voir un « Aperçu » des données à chaque étape\n• Calculer la somme des prix par catégorie sur les 3 derniers mois\n• Trier, régler le graphique et passer en barres horizontales\n• Explorer une barre avec « Voir ces enregistrements » et filtrer des données résumées\n\nÀ voir avant : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02)\nVidéo suivante conseillée : « Filtrer des données dans Metabase : texte, nombres, dates, booléens » (Débutant, n° 04)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/ask-a-question\n\n#Metabase #AnalyseDeDonnées #NoCode",
+   "description": "Posez votre première question dans Metabase, sans SQL : choisir des données, filtrer, résumer, visualiser et explorer le résultat.\n\nSelon les menus, Metabase appelle aussi l'éditeur graphique « constructeur de requêtes » ou « éditeur de notebook ».\n\nDans cette vidéo :\n• L'éditeur graphique, un assemblage de blocs : données, filtre, résumé…\n• Voir un « Aperçu » des données à chaque étape\n• Calculer la somme des prix par catégorie sur les 3 derniers mois\n• Trier, régler le graphique et passer en barres horizontales\n• Explorer une barre avec « Voir ces enregistrements » et filtrer des données résumées\n\nÀ voir avant : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02)\nVidéo suivante conseillée : « Filtrer des données dans Metabase : texte, nombres, dates, booléens » (Débutant, n° 04)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/ask-a-question\n\n#Metabase #AnalyseDeDonnées #NoCode",
    "hashtags": [
     "#Metabase",
     "#AnalyseDeDonnées",
@@ -199,8 +199,8 @@
     "#Graphiques",
     "#AnalyseDeDonnées"
    ],
-   "duree_s": 286.7,
-   "duree": "4:47",
+   "duree_s": 284.37,
+   "duree": "4:44",
    "ancien_nom": "Choisir le bon graphique - FR (doublage Clémence).mp4",
    "slug": "choose-the-best-chart",
    "documentation": [
@@ -209,7 +209,8 @@
    "prerequis": [
     "Résumer des données dans Metabase : nombre, somme, cumul, par date"
    ],
-   "pro_enterprise": false
+   "pro_enterprise": false,
+   "refonte": "14 décembre 2026 (mini-ajustements) : « , téléchargeable en PDF » retiré à 23,3 s (image + son) ; « Téléchargez le PDF, et » retiré de la dernière réplique (voix seule pendant le trajet du curseur vers le bouton, image + son avant et après) : « Il en existe bien d'autres. À vos graphiques ! » (aucun PDF n'est fourni à l'apprenant), 4:47 → 4:44"
   },
   {
    "playlist": "Débutant",
@@ -397,8 +398,8 @@
     "#DataViz",
     "#BusinessIntelligence"
    ],
-   "duree_s": 362.9,
-   "duree": "6:03",
+   "duree_s": 358.2,
+   "duree": "5:58",
    "ancien_nom": "Créer un tableau de bord - FR (doublage Clémence).mp4",
    "slug": "how-to-create-a-dashboard",
    "documentation": [
@@ -408,7 +409,8 @@
    "prerequis": [
     "Cartes d'indicateurs Metabase : nombre, tendance, jauge, progression"
    ],
-   "pro_enterprise": false
+   "pro_enterprise": false,
+   "refonte": "14 décembre 2026 (mini-ajustements) : « Pour créer une question, voyez notre vidéo dédiée. » retiré à 85,3 s (image fixe : image + son), 6:03 → 5:58"
   },
   {
    "playlist": "Débutant",
@@ -575,7 +577,8 @@
     "Graphique en barres dans Metabase : créer, trier, régler, empiler",
     "Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail"
    ],
-   "pro_enterprise": false
+   "pro_enterprise": false,
+   "refonte": "14 décembre 2026 (mini-ajustements) : pastille « Voir aussi : Abonnements aux tableaux de bord » du résumé effacée (renvoi vers la vidéo Abonnement d'après le storyboard ; zone reprise de l'image à 73,0 s, fin animée refaite) ; « voyez les abonnements » (la fonction) gardé, 1:20 → 1:20"
   },
   {
    "playlist": "Débutant",
@@ -645,8 +648,8 @@
     "#Metabot",
     "#AnalyseDeDonnées"
    ],
-   "duree_s": 167.73,
-   "duree": "2:48",
+   "duree_s": 163.54,
+   "duree": "2:44",
    "ancien_nom": "— (création)",
    "slug": "metabot-debutant",
    "documentation": [
@@ -657,7 +660,8 @@
     "Résumer des données dans Metabase : nombre, somme, cumul, par date"
    ],
    "pro_enterprise": false,
-   "fusion": "apportée par la session « Édition » (claude/bold-curie-xuhtul)"
+   "fusion": "apportée par la session « Édition » (claude/bold-curie-xuhtul)",
+   "refonte": "14 décembre 2026 (mini-ajustements) : « Et pour le SQL, rendez-vous dans la playlist avancée. » retiré : coupe 1,0 s après « …comment il s'y est pris. », puis fin animée commune, 2:48 → 2:44"
   },
   {
    "playlist": "Débutant",
@@ -764,7 +768,7 @@
    "rang": 3,
    "fichier": "2-intermediaire/03 - Fonction if dans Metabase - conditions, case et le raccourci.mp4",
    "titre": "Fonction if dans Metabase : conditions, case et le raccourci",
-   "description": "Écrivez des conditions avec if dans Metabase, comme le SI d'Excel : une condition, puis plusieurs à la suite, pourquoi if et case sont la même fonction, et en quoi un seul if remplace des SI imbriqués.\n\nDans cette vidéo :\n• Lire une colonne personnalisée if : condition, valeur si vrai, valeur sinon\n• Écrire la même formule avec case : même syntaxe, même résultat\n• if, simplement plus court à écrire que case\n• Plusieurs conditions dans un seul if : « Grande », « Moyenne », « Petite » selon le total\n• Le raccourci : la même règle avec des if imbriqués, puis avec un seul if\n• L'ordre des conditions et la valeur par défaut\n\nÀ voir avant : « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)\nVidéo suivante conseillée : « Réutiliser ses agrégations dans Metabase : meilleur mois par année » (Intermédiaire, n° 04)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/expressions/case\n\n#Metabase #Excel #Formules",
+   "description": "Écrivez des conditions avec if dans Metabase, comme le SI d'Excel : une condition, puis plusieurs à la suite, pourquoi if et case sont la même fonction, et en quoi un seul if remplace des SI imbriqués.\n\nElle reprend l'exemple de classement des commandes en grandes, moyennes et petites de « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01), pour montrer if et le raccourci des conditions à la suite.\n\nDans cette vidéo :\n• Lire une colonne personnalisée if : condition, valeur si vrai, valeur sinon\n• Écrire la même formule avec case : même syntaxe, même résultat\n• if, simplement plus court à écrire que case\n• Plusieurs conditions dans un seul if : « Grande », « Moyenne », « Petite » selon le total\n• Le raccourci : la même règle avec des if imbriqués, puis avec un seul if\n• L'ordre des conditions et la valeur par défaut\n\nÀ voir avant : « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)\nVidéo suivante conseillée : « Réutiliser ses agrégations dans Metabase : meilleur mois par année » (Intermédiaire, n° 04)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/expressions/case\n\n#Metabase #Excel #Formules",
    "hashtags": [
     "#Metabase",
     "#Excel",
@@ -812,14 +816,14 @@
    "rang": 5,
    "fichier": "2-intermediaire/05 - Jointures Metabase - relier plusieurs tables et choisir le bon type.mp4",
    "titre": "Jointures Metabase : relier plusieurs tables et choisir le bon type",
-   "description": "Pourquoi a-t-on si souvent besoin d'une jointure ? Parce que les données d'une entreprise sont réparties entre plusieurs outils, chacun avec sa table. Comprenez comment une jointure les relie grâce à une clé commune, faites-la dans Metabase pour obtenir un chiffre qu'aucune table ne donnait seule, puis choisissez le bon type de jointure.\n\nDans cette vidéo :\n• Pourquoi joindre : ventes, clients, produits… chaque outil a sa propre table\n• Le principe : une clé commune, les lignes mises en correspondance, les colonnes de l'autre table ramenées à côté\n• Une bonne clé : présente des deux côtés, des valeurs qui se correspondent, idéalement un identifiant unique\n• Dans Metabase : « Joindre des données » entre Commandes et Produits, sur « ID produit »\n• Le chiffre d'affaires par catégorie de produit : impossible avec une seule des deux tables\n• Les types de jointure : externe gauche, interne, externe droite, externe complète\n• Lignes sans correspondance : ce que chaque type garde et ce qui reste vide\n• Changer le type de jointure dans l'éditeur et comparer les résultats\n• Quelle jointure choisir selon ce que vous voulez garder\n• Pour aller plus loin : sans identifiant commun, fabriquer la clé avec une expression personnalisée (concat du prénom et du nom)\n\nÀ voir avant : « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)\nVidéo suivante conseillée : « Modèles Metabase : une source unique de vérité pour vos questions » (Intermédiaire, n° 06)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/join\n\n#Metabase #Jointure #AnalyseDeDonnées",
+   "description": "Pourquoi a-t-on si souvent besoin d'une jointure ? Parce que les données d'une entreprise sont réparties entre plusieurs outils, chacun avec sa table. Comprenez comment une jointure les relie grâce à une clé commune, faites-la dans Metabase pour obtenir un chiffre qu'aucune table ne donnait seule, puis choisissez le bon type de jointure.\n\nDans cette vidéo :\n• Pourquoi joindre : ventes, clients, produits… chaque outil a sa propre table\n• Le principe : une clé commune, les lignes mises en correspondance, les colonnes de l'autre table ramenées à côté\n• Une bonne clé : présente des deux côtés, des valeurs qui se correspondent, idéalement un identifiant unique\n• Dans Metabase : « Joindre des données » entre Commandes et Produits, sur « ID produit »\n• Le chiffre d'affaires par catégorie de produit : impossible avec une seule des deux tables\n• Les types de jointure : externe gauche, interne, externe droite, externe complète\n• Lignes sans correspondance : ce que chaque type garde et ce qui reste vide\n• Quelle jointure choisir selon ce que vous voulez garder\n• Changer le type de jointure dans l'éditeur et comparer les résultats\n• Ne garder que les colonnes utiles : décocher, dans « Choisir des colonnes », celles de la table jointe et du bloc « Données » qui ne servent pas\n• Pour aller plus loin : sans identifiant commun, fabriquer la clé avec une expression personnalisée (concat du prénom et du nom)\n\nÀ voir avant : « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)\nVidéo suivante conseillée : « Modèles Metabase : une source unique de vérité pour vos questions » (Intermédiaire, n° 06)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/join\n\n#Metabase #Jointure #AnalyseDeDonnées",
    "hashtags": [
     "#Metabase",
     "#Jointure",
     "#AnalyseDeDonnées"
    ],
-   "duree_s": 297.9,
-   "duree": "4:58",
+   "duree_s": 335.35,
+   "duree": "5:35",
    "ancien_nom": "De RECHERCHEX aux jointures - FR (doublage Clémence).mp4",
    "slug": "from-xlookup-to-database-joins",
    "documentation": [
@@ -829,7 +833,7 @@
     "Expressions personnalisées Metabase : colonnes, filtres, agrégations"
    ],
    "pro_enterprise": false,
-   "refonte": "12 décembre 2026 : refonte (pourquoi joindre, la clé, la démonstration, les 4 types) ; absorbe l'ancienne Intermédiaire 06 « Jointure sur une expression personnalisée dans Metabase » (partie « Pour aller plus loin ») ; nouveau titre, nouvelle miniature (projets/from-xlookup-to-database-joins/refonte/) ; avant : _refontes/types-de-jointures/"
+   "refonte": "12 décembre 2026 : refonte (pourquoi joindre, la clé, la démonstration, les 4 types) ; absorbe l'ancienne Intermédiaire 06 « Jointure sur une expression personnalisée dans Metabase » (partie « Pour aller plus loin ») ; nouveau titre, nouvelle miniature (projets/from-xlookup-to-database-joins/refonte/) ; avant : _refontes/types-de-jointures/ ; 14 décembre 2026 : section « ne garder que les colonnes utiles » insérée après la démo des 4 types (projets/from-xlookup-to-database-joins/colonnes/, RAPPORT_colonnes.md)"
   },
   {
    "playlist": "Intermédiaire",
@@ -1123,8 +1127,8 @@
     "#Filtres",
     "#DataViz"
    ],
-   "duree_s": 272.07,
-   "duree": "4:32",
+   "duree_s": 270.51,
+   "duree": "4:31",
    "ancien_nom": "(nouvelle vidéo)",
    "slug": "interactive-dashboards-filtrage-croise",
    "documentation": [
@@ -1139,7 +1143,8 @@
    "pro_enterprise": false,
    "rang": 17,
    "fichier": "2-intermediaire/17 - Filtrage croisé et filtres liés dans un tableau de bord Metabase.mp4",
-   "creation": "12 décembre 2026 (livrée le 11) : remplace « Explorer et filtrer un tableau de bord Metabase : clic et filtres liés » ; recentrée sur le filtrage croisé et les filtres liés (exploration au clic retirée, déjà en Débutant), ouverture en motion design ; 5:30 → 4:32 (projets/interactive-dashboards-in-depth/filtrage_croise/)"
+   "creation": "12 décembre 2026 (livrée le 11) : remplace « Explorer et filtrer un tableau de bord Metabase : clic et filtres liés » ; recentrée sur le filtrage croisé et les filtres liés (exploration au clic retirée, déjà en Débutant), ouverture en motion design ; 5:30 → 4:32 (projets/interactive-dashboards-in-depth/filtrage_croise/)",
+   "refonte": "14 décembre 2026 (mini-ajustements) : « C'est la vidéo suivante. » retiré à 262,8 s (image fixe : image + son) ; pastille « À suivre : naviguer entre tableaux de bord » du résumé effacée (zone reprise de l'image à 257,0 s, fin animée refaite), 4:32 → 4:31"
   },
   {
    "playlist": "Intermédiaire",
@@ -1254,8 +1259,8 @@
     "#BaseDeDonnées",
     "#DataEngineering"
    ],
-   "duree_s": 426.97,
-   "duree": "7:07",
+   "duree_s": 426.24,
+   "duree": "7:06",
    "ancien_nom": "Comment Metabase travaille avec votre base de données - FR (doublage Clémence).mp4",
    "slug": "how-metabase-works-with-your-database",
    "documentation": [
@@ -1266,7 +1271,7 @@
    ],
    "pro_enterprise": false,
    "fusion": "apportée par la session « Édition » (claude/bold-curie-xuhtul)",
-   "refonte": "12 décembre 2026 (livrée le 11) : motion design refait (même voix, même durée, même miniature) (projets/how-metabase-works-with-your-database/motion2/)"
+   "refonte": "12 décembre 2026 (livrée le 11) : motion design refait (même voix, même durée, même miniature) (projets/how-metabase-works-with-your-database/motion2/) ; 14 décembre 2026 (mini-ajustements) : « À bientôt ! » final retiré : coupe 1,0 s après « …chacun de ces processus. », puis fin animée commune, 7:07 → 7:06"
   },
   {
    "playlist": "Avancé",
@@ -1279,8 +1284,8 @@
     "#SQL",
     "#AnalyseDeDonnées"
    ],
-   "duree_s": 82.24,
-   "duree": "1:22",
+   "duree_s": 78.33,
+   "duree": "1:18",
    "ancien_nom": "L'éditeur SQL de Metabase - FR (doublage Clémence).mp4",
    "slug": "intro-to-the-sql-editor",
    "documentation": [
@@ -1291,7 +1296,7 @@
     "Metabase et votre base : SQL, cache, modèles et transformations"
    ],
    "pro_enterprise": false,
-   "refonte": "12 décembre 2026 : remontage (carte des autorisations « Créer des requêtes », renvoi final vers « Les briques du SQL ») ; 1:08 → 1:22 (projets/intro-to-the-sql-editor/correctifs/)"
+   "refonte": "12 décembre 2026 : remontage (carte des autorisations « Créer des requêtes », renvoi final vers « Les briques du SQL ») ; 1:08 → 1:22 (projets/intro-to-the-sql-editor/correctifs/) ; 14 décembre 2026 (mini-ajustements) : renvoi final « La suite. Les briques du SQL. » et sa carte « À suivre » retirés : coupe 1,0 s après « …toutes les questions SQL de la base. » (dernière image tenue), puis fin animée commune, 1:22 → 1:18"
   },
   {
    "playlist": "Avancé",
@@ -1304,8 +1309,8 @@
     "#SQL",
     "#AnalyseDeDonnées"
    ],
-   "duree_s": 228.3,
-   "duree": "3:48",
+   "duree_s": 215.8,
+   "duree": "3:36",
    "ancien_nom": "(nouvelle vidéo)",
    "slug": "sql-briques",
    "documentation": [
@@ -1316,7 +1321,8 @@
     "Éditeur SQL de Metabase : écrire et visualiser sa première requête"
    ],
    "pro_enterprise": false,
-   "creation": "12 décembre 2026 : création originale (projets/sql-briques/), voix Clémence, Metabase 0.65.9.4, QA indépendante"
+   "creation": "12 décembre 2026 : création originale (projets/sql-briques/), voix Clémence, Metabase 0.65.9.4, QA indépendante",
+   "refonte": "14 décembre 2026 (mini-ajustements) : carte « Pour le principe des jointures… Playlist Intermédiaire » et sa phrase « Tout est détaillé dans la vidéo sur les jointures, playlist intermédiaire. » retirées (136,4 s) ; renvoi final « Vidéo suivante, Requêtes SQL dans Metabase… » et sa carte retirés : coupe 1,0 s après « Ces quatre briques répondent déjà à beaucoup de questions. », puis fin animée commune, 3:48 → 3:36"
   },
   {
    "playlist": "Avancé",
@@ -1355,8 +1361,8 @@
     "#SQL",
     "#Filtres"
    ],
-   "duree_s": 504.37,
-   "duree": "8:24",
+   "duree_s": 499.1,
+   "duree": "8:19",
    "ancien_nom": "Filtres de champ - des filtres malins pour le SQL - FR (doublage Clémence).mp4",
    "slug": "field-filters-smart-filters-for-sql-questions",
    "documentation": [
@@ -1367,7 +1373,7 @@
     "Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage"
    ],
    "pro_enterprise": false,
-   "refonte": "12 décembre 2026 : fusion de l'ex-06 « Filtres de champ Metabase : des filtres intelligents pour le SQL » et de l'ex-07 « Regroupement temporel en SQL dans Metabase : année, trimestre, mois » (retirée) ; nouveau titre, nouvelle miniature (projets/field-filters-smart-filters-for-sql-questions/fusion/)"
+   "refonte": "12 décembre 2026 : fusion de l'ex-06 « Filtres de champ Metabase : des filtres intelligents pour le SQL » et de l'ex-07 « Regroupement temporel en SQL dans Metabase : année, trimestre, mois » (retirée) ; nouveau titre, nouvelle miniature (projets/field-filters-smart-filters-for-sql-questions/fusion/) ; 14 décembre 2026 (mini-ajustements) : « C'est la vidéo suivante. Puis on relie ces variables à un filtre de tableau de bord. » et le bloc « À suivre » du résumé retirés : coupe 1,0 s après « …on prend un paramètre simple. » (résumé tenu sans le bloc), puis fin animée commune, 8:24 → 8:19"
   },
   {
    "playlist": "Avancé",
@@ -1380,8 +1386,8 @@
     "#SQL",
     "#Filtres"
    ],
-   "duree_s": 475.01,
-   "duree": "7:55",
+   "duree_s": 468.67,
+   "duree": "7:49",
    "ancien_nom": "Paramètres et filtres SQL - FR (doublage Clémence).mp4",
    "slug": "sql-parameters-and-filters",
    "documentation": [
@@ -1391,7 +1397,7 @@
     "Filtres de champ et regroupement temporel en SQL dans Metabase"
    ],
    "pro_enterprise": false,
-   "refonte": "12 décembre 2026 : fusion de l'ex-04 « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » et de l'ex-05 « Variable SQL à plusieurs valeurs dans Metabase avec IN » (retirée) ; nouveau titre, nouvelle miniature (projets/sql-parameters-and-filters/fusion/)"
+   "refonte": "12 décembre 2026 : fusion de l'ex-04 « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » et de l'ex-05 « Variable SQL à plusieurs valeurs dans Metabase avec IN » (retirée) ; nouveau titre, nouvelle miniature (projets/sql-parameters-and-filters/fusion/) ; 14 décembre 2026 (mini-ajustements) : « Dans la vidéo suivante, on relie ces questions SQL à un filtre de tableau de bord. » retiré : coupe 1,0 s après « …et on remplace égal par IN. », puis fin animée commune, 7:55 → 7:49"
   },
   {
    "playlist": "Avancé",
@@ -1405,8 +1411,8 @@
     "#TableauDeBord",
     "#Filtres"
    ],
-   "duree_s": 319.87,
-   "duree": "5:20",
+   "duree_s": 315.27,
+   "duree": "5:15",
    "ancien_nom": "Filtres de tableau de bord pour les questions SQL - FR (doublage Clémence).mp4",
    "slug": "how-to-set-up-dashboard-filters-for-sql-queries",
    "documentation": [
@@ -1420,7 +1426,7 @@
     "Filtres de tableau de bord Metabase : les 7 types, créer et relier"
    ],
    "pro_enterprise": false,
-   "refonte": "12 décembre 2026 : allégée (introduction remplacée par un rappel des deux vidéos précédentes) et section « Regroupement temporel » filmée en 0.65.9.4 ; 6:39 → 5:17 (projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/)"
+   "refonte": "12 décembre 2026 : allégée (introduction remplacée par un rappel des deux vidéos précédentes) et section « Regroupement temporel » filmée en 0.65.9.4 ; 6:39 → 5:17 (projets/how-to-set-up-dashboard-filters-for-sql-queries/allegee/) ; 14 décembre 2026 (mini-ajustements) : « Prochaine vidéo, les extraits SQL. À bientôt ! » retiré : coupe 1,0 s après « …avec une valeur par défaut. », puis fin animée commune, 5:20 → 5:15"
   },
   {
    "playlist": "Avancé",
