@@ -781,8 +781,8 @@ Dans cette vidéo :
 • Le chiffre d'affaires par catégorie de produit : impossible avec une seule des deux tables
 • Les types de jointure : externe gauche, interne, externe droite, externe complète
 • Lignes sans correspondance : ce que chaque type garde et ce qui reste vide
-• Changer le type de jointure dans l'éditeur et comparer les résultats
 • Quelle jointure choisir selon ce que vous voulez garder
+• Changer le type de jointure dans l'éditeur et comparer les résultats
 • Ne garder que les colonnes utiles : décocher, dans « Choisir des colonnes », celles de la table jointe et du bloc « Données » qui ne servent pas
 • Pour aller plus loin : sans identifiant commun, fabriquer la clé avec une expression personnalisée (concat du prénom et du nom)
 

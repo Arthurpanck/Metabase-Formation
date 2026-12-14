@@ -5438,7 +5438,9 @@ La section (37,4 s, 4 répliques, Metabase 0.65.6.1 rejoué) avait été faite l
 « §94 » et ses PIÈGES « v73 », numéros déjà pris sur la base à jour : repris ici et en PIÈGES v81). Entre-temps, la vidéo
 avait été remplacée par la refonte du 12 décembre (4:58). Résultat : **4:58 → 5:35**, section à 4:04,3-4:41,8, à la fin
 de la démo des 4 types, avant « Allons plus loin ». **0 génération ElevenLabs, aucune nouvelle prise.** Rapport :
-`videos_fr_entreprise/_refontes/types-de-jointures/RAPPORT_colonnes_refonte.md`. ≈ 1 h 30 de bout en bout.
+`videos_fr_entreprise/_refontes/types-de-jointures/RAPPORT_colonnes_refonte.md`. QA indépendante Opus 5.5 `high` :
+**livrable**, 0 bloquant, 0 majeur, 3 mineurs (trace de l'ancien tableau dans le fondu en arrêt sur image, gardée ;
+chiffres PSNR du rapport et ordre des puces de la fiche, corrigés). `controles.py` : 0 écart. ≈ 1 h 45 de bout en bout.
 
 ### Ce qui a marché
 - **Lire le `montage.json` de la vidéo cible avant de refaire quoi que ce soit.** Le bloc D de la refonte est la vidéo
@@ -5458,7 +5460,10 @@ de la démo des 4 types, avant « Allons plus loin ». **0 génération ElevenLa
 1. **Poids du fondu mal estimé sur les niveaux bruts** : le fond de la carte s'anime pendant le fondu, l'estimation par
    moindres carrés sur le haut de l'image donnait w trop petit (0,95 … 0,03 au lieu de 0,92 … 0) ; fantôme de la table à
    7 colonnes et de l'ancien curseur, vu sur la planche. Mesurer w sur les **contours** (dérivée horizontale), où un fond
-   lisse ne compte pas : rampe linéaire nette.
+   lisse ne compte pas : rampe linéaire nette. Même juste, la formule recopie le bruit de compression de l'ancien fondu :
+   trace de l'ancien plan en arrêt sur image (écart ≈ 8 niveaux) ; pour l'effacer, re-rendre le début du plan suivant.
+5. **PSNR sur vignettes ≠ PSNR pleine résolution** : 58-60 dB en 480×270 gris, 47 dB en 1920×1080 pour la même paire
+   (lissage du texte). Dans un rapport, dire sur quoi la mesure est faite.
 2. Conteneur neuf : `configurer_metabase.py` s'arrête en HTTP 400 sur `PUT /email` (aiosmtpd absent) ; tout ce qui
    précède est fait. `transcrire.py` : `faster_whisper` absent. `pip install -r requirements.txt` d'abord.
 3. `moteur.js --debug` réécrit `zones.json`, **versionné** dans le sous-projet : le remettre (`git checkout -- …`) quand la
