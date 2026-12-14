@@ -246,12 +246,48 @@ reprise telle quelle (59 vidéos, dont l'Intermédiaire corrigé : Jointures 05 
 - **Fiches** retouchées, vidéos inchangées ([`integration/retouches_fiches_2026-12-14.py`](integration/retouches_fiches_2026-12-14.py)) :
   lien vers l'article Metabase sur Markdown (Débutant 16, qui montre une carte de texte en Markdown) ; « À voir avant »
   d'Avancé 10 Transformations : Metabase et votre base (01) et Requêtes SQL (04) au lieu de Paramètres SQL simples.
-  Reste ouvert : Débutant 08 « Choisir le bon graphique » annonce un PDF à télécharger, sans lien dans la fiche.
+  Débutant 08 « Choisir le bon graphique » annonçait un PDF à télécharger, sans lien dans la fiche : mentions retirées le
+  même jour (mini-ajustements, ci-dessous).
 - **Avancé 08** « Extraits SQL Metabase » : carte de renvois retirée (« Filtre de champ. Paramètres simples. Filtre de
   tableau de bord. Chacun a sa vidéo dans cette playlist. Prochaine vidéo, Metabot et SQL. ») ; coupe à 159,3 s, 1,1 s
   après « Chaque requête règle les siens. », puis fin animée commune (`ajouter_fin.py --coupe 159.3`) ; 2:54 → 2:42,
   −16,2 LUFS ; aucun crédit ElevenLabs (branche `claude/avance08-coupe-240`).
 - **Transcriptions** de l'audio livré des 59 vidéos : [`integration/transcriptions_2026-12-14/`](integration/transcriptions_2026-12-14/).
+
+### Mini-ajustements du 14 décembre
+
+Les vidéos ne parlent plus des autres vidéos (modèle : Avancé 08 ci-dessus). Coupes seulement, aucun crédit ElevenLabs :
+[`integration/mini_ajustements_2026-12-14.py`](integration/mini_ajustements_2026-12-14.py) (instants, phrases retirées)
+et [`.json`](integration/mini_ajustements_2026-12-14.json) ; fiches :
+[`integration/fiches_mini_ajustements_2026-12-14.py`](integration/fiches_mini_ajustements_2026-12-14.py).
+Fin de vidéo : coupe 1,0 s après la fin réelle du dernier mot gardé (enveloppe RMS 10 ms), voix coupée dans le silence
+qui suit, dernière image propre tenue quand une carte « À suivre » apparaît juste après, puis fin animée commune
+(`ajouter_fin.py --coupe`). Milieu de vidéo : image + son là où l'image est fixe (`retoucher.py`, `intervalles`), voix
+seule là où elle bouge. Chaque raccord : captures, sonie, Whisper sur les dernières secondes gardées.
+
+| Vidéo | Retiré | Durée |
+| --- | --- | --- |
+| Débutant 08 « Choisir le bon graphique » | « , téléchargeable en PDF » (23,3 s) ; « Téléchargez le PDF, et » (fin) : reste « Il en existe bien d'autres. À vos graphiques ! » (voix seule pendant le trajet du curseur vers le bouton PDF, qui reste à l'image) | 4:47 → 4:44 |
+| Débutant 16 « Créer un tableau de bord » | « Pour créer une question, voyez notre vidéo dédiée. » (85,3 s, image fixe) | 6:03 → 5:58 |
+| Débutant 26 « Metabot » | « Et pour le SQL, rendez-vous dans la playlist avancée. » (fin) et la ligne « Pour le SQL : playlist Avancé » du résumé | 2:48 → 2:44 |
+| Intermédiaire 17 « Filtrage croisé » | « C'est la vidéo suivante. » (262,8 s, image fixe) | 4:32 → 4:31 |
+| Avancé 01 « Metabase et votre base » | « À bientôt ! » (fin) | 7:07 → 7:06 |
+| Avancé 02 « Éditeur SQL » | « La suite. Les briques du SQL. » et la carte « À suivre » (fin) | 1:22 → 1:18 |
+| Avancé 03 « Les briques du SQL » | carte « Pour le principe des jointures… Playlist Intermédiaire » et « Tout est détaillé dans la vidéo sur les jointures, playlist intermédiaire. » (136,4 s, fondu de 0,3 s vers l'éditeur) ; « Vidéo suivante, Requêtes SQL dans Metabase… » et sa carte (fin) | 3:48 → 3:36 |
+| Avancé 05 « Filtres de champ et regroupement temporel » | « C'est la vidéo suivante. Puis on relie ces variables à un filtre de tableau de bord. » et le bloc « À suivre » du résumé (fin) ; « Quand le filtre ne porte pas sur une vraie colonne… on prend un paramètre simple. » est gardé (intonation finale) | 8:24 → 8:19 |
+| Avancé 06 « Paramètres SQL simples » | « Dans la vidéo suivante, on relie ces questions SQL à un filtre de tableau de bord. » (fin) | 7:55 → 7:49 |
+| Avancé 07 « Relier un filtre de tableau de bord » | « Prochaine vidéo, les extraits SQL. À bientôt ! » (fin) | 5:20 → 5:15 |
+
+- Gardés : les ouvertures de l'Avancé 06 (« Dans la vidéo précédente… ») et de l'Avancé 07 (« …vu dans les deux vidéos
+  précédentes »), exactes, et qu'on ne peut changer sans nouvelle voix. Non touchées : Intermédiaire 05 et Avancé 10
+  (autres sessions).
+- Fiches, vidéos inchangées : Intermédiaire 03 « Fonction if » reprend l'exemple de classement de l'Intermédiaire 01 ;
+  Débutant 03 : l'éditeur graphique s'appelle aussi « constructeur de requêtes » ou « éditeur de notebook » selon les
+  menus (`i18n/metabase-v0.65.9.4/fr.json`).
+- Restent à l'écran (à traiter par incrustation, sans voix) : pastille « À suivre : naviguer entre tableaux de bord » du
+  résumé de l'Intermédiaire 17 ; « Voir aussi : Abonnement aux tableaux de bord » sur le résumé du Débutant 23
+  (peut aussi se lire comme un renvoi vers la fonction).
+- Transcriptions des 10 vidéos refaites ([`transcrire.py`](integration/transcriptions_2026-12-14/transcrire.py)).
 
 ## Playlists
 
@@ -261,9 +297,9 @@ sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
-| [1-debutant/](1-debutant/) | Débutant | 28 | 97:04 |
-| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 21 | 88:53 |
-| [3-avance/](3-avance/) | Avancé | 10 | 50:38 |
+| [1-debutant/](1-debutant/) | Débutant | 28 | 96:52 |
+| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 21 | 88:52 |
+| [3-avance/](3-avance/) | Avancé | 10 | 50:05 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
 renvoie chaque vidéo retouchée vers son fichier actuel.
