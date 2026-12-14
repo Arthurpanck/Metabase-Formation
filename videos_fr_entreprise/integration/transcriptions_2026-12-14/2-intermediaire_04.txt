@@ -1,0 +1,20 @@
+  0    0.00    8.60 Dans vos questions Metabase, vous pouvez créer des agrégations, puis les réutiliser dans
+  1    8.60   11.68 d'autres agrégations ou des expressions personnalisées.
+  2   11.68   18.72 Voici une question sur les commandes, avec un total et une date de commande.
+  3   18.72   23.00 Je clique sur Résumé.
+  4   23.00   28.16 Je choisis Somme 2, puis Total.
+  5   28.16   33.16 par date de commande, au mois.
+  6   33.16   38.16 Et voilà, pour chaque mois, le total des commandes.
+  7   38.16   43.16 J'ajoute un second niveau d'agrégation,
+  8   43.16   47.16 le maximum de la somme du total.
+  9   47.16   50.16 Par année.
+ 10   50.16   55.16 Je vois ainsi le meilleur mois de vente de chaque année.
+ 11   58.16   61.16 Je peux aussi créer une colonne personnalisée.
+ 12   63.16   65.16 J'y écris une condition.
+ 13   65.16   68.16 Avec ma colonne, somme de totale.
+ 14   68.16   71.16 Et si elle est supérieure à 5 000 ?
+ 15   71.16   74.16 Alors, c'est un supermoin !
+ 16   75.16   78.16 Sinon, c'est juste bof.
+ 17   80.16   82.16 Je la nomme Evaluation.
+ 18   82.16   87.16 Pour chaque mois, j'obtiens une évaluation de ces résultats.
+ 19   87.16   94.16 Voilà comment réutiliser vos agrégations dans d'autres agrégations ou dans des colonnes personnalisées.

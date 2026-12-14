@@ -2,7 +2,7 @@
 """14 décembre 2026 : retouches de fiches (descriptions YouTube) après la relecture de l'enchaînement, sans toucher aux
 vidéos. Idempotent. Ensuite : generer_docs.py, controles.py --rapide.
 
-- Débutant 14 : la voix annonce « un article sur Markdown en lien dans la description » → lien ajouté.
+- Débutant 14 : la vidéo montre une carte de texte en Markdown → lien vers l'article Metabase sur Markdown.
 - Intermédiaire 13 : « Empiler les séries » sépare les séries ; ne pas confondre avec les barres empilées.
 - Intermédiaire 17 : prérequis « Figer lignes et colonnes » (sans rapport) → « Personnaliser un graphique » (réglages d'axes
   et de séries montrés dans la vidéo).

@@ -1,0 +1,40 @@
+  0    0.00    7.00 Bienvenue sur Metabase. Voici trois façons d'afficher des données sur une carte.
+  1    9.00   13.00 Pour commencer, nous voulons question Simple Database.
+  2   14.00   17.00 Table People, puis Visualiser.
+  3   18.00   21.00 Quatre colonnes situent l'adresse de livraison du client.
+  4   22.00   25.00 City, State, Latitude et Longitude.
+  5   25.00   26.00 Longitude.
+  6   26.00   31.80 Cliquez sur Visualisation, puis Carte.
+  7   31.80   34.60 Metabase crée d'office une carte à épingles.
+  8   34.60   39.48 Une épingle par ligne, ou presque.
+  9   39.48   43.06 L'avertissement en haut à droite le rappelle.
+ 10   43.06   45.32 Donnez tronquet à 2000 lignes.
+ 11   45.32   51.12 Au-delà, la carte serait lente et sans doute illisible.
+ 12   51.12   59.04 On peut déplacer la carte, zoomer avec plus, puis dessiner un rectangle pour filtrer.
+ 13   59.04   61.52 Un filtre géographique.
+ 14   61.52   66.88 Voyons les clients autour du Kansas.
+ 15   66.88   72.12 Metabase a mis les coordonnées dans le filtre.
+ 16   72.12   75.16 Au survol, on voit le détail de chaque client.
+ 17   75.16   80.20 Revenons à Simple Database.
+ 18   80.20   87.20 Table People. Cette fois, résumer. Le nombre de lignes par state.
+ 19   91.20   97.20 Metabase crée une carte par région. Chaque région est colorée selon son nombre de lignes.
+ 20   97.20  101.20 Au survol, on voit le détail.
+ 21  102.20  107.20 Metabase fournit les cartes des États-Unis et du monde.
+ 22  107.20  115.40 Le troisième type de carte est mon préféré. Mais il demande un peu plus de préparation.
+ 23  115.40  122.30 Résumé à nouveau, mais cette fois par longitude.
+ 24  122.30  129.26 Metabase affiche un histogramme, par tranche de 10°.
+ 25  129.26  133.36 Peu utile. Affinant l'histogramme.
+ 26  133.36  136.36 regroupez par classe tous les 1°.
+ 27  139.36  144.36 Puis sur l'attitude, cliquez sur Ajouter un regroupement pour un second niveau.
+ 28  146.36  150.36 On obtient des cases d'un degré de large sur 10 de haut.
+ 29  152.36  154.36 Leur couleur dépend du nombre de lignes.
+ 30  156.36  158.36 1 sur 10, c'est bizarre.
+ 31  159.36  161.36 Passons l'attitude à 1° aussi.
+ 32  161.36  164.36 Voici une carte de chaleur.
+ 33  164.36  170.36 En zoomant, on voit à peu près combien de clients comptent chaque carré d'un degré.
+ 34  170.36  172.36 Partout dans le pays.
+ 35  175.36  178.36 N'y eut qu'une carte par région ou à épingles.
+ 36  178.36  180.36 Ça dépend de votre question.
+ 37  180.36  182.36 Dans un vrai tableau de bord,
+ 38  182.36  185.36 vous plaçeriez sans doute plusieurs cartes côte à côte,
+ 39  185.36  187.36 pour varier les points de vue.

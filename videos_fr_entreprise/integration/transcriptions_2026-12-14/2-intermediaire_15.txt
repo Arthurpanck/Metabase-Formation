@@ -1,0 +1,56 @@
+  0    0.00    8.32 Créons un diagramme de 5 quits. Il suit une métrique, comme un nombre, d'étapes
+  1    8.32   13.32 en étapes. Exemple classique, le parcours des utilisateurs
+  2   13.32   18.12 dans un produit. Il peut aussi montrer des correspondances entre catégories.
+  3   18.12   26.04 Un sang-quet se compose de nœuds, reliés par des liens. Il faut pour cela une requête
+  4   26.04   28.04 avec des colonnes sources et cibles.
+  5   29.04   30.54 Plus une métrique.
+  6   31.04   34.04 Chaque ligne est un lien de la source à la cible.
+  7   34.04   37.54 Requête SQL, ou constructeur de requêtes.
+  8   37.54   41.04 Si vos données ont cette forme, le 5Q est possible.
+  9   41.54   43.04 Voyons un exemple.
+ 10   44.04   47.04 Voici chaque page vue sur un site marchand d'exemples.
+ 11   47.04   51.04 Accueil, recherche, paiement, etc.
+ 12   52.04   54.04 On veut suivre ce parcours.
+ 13   54.04   58.28 Combien voit un produit puis l'ajoute au panier et où il décroche ?
+ 14   61.04   63.72 Le chemin de provenance dit d'où l'on vient.
+ 15   64.32   66.68 Le chemin de la page où l'on arrive.
+ 16   68.88   73.72 Le chemin de provenance sera la source et le chemin de la page la cible.
+ 17   74.84   77.48 La métrique, le nombre de visites.
+ 18   77.76   79.16 J'ouvre l'éditeur.
+ 19   80.08   83.28 Nombre de lignes, par provenance et par page
+ 20   83.28   86.28 puis « Visualiser ».
+ 21   88.28   93.28 Selon vos données, Metabase propose d'abord des bars ou un tableau croisé dynamique.
+ 22   94.28   99.28 Mais j'ouvre « Visualisation » et je choisis « Sans quai ».
+ 23  100.28  102.28 Et voilà, regardons le résultat.
+ 24  103.28  106.28 Par exemple, ce lien du panier au paiement.
+ 25  106.28  109.28 Au survol, je vois que 42 personnes l'ont pris.
+ 26  109.28  113.80 soit une ligne du résultat de la requête.
+ 27  113.80  118.32 Attention, un sang-quai n'accepte pas les références circulaires.
+ 28  118.32  123.88 Si une ligne va du panier au paiement, aucune ne doit aller du paiement au panier.
+ 29  123.88  125.88 Cette boucle casserait le sang-quai.
+ 30  125.88  133.56 Avec plusieurs colonnes et métriques, choisissez celle à afficher dans l'onglet « donner ».
+ 31  133.56  137.60 C'est aussi là qu'on formate la métrique.
+ 32  137.60  145.00 Par exemple, je peux choisir de vis ou ajouter un suffix, visite.
+ 33  145.00  148.16 Et il apparaît dans l'infobule.
+ 34  148.16  155.88 Metadase choisit couleur et position des nœuds selon vos données, mais vous pouvez les ajuster.
+ 35  155.88  161.44 Pour souligner source ou cible, changez la couleur des liens.
+ 36  161.44  165.86 Par défaut, on voit vite d'où vient chaque partie d'un noeud cible.
+ 37  165.86  170.70 Pour montrer plutôt la répartition d'une source par cible,
+ 38  170.70  174.08 passez la couleur des liens sur cible.
+ 39  174.08  179.48 Ou, choisis ses gris, comme couleur des liens.
+ 40  179.48  181.56 Plus aucun lien n'est mis en avant.
+ 41  181.56  185.32 On peut aussi jouer sur l'alignement.
+ 42  185.32  189.28 Mais donnez en plusieurs noeuds d'entrée et de sortie.
+ 43  189.28  192.98 Par défaut, aligné est sur gauche.
+ 44  192.98  196.50 Tous les nœuds d'entrée sont à gauche.
+ 45  196.50  201.14 C'est utile quand les entrées se valent et qu'on veut surtout faire ressortir les
+ 46  201.14  202.30 sorties du parcours.
+ 47  202.30  208.98 Voyez comme cet abandon intermédiaire saute aux yeux.
+ 48  208.98  212.46 À droite, c'est l'inverse.
+ 49  212.46  213.70 Sortie à droite.
+ 50  213.70  216.58 Et les nœuds intermédiaires ressortent.
+ 51  216.58  221.72 ou Justifier pour aligner les deux à la fois.
+ 52  221.72  227.66 On peut aussi afficher les étiquettes des liens, les nombres avec le suffix Visit,
+ 53  227.66  230.22 mais le graphique devient vite chargé.
+ 54  230.22  234.62 Voilà pour le diagramme de Sanky.
+ 55  234.62  235.42 À bientôt !

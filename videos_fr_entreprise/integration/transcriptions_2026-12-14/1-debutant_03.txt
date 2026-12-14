@@ -1,0 +1,38 @@
+  0    0.00    7.00 Bonjour à tous ! Voyons ensemble comment interroger vos données avec l'éditeur.
+  1    7.00   13.00 Dans Metabase, on dit poser une question. Vous avez sûrement une question métier.
+  2   13.00   17.00 Et c'est comme assembler des blocs.
+  3   17.00   23.00 Choisissez vos données, filtrez-les, puis agrégez-les. C'est résumé.
+  4   23.00   25.00 Il y en a d'autres.
+  5   25.00   32.00 TRI, colonne personnalisée, jointure, combinez-les dans l'ordre voulu, plusieurs fois par question.
+  6   32.00   34.00 C'est la force de l'éditeur.
+  7   36.00   44.00 Par exemple, filtrer, résumer, joindre une autre table, résumer ce résultat et finir par un filtre.
+  8   44.00   47.00 Chaque étape part du résultat de la précédente.
+  9   47.00   52.60 précédente. Ici nous verrons les opérations de base, filtrées et résumées.
+ 10   52.60   60.32 Passons à Metabase. Nous sommes sur l'accueil. En haut à droite, cliquez sur Nouveau puis
+ 11   60.32   68.80 Question. Choisissez vos données. Avec Parcourir Tout, partez des éléments récents, d'une
+ 12   68.80   76.60 table ou d'une question enregistrée. Selon vos autorisations, des choix peuvent
+ 13   76.60   83.08 manquer. Pour cet exemple, je prends la table Product de la base Sample Database.
+ 14   83.08   89.08 Voici l'éditeur. On y retrouve tous les blocs vus tout à l'heure.
+ 15   89.08   96.48 Donnez choisi ? Cliquez sur le triangle à droite pour un aperçu de la table. À chaque étape,
+ 16   96.48  105.36 ce bouton montre l'évolution de vos données. Notre question. Quel est le total des vente par
+ 17  105.36  107.86 catégorie de produits sur les trois derniers mois.
+ 18  107.86  117.92 D'abord, filtrons nos données. Fermez la perçu, cliquez dans la zone filtre puis choisissez la
+ 19  117.92  125.36 colonne à filtrer. Choisissez son created at puis trois derniers mois.
+ 20  125.36  130.44 Additionnons maintenant les prix, ventilés par catégorie de produits.
+ 21  130.44  137.68 Cliquez dans Résumé. Le menu fonction de base propose de quoi agriger vos données.
+ 22  137.68  144.64 Il nous faut le total des ventes. Choisis son Somme 2, puis Price.
+ 23  144.64  147.96 Ensuite, regroupons par la colonne Category.
+ 24  147.96  156.80 Cliquez sur Visualiser. Métabase calcule le résultat et choisis le graphique le plus adapté,
+ 25  156.80  163.96 ici en barre. Passez ici en vue tableau, puis cliquez sur l'en-tête Sommes de
+ 26  163.96  170.84 price pour trier par ordre décroissant. De retour au graphique, les bars sont triés.
+ 27  170.84  178.24 Réglez le graphique avec la roue dentée. Et pour changer de type, Visualisation.
+ 28  178.24  183.72 Prenons bar horizontal. Pour voir les produits d'une catégorie,
+ 29  183.72  187.64 cliquez sur sa barre puis sur voir ses enregistrements.
+ 30  187.64  195.88 Voici les produits. Noter le filtre ajouté. Category is Widget.
+ 31  195.88  201.32 Revenons en arrière, puis ouvrons l'éditeur avec le bouton Éditeur.
+ 32  201.32  206.84 Les boutons Plus, juste à côté, ajoutent d'autres filtres ou résumés.
+ 33  206.84  211.56 Pour filtrer les données résumées, cliquez sur Filtre en bas.
+ 34  211.56  219.96 Un nouveau bloc filtre apparaît. Deux colonnes seulement. Categorie et SOM de price.
+ 35  219.96  229.32 Elles viennent des données agrégées. Par exemple, filtrons SOM de price supérieur à 200.
+ 36  229.32  235.88 Ajoutez le filtre, puis ouvrez la perçu. Résultat, seuls deux catégories passent ce filtre.
+ 37  235.88  240.56 Voilà, vous savez poser une question dans Metabase. Simple, non ?

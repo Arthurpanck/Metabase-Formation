@@ -1,0 +1,26 @@
+  0    0.00    6.16 Voyons comment faire des jointures avec des expressions personnalisées.
+  1    6.16   10.08 Je vous montre.
+  2   10.08   12.36 Nouveau, puis question.
+  3   12.36   14.84 Je choisis la table accounts.
+  4   14.84   17.36 Puis Joindre des données.
+  5   17.36   19.56 Et people.
+  6   19.56   24.00 Pour la condition de jointures, disons une constante.
+  7   24.00   27.40 Je choisis expression personnalisée.
+  8   27.40   31.12 Je tape 1 puis terminer.
+  9   31.12   33.40 À droite aussi.
+ 10   33.40   34.76 Expression personnalisée.
+ 11   34.76   35.76 1.
+ 12   35.76   37.76 1 égale 1.
+ 13   37.76   38.76 Génial !
+ 14   38.76   41.52 Mais ici, je clique sur ce 1.
+ 15   41.52   42.52 Je reviens.
+ 16   42.52   45.00 Et côté people, une colonne name.
+ 17   45.00   46.00 Je la prends.
+ 18   46.00   49.12 À gauche, je reviens à accounts.
+ 19   49.12   53.28 Il n'y a qu'un first name et un last name.
+ 20   53.28   56.32 Donc, encore une expression personnalisée.
+ 21   56.32   62.32 Je colle la formule « first name » et « last name ».
+ 22   62.32   64.32 Mettre à jour.
+ 23   64.32   66.32 Voilà notre condition.
+ 24   66.32   68.32 Aperçu.
+ 25   68.32   70.32 La jointure marche.

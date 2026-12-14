@@ -1,0 +1,34 @@
+  0    0.00    6.64 Bonjour à tous ! Aujourd'hui, je vous présente une fonction que j'aime beaucoup.
+  1    6.64   12.80 Quand on crée des graphiques ou des tableaux de bord, on hésite toujours.
+  2   12.80   18.40 Ne pas trop les charger pour qu'il reste lisible, mais donner assez de contexte aux données.
+  3   18.40   25.08 Voici des données de la simple database, le chiffre d'affaires total par pays.
+  4   25.08   31.68 Parfois, sur un graphique, je voudrais plus d'informations sur un point précis.
+  5   31.68   37.96 En survolant les États-Unis, par exemple, je veux connaître le nombre de commandes,
+  6   37.96   41.88 le paiement moyen, le minimum, le maximum, etc.
+  7   41.88   49.52 Les infobules le permettaient déjà en partie. Ici, c'est vous qui choisissez ce qu'elles affichent.
+  8   49.52   60.52 Dans les réglages, onglet affichage, la section colonne d'infobules supplémentaires me laisse choisir ce qui s'affiche.
+  9   66.52   71.52 Ce que j'ajoute ou retire, apparaît ou disparaît, aussitôt de l'infobule.
+ 10   73.52   75.52 Tout dépend de vos données.
+ 11   75.52   81.52 Toutes colonnes du résultat de la requête peuvent figurer dans l'infobule.
+ 12   81.52   83.52 Pratique !
+ 13   83.52   89.52 C'est particulièrement utile avec des données d'Antonnoir.
+ 14   89.52   95.52 Voici un exemple le trouvé en ligne.
+ 15   95.52  100.52 L'Antonnoir d'un site marchand, de la visite jusqu'à la confirmation de paiement.
+ 16  100.52  107.72 Et j'aimerais ajouter des informations de contexte.
+ 17  107.72  112.40 Mais afficher comme ça, ça n'a aucun sens.
+ 18  112.40  117.12 Je ne garde que les étapes de l'Antonoire, au fil du temps.
+ 19  117.12  123.52 Et là, je vois bien chacune des étapes de l'Antonoire.
+ 20  123.52  130.32 Recherche d'abord, puis Paiement, puis Confirmation de Paiement.
+ 21  130.32  134.40 J'obtiens un entonnoir dans le temps, plutôt sympa.
+ 22  134.40  141.36 En survolant les points semaine par semaine, on peut se demander si la dernière semaine
+ 23  141.36  142.56 est vraiment terminée.
+ 24  142.56  149.12 Combien de personnes sont passées dans l'entonnoir à cette date ?
+ 25  149.12  155.00 L'infobule va encore nous aider.
+ 26  155.00  159.28 Dans affichage, j'ajoute du contexte.
+ 27  159.28  164.00 Visiteur, utilisateur ordinateur et utilisateur mobile.
+ 28  164.00  171.92 Au survol, l'infobule met en avant la série pointée.
+ 29  171.92  177.48 La variation hebdomadaire est automatique.
+ 30  177.48  185.32 Et j'ai le contexte. Visiteur, utilisateur, ordinateur et mobile. De quoi raconter une
+ 31  185.32  190.88 histoire autour des données affichées ? Un outil très utile puisque vous choisissez ce
+ 32  190.88  193.68 que l'infobule affiche et ce qu'elle n'affiche pas.
+ 33  193.68  195.28 Essayez-la !

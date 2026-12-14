@@ -1,0 +1,107 @@
+  0    0.00    6.00 Bonjour à tous, voyons les filtres de tableau de bord.
+  1    6.00   10.00 D'abord, un exemple pour les voir à l'œuvre.
+  2   10.00   12.00 Les voici, en haut.
+  3   12.00   14.00 Rien n'est encore filtré.
+  4   14.00   16.00 Les filtres sont vides.
+  5   16.00   18.00 Prenons le filtre de date.
+  6   18.00   20.00 Period.
+  7   20.00   23.00 À partir du 1er juin.
+  8   23.00   26.00 Les cartes ont changé.
+  9   26.00   29.00 Autre chiffre de commande
+ 10   29.00   31.68 et le graphique combiné suit ma plage de date.
+ 11   33.08   35.88 Je peux aussi filtrer par catégorie de produit.
+ 12   40.40   41.44 Nouveau chiffre.
+ 13   42.12   44.36 Ces bars n'ont plus que deux catégories.
+ 14   46.08   49.60 Même si la catégorie n'est pas une dimension de la plupart des graphiques,
+ 15   49.80   51.04 tous sont filtrés.
+ 16   51.28   53.20 Le filtre est relié aux données.
+ 17   56.12   58.16 Les filtres valent pour tous les onglais.
+ 18   58.16   62.16 Ici, emplacement, la Californie.
+ 19   63.16   68.16 Et dans l'onglet Démographie, la carte ne montre que les résultats de la Californie.
+ 20   70.16   73.16 Bien, créons un tableau de bord avec des filtres.
+ 21   74.16   78.16 Voici mon tableau de bord formidable sur la base d'exemple.
+ 22   79.16   84.16 Ajoutons un filtre de catégorie de produit comme celui du tableau de bord d'exemple.
+ 23   84.16   93.16 Cliquez sur Modifier le tableau de bord sur l'enternoir puis Text ou Categorie.
+ 24   93.16   98.16 Le type de filtre détermine les champs connectables et l'apparence du filtre.
+ 25   98.16  102.16 Un nom plus parlant.
+ 26  102.16  106.16 Puis sur chaque carte, je choisis la colonne à filtrer.
+ 27  106.16  112.16 Première carte. Je prends Category.
+ 28  112.16  119.88 Connexion automatique. Métabase relit les cartes ayant ce champ. Je peux annuler si
+ 29  119.88  124.52 besoin mais c'est bien pratique avec beaucoup de cartes.
+ 30  125.08  129.60 Métabase n'a pas trouvé la catégorie dans la dernière carte. Je la connecte
+ 31  129.60  139.16 moi-même. Vérifiez bien la connexion sur chaque carte. Terminé. Je sauvegarde et
+ 32  139.16  141.16 et voyons ce filtre en action.
+ 33  143.46  145.46 Je choisis une catégorie.
+ 34  145.46  147.46 Les données changent.
+ 35  147.46  150.46 Parfois, une carte doit ignorer le filtre.
+ 36  151.36  154.46 Cette anneau a une seule catégorie, ne dit rien.
+ 37  154.46  156.96 Mieux vaut lui garder toutes les catégories
+ 38  156.96  159.46 et filtrer le reste du tableau de bord.
+ 39  162.26  164.26 Je modifie le tableau de bord,
+ 40  165.26  168.26 clique sur catégorie et déconnecte la carte.
+ 41  169.16  174.16 La carte déconnectée ne change plus avec la catégorie.
+ 42  174.16  177.16 Mais le reste ?
+ 43  177.16  178.16 Si.
+ 44  178.16  181.16 Passons au filtre de date.
+ 45  181.16  183.16 J'ajoute un filtre sélecteur de date.
+ 46  183.16  186.16 Je le nomme créer le,
+ 47  186.16  188.16 je choisis la colonne
+ 48  188.16  190.16 et je connecte.
+ 49  193.16  195.16 Je sauvegarde
+ 50  195.16  197.16 et j'essaye.
+ 51  197.16  204.16 Ce filtre propose des périodes comme sept derniers jours, à la différence de la plage de date de l'exemple.
+ 52  206.16  212.16 Pour changer son apparence, modifiez le tableau de bord et, dans les paramètres du filtre,
+ 53  213.16  216.16 choisissez trimestre et année.
+ 54  218.16  220.16 Le filtre a changé d'allure.
+ 55  221.16  226.16 Pensez au type de filtre le plus utile à votre tableau de bord.
+ 56  227.16  233.16 Pour un rapport trimestriel, un filtre par trimestre est plus logique qu'un choix cette dernier jour.
+ 57  233.16  235.16 Autre besoin.
+ 58  235.16  238.16 Non plus choisir une période, mais changer d'échelle.
+ 59  238.16  241.16 Ici, toutes les cartes sont regroupées par moi.
+ 60  241.16  247.16 Pour voir le trimestre ou l'année, inutile de dupliquer les questions ou d'ajouter des colonnes personnalisées.
+ 61  247.16  250.16 Un type de filtre est fait pour ça.
+ 62  250.16  255.16 Je modifie le tableau de bord et j'ouvre la liste complète des types de filtres.
+ 63  255.16  258.52 Sélecteur de date filtre une période.
+ 64  258.52  261.82 Regroupement temporel change l'échelle des dates.
+ 65  261.82  265.28 Emplacement filtre par pays ou par état.
+ 66  265.28  268.88 Texte ou catégorie, par valeur ou par mot.
+ 67  268.88  271.02 Nombre par seuil.
+ 68  271.02  273.42 Bouletain par vrai ou faux.
+ 69  273.42  275.82 Et idée par identifiant.
+ 70  275.82  279.40 Ici, c'est regroupement temporel qu'il me faut.
+ 71  279.40  282.06 Je choisis la date d'une carte.
+ 72  282.06  286.38 Connexions automatiques relient les autres.
+ 73  286.38  288.38 Je sauvegarde.
+ 74  288.38  291.10 Les regroupements sont prêts.
+ 75  291.10  294.82 Jours, semaines, mois, trimestre, année.
+ 76  294.82  296.98 Je choisis trimestre.
+ 77  296.98  298.50 Toutes les cartes suivent.
+ 78  298.50  300.50 Puis année.
+ 79  300.50  303.70 Bar, courbe, tableau croisé dynamique.
+ 80  303.70  304.90 Tout change d'un coup.
+ 81  304.90  307.98 Une seule question par indicateur.
+ 82  307.98  309.46 Quel que soit l'échelle de temps.
+ 83  309.46  313.92 Revenons à notre tableau de bord.
+ 84  313.92  317.80 On peut aussi régler la logique du filtre.
+ 85  317.80  320.76 Disons que je cherche les commandes de chaussures.
+ 86  320.76  326.00 J'ajoute vite un filtre titre sur le titre des produits.
+ 87  326.00  340.00 Je pourrais cocher les chaussures une à une, mais c'est long.
+ 88  340.00  345.52 Je change plutôt la logique.
+ 89  345.52  349.84 Dans les paramètres du filtre, je choisis « contient ».
+ 90  349.84  353.28 Voici un champ de saisis.
+ 91  353.28  356.88 Je filtre les titres qui contiennent « choose ».
+ 92  356.88  360.28 Regardez les résultats dans ce tableau.
+ 93  360.28  364.68 Enfin, je peux exiger que ce tableau de bord reste filtré.
+ 94  364.68  371.52 Par exemple, un tableau de bord sur un client, avec son nom, son activité, ses paiements,
+ 95  371.52  373.52 n'a de sens qu'avec un filtre client.
+ 96  373.52  377.56 Un filtre peut devenir obligatoire.
+ 97  377.56  381.00 Prenons le filtre « catégorie ».
+ 98  381.00  388.00 Dans les paramètres du filtre, une seule valeur, puis toujours exiger une valeur.
+ 99  389.00  392.00 Il faut donc une valeur par défaut, gizmo.
+100  394.00  396.00 Le filtre a changé.
+101  397.00  401.00 Une seule valeur et aucun moyen de le retirer.
+102  402.00  406.00 Ce tableau de bord devient un rapport de synthèse par catégorie de produit.
+103  408.00  410.00 Les filtres vont bien plus loin.
+104  411.00  415.76 Les placer dans des cartes de texte, les lier pour qu'un filtre dépend d'un autre
+105  415.76  419.34 ou mettre à jour un filtre d'un clic sur un graphique.
+106  419.34  420.84 Et bien plus encore !

@@ -1,0 +1,11 @@
+# Transcriptions des 57 vidéos livrées (14 décembre 2026)
+
+Audio réel des fichiers de `1-debutant/`, `2-intermediaire/`, `3-avance/` après le déplacement du mode Recherche
+(Intermédiaire 21) : faster-whisper `small`, fr, `beam_size=1`, CPU int8, script [`transcrire.py`](transcrire.py).
+Un fichier par vidéo, `<dossier>_<rang>.txt` ; chaque ligne : n°, début (s), fin (s), texte. Les instants incluent les
+2,5 s de miniature d'ouverture. Whisper déforme des noms (« Métabase », « bars », « antonnoir ») : texte de contrôle,
+pas de sous-titres.
+
+Les transcriptions datées du 3 décembre ([`../transcriptions/`](../transcriptions/)) restent en l'état (rangs d'alors).
+Elles ont servi à relire l'enchaînement des vidéos sur l'audio livré, et non sur les `script_fr.json` des projets,
+qui ne reflètent pas toujours les retouches faites ensuite (fins resserrées, appels à l'action retirés, remontages).

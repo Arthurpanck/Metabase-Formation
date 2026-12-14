@@ -1,0 +1,78 @@
+  0    0.00    7.50 Vous connaissez Power BI et voulez apprendre Metabase ? Bienvenue !
+  1    7.50   13.20 Nous verrons chaque étape d'abord dans Power BI, puis son équivalent dans Metabase.
+  2   13.20   19.56 Pour cela, nous accueillons Greg Dekleur, grand spécialiste de Power BI.
+  3   19.56   21.16 Merci à lui pour son aide.
+  4   21.16   29.04 Greg va d'abord vous montrer comment on travaille dans Power BI avant de passer à
+  5   29.04   31.04 C'est parti !
+  6   35.04   38.04 Power BI se connecte à toutes sortes de sources.
+  7   39.04   43.04 Ici, on importe depuis Excel les données d'exemples de Metabase.
+  8   44.04   49.04 Le navigateur s'ouvre. On y prévisualise et choisis les tables.
+  9   49.04   51.04 On les sélectionne toutes.
+ 10   52.04   55.04 Au lieu de les charger, on choisit de transformer les données.
+ 11   55.04   58.04 l'éditeur Power Query s'ouvre.
+ 12   60.04   62.04 On inétoie les données.
+ 13   62.04   66.04 L'icône près d'un nom de colonne change par exemple son type.
+ 14   67.04   69.04 Et bien d'autres transformations.
+ 15   70.04   72.04 Ensuite, on ferme et on applique.
+ 16   73.04   75.04 En quelques secondes, les données sont dans le modèle.
+ 17   76.04   81.04 Dans Metabase, vos bases connectées sont sous base de données, à gauche.
+ 18   81.04   82.04 À gauche.
+ 19   83.94   87.14 De là, vous consultez les tables brutes de la base.
+ 20   90.14   93.24 De retour dans Power BI, 3 vues principales.
+ 21   94.34   98.44 La vue modèle montre les tables du modèle sémantique et leurs relations.
+ 22  100.44  104.84 Pour créer une relation, il suffit de glisser un champ d'une table vers une autre.
+ 23  107.24  110.34 La vue donnée affiche les données brutes de vos tables.
+ 24  111.04  118.68 Enfin, la vue rapport. On y glisse des champs sur le canva pour créer des visuels.
+ 25  118.68  126.68 Dans Metabase, pas de vue séparée. A gauche, des collections, des dossiers pour vous
+ 26  126.68  130.92 organiser. Vous y rangez questions et tableaux de bord.
+ 27  130.92  138.92 Pour créer une requête, question ou bien requête, SQL. Son résultat, Metabase
+ 28  138.92  142.84 l'appelle une question. L'éditeur permet beaucoup de choses.
+ 29  142.84  148.52 Prenez une table, puis joignez-en une autre, ici de la même base.
+ 30  148.52  151.84 Créer une colonne personnalisée.
+ 31  151.84  158.84 Ajoutez un filtre pour affiner vos données, puis résumez-les et regroupez-les par n'importe quelle colonne.
+ 32  158.84  164.84 Vous pouvez aussi trier et même fixer une limite de ligne.
+ 33  164.84  169.84 Cliquez sur Visualiser. Voici le résultat en graphique.
+ 34  169.84  173.84 Vous pouvez aussi l'afficher sous forme de tableau.
+ 35  173.84  178.84 Enregistrez-la dans une collection ou directement dans un tableau de bord.
+ 36  178.84  182.84 Ici, mon super tableau de bord.
+ 37  186.84  191.84 Power BI choisit un visuel selon les données qu'on y place.
+ 38  191.84  194.54 Le volet Visualisation permet d'en changer.
+ 39  194.54  196.54 Bar, Tableau.
+ 40  198.04  201.04 On peut même ajouter des informations au visuel.
+ 41  202.84  206.04 Qui s'afficheront ensuite dans chaque type de visuel.
+ 42  209.54  212.54 Dans Metabase, pour changer de Visualisation,
+ 43  212.54  219.84 cliquez sur Visualisation, Courbes, Camembert, R, ici, Bar Horizontale.
+ 44  219.84  226.84 Pour la personnaliser, cliquez sur l'engrenage. Réglez par exemple la mise en forme des nombres.
+ 45  230.84  233.84 Changez aussi les libellés et autres réglages.
+ 46  234.84  236.84 Pour un graphique à votre goût.
+ 47  240.84  244.84 Dans Power BI, les calculs personnalisés s'écrivent en DAX.
+ 48  244.84  249.84 Ici, on calcule simplement la moyenne des notes de la table Reviews.
+ 49  250.84  255.84 On crée cette mesure, puis on l'utilise dans des visuels, comme ici.
+ 50  258.84  261.84 Puis on trie pour voir les produits les mieux notés.
+ 51  263.84  270.84 Metabase a les expressions personnalisées, des formules pour créer une colonne, filtrer ou résumer vos données.
+ 52  270.84  276.72 Par exemple, dans la table Orders, créons vite une colonne de prix unitaire.
+ 53  276.72  285.00 Diviser subtotal par Quantity, nommez-la « prix unitaire » et voici le résultat.
+ 54  285.00  287.96 On les utilise aussi pour résumer.
+ 55  287.96  290.56 Choisissez « expression personnalisée ».
+ 56  290.56  296.76 Le bouton F ouvre le navigateur de fonction qui les liste toutes.
+ 57  296.76  302.76 Disons qu'on veut la part des commandes dont le total dépasse 50.
+ 58  302.76  311.36 On écrit share total supérieur à 50, on lui donne un nom et voici le résultat.
+ 59  311.36  314.36 On peut aussi regrouper par dimension.
+ 60  314.36  321.88 Cliquez sur résumer et sous regrouper part, choisissez la colonne.
+ 61  321.88  324.88 Ici, la catégorie du produit.
+ 62  330.88  335.88 Power BI réunit plusieurs visuels sur une page, rapport ou tableau de bord.
+ 63  338.88  340.88 Et tous ces visuels interagent sans troll.
+ 64  342.88  345.88 Dans Metabase, nouveau, puis tableau de bord.
+ 65  346.88  349.88 Nommez-le et choisissez sa collection.
+ 66  349.88  353.88 Ajoutez ensuite des questions déjà enregistrées.
+ 67  353.88  356.88 Sélectionnons en plusieurs.
+ 68  357.88  363.88 Déplacez et redimensionnez facilement les cartes pour composer votre mise en page.
+ 69  368.88  371.88 Ajoutez aussi une zone de texte,
+ 70  371.88  375.88 ou un titre, ici vu d'ensemble.
+ 71  375.88  382.88 Et des filtres. Par exemple, un filtre emplacement que l'on relit aux cartes du tableau de bord.
+ 72  387.88  397.88 Pour le rendre interactif, survolez une carte, cliquez sur « comportement au clic » puis mettrajouer un filtre de tableau de bord.
+ 73  399.88  403.88 Choisissez le filtre emplacement, puis la colonne à filtrer.
+ 74  405.88  412.88 Désormais, un clic sur la carte du monde filtre tout le tableau de bord.
+ 75  412.88  416.88 Pour creuser, explorez le détail.
+ 76  416.88  421.88 Cliquez sur un graphique, puis voir ses enregistrements.
+ 77  421.88  426.88 Et voilà ! Vous savez refaire dans Metabase ce que vous faisiez dans Power BI.

@@ -106,10 +106,13 @@ l'événement « Nouvelle grille tarifaire » qu'elle superpose est celui que la
 - Débutant : 25 → **24 vidéos** (Metabot, Trouver ses données, Raccourcis : 23 → 25 deviennent 22 → 24) ;
   Intermédiaire : 20 → **21 vidéos**.
 - Fiches retouchées le même jour, vidéos inchangées ([`integration/retouches_fiches_2026-12-14.py`](integration/retouches_fiches_2026-12-14.py)) :
-  lien Markdown promis par la voix (Débutant 14) ; « Empiler les séries » distingué des barres empilées (Intermédiaire 13) ;
+  lien vers l'article Metabase sur Markdown (Débutant 14, qui montre une carte de texte en Markdown) ; « Empiler les séries » distingué des barres empilées (Intermédiaire 13) ;
   « À voir avant » corrigés pour Intermédiaire 17 (Personnaliser un graphique), Avancé 11 (Metabase et votre base,
   Requêtes SQL) et Avancé 12 (+ Tableaux de bord interactifs) ; renvoi « Vous venez de Power BI ? » dans Débutant 01 et 02.
   Reste ouvert : Débutant 07 annonce un PDF à télécharger, sans lien dans la fiche.
+- Transcriptions de l'audio livré des 57 vidéos : [`integration/transcriptions_2026-12-14/`](integration/transcriptions_2026-12-14/).
+  Écart repéré : **Intermédiaire 06** contient encore la démo de la constante « 1 = 1 », retirée du projet 048 le
+  10 décembre (RETEX §93) mais pas reportée dans cette playlist.
 
 ## Playlists
 

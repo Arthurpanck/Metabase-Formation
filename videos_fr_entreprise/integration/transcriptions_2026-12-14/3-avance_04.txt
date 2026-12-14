@@ -1,0 +1,90 @@
+  0    0.00    8.36 Pour relier vos questions SQL à un filtre de tableau de bord, ou laisser filtrer leurs
+  1    8.36   15.48 résultats sans toucher au code, ajoutez des variables à votre requête.
+  2   15.48   19.28 Metabase a deux types de variables SQL.
+  3   19.28   22.72 Filtre de champ et paramètres SQL simples.
+  4   22.72   29.76 Pour ajouter un filtre sur une vraie colonne de la base, utilisez un filtre de champ.
+  5   29.76   32.26 Il est relié à une colonne de la base.
+  6   33.56   36.26 Mais parfois, aucune colonne ne correspond,
+  7   36.26   40.26 en filtrant le résultat d'une CTE ou d'une union, par exemple.
+  8   41.66   45.26 On utilise alors des paramètres simples, moins puissants.
+  9   46.06   47.76 C'est l'objet de cette vidéo.
+ 10   49.26   51.76 D'abord, pourquoi on a ton besoin ?
+ 11   52.36   54.96 Metabase n'analyse pas votre SQL.
+ 12   55.16   58.06 Il l'envoie tel qu'elle a la base.
+ 13   58.06   65.06 Il ignore donc que vous lisez la table accounts en sélectionnant plan et en comptant les lignes.
+ 14   65.06   71.06 Il ne peut pas ajouter de filtre tout seul, comme avec le constructeur de requêtes.
+ 15   71.06   80.06 Un paramètre simple insère un espace réservé dans la requête, remplacé par la valeur du widget de filtre.
+ 16   80.06   86.06 Voyons cela. Voici une requête qui affiche la table accounts.
+ 17   86.06   95.06 J'ajoute une clause WHERE, plan égal, puis double-accolade, et le nom de la variable,
+ 18   95.06   96.06 plan param.
+ 19   96.06   98.98 En haut, un widget de filtres apparaît.
+ 20   98.98  100.98 À droite, le panneau des variables.
+ 21  100.98  104.30 Plusieurs types de variables.
+ 22  104.30  109.06 Texte, nombre ou date pour les paramètres simples.
+ 23  109.06  112.06 Et filtre de champ qui relie une colonne.
+ 24  112.06  114.06 Metabase fait le reste.
+ 25  114.06  115.52 Et oui, je sais.
+ 26  115.52  119.06 Dans la réalité, un filtre de champ conviendrait mieux ici.
+ 27  121.26  124.16 Puisque je filtre sur une vraie colonne de la base.
+ 28  124.16  124.76 Plan.
+ 29  125.96  128.26 Mais je reste simple pour l'exemple.
+ 30  129.66  130.66 Choisir.
+ 31  130.66  132.86 Texte, date ou nombre,
+ 32  132.86  135.06 détermine l'aspect du widget de filtre
+ 33  135.06  138.26 et les filtres de tableau de bord auquel relier cette question.
+ 34  142.66  143.96 Je choisis Texte,
+ 35  143.96  145.96 car les noms d'offres sont des chaînes.
+ 36  147.86  149.86 Je tape maintenant Basic,
+ 37  151.16  152.66 je lance la requête
+ 38  152.86  154.36 et mes données sont filtrées.
+ 39  155.66  158.16 Pour l'instant, un simple champ de saisie.
+ 40  159.56  162.66 Pour que vos utilisateurs n'aient pas à retenir les valeurs,
+ 41  164.56  166.66 choisissez Liste déroulante,
+ 42  166.96  169.96 puis une liste personnalisée avec les valeurs.
+ 43  170.86  171.76 Basic,
+ 44  171.76  173.76 Premium et Business
+ 45  177.76  179.76 J'ai maintenant une liste déroulante.
+ 46  179.76  183.76 Après avoir choisi, pensez à relancer la requête.
+ 47  185.76  188.76 Si je laisse ce widget vide et que je lance la requête,
+ 48  190.76  191.76 j'obtiens une erreur.
+ 49  191.76  194.76 Voici le point clé de ces paramètres simples.
+ 50  196.76  199.76 Ils se contentent de substituer une valeur.
+ 51  199.76  205.76 Quand j'ai tapé Basic, Metabase a placé cette chaîne dans l'espace réservé.
+ 52  207.76  215.76 Mais sans valeur, la requête devient Where, Plans, Égale, Rien, ce qui n'est pas du SQL valide.
+ 53  215.76  221.76 Deux parades, toujours exiger une valeur ou rendre le filtre facultatif.
+ 54  221.76  226.76 D'abord, exiger une valeur dans les paramètres de la variable.
+ 55  226.76  232.76 En activant toujours Exiger une valeur, il faut une valeur par défaut.
+ 56  232.76  235.76 Je ne peux plus vider le widget.
+ 57  235.76  239.76 Il y a toujours une valeur.
+ 58  239.76  245.76 Ou, à l'inverse, je rends le filtre entièrement facultatif.
+ 59  245.76  250.76 Je désactive d'abord toujours Exiger une valeur.
+ 60  250.76  255.76 Mais une valeur vide donnerait encore du SQL invalid.
+ 61  255.76  262.76 Metabase a une syntaxe dédiée. J'entoure toute la clause where de double crochet.
+ 62  265.76  268.76 Je retire basic et la requête fonctionne.
+ 63  269.76  276.76 À retenir, Metabase ne retire ce qui est entre crochet que si le filtre qu'il contient est vide.
+ 64  278.76  282.76 Et ce qui reste, sans les crochets, doit être du SQL valide.
+ 65  282.76  292.24 Si je mets les crochets autour de la variable seul, ça ne marche pas.
+ 66  292.24  297.44 Mais ta base retire seulement cette partie et le reste n'est pas du SQL valide.
+ 67  297.44  303.80 Je mets donc entre crochets tout ce qui ne doit pas s'exécuter sans offres choisies.
+ 68  303.80  308.36 Ajoutons un autre filtre sur une date.
+ 69  308.36  314.16 J'écris and created at égal double à collade created.
+ 70  314.16  323.92 Je choisis date. Je la rend obligatoire avec le 3 novembre 2024 par défaut.
+ 71  323.92  330.68 Il faut d'abord mettre les crochets autour de la première condition et du mot end.
+ 72  330.68  338.42 Car la close WHERE doit rester quand le filtre d'offre est vide.
+ 73  338.42  340.46 Il y a encore le filtre de date.
+ 74  340.46  348.78 Mais même là, avec une date choisie, je lance la requête.
+ 75  348.78  350.28 Aucun résultat.
+ 76  350.28  353.38 Pourquoi ?
+ 77  353.38  357.90 Toujours pareil, il ne fait que substituer des valeurs.
+ 78  357.90  365.90 La valeur est une date, mais la table contient des orodatages. Donc pas d'égalité strict.
+ 79  365.90  374.90 Pour avoir les lignes d'une date précise, je convertis created at en date avec cast as date
+ 80  374.90  382.90 et je la compare à la date du filtre. Et voilà, les 3 comptes du 3 novembre 2024.
+ 81  382.90  391.90 Notez que j'ai mis une date fixe par défaut et non une date dynamique, comme la date du jour.
+ 82  391.90  397.90 Il existe aussi un moyen de prendre la date du jour comme valeur par défaut.
+ 83  397.90  403.90 Mais arrêtons-nous là et résumons.
+ 84  403.90  411.98 résumons. Les paramètres SQL simples servent quand le filtre ne correspond à aucune colonne de la
+ 85  411.98  419.06 base. On l'écrit entre doubles accolades dans la requête avec le type texte, date ou nombre.
+ 86  419.06  426.82 Les paramètres SQL fonctionnent par simple substitution. La valeur du filtre remplace
+ 87  426.82  432.90 l'espace réservé. On peut rendre un filtre obligatoire dans les paramètres ou facultatif
+ 88  432.90  434.90 en l'entourant de double crochet.
+ 89  437.90  443.90 Le SQL doit rester valide, avec la valeur substituée comme sans la clause entre crochet.

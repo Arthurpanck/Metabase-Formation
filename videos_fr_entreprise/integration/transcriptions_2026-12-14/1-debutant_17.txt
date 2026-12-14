@@ -1,0 +1,53 @@
+  0    0.00    7.20 Sur un tableau de bord, un filtre placé en haut agit sur toute la page.
+  1    7.20   12.24 Mais quand le tableau de bord grandit, on a parfois besoin de ne filtrer qu'une partie.
+  2   12.24   17.20 Metabase propose donc trois niveaux de filtre, du plus large au plus fin.
+  3   17.20   21.80 Le tableau de bord entier, une section ou une seule question.
+  4   21.80   25.24 Voyons à quoi sert chacun sur un exemple concret.
+  5   25.24   31.96 Voici le tableau de bord suivi commercial, en trois sections, les ventes, les clients
+  6   31.96   32.96 et une comparaison.
+  7   32.96   36.72 En haut, période est un filtre de tableau de bord.
+  8   36.72   38.72 Il est relié à toutes les questions.
+  9   38.72   42.44 Je l'ouvre et je passe de 12 à 6 mois.
+ 10   42.44   46.72 Mettre à jour le filtre.
+ 11   46.72   49.72 Toutes les questions se recalculent dans chaque section.
+ 12   49.72   54.96 C'est le bon choix pour un critère commun à toute la page.
+ 13   54.96   58.92 Deuxième niveau, le filtre de section.
+ 14   58.92   62.96 Un filtre de catégorie de produit n'a de sens que pour les ventes.
+ 15   62.96   65.68 Un client, lui, n'a pas de catégorie.
+ 16   65.68   70.64 On le pose donc sur le titre de la section, juste au-dessus des questions qu'il filtre.
+ 17   70.64   73.92 Je clique sur le crayon pour modifier le tableau de bord.
+ 18   73.92   79.68 Je survole le titre « Vente » et je clique sur « Ajouter un filtre ».
+ 19   79.68   84.56 Je choisis « Texte ou catégorie » et je le nomme « Categorie ».
+ 20   84.56   89.30 Je le relis aux deux questions de la section.
+ 21   89.30   92.92 Pour chacune, je choisis la colonne « Categories du produit ».
+ 22   92.92   99.20 Les questions sur les clients, elles, restent sans lien.
+ 23   99.20  102.16 Terminé, puis sauvegarder.
+ 24  102.16  107.24 Le filtre apparaît sur le titre.
+ 25  107.24  108.88 Je choisis « Gizmo ».
+ 26  108.88  112.76 Puis, ajoutez un filtre.
+ 27  112.76  114.76 Seules les ventes changent.
+ 28  114.76  117.76 La section client n'a pas bougé.
+ 29  117.76  119.76 Et la période du haut s'applique toujours.
+ 30  119.76  121.76 Les deux filtres se cumulent.
+ 31  121.76  124.76 Troisième niveau, le plus fin.
+ 32  124.76  126.76 Le filtre de questions.
+ 33  126.76  128.76 Il ne s'applique qu'à une seule question.
+ 34  128.76  133.76 Pratique, par exemple, pour comparer deux catégories côte à côte.
+ 35  133.76  136.76 En bas, la même question apparaît deux fois.
+ 36  136.76  138.76 A gauche, elle a déjà son propre filtre,
+ 37  138.76  140.76 réglé sur guise mot.
+ 38  140.76  148.64 Je fais de même à droite. Je passe en mode édition, je survole la question, puis ajouter
+ 39  148.64  149.64 un filtre.
+ 40  149.64  157.72 Texte ou catégorie, que je nomme catégorie 2.
+ 41  157.72  164.68 Ce filtre ne peut se relier qu'à sa propre question. Je choisis la colonne catégorie.
+ 42  164.68  167.72 Terminé, sauvegarder.
+ 43  167.72  173.82 Dans le filtre de droite, je choisis Widget.
+ 44  173.82  178.92 Et les deux catégories sont côte à côte.
+ 45  178.92  180.84 Le reste de la page ne change pas.
+ 46  180.84  188.60 En résumé, un critère commun à toute la page, un filtre de tableau de bord, en haut,
+ 47  188.60  194.24 un critère propre à une partie, un filtre de section, sur son titre, un réglage pour
+ 48  194.24  195.24 Un sol graphique ?
+ 49  195.44  196.72 Un filtre de questions ?
+ 50  196.92  198.24 Sur la question elle-même.
+ 51  198.72  200.84 Commencez par le filtre de tableau de bord
+ 52  201.04  203.64 et ne descendez d'un niveau que si c'est utile.

@@ -1,0 +1,21 @@
+  0    0.00    6.76 Voyons les paramètres de regroupement temporel dans une requête SQL.
+  1    6.76    8.88 Je vous montre.
+  2    8.88   13.40 Dans nouveau, je choisis requête SQL.
+  3   13.40   14.80 Je colle une requête.
+  4   14.80   19.80 Un simple count étoile sur product, avec deux fois la variable date.
+  5   19.80   25.44 À droite, le nom de variable est date et le type de variable, texte.
+  6   25.44   27.96 Je choisis regroupement temporel.
+  7   27.96   30.50 Puis, le champ a associé.
+  8   30.50   32.38 On veut product.
+  9   32.38   36.30 Je clique dessus, puis sur created at.
+ 10   36.30   38.90 Dans date, on a les regroupements.
+ 11   38.90   41.42 année, trimestre, moi.
+ 12   41.42   43.00 Je prends année.
+ 13   43.00   44.50 J'exécute.
+ 14   44.50   48.00 Pour un plus joli rendu, j'ouvre visualisation.
+ 15   48.00   50.92 Disons une courbe.
+ 16   50.92   51.92 Parfait.
+ 17   51.92   54.08 Maintenant, je passe à trimestre.
+ 18   54.08   55.88 J'exécute.
+ 19   55.88   57.48 Puis, moi.
+ 20   57.48   61.48 Et j'exécute. Voilà pour le regroupement temporel.

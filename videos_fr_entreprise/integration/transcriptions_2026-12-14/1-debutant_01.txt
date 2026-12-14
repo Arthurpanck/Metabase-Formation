@@ -1,0 +1,44 @@
+  0    0.00    9.84 Bienvenue dans Metabase, en 3 minutes. Une question, un graphique, un tableau de bord et on le partage.
+  1    9.84   15.42 Notre fil rouge, une boutique en ligne. Ces commandes sont dans la base d'exemples.
+  2   15.42   18.66 Ouvrons la table des commandes. Orders.
+  3   18.66   24.46 Une ligne par commande. Un clic sur la colonne totale, puis somme au fil du temps.
+  4   24.46   29.14 Et voilà déjà un graphique. La valeur des commandes ne cesse de grimper.
+  5   29.14   35.14 Un autre graphique ? Un clic suffit. Des bars, une air ou de nouveau la courbe.
+  6   37.64   40.14 Enregistrons là avec un nom parlant.
+  7   41.34   46.14 Dans la collection boutique à chemais et dans un nouveau tableau de bord, nos stats.
+  8   47.14   51.14 Je le crée, je le sélectionne et j'enregistre.
+  9   52.64   57.14 Voici notre tableau de bord avec son premier graphique. Je le sauvegarde.
+ 10   57.14   59.14 Deuxième question.
+ 11   59.14   61.14 D'où viennent nos grosses commandes ?
+ 12   61.14   62.14 Nouveau.
+ 13   62.14   65.14 Requête SQL, si vous aimez coder.
+ 14   65.14   68.14 Ou question, sans une ligne de code.
+ 15   68.14   72.14 Je pars des commandes, orders, et je joint les clients.
+ 16   75.14   76.14 People.
+ 17   76.14   77.14 Un filtre.
+ 18   77.14   85.14 Je ne garde que les commandes dont le total dépasse 100, supérieur à 100 et j'ajoute le filtre.
+ 19   85.14   88.14 Puis je compte le nombre de lignes par état.
+ 20   92.14   93.14 State.
+ 21   93.64   97.64 Visualiser et Métabase choisit tout seul une carte.
+ 22   98.14  102.14 Le Texas arrive en tête, avec 393 grosses commandes.
+ 23  102.64  106.14 J'enregistre cette carte, elle aussi dans nos stats.
+ 24  108.64  112.64 Nos deux graphiques sont côte à côte. Je les a grandi à mon goût.
+ 25  115.14  121.14 J'ajoute un filtre de date sur la colon « Created at »
+ 26  121.14  128.14 Relié aux deux graphiques et je sauvegarde.
+ 27  128.14  130.14 Et tout est interactif !
+ 28  130.14  132.14 Sélectionnez une période sur la courbe
+ 29  134.14  136.14 et metta base Zoom dessus.
+ 30  136.14  138.14 Puis retour au tableau de bord.
+ 31  138.14  140.14 Un clic sur le Texas.
+ 32  140.14  143.14 Ventilé par Category de produit
+ 33  145.14  149.30 Au Texas, les gizmos se vendent le mieux.
+ 34  149.30  152.14 Un clic sur la barre, voir ses enregistrements.
+ 35  152.14  155.62 Et voici les commandes, une à une.
+ 36  155.62  158.98 De la carte jusqu'au détail, sans écrire une requête.
+ 37  158.98  162.30 Le filtre de date maintenant.
+ 38  162.30  166.02 12 derniers mois et tout le tableau de bord se met à jour.
+ 39  166.02  171.18 Reste à partager, exporter en PDF, créer un lien public.
+ 40  171.18  172.58 Ou un abonnement.
+ 41  172.58  175.58 Le tableau de bord arrive par email tous les jours.
+ 42  178.58  181.58 Voilà, des données brutes au tableau de bord partagé.
+ 43  181.58  183.58 En quelques clics. À vous de jouer.

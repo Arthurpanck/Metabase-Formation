@@ -1,0 +1,178 @@
+  0    0.00    7.00 Les modèles comptent parmi les fonctionnalités les plus importantes de Metabase.
+  1    7.00   10.00 Pour bien comprendre pourquoi, partons d'un cas simple.
+  2   10.00   11.00 Ma question.
+  3   11.00   13.00 Nos clients sont-ils satisfaits ?
+  4   13.00   18.00 Et leur satisfaction dépend-elles de leur profil, leur offre, ce qu'ils paient ?
+  5   18.00   21.00 Les réponses à l'enquête sortent de l'outil d'enquête.
+  6   21.00   27.00 Les comptes clients, du CRM, et les factures, du logiciel de facturation.
+  7   27.00   33.00 Trois tables brutes avec des colonnes techniques et aucune ne répond seule à la question.
+  8   33.00   38.68 Il faut d'abord les croiser, relier chaque réponse à son compte et à ses factures grâce
+  9   38.68   40.16 à l'identifiant du compte.
+ 10   40.16   45.24 Puis les préparer, calculer des métriques comme le paiement moyen de chaque compte.
+ 11   45.24   47.36 Et ajouter notre logique métier.
+ 12   47.36   52.80 Un compte à forte valeur paye en moyenne plus de 1 000 $ par facture et un client
+ 13   52.80   55.48 satisfait donne une note de 4 ou 5.
+ 14   55.48   58.98 Sans modèle, chaque question refait tout ce travail.
+ 15   58.98   64.48 La note par offre, la note des comptes à forte valeur, la part de clients satisfaits.
+ 16   64.48   69.98 À chaque fois, les mêmes jointures, le même paiement moyen, les mêmes règles métiers.
+ 17   69.98   71.98 Seule la dernière étape change.
+ 18   71.98   74.98 C'est long, fastidieux et risqué.
+ 19   74.98   78.98 Le jour où la règle change, il faut corriger chaque question.
+ 20   78.98   82.48 Une seule oubliée et deux chiffres ne concordent plus.
+ 21   82.48   86.08 Avec un modèle, ce travail on le fait une seule fois.
+ 22   86.08   89.28 Le modèle enregistre tout ce travail de préparation.
+ 23   89.28   92.48 Les jointures, les calculs, la logique métier.
+ 24   92.48   96.68 Son résultat ressemble à une table propre, au colonne clair.
+ 25   96.68  101.28 Ensuite, chaque question part du modèle et non plus des tables brutes.
+ 26  101.28  103.88 Elle n'a plus qu'à résumer et à filtrer.
+ 27  103.88  106.88 Le modèle devient une source unique de vérité.
+ 28  106.88  110.88 Si la règle change, on la corrige une seule fois, dans le modèle,
+ 29  110.88  112.80 et toutes les questions suivent.
+ 30  112.80  114.56 Retenez bien cette idée.
+ 31  114.56  117.16 On construit un modèle comme une question
+ 32  117.16  120.24 et on l'utilise comme une table.
+ 33  120.24  121.40 Au programme,
+ 34  121.40  125.04 créer un modèle, puis poser des questions à partir de lui.
+ 35  125.04  128.00 Transformer une question existante en modèle.
+ 36  128.00  129.76 Soigner ces métadonnées.
+ 37  129.76  131.92 Comprendre quand il est recalculé
+ 38  131.92  135.28 et pour finir, ses alternatives.
+ 39  135.28  136.68 Première partie.
+ 40  136.68  138.32 Créer un modèle.
+ 41  138.32  140.24 Les modèles ont leur propre page
+ 42  140.24  142.24 dans la barre latérale.
+ 43  142.24  145.24 Je clique sur le plus pour en créer un.
+ 44  148.94  150.44 Comme pour une question,
+ 45  150.44  152.84 Éditeur de notebook
+ 46  152.84  155.64 ou Requête SQL.
+ 47  155.64  157.84 Je prends le notebook.
+ 48  157.84  160.14 Je pars des factures.
+ 49  160.14  163.04 La table Invoices.
+ 50  163.04  164.14 Je résume
+ 51  164.14  168.14 la moyenne de payment
+ 52  168.14  170.14 par account ID.
+ 53  173.14  176.64 Je obtiens ainsi le paiement moyen de chaque compte.
+ 54  177.14  180.14 Je joint les réponses à l'enquête, la table feedback,
+ 55  181.14  183.14 sur l'identifiant du compte.
+ 56  186.14  188.14 En jointure interne,
+ 57  190.14  193.14 je ne garde que les comptes qui ont répondu.
+ 58  193.64  197.14 Puis je joint les comptes, la table accounts.
+ 59  198.14  201.14 connaître leur offre, leur pays, leur date de création.
+ 60  201.14  205.74 Reste la logique métier, en colonne personnalisée.
+ 61  205.74  209.34 Conte à forte valeur.
+ 62  209.34  213.34 Si le paiement moyen dépasse 1000 dollars, forte valeur.
+ 63  213.34  215.34 Sinon…
+ 64  215.34  217.34 Standard.
+ 65  217.34  222.34 Et client satisfait ?
+ 66  222.34  226.34 Oui, si la note est de 4 ou 5.
+ 67  226.34  228.34 Sinon, non.
+ 68  228.34  230.34 Je lance la requête.
+ 69  232.34  236.34 La perçu montre les données des trois tables et mes deux colonnes.
+ 70  237.34  239.34 J'enregistre le modèle.
+ 71  240.34  242.34 Résultat de l'enquête.
+ 72  242.34  244.34 Avec une courte description.
+ 73  245.34  247.34 Ma préparation est faite.
+ 74  248.34  250.34 Une fois pour toutes.
+ 75  250.34  252.34 Deuxième partie.
+ 76  252.34  254.34 Poser des questions à partir du modèle.
+ 77  256.34  258.34 Je crée une nouvelle question.
+ 78  260.34  262.34 Donnez de départ nos analyses.
+ 79  265.34  267.34 Et voici mon modèle.
+ 80  268.34  269.34 Regardez le notebook.
+ 81  269.34  271.34 Aucune jointure, aucun calcul.
+ 82  271.34  273.34 Juste mon modèle.
+ 83  273.34  274.34 Je résume.
+ 84  274.34  279.34 La moyenne de rating, par plan,
+ 85  279.34  281.34 l'offre du compte.
+ 86  282.34  284.34 Je visualise.
+ 87  284.34  287.84 Voici la note moyenne de chaque offre.
+ 88  287.84  290.34 2e question.
+ 89  290.34  295.84 Toujours à partir du modèle, je regroupe cette fois par compte à forte valeur.
+ 90  297.84  300.84 Ma règle des 1000$ est déjà là.
+ 91  303.84  305.84 Je la réutilise.
+ 92  310.84  312.84 Et une troisième.
+ 93  312.84  317.84 Le nombre de lignes par client satisfait
+ 94  317.84  321.84 Pour compter les clients satisfait
+ 95  323.84  325.84 Trois questions
+ 96  325.84  327.84 Une seule préparation
+ 97  327.84  329.84 C'est tout l'intérêt du modèle
+ 98  329.84  331.84 Troisième partie
+ 99  331.84  333.84 Transformer une question en modèle
+100  333.84  336.84 Souvent votre modèle existe déjà
+101  336.84  339.84 C'est la question sur laquelle vous avez passé du temps
+102  339.84  342.84 Ici, vente détaillée.
+103  342.84  346.84 Chaque commande avec son produit et son client.
+104  346.84  354.84 Plus, avec remise et hache du client.
+105  354.84  357.84 Deux jointures, deux colonnes personnalisées.
+106  357.84  363.84 Un vrai travail de préparation, qui servirait à bien d'autres analyses.
+107  363.84  368.84 Plutôt que de la dupliquer, j'en fais un modèle.
+108  368.84  371.84 Menu, puis Transformer en modèle.
+109  371.84  374.84 Metabase rappelle ce qu'apporte un modèle.
+110  374.84  376.84 Des métadonnées à personnaliser,
+111  376.84  379.84 une meilleure place dans la recherche
+112  379.84  382.84 et une mise en avant à la création des questions.
+113  382.84  385.84 Je confirme.
+114  385.84  387.84 C'est maintenant un modèle.
+115  387.84  390.84 Même requête, même résultat,
+116  390.84  397.94 résultat mais une source prête à être réutilisée. Seule condition, la question doit être enregistrée dans une
+117  397.94  402.94 collection. La voici maintenant dans la page des modèles.
+118  403.94  409.34 Quatrième partie, les métadonnées. Les métadonnées, c'est ce que Metabase
+119  409.34  414.94 sait de chaque colonne. Son nom, sa description, son type et son lien vers
+120  414.94  419.06 une autre table. Pour les colonnes d'une table, Metabase en connaît déjà
+121  419.06  425.46 essentielle. Mais une colonne calculée ou un modèle écrit en SQL en a très peu. C'est
+122  425.46  431.50 à vous de les donner. Elles servent partout. Des noms clairs, le bon format, le bon filtre,
+123  431.50  436.82 l'exploration au clic, la recherche et même Metabot, l'assistant IA.
+124  436.82  441.42 Retour au modèle de l'enquête. Menu, puis Modifier les Métadonnées.
+125  441.42  454.34 L'éditeur s'ouvre sur account ID, une clé étrangère qui pointe vers la table des
+126  454.34  455.34 comptes.
+127  455.34  456.74 Moyenne de payment.
+128  456.74  459.18 Ce nom ne parle la personne.
+129  459.18  462.54 Je le renomme paiement moyen.
+130  462.54  465.06 J'ajoute une description.
+131  465.06  467.78 Ce que mesure ce chiffre.
+132  467.78  470.02 Puis son type de colonne.
+133  470.02  471.18 C'est un montant.
+134  471.18  473.18 donc de vis.
+135  473.18  476.18 Feedback account rating devient simplement
+136  479.18  480.18 note,
+137  480.18  482.18 avec sa description
+138  482.18  484.18 de 1 à 5.
+139  484.18  486.18 J'enregistre.
+140  486.18  489.18 Le tableau parle maintenant le langage du métier.
+141  489.18  491.18 Pême en moyen.
+142  491.18  493.18 En dollar.
+143  493.18  495.18 Grâce au lien vers la table des comptes,
+144  495.18  499.18 un clic sur un identifiant ouvre la fiche du compte.
+145  499.18  501.18 C'est l'exploration au clic.
+146  504.68  506.68 Dans une nouvelle question,
+147  512.18  516.68 les colonnes portent leur nom clair et leur description s'affiche au survol.
+148  517.18  520.68 Dans la recherche, le modèle apparaît avec sa description.
+149  520.68  529.24 Et ce sont ces mêmes noms et descriptions que Metabot lit pour choisir la bonne colonne.
+150  529.24  531.80 5e partie.
+151  531.80  534.00 Un modèle toujours à jour.
+152  534.00  536.76 Un modèle ne stocke pas de copies des données.
+153  536.76  538.44 Il garde la recette.
+154  538.44  543.84 À chaque question, Metabase relance la requête du modèle sur la base puis applique les
+155  543.84  545.24 étapes de la question.
+156  545.24  547.92 Chaque question part donc de données à jour.
+157  547.92  554.56 La preuve, dans le notebook d'une question, affichez le SQL montre la requête envoyée.
+158  554.56  560.84 On y retrouve toute la requête du modèle avec sa règle des 1000 dollars.
+159  560.84  567.00 Si un modèle est lourd et très utilisé, un administrateur peut activer la persistance.
+160  567.00  572.32 Métabase stocke alors son résultat dans la base et l'actualise selon un planning.
+161  572.32  576.68 Pour aller plus loin, les alternatives au modèle.
+162  576.68  580.60 Le modèle n'est pas le seul outil pour bâtir une source de vérité.
+163  580.60  586.12 Les transformations dans le studio de données écrivent leurs résultats dans une vraie table
+164  586.12  588.76 de votre base, recalculés selon un planning.
+165  588.76  593.16 C'est la voie conseillée pour les gros volumes, gérés par les administrateurs ou
+166  593.16  594.16 l'équipe d'ATA.
+167  594.16  599.36 Et pour un calcul officiel, comme un chiffre d'affaires ou un taux de satisfaction,
+168  599.36  603.92 il y a les métriques, une formule définie une fois utilisée par tous.
+169  603.92  610.08 Le modèle, lui, reste la façon la plus simple de préparer une source propre, sans rien écrire
+170  610.08  611.08 dans la base.
+171  611.08  616.96 En résumé, un modèle, c'est une préparation de données faite une seule fois.
+172  616.96  619.58 Jointure, calcul, logique métier.
+173  619.58  625.28 On le construit comme une question, ou on transforme une question existante, et on l'utilise
+174  625.28  626.28 comme une table.
+175  626.28  630.04 Ces métadonnées le rendent clair pour tous, métabotes compris.
+176  630.04  632.84 Et il est recalculé à chaque question.
+177  632.84  634.64 Vos chiffres restent à jour.

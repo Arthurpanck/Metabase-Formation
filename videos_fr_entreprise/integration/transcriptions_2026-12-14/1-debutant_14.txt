@@ -1,0 +1,93 @@
+  0    0.00    7.00 Bonjour à tous, je vous montre comment créer des tableaux de bord.
+  1    7.00   11.56 Un tableau de bord Metabase rassemble des questions déjà posées.
+  2   11.56   16.00 Voici un exemple fourni dès l'installation de Metabase.
+  3   16.00   18.60 C'est Analyse e-commerce.
+  4   18.60   20.20 Je taisis un œil.
+  5   20.20   25.44 Il contient plusieurs cartes, graphiques, tableaux, mais aussi titres et textes.
+  6   25.44   29.84 Et ici, en haut, plusieurs onglets.
+  7   29.84   36.08 On peut ajouter des filtres, comme « lieu », on y reviendra.
+  8   36.08   45.80 Il y a aussi des cartes de liens, vers des tables, des modèles, des tableaux de bord
+  9   45.80   50.64 ou des collections pour organiser votre tableau de bord et naviguer entre données liées.
+ 10   50.64   54.64 Ce lien mène à une collection.
+ 11   54.64   59.64 Voilà. C'est d'ici qu'on va créer notre tableau de bord.
+ 12   59.64   61.64 Créons en 1.
+ 13   61.64   65.64 Cliquez sur Nouveau, puis Tableau de bord.
+ 14   65.64   69.64 Nomons le tableau de bord d'exemple, puis rangeons-le.
+ 15   69.64   73.64 On pourrait créer une nouvelle collection.
+ 16   73.64   77.64 Mais prenons celle des questions.
+ 17   77.64   80.64 Nous voici en mode Édition.
+ 18   80.64   82.64 Ajoutez des questions existantes,
+ 19   82.64   84.64 ou créés en une nouvelle.
+ 20   86.14   87.64 Pour créer une question,
+ 21   87.64   89.14 voyez notre vidéo dédiée.
+ 22   89.64   92.14 Ici, ajoutez un graphique.
+ 23   92.64   94.14 Ajoutons par exemple
+ 24   94.14   95.64 « Nombre de compte »
+ 25   95.64   98.14 chiffre d'affaires et commande dans le temps.
+ 26   99.14  101.14 Sommes du total par catégorie
+ 27  101.14  103.64 et « Nombre cumulé de compte ».
+ 28  103.64  105.14 Ajustons les cartes.
+ 29  107.14  108.64 On peut les redimensionner
+ 30  108.64  110.14 ou les déplacer où l'on veut
+ 31  110.14  112.14 pour rendre ce tableau de bord plus beau.
+ 32  112.64  119.14 Celle-ci comme ça et celle-là.
+ 33  119.14  121.14 Ajoutons un titre.
+ 34  121.14  124.64 Cliquez sur l'icône T puis titre.
+ 35  124.64  127.14 Nomons-le, analyse des ventes.
+ 36  127.14  129.14 Ajoutons aussi une zone de texte.
+ 37  129.14  132.64 Choisissez Texte.
+ 38  132.64  134.64 Vous pouvez utiliser Markdown.
+ 39  134.64  140.14 Par exemple, un titre avec Diez Titre 1,
+ 40  140.14  143.84 Puis, ce tableau de bord porte sur les ventes,
+ 41  143.84  145.34 ou tout autre contenu.
+ 42  145.34  148.34 Le tout, mis en forme en markdown.
+ 43  149.74  151.34 Je taisis un œil.
+ 44  151.34  154.34 Puis, sauf garder.
+ 45  154.34  156.34 Voilà le titre et le texte.
+ 46  158.04  160.04 Place-on les plutôt en haut.
+ 47  161.54  163.54 On repasse en édition.
+ 48  164.24  167.24 Et on les monte tout en haut.
+ 49  167.24  173.24 Le mieux pour placer vos cartes, c'est d'utiliser les dispositions toutes prêtes des sections.
+ 50  173.24  175.24 Ici.
+ 51  177.24  182.24 Créons un nouvel onglet, puis ouvrons les sections.
+ 52  183.24  185.24 Voici plusieurs dispositions.
+ 53  186.24  191.24 Prenons la première. On obtient aussitôt un titre et quatre cartes.
+ 54  191.24  198.88 C'est bien plus rapide que de partir de zéro. Une disposition toute prête, très pratique.
+ 55  198.88  207.38 Tapons le titre. Saisissez votre titre ici. Ensuite, ajoutons les questions. Cliquez sur
+ 56  207.38  212.44 Sélectionner une question et choisissez-en une dans votre collection.
+ 57  212.44  218.92 Puis une autre ici, commande par moi et offre.
+ 58  218.92  221.40 On peut aussi ajouter un filtre.
+ 59  221.40  227.28 Nous en reparlerons dans une autre vidéo.
+ 60  227.28  229.72 On peut aussi régler la largeur.
+ 61  229.72  236.36 Pleine largeur, ou non, selon votre écran ou vos préférences.
+ 62  236.36  240.92 Chaque carte a aussi ses propres options.
+ 63  240.92  244.76 On peut la déplacer vers un autre onglet.
+ 64  244.76  247.36 Celle-ci part dans onglet 1.
+ 65  247.36  252.16 Pour un graphique, on peut même changer le texte ou la couleur.
+ 66  252.16  256.12 Visualisez autrement, puis Paramètres.
+ 67  256.12  260.00 Mettons la courbe en rouge.
+ 68  260.00  262.28 Puis sauvegarder.
+ 69  262.28  267.88 Pour la carte de texte, retour à onglet 1.
+ 70  267.88  270.40 Voici notre carte de texte.
+ 71  270.40  278.48 On peut retirer son arrière-plan et même régler l'alignement du texte à votre guise.
+ 72  278.48  282.52 Voilà ! Plus de fonds !
+ 73  282.52  286.26 On peut aussi remplacer la question d'une carte.
+ 74  286.26  289.60 Ici, par commande par mois.
+ 75  289.60  292.60 On peut également les dupliquer.
+ 76  292.60  296.04 Tout cela se fait en mode édition.
+ 77  296.04  300.20 sauf gardons et voici autre chose.
+ 78  300.20  306.48 Le bouton de partage propose « Exporter l'onglet » en PDF.
+ 79  306.48  308.08 Voyons ce que ça donne.
+ 80  308.08  313.24 Le voici, à partager avec clients ou collègues.
+ 81  313.24  316.64 On peut aussi dupliquer tout le tableau de bord, ici.
+ 82  316.64  319.64 Pratique pour retoucher une base existante.
+ 83  319.64  325.04 Et avec « Déplacer », vous l'envoyez dans une autre collection.
+ 84  325.04  331.22 Pour l'intégrer, le bouton de partage, puis intégrer.
+ 85  331.22  333.22 Dernière chose.
+ 86  333.22  336.34 Même hors-édition, on peut modifier la question.
+ 87  336.34  339.66 La voici, ouverte dans l'éditeur.
+ 88  339.66  342.90 En édition, on peut personnaliser les cartes.
+ 89  342.90  347.14 Les déplacer où l'on veut.
+ 90  347.14  352.70 Et, hors-édition, modifier la question se fait directement depuis chaque carte.
+ 91  352.70  356.70 Voilà les bases des tableaux de bord dans Metabase.
+ 92  356.70  358.70 À vous de jouer!
