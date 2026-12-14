@@ -227,6 +227,10 @@ Rapport : [`../projets/_integration/2026-12-12/RAPPORT.md`](../projets/_integrat
   « Variable SQL à plusieurs valeurs avec IN » **retirée**) ; 07 Relier un filtre de tableau de bord (allégée +
   regroupement temporel, 5:20) ; 08 **« Extraits SQL Metabase : écrire une fois, réutiliser partout »** (refaite, 2:54) ;
   09 Metabot et SQL ; 10 Transformations (ouverture enrichie, 4:06).
+- **14 décembre 2026, Avancé 08** « Extraits SQL Metabase » : carte de renvois retirée (« Filtre de champ. Paramètres
+  simples. Filtre de tableau de bord. Chacun a sa vidéo dans cette playlist. Prochaine vidéo, Metabot et SQL. ») ;
+  coupe à 159,3 s, 1,1 s après « Chaque requête règle les siens. », puis fin animée commune (`ajouter_fin.py --coupe 159.3`) ;
+  2:54 → 2:42, −16,2 LUFS ; aucun crédit ElevenLabs.
 
 ## Playlists
 
@@ -238,7 +242,7 @@ sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 | --- | --- | --- | --- |
 | [1-debutant/](1-debutant/) | Débutant | 29 | 101:06 |
 | [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 84:52 |
-| [3-avance/](3-avance/) | Avancé | 10 | 50:50 |
+| [3-avance/](3-avance/) | Avancé | 10 | 50:38 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
 renvoie chaque vidéo retouchée vers son fichier actuel.

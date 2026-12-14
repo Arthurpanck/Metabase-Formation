@@ -21,8 +21,8 @@
    "dossier": "3-avance",
    "description": "Pour le SQL et l'équipe data : comment Metabase parle à votre base (modèles et transformations compris), l'éditeur SQL, les briques du SQL (WHERE, GROUP BY, JOIN, CASE WHEN), l'ordre des clauses et les CTE, les filtres de champ et le regroupement temporel, les paramètres simples, les filtres de tableau de bord et les extraits, Metabot pour écrire et corriger le SQL, puis les transformations.",
    "nombre": 10,
-   "duree_s": 3050.08,
-   "duree": "50:50"
+   "duree_s": 3038.4,
+   "duree": "50:38"
   }
  ],
  "videos": [
@@ -1431,8 +1431,8 @@
     "#SQL",
     "#ExtraitsSQL"
    ],
-   "duree_s": 173.78,
-   "duree": "2:54",
+   "duree_s": 162.1,
+   "duree": "2:42",
    "ancien_nom": "Paramètres dans les extraits SQL - FR (doublage Clémence).mp4",
    "slug": "new-in-metabase-57-parameters-in-sql-snippets",
    "documentation": [
@@ -1443,7 +1443,7 @@
     "Paramètres SQL simples dans Metabase : listes, filtres facultatifs, IN"
    ],
    "pro_enterprise": false,
-   "refonte": "12 décembre 2026 : refaite (pourquoi un extrait, créer, insérer, modifier une fois, puis la démonstration des paramètres reprise) ; nouveau titre, nouvelle miniature ; 0:54 → 2:54 (projets/new-in-metabase-57-parameters-in-sql-snippets/refonte/)"
+   "refonte": "12 décembre 2026 : refaite (pourquoi un extrait, créer, insérer, modifier une fois, puis la démonstration des paramètres reprise) ; nouveau titre, nouvelle miniature ; 0:54 → 2:54 (projets/new-in-metabase-57-parameters-in-sql-snippets/refonte/) ; 14 décembre 2026 : carte de renvois retirée (« Filtre de champ… Prochaine vidéo, Metabot et SQL »), coupe à 159,3 s après « Chaque requête règle les siens. » puis fin animée commune, 2:54 → 2:42"
   },
   {
    "playlist": "Avancé",
