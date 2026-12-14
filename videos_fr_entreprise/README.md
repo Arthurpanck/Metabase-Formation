@@ -307,6 +307,29 @@ seule là où elle bouge. Chaque raccord : captures, sonie, Whisper sur les dern
 - Salutations (« Bonjour à tous », « Salut à tous », « bon retour ») et autoréférences (« Dans cette vidéo ») gardées.
 - Transcriptions des 11 vidéos refaites ([`transcrire.py`](integration/transcriptions_2026-12-14/transcrire.py)).
 
+**3e passe** (relecture QA des 59 transcriptions, base `b1e7fc80`) :
+
+| Vidéo | Retiré | Durée |
+| --- | --- | --- |
+| Débutant 12 « Personnaliser un graphique » | « Notre vidéo Camembert lisible dans Metabase détaille ses réglages. » (414,8 s ; voix seule pendant la fermeture de la fenêtre « Enregistrer », puis image + son) | 7:41 → 7:36 |
+| Débutant 15 « Cartes d'indicateurs » | « À suivre. Notre vidéo « Créer un tableau de bord ». » (fin ; coupe avant le zoom arrière, pas de carte à l'image) | 1:50 → 1:45 |
+| Débutant 16 « Créer un tableau de bord » | « Nous en reparlerons dans une autre vidéo. » (220,6 s, image fixe) | 5:58 → 5:56 |
+| Avancé 04 « Requêtes SQL » | « C'est l'objet de la vidéo Métadonnées d'un modèle Metabase. » et la pastille « ▶ Intermédiaire : … » de la diapositive (apparue à 351,33 s) : diapositive sans pastille tenue 0,8 s, fondu de 0,3 s vers le résumé | 6:19 → 6:14 |
+| Avancé 07 « Relier un filtre de tableau de bord » | « Par exemple, » et 3,7 s de silence sur la requête d'entonnoir (122,9-126,9 s) : fondu de 0,3 s de la diapositive vers la requête en cours de saisie | 5:15 → 5:11 |
+
+- **Refusées (intonation suspendue)** : Débutant 16 « On peut ajouter des filtres, comme lieu, on y reviendra. » —
+  « lieu » finit en montée (178 → 340 Hz), alors que « On y reviendra. » descend à 157 Hz ; Avancé 07 « …une variable
+  de regroupement temporel vue dans la vidéo sur les filtres de champ. » — « temporel » remonte de 162 à 258 Hz (la
+  phrase continue), « champ. » descend à 150 Hz. Ces deux renvois restent ; il faudrait une nouvelle voix.
+- Fiches : Débutant 09 (« repérer l'option ligne d'objectif » : elle reste désactivée à l'image) ; Débutant 23 (ligne
+  d'objectif réglée dans Débutant 12 à 4:04, note et prérequis) ; Débutant 24 (collection personnelle visible aussi par
+  les administrateurs) ; Intermédiaire 02 (complément express de l'01 : touche Tab, fonctions de conversion) ;
+  Intermédiaire 03 (« l'idée du classement ») ; Intermédiaire 07 (modèle SQL, correspondance des colonnes, droits) ;
+  Intermédiaire 20 (métriques préparées pour la démonstration) ; Débutant 05 et Intermédiaire 19 (commandes jusqu'en
+  2029) ; Intermédiaire 21 (nuance le conseil du Débutant 08 sur les barres empilées) ; prérequis de Débutant 03 (→ 02),
+  22 (→ 21), Intermédiaire 16 (+ Débutant 18), Avancé 10 (+ Avancé 05) ; description de la playlist Débutant
+  (raccourcis clavier).
+
 ## Playlists
 
 Les 59 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
@@ -315,9 +338,9 @@ sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
-| [1-debutant/](1-debutant/) | Débutant | 28 | 96:52 |
+| [1-debutant/](1-debutant/) | Débutant | 28 | 96:41 |
 | [2-intermediaire/](2-intermediaire/) | Intermédiaire | 21 | 89:29 |
-| [3-avance/](3-avance/) | Avancé | 10 | 50:28 |
+| [3-avance/](3-avance/) | Avancé | 10 | 50:19 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
 renvoie chaque vidéo retouchée vers son fichier actuel.

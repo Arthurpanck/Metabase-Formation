@@ -77,11 +77,7 @@ intro02 = ("Complément express de " + ref(i01) + " : compléter fonctions et co
            "des valeurs avec les fonctions de conversion (date, entier, texte), puis formater ses formules et parcourir "
            "le navigateur de fonctions de l'éditeur de colonne calculée (bouton « Colonne personnalisée »).")
 if not i02['description'].startswith('Complément express'):
-    i02['description'] = intro02 + '
-
-' + i02['description'].split('
-
-', 1)[1]
+    i02['description'] = intro02 + '\n\n' + i02['description'].split('\n\n', 1)[1]
 # M2 : Intermédiaire 07
 apres_intro(R[('Intermédiaire', 7)], "Elle détaille le cas du modèle SQL, la correspondance des colonnes et les droits, "
             f"après l'aperçu des métadonnées de {ref(R[('Intermédiaire', 6)])}.")

@@ -56,12 +56,15 @@ MILIEUX = {
     "debutant12": ("1-debutant/12", [[415.70, 420.10]], [[414.76, 415.70]],
                    "Notre vidéo Camembert lisible dans Metabase détaille ses réglages."),
     "debutant16_b": ("1-debutant/16", [[220.58, 223.13]], [], "Nous en reparlerons dans une autre vidéo."),
-    "avance04": ("3-avance/04", [[351.65, 355.85]], [], "C'est l'objet de la vidéo Métadonnées d'un modèle Metabase."),
 }
 # Coupes au milieu entre deux plans différents : dernière image tenue `tenue` s, fondu `fondu` s vers l'image d'après.
 FONDUS = {
     # « Par exemple, » + 3,7 s de silence sur la requête d'entonnoir (plan qui ne sert qu'à cet exemple) : la diapositive
     # Filtres de champ / Paramètres SQL simples passe directement à la requête en cours de saisie
+    # « C'est l'objet de la vidéo Métadonnées d'un modèle Metabase. » et la pastille « ▶ Intermédiaire : « Métadonnées
+    # d'un modèle Metabase… » » de la diapositive (apparaît à 351,33 s) : diapositive sans pastille tenue, fondu vers le
+    # résumé (transition d'origine 355,93-356,53 s, « En résumé » à 356,41 s)
+    "avance04": ("3-avance/04", 351.30, 356.38, 0.8, 0.3, "C'est l'objet de la vidéo Métadonnées d'un modèle Metabase."),
     "avance07_b": ("3-avance/07", 122.90, 126.90, 0.5, 0.3, "Par exemple,"),
 }
 # Avancé 03 : carte « Pour le principe des jointures… Playlist Intermédiaire » (136,44-141,02 s, phrase « Tout est

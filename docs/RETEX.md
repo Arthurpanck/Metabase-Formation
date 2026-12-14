@@ -5510,6 +5510,12 @@ Dix vidéos coupées, aucun crédit ElevenLabs : [`videos_fr_entreprise/integrat
   incrustation ne peut pas corriger : contenu jusqu'à D − 3,25 s, dernière image tenue 0,45 s, incrustation, puis
   `ajouter_fin.py --coupe` (même durée). Pour savoir si une pastille vise la fonction ou une autre vidéo, le
   `storyboard.json` du projet le dit (« intention_fr »).
+- **3e passe : la pastille de renvoi apparaît avant la phrase.** Avancé 04 : « ▶ Intermédiaire : Métadonnées d'un
+  modèle… » entre à 351,33 s, la phrase « C'est l'objet de la vidéo… » à 351,82 s ; une coupe calée sur la voix laissait
+  la pastille à l'image. Chercher les changements d'image dans la seconde qui **précède** la phrase retirée, couper
+  avant, et passer à la diapositive suivante par un fondu (diapositive tenue, `xfade`) quand la pastille reste jusqu'à
+  la transition. Deux coupes refusées sur la courbe de F0 (Débutant 16 « comme lieu », Avancé 07 « regroupement
+  temporel » : montée finale, la phrase continuait).
 
 ## 122. Passage « partir d'un modèle » ajouté à l'Avancé 10 « Transformations » : vérifier l'édition avant d'écrire, raccorder par deux fondus (14 décembre 2026)
 
