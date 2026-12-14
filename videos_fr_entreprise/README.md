@@ -268,7 +268,7 @@ et [`.json`](integration/mini_ajustements_2026-12-14.json) ; fiches :
 Fin de vidéo : coupe 1,0 s après la fin réelle du dernier mot gardé (enveloppe RMS 10 ms), voix coupée dans le silence
 qui suit, dernière image propre tenue quand une carte « À suivre » apparaît juste après, puis fin animée commune
 (`ajouter_fin.py --coupe`). Milieu de vidéo : image + son là où l'image est fixe (`retoucher.py`, `intervalles`), voix
-seule là où elle bouge. Chaque raccord : captures, sonie, Whisper sur les dernières secondes gardées.
+seule là où elle bouge. Chaque raccord : captures, sonie, Whisper sur les dernières secondes gardées — [RETEX §121](../docs/RETEX.md).
 
 | Vidéo | Retiré | Durée |
 | --- | --- | --- |

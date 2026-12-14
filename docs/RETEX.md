@@ -5473,3 +5473,34 @@ chiffres PSNR du rapport et ordre des puces de la fiche, corrigés). `controles.
 ### Reste imparfait
 Réserves mineures de la section d'origine (trajets à 713-823 px/s, phrase finale dite sur la table fixe, petit exemple
 7 → 5 colonnes) ; résumé final non retouché ; deux générations d'encodage sur la section (≥ 58 dB).
+
+
+## 121. Retirer les renvois vers d'autres vidéos sans nouvelle voix : fins coupées, cartes « À suivre », intonation (14 décembre 2026)
+
+Dix vidéos coupées, aucun crédit ElevenLabs : [`videos_fr_entreprise/integration/mini_ajustements_2026-12-14.py`](../videos_fr_entreprise/integration/mini_ajustements_2026-12-14.py)
+(détail dans la section « Mini-ajustements du 14 décembre » du [README](../videos_fr_entreprise/README.md)).
+- **Fin réelle du dernier mot** : la transcription (segments) et même les mots horodatés de Whisper se trompent de 0,2 à
+  0,6 s ; on prend l'enveloppe RMS par 10 ms (dernier bloc au-dessus de −45/−50 dB avant le plancher), puis la voix est
+  coupée par un fondu de 20 ms **dans le silence** qui suit, et `ajouter_fin.py --coupe fin_mot + 1,0`. L'écart entre deux
+  phrases peut ne faire que 0,25 s (Avancé 05) : c'est pour cela que le son est coupé avant, et non par le fondu de 0,25 s
+  d'`ajouter_fin.py` (qui mordrait sur la phrase retirée).
+- **Une carte « À suivre » / « Vidéo suivante » apparaît souvent juste après le dernier mot gardé** (Avancé 02, 03), ou
+  pendant (bloc « À SUIVRE » du résumé de l'Avancé 05, à 493,90 s, au milieu de « on prend un paramètre simple ») : le
+  mouvement de l'image (écart entre images à 30 i/s) donne l'instant exact ; la dernière image propre est **tenue**
+  (`tpad=stop_mode=clone`) jusqu'à la coupe, invisible sur une diapositive fixe. Regarder aussi la dernière image de
+  contenu des 59 vidéos (D − 3,9 s) : les renvois écrits (« Pour le SQL : playlist Avancé », « À suivre : … ») ne sont
+  pas dans les transcriptions.
+- **Phrase gardée sans sa suite : mesurer l'intonation.** F0 par autocorrélation (fenêtre 40 ms, pas 20 ms, voisé si
+  r > 0,6) sur le dernier mot gardé, comparée à une vraie fin de phrase de la même vidéo : « …tableau de bord, » (suivi de
+  « téléchargeable en PDF ») descend 262 → 155 Hz comme « graphique. » (→ 151 Hz) : la virgule était déjà dite comme
+  une fin ; « paramètre simple. » descend à 140 Hz. Une F0 qui remonte sur la dernière syllabe = intonation suspendue :
+  ne pas livrer.
+- **Séparer deux mots liés** (« Téléchargez le PDF, et | à vos graphiques ! ») : creux de 80 ms à −63 dB entre « et » et
+  « à » ; coupe dans ce creux, contrôle par Whisper sur la sortie (« À vos graphiques ! », sans « et ») et F0 identique.
+- **Image + son ou voix seule, au cas par cas sur un même passage** : pendant « Téléchargez le PDF » le curseur va au
+  bouton (voix seule), mais l'image est fixe avant et après (image + son) ; trois intervalles et une plage muette
+  réduisent le blanc de 2,5 à 1,8 s.
+- **Carte au milieu, encadrée de fondus** (carte « Jointures… Playlist Intermédiaire » de l'Avancé 03) : couper du début
+  du fondu d'entrée à la fin du fondu de sortie donne un saut sec ; on tient la dernière image 0,6 s et on refait un
+  fondu de 0,3 s vers l'image d'après (`xfade`), son = avant + 0,3 s de silence + après (pause de 0,55 s).
+- `pkill -P <pid>` ne tue pas les petits-enfants : le ffmpeg lancé par `ajouter_fin.py` continue et finit son fichier.
