@@ -12,4 +12,4 @@ transcrites à nouveau. Elles ont servi à relire l'enchaînement des vidéos su
 qui ne reflètent pas toujours les retouches faites ensuite (fins resserrées, appels à l'action retirés, remontages).
 
 Mini-ajustements du 14 décembre (renvois vers d'autres vidéos retirés, PDF du Débutant 08) : transcriptions refaites pour
-Débutant 08, 16, 26 ; Intermédiaire 17 ; Avancé 01, 02, 03, 05, 06, 07.
+Débutant 08, 16, 23, 26 ; Intermédiaire 17 ; Avancé 01, 02, 03, 05, 06, 07.

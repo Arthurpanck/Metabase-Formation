@@ -275,7 +275,8 @@ seule là où elle bouge. Chaque raccord : captures, sonie, Whisper sur les dern
 | Débutant 08 « Choisir le bon graphique » | « , téléchargeable en PDF » (23,3 s) ; « Téléchargez le PDF, et » (fin) : reste « Il en existe bien d'autres. À vos graphiques ! » (voix seule pendant le trajet du curseur vers le bouton PDF, qui reste à l'image) | 4:47 → 4:44 |
 | Débutant 16 « Créer un tableau de bord » | « Pour créer une question, voyez notre vidéo dédiée. » (85,3 s, image fixe) | 6:03 → 5:58 |
 | Débutant 26 « Metabot » | « Et pour le SQL, rendez-vous dans la playlist avancée. » (fin) et la ligne « Pour le SQL : playlist Avancé » du résumé | 2:48 → 2:44 |
-| Intermédiaire 17 « Filtrage croisé » | « C'est la vidéo suivante. » (262,8 s, image fixe) | 4:32 → 4:31 |
+| Intermédiaire 17 « Filtrage croisé » | « C'est la vidéo suivante. » (262,8 s, image fixe) ; pastille « À suivre : naviguer entre tableaux de bord » du résumé (2e passe) | 4:32 → 4:31 |
+| Débutant 23 « Alerte » (2e passe) | pastille « Voir aussi : Abonnements aux tableaux de bord » du résumé (renvoi vers la vidéo Abonnement d'après `projets/create-an-alert/storyboard.json`) ; « voyez les abonnements » (la fonction) gardé | 1:20 → 1:20 |
 | Avancé 01 « Metabase et votre base » | « À bientôt ! » (fin) | 7:07 → 7:06 |
 | Avancé 02 « Éditeur SQL » | « La suite. Les briques du SQL. » et la carte « À suivre » (fin) | 1:22 → 1:18 |
 | Avancé 03 « Les briques du SQL » | carte « Pour le principe des jointures… Playlist Intermédiaire » et « Tout est détaillé dans la vidéo sur les jointures, playlist intermédiaire. » (136,4 s, fondu de 0,3 s vers l'éditeur) ; « Vidéo suivante, Requêtes SQL dans Metabase… » et sa carte (fin) | 3:48 → 3:36 |
@@ -289,10 +290,13 @@ seule là où elle bouge. Chaque raccord : captures, sonie, Whisper sur les dern
 - Fiches, vidéos inchangées : Intermédiaire 03 « Fonction if » reprend l'exemple de classement de l'Intermédiaire 01 ;
   Débutant 03 : l'éditeur graphique s'appelle aussi « constructeur de requêtes » ou « éditeur de notebook » selon les
   menus (`i18n/metabase-v0.65.9.4/fr.json`).
-- Restent à l'écran (à traiter par incrustation, sans voix) : pastille « À suivre : naviguer entre tableaux de bord » du
-  résumé de l'Intermédiaire 17 ; « Voir aussi : Abonnement aux tableaux de bord » sur le résumé du Débutant 23
-  (peut aussi se lire comme un renvoi vers la fonction).
-- Transcriptions des 10 vidéos refaites ([`transcrire.py`](integration/transcriptions_2026-12-14/transcrire.py)).
+- 2e passe : les deux pastilles de renvoi restées à l'écran (Intermédiaire 17, Débutant 23) sont recouvertes par la même
+  zone prise sur une image d'avant leur apparition (fond fixe, écart au bord ≤ 2 à 7 niveaux) ; la pastille restait
+  jusque dans le fondu vers la fin animée, donc la fin est refaite (dernière image tenue 0,45 s, `ajouter_fin.py --coupe`,
+  même durée). Débutant 08 : le blanc de 1,8 s avant « À vos graphiques ! » est gardé, le curseur bouge à chaque image
+  de 278,40 à 279,73 s (seuls 0,28 s avant et 0,14 s après sont fixes) : une coupe le ferait sauter.
+- Salutations (« Bonjour à tous », « Salut à tous », « bon retour ») et autoréférences (« Dans cette vidéo ») gardées.
+- Transcriptions des 11 vidéos refaites ([`transcrire.py`](integration/transcriptions_2026-12-14/transcrire.py)).
 
 ## Playlists
 

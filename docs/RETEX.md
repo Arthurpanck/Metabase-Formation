@@ -5504,3 +5504,9 @@ Dix vidéos coupées, aucun crédit ElevenLabs : [`videos_fr_entreprise/integrat
   du fondu d'entrée à la fin du fondu de sortie donne un saut sec ; on tient la dernière image 0,6 s et on refait un
   fondu de 0,3 s vers l'image d'après (`xfade`), son = avant + 0,3 s de silence + après (pause de 0,55 s).
 - `pkill -P <pid>` ne tue pas les petits-enfants : le ffmpeg lancé par `ajouter_fin.py` continue et finit son fichier.
+- **Effacer une pastille restée jusqu'à la fin** (2e passe : « À suivre : … » de l'Intermédiaire 17, « Voir aussi : … » du
+  Débutant 23) : zone recouverte par la même zone d'une image d'avant la pastille (vérifier que le bord de la zone ne
+  change pas dans le temps : ≤ 2 à 7 niveaux) ; mais la pastille est aussi dans le fondu vers la fin animée, qu'une
+  incrustation ne peut pas corriger : contenu jusqu'à D − 3,25 s, dernière image tenue 0,45 s, incrustation, puis
+  `ajouter_fin.py --coupe` (même durée). Pour savoir si une pastille vise la fonction ou une autre vidéo, le
+  `storyboard.json` du projet le dit (« intention_fr »).
