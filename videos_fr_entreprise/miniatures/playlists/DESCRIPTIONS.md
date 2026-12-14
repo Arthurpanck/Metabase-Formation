@@ -1,15 +1,11 @@
 # Playlists YouTube : titres, miniatures et descriptions
 
 Miniatures 1280×720 (format YouTube) dans ce dossier : `1-debutant.png`, `2-intermediaire.png`, `3-avance.png`
-(versions 2560×1440 : `*_2560.png`), produites par `node generer.js`. Chaque playlist a son propre design, avec les
-logos Metabase (officiel) et Métropole de Lyon (`logo_metropole_lyon.svg`, version 2022) :
+(versions 2560×1440 : `*_2560.png`). Elles sont produites par `node generer.js`, à partir des captures réelles des vidéos
+(`vignettes/`), du logo officiel Metabase et de la police Lato du projet.
 
-- **Débutant** (fond clair, bleu) : un vrai tableau de bord Metabase FR, la bulle « Sans SQL » et le parcours en
-  5 étapes de la playlist (poser une question → filtrer, résumer → choisir le graphique → tableau de bord → partager).
-- **Intermédiaire** (lavande, violet) : mosaïque en perspective de 4 captures de la playlist (jointure, carte
-  arborescente, graphique complexe, carte géographique) reliées par le symbole de jointure ⋈, et les thèmes en étiquettes.
-- **Avancé** (fond sombre) : un éditeur SQL avec une CTE, des variables `{{…}}` et un filtre facultatif `[[ … ]]`,
-  et la syntaxe Metabase en étiquettes ; logo de la Métropole sur un cartouche blanc.
+**Logo de la Métropole de Lyon** : `logo_metropole_lyon.svg` (version 2022, fourni), posé sur un cartouche blanc en
+haut à droite.
 
 Nombre de vidéos et durées : ceux de [../../PLAYLISTS.md](../../PLAYLISTS.md) au 14 décembre 2026 (28 vidéos, 1 h 37 ;
 21 vidéos, 1 h 29 ; 10 vidéos, 50 min). À mettre à jour dans `generer.js` si les playlists changent.
