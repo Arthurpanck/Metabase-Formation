@@ -299,6 +299,96 @@ body.vue-compacte { background: var(--fond); }
 .compact-liens .btn { align-self: flex-start; }
 
 /* ---------- Petits écrans ---------- */
+
+/* ==========================================================================
+   Densité : pensé pour un portable à 150 % (≈ 1280 × 560 px utiles).
+   Placé avant les règles responsives pour qu'elles gardent la main.
+   ========================================================================== */
+body { font-size: 15px; }
+.entete .barre { height: 52px; gap: 14px; padding: 0 20px; }
+.entete .marque { gap: 12px; }
+.entete .logo-mdl { height: 30px; }
+.entete .sep { height: 26px; }
+.entete .logo-mb { height: 18px; }
+.entete .nom { font-size: 15px; }
+.entete .nom.cond { font-size: 16px; }
+.onglets a { font-size: 15px; }
+.lien-doc { font-size: 15px; }
+.btn { padding: 8px 14px; font-size: 15px; }
+.ico { width: 16px; height: 16px; }
+
+/* accueil */
+.accueil { padding: 24px 28px 24px; }
+.hero { gap: 36px; }
+.surtitre { font-size: 14px; margin-bottom: 4px; }
+.hero h1 { font-size: 30px; margin-bottom: 8px; }
+.hero p.pres { font-size: 16px; }
+.deux-ecrans svg { width: 60px; height: 52px; }
+.deux-ecrans figure { font-size: 12px; }
+.deux-ecrans h2 { font-size: 15px; }
+.deux-ecrans p { font-size: 14px; }
+.choix { margin-top: 24px; }
+.choix h2 { font-size: 19px; }
+.choix .aide-titre { font-size: 14px; margin-bottom: 12px; }
+.carte-radio { padding: 10px 14px 10px 42px; }
+.carte-radio::before { left: 14px; top: 12px; }
+.cartes-aide .carte-radio { padding: 10px 14px; }
+.cartes-aide .carte-radio::before { top: 12px; }
+.cartes-aide .carte-radio .t { padding-left: 28px; }
+.carte-radio .t { font-size: 16px; }
+.carte-radio .s { font-size: 14px; }
+.mini { height: 40px; padding: 8px 10px; }
+.recap { margin-top: 20px; padding: 10px 10px 10px 18px; }
+.recap .val { font-size: 16px; }
+.recap .btn { padding: 11px 20px; font-size: 16px; }
+.reprendre { font-size: 14px; }
+
+/* leçon */
+.lecon-grille { grid-template-columns: 232px minmax(0, 1fr); min-height: calc(100vh - 52px); }
+.parcours-nav { top: 52px; height: calc(100vh - 52px); }
+.parcours-nav .avancee .t { font-size: 14px; }
+.mod > a, .mod > button { padding: 9px 16px; font-size: 14px; gap: 10px; }
+.lecons a { font-size: 14px; padding: 5px 8px; }
+.lecons .d { font-size: 12px; }
+.lecon-main { padding: 16px 28px 40px; }
+.lecon-tete { gap: 6px 18px; }
+.lecon-tete h1 { font-size: 24px; line-height: 1.15; }
+.lecon-tete .outils, .interrupteur { font-size: 14px; }
+.lecon-tete .outils { gap: 14px; padding-bottom: 2px; }
+.concept { font-size: 15px; margin-top: 4px; }
+/* la vidéo tient dans la hauteur de la fenêtre, sans défilement */
+:root { --largeur-video: max(480px, calc((100vh - 230px) * 16 / 9)); }
+.video { margin-top: 12px; max-width: var(--largeur-video); }
+.chapitres { margin-top: 10px; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+.chapitre { padding: 8px 6px 4px 0; }
+.chapitre .t { font-size: 16px; }
+.chapitre .ti { font-size: 14px; }
+.chapitre .l { font-size: 12px; }
+.chapitre:focus:not(:focus-visible) { outline: none; }
+.chapitre:focus-visible { outline: 2px solid var(--rouge); outline-offset: 2px; }
+.grand-bouton { margin-top: 16px; padding: 11px 20px; }
+.grand-bouton .t { font-size: 19px; }
+.grand-bouton .s { font-size: 14px; }
+.plus h2 { font-size: 16px; }
+.deroule .r { font-size: 13px; }
+
+/* exercice */
+.exo-grille { padding: 16px 28px 40px; gap: 28px; }
+.exo-surtitre { font-size: 14px; margin: 4px 0 4px; }
+.exo h1 { font-size: 25px; margin-bottom: 6px; }
+.exo .obj { font-size: 16px; }
+.exo .pq, .exo .dep { font-size: 14px; }
+.niveaux button { font-size: 14px; padding: 6px 10px; }
+.progression .lbl, .etapes-faites li button, .etapes-avenir li { font-size: 14px; }
+.carte-etape, .carte-verif { padding: 16px 20px; }
+.carte-etape h2 { font-size: 21px; margin: 6px 0 6px; }
+.carte-etape .clics { font-size: 16px; }
+.carte-etape .k, .carte-verif .k { font-size: 13px; }
+.panneau { padding: 16px 18px; top: 68px; }
+.panneau .k { font-size: 13px; margin: 14px 0 4px; }
+.panneau h2 { font-size: 17px; }
+.panneau .ext { font-size: 14px; line-height: 1.5; }
+
 @media (max-width: 1180px) {
   .entete-exo .nom, .entete-exo .marque + .sep, .entete-exo .logo-mb { display: none; }
   .exo-grille { padding: 22px 24px 40px; gap: 24px; }
