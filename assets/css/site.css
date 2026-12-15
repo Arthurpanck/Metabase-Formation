@@ -217,6 +217,13 @@ button { cursor: pointer; }
 .carte-etape .k, .carte-verif .k { color: var(--rouge-texte); font-size: 14px; font-weight: 600; }
 .carte-etape h2 { font-size: 26px; margin: 8px 0 8px; line-height: 1.2; }
 .carte-etape .clics { margin: 0 0 12px; font-size: 18px; }
+.bloc-code { display: block; position: relative; margin: 10px 0; }
+.bloc-code pre { margin: 0; background: #1F2328; color: #F6F8FA; border-radius: 8px; padding: 12px 14px; padding-right: 92px; overflow-x: auto; font: 14px/1.55 ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace; white-space: pre; }
+.bloc-code .btn-copier { position: absolute; top: 8px; right: 8px; border: 1px solid #57606A; background: #2D333B; color: #fff; border-radius: 6px; padding: 4px 10px; font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.4; cursor: pointer; }
+.bloc-code .btn-copier:hover { background: #3D444D; }
+.bloc-code .btn-copier:focus-visible { outline: 3px solid var(--bleu, #509EE3); outline-offset: 2px; }
+.piege .bloc-code pre, .voir .bloc-code pre { font-size: 13px; }
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; }
 .voir, .piege, .ko { border-radius: 8px; padding: 11px 14px; margin: 0 0 10px; font-size: 16px; }
 .voir { background: var(--voir-fond); color: var(--voir-texte); }
 .piege, .ko { background: var(--piege-fond); color: var(--piege-texte); }

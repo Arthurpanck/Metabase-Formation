@@ -85,19 +85,31 @@
   }
 
   /* ---------- vérification ---------- */
+  // Lit un nombre écrit à la française (1 510 621,68) ou à l'anglaise (1,510,621.68), avec ou sans symbole.
   function nombre(a) {
-    let x = String(a).trim().replace(/[\s  €$%]/g, '');
-    if (/^-?\d{1,3}([.,]\d{3})+$/.test(x)) x = x.replace(/[.,]/g, '');
-    x = x.replace(',', '.');
+    let x = String(a).trim().replace(/[\s\u00a0\u202f€$%]/g, '');
+    if (!/^-?[\d.,]+$/.test(x)) return null;
+    const v = x.lastIndexOf(','), p = x.lastIndexOf('.');
+    if (v >= 0 && p >= 0) {                                   // les deux : le dernier est le séparateur décimal
+      const dec = v > p ? ',' : '.', mil = dec === ',' ? '.' : ',';
+      x = x.split(mil).join('').replace(dec, '.');
+    } else if (v >= 0 || p >= 0) {
+      const sep = v >= 0 ? ',' : '.', n = x.split(sep).length - 1;
+      if (n > 1 || /^-?\d{1,3}[.,]\d{3}$/.test(x)) x = x.split(sep).join(''); // séparateur de milliers
+      else x = x.replace(sep, '.');                                          // virgule ou point décimal
+    }
     return /^-?\d+(\.\d+)?$/.test(x) ? parseFloat(x) : null;
   }
+  const egal = (x, y) => Math.abs(x - y) < 1e-6;
   function evalNombre(r, err, saisie) {
     const a = String(saisie || '').trim();
     if (!a) return null;
     const x = nombre(a), att = nombre(r.attendu);
-    if (x != null && att != null ? Math.abs(x - att) < 1 : a.toLowerCase() === String(r.attendu).toLowerCase()) return { ok: true };
-    const k = Object.keys(err || {}).find((cle) => { const y = nombre(cle); return x != null && y != null ? Math.abs(x - y) < 0.5 : cle.toLowerCase() === a.toLowerCase(); });
-    return { ok: false, msg: k ? err[k] : C.messages.erreur_generique };
+    if (x != null && att != null ? egal(x, att) : a.toLowerCase() === String(r.attendu).toLowerCase()) return { ok: true };
+    const k = Object.keys(err || {}).find((cle) => { const y = nombre(cle); return x != null && y != null ? egal(x, y) : cle.toLowerCase() === a.toLowerCase(); });
+    if (k) return { ok: false, msg: err[k] };
+    if (x != null && att != null && !Number.isInteger(x) && Math.abs(x - att) < 1) return { ok: false, msg: C.messages.erreur_decimales };
+    return { ok: false, msg: C.messages.erreur_generique };
   }
   function evalChoix(r, err, pick) {
     if (pick == null) return null;
@@ -150,9 +162,9 @@
       '</div>';
   }
   function detailEtape(e) {
-    return '<p class="clics">' + esc(e.clics) + '</p>' +
-      '<p class="voir"><strong>Tu dois voir :</strong> ' + esc(e.voir) + '</p>' +
-      (e.piege ? '<p class="piege"><strong>Piège :</strong> ' + esc(e.piege) + '</p>' : '');
+    return '<div class="clics">' + M.texteAvecCode(e.clics) + '</div>' +
+      '<p class="voir"><strong>Tu dois voir :</strong> ' + M.texteAvecCode(e.voir) + '</p>' +
+      (e.piege ? '<p class="piege"><strong>Piège :</strong> ' + M.texteAvecCode(e.piege) + '</p>' : '');
   }
   function rendre() {
     const st = etatM(), nv = niveau(), s = Etat.get();
@@ -205,12 +217,27 @@
     majPanneau();
   }
 
+  /* ---------- copier un bloc de code (marche aussi dans la fenêtre flottante) ---------- */
+  function copier(b) {
+    const texte = b.parentNode.querySelector('code').textContent, doc = b.ownerDocument;
+    const fini = (ok) => { b.textContent = ok ? 'Copié ✓' : 'Sélectionne et copie (Ctrl + C)'; setTimeout(() => { b.textContent = 'Copier'; }, 2500); };
+    const repli = () => {
+      const sel = doc.getSelection(), r = doc.createRange(); r.selectNodeContents(b.parentNode.querySelector('code'));
+      sel.removeAllRanges(); sel.addRange(r);
+      let ok = false; try { ok = doc.execCommand('copy'); } catch (e) { ok = false; }
+      fini(ok);
+    };
+    const nav = doc.defaultView && doc.defaultView.navigator;
+    if (nav && nav.clipboard && nav.clipboard.writeText) nav.clipboard.writeText(texte).then(() => fini(true), repli); else repli();
+  }
+
   /* ---------- interactions (délégation : marche aussi dans la fenêtre flottante) ---------- */
   let focusApres = null;
   zone.addEventListener('click', (ev) => {
     const a = ev.target.closest('a[data-nav]');
     if (a && pip) { ev.preventDefault(); const href = a.getAttribute('href'); pip.close(); location.href = href; return; }
     const b = ev.target.closest('button'); if (!b || b.disabled) return;
+    if (b.hasAttribute('data-copier')) { copier(b); return; }
     const st = etatM();
     if (b.hasAttribute('data-suiv')) { majM({ etape: Math.min(st.etape + 1, N), ouvert: false }); focusApres = st.etape + 1 < N ? '#titre-etape' : '.carte-verif input, .carte-verif [data-verifier]'; }
     else if (b.hasAttribute('data-prec')) { majM({ etape: Math.max(st.etape - 1, 0), ouvert: false }); focusApres = '#titre-etape'; }

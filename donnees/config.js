@@ -36,6 +36,7 @@ window.CONFIG = {
 
   messages: {
     erreur_generique: "Pas tout à fait. Relis l’objectif et réessaie.",
+    erreur_decimales: "Presque : il reste des décimales. Donne le nombre entier qu’affiche Metabase, arrondi à l’unité comme le demande la question.",
     erreur_choix: "Pas tout à fait, réessaie.",
     bravo: "Bravo, c’est la bonne réponse.",
     note_video: "Le passage démarre au bon moment. L’exercice reste à sa place.",

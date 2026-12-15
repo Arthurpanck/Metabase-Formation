@@ -108,6 +108,26 @@
   const boutonMetabase = () => '<a class="btn btn-mb" data-metabase href="#">Ouvrir Metabase ' + ICO.ext + '</a>';
   const lienDoc = () => '<a class="lien-doc" href="' + esc(C.doc_racine) + 'index.html" target="doc">' + ICO.livre + 'Documentation</a>';
 
+  /* ---------- texte avec code : les lignes de SQL deviennent un bloc à copier ---------- */
+  const ligneProse = (x) => /^[A-ZÀÂÇÉÈÊÎÔÛ][a-zàâçéèêëîïôûùüÿœ’']/.test(x.trim()) && !/^--/.test(x.trim());
+  function texteAvecCode(s) {
+    const lignes = String(s || '').split('\n');
+    if (lignes.length < 2) return esc(s);
+    let html = '', code = [];
+    const vider = () => {
+      if (!code.length) return;
+      html += '<span class="bloc-code"><pre><code>' + esc(code.join('\n')) + '</code></pre>' +
+        '<button type="button" class="btn-copier" data-copier>Copier</button></span>';
+      code = [];
+    };
+    lignes.forEach((x, i) => {
+      if (i === 0 || (ligneProse(x) && x.trim())) { vider(); html += (i ? ' ' : '') + esc(x.trim()); }
+      else if (x.trim()) code.push(x.replace(/\s+$/, ''));
+    });
+    vider();
+    return html;
+  }
+
   /* ---------- recherche dans la doc (donnees/recherche.js) ---------- */
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ');
   let index = null;
@@ -178,6 +198,6 @@
     F, C, Etat, esc, sec, mmss, duree, dureeMin, param, lecons, parId, duParcours, parcoursDe, aideDe, dureeParcours, modules,
     titreCourt, cleMission, missionReussie, leconFaite, leconCommencee, exercicesActifs, urlLecon, urlExercice, urlDoc, urlEmbed,
     suivante, precedente, ouvrirMetabase, brancherMetabase, adresseMetabase, ICO, marque, boutonMetabase, lienDoc,
-    chercher, brancherRecherche, groupeRadio, majRadios
+    chercher, brancherRecherche, groupeRadio, majRadios, texteAvecCode
   };
 })();

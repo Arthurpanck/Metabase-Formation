@@ -126,7 +126,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <h2 id="example-dashboard">Tableau de bord d’exemple</h2>
 <p>Chaque nouvelle instance Metabase est livrée avec un tableau de bord d’exemple, <strong>E-commerce insights</strong>, dans la collection <strong>Examples</strong> (votre administrateur peut toutefois désactiver ou supprimer les exemples). Ce tableau de bord d’exemple est à vous : explorez-le et faites-en ce que vous voulez.</p>
 <h2 id="how-to-create-a-dashboard">Créer un tableau de bord</h2>
-<div class="mb-8"><div class="relative aspect-video w-full"><iframe allowfullscreen="" class="absolute top-0 left-0 m-0 size-full border-0" src="https://www.youtube.com/embed/W-i9E5_Wjmw" title="Vidéo YouTube">
+<div class="mb-8"><div class="relative aspect-video w-full"><iframe allowfullscreen="" class="absolute top-0 left-0 m-0 size-full border-0" src="https://www.youtube-nocookie.com/embed/W-i9E5_Wjmw" title="Vidéo YouTube">
 </iframe></div></div>
 <ol>
 <li>En haut à droite de l’écran, cliquez sur <strong>+ Nouveau</strong> &gt; <strong>Tableau de bord</strong>.</li>
@@ -195,7 +195,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <pre class="astro-code metabase" data-language="html" style="background-color:var(--background-color-page-primary);color:var(--text-color-primary); overflow-x: auto;"><code tabindex="0"><span class="line"><span style="color:var(--text-color-primary)">&lt;iframe</span></span>
 <span class="line"><span style="color:var(--text-color-primary)">  width=</span><span style="color:var(--text-color-success-strong)">"560"</span></span>
 <span class="line"><span style="color:var(--text-color-primary)">  height=</span><span style="color:var(--text-color-success-strong)">"315"</span></span>
-<span class="line"><span style="color:var(--text-color-primary)">  src=</span><span style="color:var(--text-color-success-strong)">"https://www.youtube.com/embed/W-i9E5_Wjmw?si=qWeMGxEymVOIHiXo"</span></span>
+<span class="line"><span style="color:var(--text-color-primary)">  src=</span><span style="color:var(--text-color-success-strong)">"https://www.youtube-nocookie.com/embed/W-i9E5_Wjmw?si=qWeMGxEymVOIHiXo"</span></span>
 <span class="line"><span style="color:var(--text-color-primary)">  title=</span><span style="color:var(--text-color-success-strong)">"YouTube video player"</span></span>
 <span class="line"><span style="color:var(--text-color-primary)">  frameborder=</span><span style="color:var(--text-color-success-strong)">"0"</span></span>
 <span class="line"><span style="color:var(--text-color-primary)">  allow=</span><span style="color:var(--text-color-success-strong)">"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"</span></span>
@@ -206,7 +206,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <p><img alt="Tableau de bord avec une iframe vidéo" decoding="async" height="1222" loading="lazy" src="../assets/docs/latest/dashboards/images/dashboard-with-iframe.png" width="2234"/></p>
 <p>Les cartes iframe prennent en charge les variables : vous pouvez donc utiliser un widget de filtre pour mettre à jour des valeurs dans l’iframe. Par exemple, vous pouvez inclure une variable dans l’URL <code>src</code> de l’iframe à l’aide de doubles accolades, comme ceci :</p>
 <pre class="astro-code metabase" data-language="plaintext" style="background-color:var(--background-color-page-primary);color:var(--text-color-primary); overflow-x: auto;"><code tabindex="0"><span class="line"><span></span></span>
-<span class="line"><span>src="https://www.youtube.com/embed/{{video_id}}</span></span></code></pre>
+<span class="line"><span>src="https://www.youtube-nocookie.com/embed/{{video_id}}</span></span></code></pre>
 <p>Pour fournir des valeurs à la variable, vous devez ajouter un filtre au tableau de bord et connecter ce filtre à la variable de la carte (ici <code>video_id</code>). Vous pouvez éventuellement définir une valeur par défaut pour la variable. Consultez <a href="filters.html#connecting-a-filter-or-parameter-widget-to-dashboard-cards">Connecter un widget de filtre ou de paramètre aux cartes du tableau de bord</a>.</p>
 <p>Si Metabase bloque l’iframe, un administrateur doit <a href="../configuring-metabase/domains.html#allow-iframes-from-a-site-in-dashboards">autoriser les iframes provenant de ce site</a>.</p>
 <h2 id="dashboard-tabs">Onglets de tableau de bord</h2>
