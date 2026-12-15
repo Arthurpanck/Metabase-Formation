@@ -116,7 +116,7 @@
     let html = '', code = [];
     const vider = () => {
       if (!code.length) return;
-      html += '<span class="bloc-code"><pre><code>' + esc(code.join('\n')) + '</code></pre>' +
+      html += '<span class="bloc-code"><pre tabindex="0" aria-label="Code à recopier"><code>' + esc(code.join('\n')) + '</code></pre>' +
         '<button type="button" class="btn-copier" data-copier>Copier</button></span>';
       code = [];
     };

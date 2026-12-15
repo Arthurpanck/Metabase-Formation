@@ -32,15 +32,39 @@
     const s = Etat.get();
     const p = parcoursDe(s.parcours), a = aideDe(s.aide);
     majRadios($('parcours'), p.id);
+    C.parcours.forEach((x) => {
+      const b = $('parcours').querySelector('[data-val="' + x.id + '"]'); if (!b) return;
+      const ls = duParcours(x.id), n = ls.filter((l) => leconFaite(s, l)).length;
+      let el = b.querySelector('.avance'); if (!el) { el = document.createElement('span'); el.className = 'avance'; b.appendChild(el); }
+      el.hidden = !n; el.textContent = n === ls.length ? 'Parcours terminé ✓' : n + ' / ' + ls.length + ' leçons terminées';
+      el.classList.toggle('fini', n === ls.length);
+    });
     majRadios($('aides'), a.id);
     $('recap').innerHTML = esc(p.libelle) + ' · ' + esc(duree(dureeParcours(p.id))) + ' de vidéo <span class="aide">· ' + esc(a.libelle) + '</span>';
     const ls = duParcours(p.id);
-    const reprise = ls.find((l) => leconCommencee(s, l) && !leconFaite(s, l)) || ls.find((l) => !leconFaite(s, l)) || ls[0];
     const faites = ls.filter((l) => leconFaite(s, l)).length;
-    $('commencer').href = urlLecon(reprise);
-    $('commencer').firstChild.textContent = (faites || ls.some((l) => leconCommencee(s, l)) ? 'Reprendre la formation ' : 'Commencer la formation ');
-    const r = $('reprendre');
-    if (faites || ls.some((l) => leconCommencee(s, l))) {
+    const r = $('reprendre'), cmd = $('commencer');
+    cmd.onclick = null;
+    if (faites === ls.length) {
+      // parcours terminé : on propose le suivant
+      const i = C.parcours.findIndex((x) => x.id === p.id), suiv = C.parcours[i + 1];
+      const texte = (suiv ? C.messages.accueil_fini : C.messages.accueil_tout_fini).replace('{parcours}', p.libelle.toLowerCase()).replace('{n}', ls.length);
+      r.hidden = false; r.textContent = texte;
+      if (suiv) {
+        cmd.href = urlLecon(duParcours(suiv.id)[0]);
+        cmd.firstChild.textContent = 'Passer au ' + suiv.libelle.toLowerCase() + ' ';
+        cmd.onclick = () => { Etat.set({ parcours: suiv.id }); };
+      } else {
+        cmd.href = urlLecon(ls[0]);
+        cmd.firstChild.textContent = 'Revoir la formation ';
+      }
+      return;
+    }
+    const reprise = ls.find((l) => leconCommencee(s, l) && !leconFaite(s, l)) || ls.find((l) => !leconFaite(s, l)) || ls[0];
+    const entame = faites || ls.some((l) => leconCommencee(s, l));
+    cmd.href = urlLecon(reprise);
+    cmd.firstChild.textContent = entame ? 'Reprendre la formation ' : 'Commencer la formation ';
+    if (entame) {
       r.hidden = false;
       r.textContent = faites + ' leçon' + (faites > 1 ? 's' : '') + ' terminée' + (faites > 1 ? 's' : '') + ' sur ' + ls.length + '. Tu reprends à « ' + reprise.video.titre + ' ».';
     } else r.hidden = true;

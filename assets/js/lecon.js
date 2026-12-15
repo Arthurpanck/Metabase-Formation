@@ -60,7 +60,7 @@
         (missionReussie(s, l, i0) ? ' · déjà réussie' : '') + '</span></span><span class="rond">' + ICO.fleche + '</span></a>';
     } else {
       html = '<div class="actions-sans"><a class="grand-bouton" id="lire-doc" href="' + esc(urlDoc(docL)) + '" target="doc"><span class="txt"><span class="t">Lire la documentation de la leçon</span><span class="s">' + esc(docL ? docL.titre : '') + '</span></span><span class="rond">' + ICO.fleche + '</span></a>' +
-        (suiv ? '<a class="btn btn-contour" id="suivante" href="' + esc(urlLecon(suiv)) + '">Leçon suivante ' + ICO.fleche + '</a>' : '') + '</div>';
+        (suiv ? '<a class="btn btn-contour" id="suivante" href="' + esc(urlLecon(suiv)) + '">Leçon suivante ' + ICO.fleche + '</a>' : '<a class="btn btn-contour" id="suivante" href="index.html">Fin du parcours : retour à l’accueil ' + ICO.fleche + '</a>') + '</div>';
     }
     $('action').innerHTML = html;
     $('sw').setAttribute('aria-checked', String(exos()));
@@ -79,8 +79,8 @@
       '<button type="button" class="interrupteur" role="switch" id="sw" aria-checked="' + exos() + '"><span>Exercices</span><span class="rail" aria-hidden="true"></span></button></div></div>' +
       '<p class="concept">' + esc(l.concept) + '</p>' +
       '<div class="video"><iframe id="lecteur" title="Vidéo : ' + esc(l.video.titre) + '" src="' + esc(urlEmbed(l, sec(param('t') || 0))) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>' +
-      '<div class="chapitres" role="list" aria-label="Chapitres de la vidéo">' + l.chapitres.map((c, i) =>
-        '<button type="button" class="chapitre" role="listitem" data-t="' + sec(c.t) + '" data-i="' + i + '"><span class="t">' + esc(c.t) + '</span><span class="ti">' + esc(c.titre) + '</span><span class="l">' + esc(c.lien) + '</span></button>').join('') + '</div>' +
+      '<div class="chapitres" role="group" aria-label="Chapitres de la vidéo">' + l.chapitres.map((c, i) =>
+        '<button type="button" class="chapitre" data-t="' + sec(c.t) + '" data-i="' + i + '"><span class="t">' + esc(c.t) + '</span><span class="ti">' + esc(c.titre) + '</span><span class="l">' + esc(c.lien) + '</span></button>').join('') + '</div>' +
       '<div id="action"></div>' +
       '<div class="plus">' +
       '<section aria-labelledby="t-deroule"><h2 id="t-deroule">Le déroulé de la vidéo</h2><ol class="deroule">' + (l.phases || []).filter((p) => p.type !== 'miniature' && p.type !== 'fin').map((p) =>
@@ -97,7 +97,8 @@
       entete(); nav(); action();
     });
     action();
-    brancherLecteur(marquerVue);
+    aMarquer = marquerVue;
+    brancherLecteur();
   }
 
   /* ---------- lecteur PeerTube ---------- */
@@ -114,7 +115,8 @@
     $('lecteur').src = urlEmbed(l, t, { autoplay: '1' });
     brancherLecteur();
   }
-  function brancherLecteur(marquerVue) {
+  let aMarquer = null; // marque la leçon « vue » à 90 % de la vidéo, même après un changement de passage
+  function brancherLecteur() {
     surligner(sec(param('t') || 0));
     if (!window.PeerTubePlayer) return;
     try {
@@ -125,7 +127,7 @@
         const fin = sec(l.video.duree);
         lecteur.addEventListener('playbackStatusUpdate', (e) => {
           surligner(e.position);
-          if (marquerVue && e.position > fin * 0.9) { marquerVue(); marquerVue = null; nav(); }
+          if (aMarquer && e.position > fin * 0.9) { aMarquer(); aMarquer = null; nav(); }
         });
       }).catch(() => { pret = false; });
     } catch (e) { lecteur = null; }

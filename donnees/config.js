@@ -39,6 +39,9 @@ window.CONFIG = {
     erreur_decimales: "Presque : il reste des décimales. Donne le nombre entier qu’affiche Metabase, arrondi à l’unité comme le demande la question.",
     erreur_choix: "Pas tout à fait, réessaie.",
     bravo: "Bravo, c’est la bonne réponse.",
+    parcours_fini: "Bravo, c’est la bonne réponse, et tu as terminé le {parcours} !",
+    accueil_fini: "Tu as terminé le {parcours} : les {n} leçons. Bravo ! Tu peux passer au parcours suivant, ou revoir une leçon quand tu veux.",
+    accueil_tout_fini: "Tu as terminé le {parcours} : les {n} leçons. Bravo, tu as fait le tour de la formation ! Tu peux revoir une leçon quand tu veux.",
     note_video: "Le passage démarre au bon moment. L’exercice reste à sa place.",
     pied: "Exercices vérifiés sur la base d’exemple (Sample Database) de Metabase 64. La documentation est une traduction non officielle de la doc Metabase."
   }

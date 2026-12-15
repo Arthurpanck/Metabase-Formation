@@ -42,8 +42,8 @@ button { cursor: pointer; }
 .ico { width: 18px; height: 18px; flex: none; }
 
 .btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--r-btn); border: 1px solid transparent; padding: 10px 16px; font-weight: 700; text-decoration: none; line-height: 1.2; }
-.btn-mb { background: var(--bleu-mb); color: #fff; }
-.btn-mb:hover { background: var(--bleu-mb-fonce); }
+.btn-mb { background: #2774BD; color: #fff; } /* bleu Metabase assombri : contraste 4,9 avec le blanc (RGAA) */
+.btn-mb:hover { background: #1F6CB3; }
 .btn-rouge { background: var(--rouge); color: #fff; }
 .btn-rouge:hover { background: var(--rouge-fonce); }
 .btn-contour { background: var(--surface); color: var(--texte); border-color: var(--champ); }
@@ -159,7 +159,7 @@ button { cursor: pointer; }
 .grand-bouton { margin-top: 22px; display: flex; align-items: center; gap: 16px; width: 100%; background: var(--rouge); color: #fff; border: 0; border-radius: var(--r-carte); padding: 14px 24px; text-decoration: none; text-align: left; }
 .grand-bouton:hover { background: var(--rouge-fonce); }
 .grand-bouton .t { font-size: 24px; font-weight: 700; line-height: 1.15; display: block; }
-.grand-bouton .s { font-size: 15px; opacity: .92; display: block; }
+.grand-bouton .s { font-size: 15px; display: block; }
 .grand-bouton .txt { flex: 1; }
 .grand-bouton .rond { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; flex: none; }
 .actions-sans { display: flex; gap: 12px; margin-top: 22px; }
@@ -334,3 +334,6 @@ body.vue-compacte { background: var(--fond); }
   .entete-exo .marque { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.carte-radio .avance { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--texte-3); }
+.carte-radio .avance[hidden] { display: none; }
+.carte-radio .avance.fini { color: var(--voir-texte); }

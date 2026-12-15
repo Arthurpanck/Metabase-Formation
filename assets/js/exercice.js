@@ -137,6 +137,8 @@
     if (z && local.verdict === 'ok') z.focus();
   }
 
+  const parcoursFini = () => { const st = Etat.get(); return duParcours(l.niveau_parcours).every((x) => M.leconFaite(st, x)); };
+
   /* ---------- rendu de la mission ---------- */
   function blocQuestion(q, k, multi) {
     const v = multi ? local.parQ[k] : null;
@@ -153,12 +155,12 @@
     const multi = Array.isArray(m.reponse);
     const avecBouton = multi || m.reponse.type === 'choix';
     const s = suivante(l);
-    const apres = iM < nM - 1 ? { href: urlExercice(l, iM + 1), t: 'Mission suivante' } : (s ? { href: urlLecon(s), t: 'Leçon suivante' } : { href: 'index.html', t: 'Retour à l’accueil' });
+    const apres = iM < nM - 1 ? { href: urlExercice(l, iM + 1), t: 'Mission suivante' } : (s ? { href: urlLecon(s), t: 'Leçon suivante' } : { href: 'index.html', t: 'Retour à l’accueil', fin: true });
     return '<div class="carte-verif"><p class="k">' + (multi ? 'Le quiz' : 'Vérifie ton résultat') + '</p>' +
       qs.map((q, k) => blocQuestion(q, k, multi)).join('') +
       (avecBouton ? '<div class="boutons-etape"><button type="button" class="btn btn-rouge" data-verifier>Vérifier</button></div>' : '') +
       (local.verdict === 'ko' && local.msg ? '<p class="ko" tabindex="-1" role="alert" style="margin-top:12px">' + esc(local.msg) + '</p>' : '') +
-      (local.verdict === 'ok' ? '<div class="ok" role="status"><span>' + esc(C.messages.bravo) + '</span><span class="espace"></span><a class="btn btn-rouge" data-nav href="' + esc(compacte && iM < nM - 1 ? apres.href + '&vue=compacte' : apres.href) + '"' + (compacte && iM >= nM - 1 ? ' target="formation"' : '') + '>' + esc(apres.t) + ' ' + ICO.fleche + '</a></div>' : '') +
+      (local.verdict === 'ok' ? '<div class="ok" role="status"><span>' + esc(apres.fin && parcoursFini() ? C.messages.parcours_fini.replace("{parcours}", M.parcoursDe(l.niveau_parcours).libelle.toLowerCase()) : C.messages.bravo) + '</span><span class="espace"></span><a class="btn btn-rouge" data-nav href="' + esc(compacte && iM < nM - 1 ? apres.href + '&vue=compacte' : apres.href) + '"' + (compacte && iM >= nM - 1 ? ' target="formation"' : '') + '>' + esc(apres.t) + ' ' + ICO.fleche + '</a></div>' : '') +
       '</div>';
   }
   function detailEtape(e) {
@@ -310,7 +312,7 @@
   /* ---------- démarrage ---------- */
   if (compacte) {
     document.body.classList.add('vue-compacte');
-    $('page').replaceWith(zone);
+    $('page').replaceWith(zone); zone.setAttribute('role', 'main');
     window.name = window.name || 'formation-mission';
   } else {
     $('loupe').outerHTML = ICO.loupe;
