@@ -20026,7 +20026,7 @@
       },
       {
        "texte": "Affiche le résultat en barres",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Barres ». Les réglages ne s'ouvrent pas tout seuls : clique sur la roue dentée à côté de « Barres » (ou à droite de « Visualisation », en bas à gauche). Dans l'onglet « Données », sous « Axe X », ouvre la liste « Sélectionnez un champ » et choisis « QUANTITY ». Sous « Axe Y », retire QUANTITY (croix à droite de son nom), puis clique sur « Terminé ».",
+       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus du mot « Barres » (clique bien sur l'icône : le mot seul ne réagit pas). Les réglages ne s'ouvrent pas tout seuls : clique sur la roue dentée à côté de « Barres » (ou à droite de « Visualisation », en bas à gauche). Dans l'onglet « Données », sous « Axe X », ouvre la liste « Sélectionnez un champ » et choisis « QUANTITY ». Sous « Axe Y », retire QUANTITY (croix à droite de son nom), puis clique sur « Terminé ».",
        "voir": "dix barres, une par quantité, la plus haute nettement au-dessus des autres. Avant les réglages, Metabase affiche seulement un graphique gris et « Cliquez sur ⚙ en bas à gauche ».",
        "piege": "Deux séries de barres, orange et vertes ? QUANTITY est restée sous « Axe Y » : retire-la, seule COMMANDES doit y rester.",
        "t": 37,
@@ -20105,7 +20105,7 @@
       },
       {
        "texte": "Passe le résultat en barres",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Barres », puis sur « Terminé ». Avec une colonne de texte et une colonne de nombres, Metabase règle les axes tout seul : CATEGORY en bas, COMMANDES en hauteur.",
+       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus du mot « Barres » (clique bien sur l'icône : le mot seul ne réagit pas), puis sur « Terminé ». Avec une colonne de texte et une colonne de nombres, Metabase règle les axes tout seul : CATEGORY en bas, COMMANDES en hauteur.",
        "voir": "quatre barres, de la plus haute (Widget) à la plus basse (Doohickey), CATEGORY écrit sous l'axe du bas.",
        "t": 37,
        "phase": 5,
@@ -20474,7 +20474,7 @@
       {
        "texte": "Joins les personnes à leurs commandes",
        "clics": "Recopie puis exécute (Ctrl + Entrée). À chaque fin de ligne, si une liste de suggestions est ouverte, appuie sur Échap avant Entrée. Requête : \nSELECT PEOPLE.ID, PEOPLE.NAME, ORDERS.ID\nFROM PEOPLE\nLEFT JOIN ORDERS ON ORDERS.USER_ID = PEOPLE.ID",
-       "voir": "beaucoup de lignes, et en bas à droite un message qui dit que seules les 2 000 premières lignes sont affichées (dans Metabase 64 : « Affichage des 2,000 lignes premiers »). En descendant, certaines personnes ont une case vide dans la dernière colonne (l'ID de la commande) : elles n'ont aucune commande.",
+       "voir": "beaucoup de lignes, et en bas à droite un message qui dit que seules les 2 000 premières lignes sont affichées (« Affichage des 2,000 lignes premiers »). En descendant, certaines personnes ont une case vide dans la dernière colonne (l'ID de la commande) : elles n'ont aucune commande.",
        "piege": "Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
        "t": 140,
        "phase": 6,
@@ -21413,7 +21413,7 @@
        "texte": "Associe la date de commande",
        "clics": "Sous « Champ à associer », dans la liste « Sélectionner... » (elle s'ouvre souvent toute seule), clique sur « Orders », puis sur « Created At » (seules les colonnes de date sont proposées).",
        "voir": "ORDERS et Created At sous « Champ à associer ».",
-       "piege": "Prends bien Orders → Created At (date de la commande), pas celle de Products ou de People.",
+       "piege": "Prends bien Orders → Created At (date de la commande), pas celle de Products ou de People. La liste affiche « Aucune table trouvée dans cette base de données. » ? Elle n'a pas fini de charger : clique ailleurs, puis rouvre « Sélectionner... ».",
        "t": 456,
        "phase": 9,
        "doc": {
@@ -21921,7 +21921,7 @@
       {
        "texte": "Choisis Facebook et Google",
        "clics": "Au-dessus de l'éditeur, clique sur le champ « Source », coche « Facebook » et « Google », clique sur « Ajouter un filtre » (ou « Mettre à jour le filtre »), puis exécute.",
-       "voir": "la pastille du filtre avec tes deux sources, et un seul nombre en résultat.",
+       "voir": "la pastille « Source: 2 sélections » au-dessus de l'éditeur, et un seul nombre en résultat.",
        "piege": "Une erreur avec plusieurs valeurs ? Tu as gardé « = » : avec plusieurs valeurs, il faut IN et des parenthèses.",
        "t": 404,
        "phase": 9,
