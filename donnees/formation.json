@@ -3673,7 +3673,7 @@
      "etapes": [
       {
        "texte": "Ouvre la table People",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « People ». Les noms des tables restent en anglais.",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ». Dans la liste des tables, clique sur « People ».",
        "voir": "l'éditeur : en haut, le bloc « Données » avec « People » ; plus bas, les blocs « Filtre » et « Résumer », encore vides.",
        "t": 35,
        "phase": 3,
@@ -3682,11 +3682,17 @@
         "ancre": "pick-data",
         "titre": "Choisir les données",
         "extrait": "Tu peux partir d'une table, d'un modèle, d'une métrique ou d'une question enregistrée. Tape un nom pour chercher, ou parcours les bases de données et les collections."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « People »."
+       ]
       },
       {
        "texte": "Compte les personnes",
-       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », puis sur « Nombre de lignes ».",
+       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste « Fonctions de base », clique sur « Nombre de lignes ».",
        "voir": "une pastille « Nombre » dans la partie gauche du bloc « Résumer ».",
        "t": 35,
        "phase": 3,
@@ -3695,11 +3701,15 @@
         "ancre": "summary-metrics",
         "titre": "Métriques de synthèse",
         "extrait": "« Nombre de lignes » compte les lignes de la table, après les éventuels filtres. Les autres fonctions, comme « Somme de ... » ou « Moyenne de ... », portent sur une seule colonne."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste « Fonctions de base », clique sur « Nombre de lignes »."
+       ]
       },
       {
        "texte": "Regroupe par source d'arrivée",
-       "clics": "À droite de la pastille « Nombre », clique sur « Choisissez une colonne pour regrouper par », puis sur « Source ». Clique ensuite sur « Visualiser », en bas de l'éditeur.",
+       "clics": "À droite de la pastille « Nombre », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste des colonnes de « People », clique sur « Source ». En bas de l'éditeur, clique sur « Visualiser ».",
        "voir": "un graphique en barres choisi par Metabase, avec cinq barres : Affiliate, Facebook, Google, Organic et Twitter.",
        "t": 35,
        "phase": 3,
@@ -3708,11 +3718,16 @@
         "ancre": "bar-charts",
         "titre": "Graphiques en barres",
         "extrait": "Les graphiques en barres sont parfaits pour afficher un nombre regroupé par catégorie, comme le nombre d'utilisateurs par pays : c'est exactement ton cas, avec une barre par source."
-       }
+       },
+       "gestes": [
+        "À droite de la pastille « Nombre », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste des colonnes de « People », clique sur « Source ».",
+        "En bas de l'éditeur, clique sur « Visualiser »."
+       ]
       },
       {
        "texte": "Survole les barres pour comparer",
-       "clics": "Passe la souris sur chaque barre, sans cliquer.",
+       "clics": "Survole la première barre, « Affiliate », sans cliquer, et lis l'infobulle : la source et son « Nombre ». Fais de même pour les barres « Facebook », « Google », « Organic » et « Twitter » : survole-les une à une.",
        "voir": "une infobulle avec la source et son « Nombre » de personnes.",
        "t": 43,
        "phase": 3,
@@ -3721,11 +3736,15 @@
         "ancre": null,
         "titre": "Infobulles",
         "extrait": "Au survol d'un point de données, Metabase affiche une infobulle avec ses informations. Sur les barres, tu peux aussi ajouter d'autres métriques à l'infobulle, depuis l'onglet « Affichage » des réglages."
-       }
+       },
+       "gestes": [
+        "Survole la première barre, « Affiliate », sans cliquer, et lis l'infobulle : la source et son « Nombre ».",
+        "Fais de même pour les barres « Facebook », « Google », « Organic » et « Twitter » : survole-les une à une."
+       ]
       },
       {
        "texte": "Essaie le camembert, puis reviens",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Camembert ». Observe les parts, puis clique sur l'icône de « Barres » et sur « Terminé », en bas du panneau.",
+       "clics": "En bas à gauche, clique sur « Visualisation ». Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Camembert » (pas sur le mot). Regarde le camembert, à droite du panneau : cinq parts presque égales. Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Barres » (pas sur le mot). En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "en camembert, cinq parts presque identiques ; de retour en barres, les écarts se voient mieux.",
        "piege": "Rien ne change quand tu cliques sur le mot « Camembert » ? Clique sur l'icône ronde juste au-dessus. Le panneau des graphiques cache une partie de l'écran ? Clique sur « Terminé », en bas de ce panneau.",
        "t": 124,
@@ -3735,11 +3754,18 @@
         "ancre": "when-to-use-a-pie-or-sunburst-chart",
         "titre": "Quand utiliser un graphique en camembert ou en anneaux hiérarchiques",
         "extrait": "Le camembert donne une idée générale de la taille relative des parts. Pour voir les différences exactes, ou au-delà de quelques catégories, mieux vaut en général un graphique en barres."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Camembert » (pas sur le mot).",
+        "Regarde le camembert, à droite du panneau : cinq parts presque égales.",
+        "Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Barres » (pas sur le mot).",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Enregistre dans ta collection",
-       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans le champ « Nom », efface le nom proposé et tape « Clients par source ». Sous « Où souhaitez-vous enregistrer ceci ? », vérifie que le champ indique ta collection personnelle (« Collection personnelle de » suivi de ton nom) ; sinon (par exemple « Nos analyses »), clique sur ce champ, choisis ta collection personnelle, puis clique sur « Sélectionner cette collection ». Clique enfin sur « Sauvegarder », en bas de la fenêtre.",
+       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ». Efface le nom proposé (Ctrl + A, puis Suppr). Tape « Clients par source ». Sous « Où souhaitez-vous enregistrer ceci ? », regarde le champ : s'il affiche « Collection personnelle de » suivi de ton nom, passe au dernier geste. Si le champ affiche autre chose (par exemple « Nos analyses »), clique dessus. Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de » suivi de ton nom. En bas à droite de cette fenêtre, clique sur « Sélectionner cette collection ». En bas de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder ».",
        "voir": "le titre « Clients par source » en haut à gauche de la question.",
        "piege": "Respecte exactement le nom « Clients par source » : les leçons suivantes repartent de cette question.",
        "t": 149,
@@ -3749,7 +3775,18 @@
         "ancre": "your-personal-collection",
         "titre": "Votre collection personnelle",
         "extrait": "Ta collection personnelle n'est visible que par toi et tes administrateurs : c'est ton espace brouillon. Pour partager un de ses éléments, il faudra d'abord le déplacer vers une collection publique."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ».",
+        "Efface le nom proposé (Ctrl + A, puis Suppr).",
+        "Tape « Clients par source ».",
+        "Sous « Où souhaitez-vous enregistrer ceci ? », regarde le champ : s'il affiche « Collection personnelle de » suivi de ton nom, passe au dernier geste.",
+        "Si le champ affiche autre chose (par exemple « Nos analyses »), clique dessus.",
+        "Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de » suivi de ton nom.",
+        "En bas à droite de cette fenêtre, clique sur « Sélectionner cette collection ».",
+        "En bas de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -3796,7 +3833,7 @@
      "etapes": [
       {
        "texte": "Ouvre la table Orders",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais.",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ».",
        "voir": "l'éditeur : en haut, le bloc « Données » avec « Orders » ; plus bas, les blocs « Filtre » et « Résumer », encore vides.",
        "t": 69,
        "phase": 4,
@@ -3805,11 +3842,17 @@
         "ancre": "create-a-new-question-with-the-query-builder",
         "titre": "Créer une nouvelle question avec le constructeur de requêtes",
         "extrait": "« + Nouveau », puis « Question », ouvre le constructeur de requêtes : tu choisis les données, puis tu peux filtrer, résumer, regrouper et visualiser, étape par étape."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders »."
+       ]
       },
       {
        "texte": "Compte les commandes",
-       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », puis sur « Nombre de lignes ».",
+       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste « Fonctions de base », clique sur « Nombre de lignes ».",
        "voir": "une pastille « Nombre » dans le bloc « Résumer ».",
        "t": 69,
        "phase": 4,
@@ -3818,11 +3861,15 @@
         "ancre": "summary-metrics",
         "titre": "Métriques de synthèse",
         "extrait": "« Nombre de lignes » compte les lignes après les éventuels filtres : sur Orders, une ligne est une commande. Tu peux choisir une ou plusieurs métriques dans le même bloc."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste « Fonctions de base », clique sur « Nombre de lignes »."
+       ]
       },
       {
        "texte": "Regroupe par mois de commande",
-       "clics": "À droite de la pastille, clique sur « Choisissez une colonne pour regrouper par », puis sur « Created At ». Metabase regroupe d'office par mois.",
+       "clics": "À droite de la pastille « Nombre », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste des colonnes d'« Orders », clique sur le nom « Created At » (pas sur « par mois », à sa droite). Vérifie la nouvelle pastille : « Created At: Mois ».",
        "voir": "une pastille « Created At: Mois ».",
        "piege": "La pastille indique une autre période ? Clique dessus, puis sur la période écrite à droite de « Created At » dans la liste, et choisis « Mois ».",
        "t": 72,
@@ -3832,11 +3879,16 @@
         "ancre": "grouping-your-metrics",
         "titre": "Regrouper vos métriques",
         "extrait": "Sur une colonne de date, la période affichée se change en un clic : jour, semaine, trimestre, année… Tu peux même regrouper deux fois la même date, par semaine et par jour de la semaine."
-       }
+       },
+       "gestes": [
+        "À droite de la pastille « Nombre », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste des colonnes d'« Orders », clique sur le nom « Created At » (pas sur « par mois », à sa droite).",
+        "Vérifie la nouvelle pastille : « Created At: Mois »."
+       ]
       },
       {
        "texte": "Affiche le résultat",
-       "clics": "Clique sur « Visualiser », en bas de l'éditeur.",
+       "clics": "En bas de l'éditeur, clique sur « Visualiser ».",
        "voir": "une courbe qui monte et descend de mois en mois.",
        "t": 78,
        "phase": 4,
@@ -3845,7 +3897,10 @@
         "ancre": "let-metabase-pick-the-chart-for-you",
         "titre": "Laisser Metabase choisir le graphique à votre place",
         "extrait": "Quand tu regroupes une métrique par période, Metabase choisit seul une courbe. Il ne devine pas tout : une barre de progression, par exemple, demande que tu lui indiques l'objectif."
-       }
+       },
+       "gestes": [
+        "En bas de l'éditeur, clique sur « Visualiser »."
+       ]
       }
      ],
      "reponse": {
@@ -4117,7 +4172,7 @@
      "etapes": [
       {
        "texte": "Ouvre ta question des sources",
-       "clics": "Dans la barre latérale gauche, clique sur « Votre collection personnelle », puis sur « Clients par source ».",
+       "clics": "Si la barre latérale gauche est masquée, clique sur l'icône à trois traits, en haut à gauche, juste avant le logo (infobulle « Ouvrir la barre latérale »). Dans la barre latérale gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur « Clients par source ».",
        "voir": "le graphique en barres des cinq sources.",
        "piege": "Tu ne vois pas la barre latérale ? Clique sur l'icône à trois traits, en haut à gauche, juste avant le logo, pour l'afficher.",
        "t": 57,
@@ -4127,11 +4182,16 @@
         "ancre": "your-personal-collection",
         "titre": "Votre collection personnelle",
         "extrait": "Tu trouves « Votre collection personnelle » dans la barre latérale gauche, sous les collections. Seuls toi et tes administrateurs pouvez la consulter et la modifier."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale gauche est masquée, clique sur l'icône à trois traits, en haut à gauche, juste avant le logo (infobulle « Ouvrir la barre latérale »).",
+        "Dans la barre latérale gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur « Clients par source »."
+       ]
       },
       {
        "texte": "Trie les barres par ordre décroissant",
-       "clics": "En bas, au centre, clique sur la petite icône de tableau, à gauche des deux icônes, pour afficher les données. Clique sur l'en-tête « Nombre », puis sur la flèche vers le bas (infobulle « Trier par ordre décroissant »). Reviens au graphique avec l'icône de droite (une courbe), au même endroit.",
+       "clics": "En bas au centre, clique sur la petite icône de tableau, la première des deux icônes. Dans le tableau, clique sur l'en-tête de colonne « Nombre ». Dans le petit menu, clique sur la flèche vers le bas (infobulle « Trier par ordre décroissant »). En bas au centre, clique sur la seconde icône, en forme de courbe, pour revenir au graphique.",
        "voir": "les barres rangées de la plus haute à la plus basse.",
        "t": 57,
        "phase": 3,
@@ -4140,11 +4200,17 @@
         "ancre": "sort-results",
         "titre": "Trier les résultats",
         "extrait": "Le tri peut aussi se faire dans l'éditeur, avec une étape de tri : flèche vers le haut pour l'ordre croissant, vers le bas pour le décroissant, sur une ou plusieurs colonnes."
-       }
+       },
+       "gestes": [
+        "En bas au centre, clique sur la petite icône de tableau, la première des deux icônes.",
+        "Dans le tableau, clique sur l'en-tête de colonne « Nombre ».",
+        "Dans le petit menu, clique sur la flèche vers le bas (infobulle « Trier par ordre décroissant »).",
+        "En bas au centre, clique sur la seconde icône, en forme de courbe, pour revenir au graphique."
+       ]
       },
       {
        "texte": "Passe les barres en vert",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Dans l'onglet « Données », clique sur la pastille de couleur à gauche de « Nombre », puis sur une pastille verte.",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau de gauche, clique sur l'onglet « Données ». Sous « Axe Y », clique sur la pastille de couleur ronde à gauche de « Nombre ». Dans la grille de couleurs, clique sur la pastille verte, deuxième de la première ligne.",
        "voir": "des barres vertes.",
        "t": 82,
        "phase": 4,
@@ -4153,11 +4219,17 @@
         "ancre": "series-options",
         "titre": "Options des séries",
         "extrait": "Le menu « … » d'une série règle aussi sa couleur, son type d'affichage, la position de son axe des ordonnées, une courbe de tendance et l'affichage de ses valeurs."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau de gauche, clique sur l'onglet « Données ».",
+        "Sous « Axe Y », clique sur la pastille de couleur ronde à gauche de « Nombre ».",
+        "Dans la grille de couleurs, clique sur la pastille verte, deuxième de la première ligne."
+       ]
       },
       {
        "texte": "Affiche les valeurs sur les barres",
-       "clics": "Clique sur l'onglet « Affichage », puis active l'interrupteur « Afficher les valeurs sur les points de données ».",
+       "clics": "En haut du panneau de gauche, clique sur l'onglet « Affichage ». Clique sur l'interrupteur à droite de « Afficher les valeurs sur les points de données ».",
        "voir": "le nombre exact au-dessus de chaque barre.",
        "piege": "Ne confonds pas avec « Ligne d’objectif », juste au-dessus : elle trace une ligne de cible, elle n'affiche pas les valeurs.",
        "t": 92,
@@ -4167,11 +4239,15 @@
         "ancre": "values-on-data-points",
         "titre": "Valeurs sur les points de données",
         "extrait": "Sous « Valeurs à afficher », choisis « Tout » ou « Certaines » : avec « Certaines », Metabase ne garde que les valeurs qui laissent le graphique lisible."
-       }
+       },
+       "gestes": [
+        "En haut du panneau de gauche, clique sur l'onglet « Affichage ».",
+        "Clique sur l'interrupteur à droite de « Afficher les valeurs sur les points de données »."
+       ]
       },
       {
        "texte": "Renomme l'axe vertical",
-       "clics": "Clique sur l'onglet « Axes ». Dans la partie « Axe Y », remplace « Nombre » par « Nombre de clients » dans le champ « Libellé ». Clique sur « Terminé ».",
+       "clics": "En haut du panneau de gauche, clique sur l'onglet « Axes ». Sous l'étiquette « Axe Y », clique dans le champ « Libellé », qui affiche « Nombre ». Efface « Nombre » (Ctrl + A, puis Suppr). Tape « Nombre de clients ». En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "« Nombre de clients » écrit le long de l'axe vertical.",
        "t": 107,
        "phase": 5,
@@ -4180,11 +4256,18 @@
         "ancre": "y-axis",
         "titre": "Axe Y",
         "extrait": "L'onglet « Axes » permet aussi de masquer le libellé, de fixer toi-même le minimum et le maximum en coupant la plage automatique, ou de passer en échelle logarithmique."
-       }
+       },
+       "gestes": [
+        "En haut du panneau de gauche, clique sur l'onglet « Axes ».",
+        "Sous l'étiquette « Axe Y », clique dans le champ « Libellé », qui affiche « Nombre ».",
+        "Efface « Nombre » (Ctrl + A, puis Suppr).",
+        "Tape « Nombre de clients ».",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Enregistre les modifications",
-       "clics": "En haut à droite, clique sur « Sauvegarder ». Laisse cochée l'option « Remplacer la question d’origine », puis clique sur « Sauvegarder ».",
+       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans la fenêtre « Enregistrer la question », laisse cochée l'option « Remplacer la question d’origine, \"Clients par source\" ». En bas de la fenêtre, clique sur « Sauvegarder ».",
        "voir": "le titre « Clients par source » en haut à gauche, et tes réglages conservés.",
        "t": 122,
        "phase": 5,
@@ -4193,7 +4276,12 @@
         "ancre": "saving-questions-to-collections",
         "titre": "Sauvegarder des questions dans des collections",
         "extrait": "Une question sauvegardée dans une collection peut être ajoutée à plusieurs tableaux de bord. La déplacer ensuite vers une autre collection ne change rien à ces tableaux de bord."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "Dans la fenêtre « Enregistrer la question », laisse cochée l'option « Remplacer la question d’origine, \"Clients par source\" ».",
+        "En bas de la fenêtre, clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -4234,7 +4322,7 @@
      "etapes": [
       {
        "texte": "Ouvre la table Orders",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais.",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ».",
        "voir": "l'éditeur : en haut, le bloc « Données » avec « Orders » ; plus bas, les blocs « Filtre » et « Résumer », encore vides.",
        "t": 131,
        "phase": 6,
@@ -4243,11 +4331,17 @@
         "ancre": "pick-data",
         "titre": "Choisir les données",
         "extrait": "Une fois la source choisie, tu peux prévisualiser ses données, ou l'ouvrir dans un nouvel onglet du navigateur avec Cmd/Ctrl+clic sur son nom."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders »."
+       ]
       },
       {
        "texte": "Compte les commandes par source",
-       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », puis sur « Nombre de lignes ». Clique ensuite sur « Choisissez une colonne pour regrouper par », clique en bas de la liste sur la section « User » pour la déplier, puis sur « Source ».",
+       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste « Fonctions de base », clique sur « Nombre de lignes ». À droite de la pastille « Nombre », clique sur « Choisissez une colonne pour regrouper par ». En bas de la liste, clique sur la section « User » pour la déplier (fais défiler la liste si besoin). Dans la section « User » dépliée, clique sur « Source ».",
        "voir": "deux pastilles : « Nombre » et « User → Source ».",
        "piege": "Source n'est pas en haut de la liste ? Normal : la colonne vient de la table People, reliée à Orders. Elle est rangée dans la section « User », repliée : clique sur son nom pour la déplier.",
        "t": 170,
@@ -4257,11 +4351,18 @@
         "ancre": "summary-metrics",
         "titre": "Métriques de synthèse",
         "extrait": "Tu peux aussi ajouter métriques et regroupements depuis la page des résultats, dans un panneau latéral : en haut le nombre à voir, en bas la façon de le ventiler."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste « Fonctions de base », clique sur « Nombre de lignes ».",
+        "À droite de la pastille « Nombre », clique sur « Choisissez une colonne pour regrouper par ».",
+        "En bas de la liste, clique sur la section « User » pour la déplier (fais défiler la liste si besoin).",
+        "Dans la section « User » dépliée, clique sur « Source »."
+       ]
       },
       {
        "texte": "Ajoute la catégorie en second regroupement",
-       "clics": "Clique sur le petit « + » à droite de « User → Source ». Clique sur la section « Product » pour la déplier, puis sur « Category ».",
+       "clics": "Clique sur le petit « + » vert juste à droite de la pastille « User → Source ». Dans la liste, clique sur la section « Product » pour la déplier. Dans la section « Product » dépliée, clique sur « Category ».",
        "voir": "une seconde pastille « Product → Category ».",
        "t": 179,
        "phase": 6,
@@ -4270,11 +4371,16 @@
         "ancre": "grouping-your-metrics",
         "titre": "Regrouper vos métriques",
         "extrait": "Cliquer sur une autre colonne remplace le regroupement en cours. Pour en ajouter un second sans perdre le premier, utilise le « + » à droite de la colonne ; le X le supprime."
-       }
+       },
+       "gestes": [
+        "Clique sur le petit « + » vert juste à droite de la pastille « User → Source ».",
+        "Dans la liste, clique sur la section « Product » pour la déplier.",
+        "Dans la section « Product » dépliée, clique sur « Category »."
+       ]
       },
       {
        "texte": "Affiche le résultat en barres",
-       "clics": "Clique sur « Visualiser ». Si ce ne sont pas des barres, clique en bas à gauche sur « Visualisation », puis sur l'icône ronde au-dessus de « Barres » et sur « Terminé ».",
+       "clics": "En bas de l'éditeur, clique sur « Visualiser ». Si le graphique n'est pas en barres, clique en bas à gauche sur « Visualisation ». Puis, dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Barres ». Puis, en bas du panneau, clique sur « Terminé ».",
        "voir": "cinq groupes de quatre barres de couleur, une couleur par catégorie.",
        "t": 189,
        "phase": 7,
@@ -4283,11 +4389,17 @@
         "ancre": "ask-a-question-that-involves-multiple-dimensions",
         "titre": "Poser une question portant sur plusieurs dimensions",
         "extrait": "Résumer puis regrouper selon deux dimensions donne un graphique à plusieurs séries. Metabase affiche au plus 100 valeurs distinctes d'une dimension : au-delà, filtre la colonne."
-       }
+       },
+       "gestes": [
+        "En bas de l'éditeur, clique sur « Visualiser ».",
+        "Si le graphique n'est pas en barres, clique en bas à gauche sur « Visualisation ».",
+        "Puis, dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Barres ».",
+        "Puis, en bas du panneau, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Empile les barres",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Dans l'onglet « Affichage », sous « Empilement », choisis « Empiler ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau de gauche, clique sur l'onglet « Affichage ». Sous « Empilement », clique sur « Empiler ».",
        "voir": "une seule barre par source, découpée en quatre couleurs.",
        "t": 234,
        "phase": 8,
@@ -4296,11 +4408,16 @@
         "ancre": "stacking",
         "titre": "Empilement",
         "extrait": "« Empiler » affiche le total de toutes les séries ; « Empiler - 100% » montre plutôt la part de chaque série dans ce total, et « Ne pas empiler » les laisse côte à côte."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau de gauche, clique sur l'onglet « Affichage ».",
+        "Sous « Empilement », clique sur « Empiler »."
+       ]
       },
       {
        "texte": "Affiche le total de chaque barre",
-       "clics": "Toujours dans « Affichage », active « Afficher les valeurs sur les points de données ». Sous « Valeurs empilées à afficher », garde « Total ». Clique sur « Terminé ».",
+       "clics": "Dans l'onglet « Affichage », resté ouvert, clique sur l'interrupteur à droite de « Afficher les valeurs sur les points de données ». Sous « Valeurs empilées à afficher », laisse « Total » sélectionné. En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "un nombre au-dessus de chaque barre : le total de la source.",
        "t": 252,
        "phase": 8,
@@ -4309,7 +4426,12 @@
         "ancre": "values-on-data-points",
         "titre": "Valeurs sur les points de données",
         "extrait": "Les valeurs s'activent pour tout le graphique dans « Affichage ». Tu peux ensuite les couper pour une seule série : menu « … » de la série, dans l'onglet « Données »."
-       }
+       },
+       "gestes": [
+        "Dans l'onglet « Affichage », resté ouvert, clique sur l'interrupteur à droite de « Afficher les valeurs sur les points de données ».",
+        "Sous « Valeurs empilées à afficher », laisse « Total » sélectionné.",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       }
      ],
      "reponse": {
@@ -4351,7 +4473,7 @@
      "etapes": [
       {
        "texte": "Ouvre les réglages du graphique",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Clique sur l'onglet « Données ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau de gauche, clique sur l'onglet « Données ».",
        "voir": "sous « Axe X », deux lignes : « User → Source » et « Product → Category ».",
        "t": 260,
        "phase": 9,
@@ -4360,11 +4482,15 @@
         "ancre": "data-settings",
         "titre": "Paramètres des données",
         "extrait": "L'onglet « Données » sert à afficher ou masquer une série, à réordonner les séries dans la légende et à régler les options de chacune."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau de gauche, clique sur l'onglet « Données »."
+       ]
       },
       {
        "texte": "Mets la catégorie en premier",
-       "clics": "Attrape « Product → Category » par sa poignée (les petits points à gauche) et glisse-le au-dessus de « User → Source ».",
+       "clics": "Sous « Axe X », place la souris sur les six petits points à gauche de « Product → Category ». Maintiens le bouton enfoncé, glisse la ligne au-dessus de « User → Source », puis relâche.",
        "voir": "quatre barres, une par catégorie, chacune découpée en cinq couleurs, une par source.",
        "t": 278,
        "phase": 10,
@@ -4373,11 +4499,15 @@
         "ancre": "chart-legend",
         "titre": "Légende du graphique",
         "extrait": "La légende reprend le libellé et la couleur de chaque série. Survoler un nom met la série en évidence ; cliquer sur son cercle de couleur la masque."
-       }
+       },
+       "gestes": [
+        "Sous « Axe X », place la souris sur les six petits points à gauche de « Product → Category ».",
+        "Maintiens le bouton enfoncé, glisse la ligne au-dessus de « User → Source », puis relâche."
+       ]
       },
       {
        "texte": "Affiche la valeur de chaque morceau",
-       "clics": "Clique sur l'onglet « Affichage ». Sous « Valeurs empilées à afficher », choisis « Segments ».",
+       "clics": "En haut du panneau de gauche, clique sur l'onglet « Affichage ». Sous « Valeurs empilées à afficher », clique sur « Segments ».",
        "voir": "un nombre dans chaque morceau de barre.",
        "piege": "Les nombres se chevauchent ? Survole plutôt chaque morceau de la barre Doohickey : l'infobulle liste toutes les sources de la barre, avec leur nombre.",
        "t": 252,
@@ -4387,7 +4517,11 @@
         "ancre": "autoformatting",
         "titre": "Mise en forme automatique",
         "extrait": "Pour écrire les nombres sur le graphique, Metabase peut les abréger afin de garder la lecture facile : 42 000 devient alors 42k."
-       }
+       },
+       "gestes": [
+        "En haut du panneau de gauche, clique sur l'onglet « Affichage ».",
+        "Sous « Valeurs empilées à afficher », clique sur « Segments »."
+       ]
       }
      ],
      "reponse": {
@@ -4585,7 +4719,7 @@
      "etapes": [
       {
        "texte": "Ouvre la table Orders",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais.",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ».",
        "voir": "l'éditeur : en haut, le bloc « Données » avec « Orders » ; plus bas, les blocs « Filtre » et « Résumer », encore vides.",
        "t": 6,
        "phase": 2,
@@ -4594,11 +4728,17 @@
         "ancre": "create-a-new-question-with-the-query-builder",
         "titre": "Créer une nouvelle question avec le constructeur de requêtes",
         "extrait": "« + Nouveau », puis « Question », ouvre le constructeur de requêtes : choix des données, filtres, résumé et regroupement, puis visualisation, étape par étape."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders »."
+       ]
       },
       {
        "texte": "Additionne la colonne Total",
-       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », puis sur « Somme de ... » et sur « Total ».",
+       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste, clique sur « Somme de ... ». Dans la liste des colonnes qui s'affiche, clique sur « Total ».",
        "voir": "une pastille « Somme de Total ».",
        "t": 12,
        "phase": 2,
@@ -4607,11 +4747,16 @@
         "ancre": "summary-metrics",
         "titre": "Métriques de synthèse",
         "extrait": "« Somme de ... » additionne toutes les valeurs d'une colonne, quand « Moyenne de ... » en calcule la moyenne. Ici, la somme de Total donne le chiffre d'affaires."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste, clique sur « Somme de ... ».",
+        "Dans la liste des colonnes qui s'affiche, clique sur « Total »."
+       ]
       },
       {
        "texte": "Regroupe par source et affiche",
-       "clics": "Clique sur « Choisissez une colonne pour regrouper par », puis sur la section « User », en bas de la liste, pour la déplier, et sur « Source ». Clique sur « Visualiser ».",
+       "clics": "À droite de la pastille « Somme de Total », clique sur « Choisissez une colonne pour regrouper par ». En bas de la liste, clique sur la section « User » pour la déplier (fais défiler la liste si besoin). Dans la section « User » dépliée, clique sur « Source ». En bas de l'éditeur, clique sur « Visualiser ».",
        "voir": "un graphique avec une barre par source.",
        "piege": "Source n'apparaît pas en haut de la liste ? Clique sur la section « User », en bas de la liste, pour la déplier : la colonne vient de la table People, reliée à Orders.",
        "t": 15,
@@ -4621,11 +4766,17 @@
         "ancre": "how-to-create-a-pie-or-sunburst-chart",
         "titre": "Créer un graphique en camembert ou en anneaux hiérarchiques",
         "extrait": "Un camembert simple demande une seule métrique et un seul regroupement. Inutile de calculer les pourcentages : Metabase calcule lui-même la part de chaque valeur dans le total."
-       }
+       },
+       "gestes": [
+        "À droite de la pastille « Somme de Total », clique sur « Choisissez une colonne pour regrouper par ».",
+        "En bas de la liste, clique sur la section « User » pour la déplier (fais défiler la liste si besoin).",
+        "Dans la section « User » dépliée, clique sur « Source ».",
+        "En bas de l'éditeur, clique sur « Visualiser »."
+       ]
       },
       {
        "texte": "Passe en camembert",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Camembert ». Clique sur « Terminé ».",
+       "clics": "En bas à gauche, clique sur « Visualisation ». Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Camembert » (pas sur le mot). En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "un anneau à cinq parts, avec « Total » écrit au centre.",
        "t": 21,
        "phase": 3,
@@ -4634,11 +4785,16 @@
         "ancre": "pie-donut-and-sunburst-charts",
         "titre": "Camemberts, anneaux et graphiques en anneaux hiérarchiques",
         "extrait": "Le camembert ou l'anneau ventile une métrique selon une seule dimension, surtout quand il y a peu de valeurs possibles. Avec plusieurs anneaux, il devient un graphique en anneaux hiérarchiques."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Camembert » (pas sur le mot).",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Affiche les montants en euros",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Dans l'onglet « Données », sous « Mesure », clique sur « … » à droite de « Somme de Total ». Mets « Style » sur « Devise » : « Unité de devise » affiche alors « Euro » d'office. Tape 0 dans « Nombre de décimales ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau de gauche, clique sur l'onglet « Données ». Sous « Mesure », clique sur les trois points « … » à droite de « Somme de Total ». Dans la fenêtre qui s'ouvre, clique sur la liste « Style », qui affiche « Normal ». Dans la liste, clique sur « Devise ». Vérifie que « Unité de devise » affiche « Euro ». Clique dans le champ « Nombre de décimales ». Tape 0.",
        "voir": "des montants précédés du symbole €, sans centimes.",
        "piege": "« Unité de devise » n'affiche pas « Euro » ? Clique dessus et tape « Euro » pour filtrer la longue liste des devises.",
        "t": 25,
@@ -4648,11 +4804,21 @@
         "ancre": "data-settings",
         "titre": "Paramètres des données",
         "extrait": "Le menu « … » de la mesure met en forme le total affiché au centre. Ses décimales ne touchent ni les pourcentages ni les libellés, qui se règlent dans l'onglet « Affichage »."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau de gauche, clique sur l'onglet « Données ».",
+        "Sous « Mesure », clique sur les trois points « … » à droite de « Somme de Total ».",
+        "Dans la fenêtre qui s'ouvre, clique sur la liste « Style », qui affiche « Normal ».",
+        "Dans la liste, clique sur « Devise ».",
+        "Vérifie que « Unité de devise » affiche « Euro ».",
+        "Clique dans le champ « Nombre de décimales ».",
+        "Tape 0."
+       ]
       },
       {
        "texte": "Affiche les libellés sur les parts",
-       "clics": "Clique sur l'onglet « Affichage », puis active « Afficher les libellés ». Clique sur « Terminé ».",
+       "clics": "En haut du panneau de gauche, clique sur l'onglet « Affichage ». Clique sur l'interrupteur à droite de « Afficher les libellés ». En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "le nom de chaque source écrit sur sa part.",
        "t": 36,
        "phase": 5,
@@ -4661,7 +4827,12 @@
         "ancre": "display-settings",
         "titre": "Paramètres d’affichage",
         "extrait": "L'onglet « Affichage » choisit d'afficher ou non la légende, le total au centre, les libellés et les pourcentages des parts. Au survol d'une part, tu vois toujours son pourcentage."
-       }
+       },
+       "gestes": [
+        "En haut du panneau de gauche, clique sur l'onglet « Affichage ».",
+        "Clique sur l'interrupteur à droite de « Afficher les libellés ».",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       }
      ],
      "reponse": {
@@ -4882,7 +5053,7 @@
      "etapes": [
       {
        "texte": "Ouvre la table People",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « People ». Les noms des tables restent en anglais.",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ». Dans la liste des tables, clique sur « People ».",
        "voir": "l'éditeur : en haut, le bloc « Données » avec « People » ; plus bas, les blocs « Filtre » et « Résumer », encore vides.",
        "t": 10,
        "phase": 2,
@@ -4891,11 +5062,17 @@
         "ancre": "pick-data",
         "titre": "Choisir les données",
         "extrait": "Tu peux partir d'une table, d'un modèle, d'une métrique ou d'une question enregistrée, en tapant un nom ou en parcourant les bases de données et les collections."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « People »."
+       ]
       },
       {
        "texte": "Compte les personnes par État",
-       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », puis sur « Nombre de lignes ». Clique sur « Choisissez une colonne pour regrouper par », puis sur « State ». Clique sur « Visualiser ».",
+       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste « Fonctions de base », clique sur « Nombre de lignes ». À droite de la pastille « Nombre », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste des colonnes de « People », clique sur « State ». En bas de l'éditeur, clique sur « Visualiser ».",
        "voir": "une carte des États-Unis : Metabase choisit une carte quand on regroupe par État.",
        "t": 20,
        "phase": 2,
@@ -4904,11 +5081,18 @@
         "ancre": "a-metric-with-two-or-three-groups-or-categories",
         "titre": "Une métrique avec deux ou trois groupes ou catégories",
         "extrait": "Le camembert montre bien comment deux ou trois parties composent un tout. Au-delà, on compare mal les proportions : avec beaucoup d'États, il faudra regrouper les petits."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste « Fonctions de base », clique sur « Nombre de lignes ».",
+        "À droite de la pastille « Nombre », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste des colonnes de « People », clique sur « State ».",
+        "En bas de l'éditeur, clique sur « Visualiser »."
+       ]
       },
       {
        "texte": "Passe en camembert",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Camembert ». Clique sur « Terminé ».",
+       "clics": "En bas à gauche, clique sur « Visualisation ». Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Camembert » (pas sur le mot). En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "un camembert avec beaucoup de petites parts, et déjà une part « Autre ».",
        "t": 36,
        "phase": 3,
@@ -4917,11 +5101,16 @@
         "ancre": "limitations-and-alternatives",
         "titre": "Limites et alternatives",
         "extrait": "Avec beaucoup de catégories ou plus de trois ventilations, la doc conseille plutôt des barres, des barres empilées ou un tableau croisé dynamique."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Camembert » (pas sur le mot).",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Affiche les pourcentages partout",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Clique sur l'onglet « Affichage ». Sous « Afficher les pourcentages », choisis « Les deux ». Tape 0 dans « Nombre de décimales ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau de gauche, clique sur l'onglet « Affichage ». Sous « Afficher les pourcentages », clique sur « Les deux ». Clique dans le champ « Nombre de décimales », qui affiche « Auto » en gris. Tape 0.",
        "voir": "des pourcentages entiers sur les grandes parts et dans la légende.",
        "t": 54,
        "phase": 4,
@@ -4930,11 +5119,18 @@
         "ancre": "display-settings",
         "titre": "Paramètres d’affichage",
         "extrait": "Ce « Nombre de décimales » règle les pourcentages ; celui du total au centre se change dans l'onglet « Données ». Des pourcentages placés dans la légende disparaissent si tu masques la légende."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau de gauche, clique sur l'onglet « Affichage ».",
+        "Sous « Afficher les pourcentages », clique sur « Les deux ».",
+        "Clique dans le champ « Nombre de décimales », qui affiche « Auto » en gris.",
+        "Tape 0."
+       ]
       },
       {
        "texte": "Regroupe les parts sous 4 %",
-       "clics": "Toujours dans « Affichage », efface la valeur de « Pourcentage minimal de secteur » et tape 4.",
+       "clics": "Dans l'onglet « Affichage », clique dans le champ « Pourcentage minimal de secteur », qui affiche « 2.5 ». Efface « 2.5 » (Ctrl + A, puis Suppr). Tape 4.",
        "voir": "beaucoup moins de parts, et une part « Autre » bien plus grande.",
        "t": 71,
        "phase": 5,
@@ -4943,11 +5139,16 @@
         "ancre": "display-settings",
         "titre": "Paramètres d’affichage",
         "extrait": "Les parts sous le « Pourcentage minimal de secteur » sont fusionnées en une part « Autre ». Survole-la pour voir son détail ; sa couleur et son libellé ne se changent pas."
-       }
+       },
+       "gestes": [
+        "Dans l'onglet « Affichage », clique dans le champ « Pourcentage minimal de secteur », qui affiche « 2.5 ».",
+        "Efface « 2.5 » (Ctrl + A, puis Suppr).",
+        "Tape 4."
+       ]
       },
       {
        "texte": "Choisis des couleurs bien distinctes",
-       "clics": "Clique sur l'onglet « Données ». Clique sur la pastille de couleur d'un État dont la couleur ressemble trop à sa voisine, et choisis une teinte bien différente. Clique sur « Terminé ».",
+       "clics": "En haut du panneau de gauche, clique sur l'onglet « Données ». Sous « Regroupement », repère « TX », « MT » et « IA » : leurs pastilles de couleur sont toutes bleues. Clique sur la pastille de couleur ronde à gauche de « MT ». Dans la grille de couleurs, clique sur la pastille orange, sixième de la première ligne. Clique sur la pastille de couleur ronde à gauche de « IA ». Dans la grille de couleurs, clique sur la pastille verte, deuxième de la première ligne. En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "des parts faciles à distinguer les unes des autres.",
        "t": 98,
        "phase": 6,
@@ -4956,7 +5157,16 @@
         "ancre": "data-settings",
         "titre": "Paramètres des données",
         "extrait": "Dans l'onglet « Données », le cercle de couleur à côté du nom d'une part change sa couleur. Tu peux aussi glisser les parts pour les réordonner, ou les renommer via « … »."
-       }
+       },
+       "gestes": [
+        "En haut du panneau de gauche, clique sur l'onglet « Données ».",
+        "Sous « Regroupement », repère « TX », « MT » et « IA » : leurs pastilles de couleur sont toutes bleues.",
+        "Clique sur la pastille de couleur ronde à gauche de « MT ».",
+        "Dans la grille de couleurs, clique sur la pastille orange, sixième de la première ligne.",
+        "Clique sur la pastille de couleur ronde à gauche de « IA ».",
+        "Dans la grille de couleurs, clique sur la pastille verte, deuxième de la première ligne.",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       }
      ],
      "reponse": {
@@ -5225,7 +5435,7 @@
      "etapes": [
       {
        "texte": "Ouvre ta question de chiffre d'affaires",
-       "clics": "Dans la barre latérale gauche, clique sur « Votre collection personnelle », puis sur « Chiffre d'affaires par catégorie ».",
+       "clics": "Si la barre latérale gauche est masquée, clique sur l'icône à trois traits, en haut à gauche, juste avant le logo (infobulle « Ouvrir la barre latérale »). Dans la barre latérale gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur « Chiffre d'affaires par catégorie ».",
        "voir": "les quatre barres des catégories.",
        "piege": "Tu ne vois pas la barre latérale ? Clique sur l'icône à trois traits, en haut à gauche, juste avant le logo, pour l'afficher.",
        "t": 34,
@@ -5235,11 +5445,16 @@
         "ancre": "your-personal-collection",
         "titre": "Votre collection personnelle",
         "extrait": "« Votre collection personnelle » est ton espace brouillon : tu y ranges essais et travaux en cours, avant de les déplacer vers une collection partagée une fois prêts."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale gauche est masquée, clique sur l'icône à trois traits, en haut à gauche, juste avant le logo (infobulle « Ouvrir la barre latérale »).",
+        "Dans la barre latérale gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur « Chiffre d'affaires par catégorie »."
+       ]
       },
       {
        "texte": "Ouvre le menu de la série",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Dans l'onglet « Données », clique sur « … » à droite de « Somme de Total ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau de gauche, clique sur l'onglet « Données ». Sous « Axe Y », clique sur les trois points « … » à droite de « Somme de Total ».",
        "voir": "une petite fenêtre avec deux onglets, « Style » et « Mise en forme ».",
        "t": 41,
        "phase": 2,
@@ -5248,11 +5463,16 @@
         "ancre": "series-options",
         "titre": "Options des séries",
         "extrait": "Le menu « … » d'une série règle sa couleur, son type d'affichage, la position de son axe des ordonnées, une courbe de tendance et l'affichage de ses valeurs."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau de gauche, clique sur l'onglet « Données ».",
+        "Sous « Axe Y », clique sur les trois points « … » à droite de « Somme de Total »."
+       ]
       },
       {
        "texte": "Passe le style en devise",
-       "clics": "Clique sur l'onglet « Mise en forme ». Dans « Style », remplace « Normal » par « Devise ».",
+       "clics": "Dans la petite fenêtre, clique sur l'onglet « Mise en forme ». Clique sur la liste « Style », qui affiche « Normal ». Dans la liste, clique sur « Devise ».",
        "voir": "de nouveaux champs, dont « Unité de devise », déjà sur « Euro ».",
        "t": 65,
        "phase": 3,
@@ -5261,11 +5481,16 @@
         "ancre": "style",
         "titre": "Style",
         "extrait": "Le « Style » d'un nombre peut être « Normal », « Pourcentage », « Scientifique » ou « Devise ». Choisis « Pourcentage » pour un taux, « Devise » pour un montant."
-       }
+       },
+       "gestes": [
+        "Dans la petite fenêtre, clique sur l'onglet « Mise en forme ».",
+        "Clique sur la liste « Style », qui affiche « Normal ».",
+        "Dans la liste, clique sur « Devise »."
+       ]
       },
       {
        "texte": "Choisis l'euro, sans décimale",
-       "clics": "« Unité de devise » affiche déjà « Euro » : garde-le. Dans « Nombre de décimales », tape 0. Clique sur « Terminé ».",
+       "clics": "Vérifie que « Unité de devise » affiche « Euro » et laisse-le. Clique dans le champ « Nombre de décimales ». Tape 0. En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "l'axe vertical en euros, avec le symbole €.",
        "piege": "« Unité de devise » affiche une autre devise ? Clique dessus et tape « Euro » pour filtrer la longue liste.",
        "t": 74,
@@ -5275,11 +5500,17 @@
         "ancre": "currency-formatting-options",
         "titre": "Options de mise en forme des devises",
         "extrait": "« Unité de devise » remplace la devise par défaut. Tu choisis aussi le style du libellé (symbole, code ou nom) et s'il s'affiche dans l'en-tête ou dans chaque cellule."
-       }
+       },
+       "gestes": [
+        "Vérifie que « Unité de devise » affiche « Euro » et laisse-le.",
+        "Clique dans le champ « Nombre de décimales ».",
+        "Tape 0.",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Enregistre les modifications",
-       "clics": "En haut à droite, clique sur « Sauvegarder ». Laisse cochée l'option « Remplacer la question d’origine », puis clique sur « Sauvegarder ».",
+       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans la fenêtre « Enregistrer la question », laisse cochée l'option « Remplacer la question d’origine, \"Chiffre d'affaires par catégorie\" ». En bas de la fenêtre, clique sur « Sauvegarder ».",
        "voir": "le titre « Chiffre d'affaires par catégorie » de retour en haut à gauche.",
        "piege": "Pendant la modification, Metabase affiche un titre automatique (« Somme de Total par… ») : c'est normal, le vrai titre revient après l'enregistrement.",
        "t": 110,
@@ -5289,7 +5520,12 @@
         "ancre": "saving-questions",
         "titre": "Sauvegarder des questions",
         "extrait": "Sauvegarder une question te demande un nom, une description si tu le souhaites, et un emplacement : un tableau de bord ou une collection."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "Dans la fenêtre « Enregistrer la question », laisse cochée l'option « Remplacer la question d’origine, \"Chiffre d'affaires par catégorie\" ».",
+        "En bas de la fenêtre, clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -5332,8 +5568,8 @@
      "etapes": [
       {
        "texte": "Ouvre l'éditeur de la question",
-       "clics": "Dans la barre latérale gauche, clique sur « Votre collection personnelle », puis sur « Chiffre d'affaires par catégorie ». En haut à droite, clique sur « Éditeur ».",
-       "voir": "les blocs « Orders » et « Résumer », avec « Somme de Total » et « Product → Category ».",
+       "clics": "Si la barre latérale gauche est masquée, clique sur l'icône à trois traits, en haut à gauche, juste avant le logo (infobulle « Ouvrir la barre latérale »). Dans la barre latérale gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur « Chiffre d'affaires par catégorie ». En haut à droite, clique sur « Éditeur ».",
+       "voir": "le bloc « Données » avec « Orders », puis le bloc « Résumer », avec « Somme de Total » et « Product → Category ».",
        "t": 154,
        "phase": 5,
        "doc": {
@@ -5341,11 +5577,17 @@
         "ancre": "visualize-query-results",
         "titre": "Visualiser les résultats d’une requête",
         "extrait": "Le bouton « Éditeur », en haut à droite, fait passer de la visualisation au constructeur de requêtes, et inversement. Tu peux aussi basculer entre la visualisation et le tableau des résultats."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale gauche est masquée, clique sur l'icône à trois traits, en haut à gauche, juste avant le logo (infobulle « Ouvrir la barre latérale »).",
+        "Dans la barre latérale gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur « Chiffre d'affaires par catégorie ».",
+        "En haut à droite, clique sur « Éditeur »."
+       ]
       },
       {
        "texte": "Ajoute le nombre de commandes",
-       "clics": "Dans le bloc « Résumer », clique sur le petit « + » à droite de « Somme de Total », puis sur « Nombre de lignes ». Clique sur « Visualiser ».",
+       "clics": "Dans le bloc « Résumer », clique sur le petit « + » vert juste à droite de la pastille « Somme de Total ». Dans la liste, clique sur « Nombre de lignes ». En bas de l'éditeur, clique sur « Visualiser ».",
        "voir": "deux séries de barres, et un second axe vertical à droite.",
        "t": 164,
        "phase": 5,
@@ -5354,11 +5596,16 @@
         "ancre": "combo-charts",
         "titre": "Graphiques combinés",
         "extrait": "Un graphique combiné mélange barres et courbes. Il convient à deux métriques aux plages très différentes, comme le nombre de commandes et le chiffre d'affaires total."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur le petit « + » vert juste à droite de la pastille « Somme de Total ».",
+        "Dans la liste, clique sur « Nombre de lignes ».",
+        "En bas de l'éditeur, clique sur « Visualiser »."
+       ]
       },
       {
        "texte": "Renomme la nouvelle série",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Dans l'onglet « Données », clique sur « … » à droite de « Nombre ». Dans le champ qui affiche « Nombre », efface ce nom et tape « Commandes ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau de gauche, clique sur l'onglet « Données ». Sous « Axe Y », clique sur les trois points « … » à droite de « Nombre ». Dans l'onglet « Style » de la petite fenêtre, clique dans le champ qui affiche « Nombre ». Efface « Nombre » (Ctrl + A, puis Suppr). Tape « Commandes ».",
        "voir": "la légende du graphique indique « Commandes ».",
        "t": 176,
        "phase": 5,
@@ -5367,11 +5614,19 @@
         "ancre": "chart-legend",
         "titre": "Légende du graphique",
         "extrait": "La légende reprend le libellé et la couleur de chaque série. Tu peux changer ce libellé et cette couleur, et réordonner les séries, dans l'onglet « Données »."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau de gauche, clique sur l'onglet « Données ».",
+        "Sous « Axe Y », clique sur les trois points « … » à droite de « Nombre ».",
+        "Dans l'onglet « Style » de la petite fenêtre, clique dans le champ qui affiche « Nombre ».",
+        "Efface « Nombre » (Ctrl + A, puis Suppr).",
+        "Tape « Commandes »."
+       ]
       },
       {
        "texte": "Affiche-la en courbe à droite",
-       "clics": "Dans la même fenêtre, sous « Type d’affichage », clique sur la première icône (la courbe). Plus bas, sous « Position de l’axe des ordonnées », « Auto » met déjà l'axe à droite ; clique sur « Droite » pour le fixer. Clique sur « Terminé ».",
+       "clics": "Dans la petite fenêtre, sous « Type d’affichage », clique sur la première icône, à gauche (la courbe). Sous « Position de l’axe des ordonnées », clique sur « Droite ». En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "les commandes en courbe avec leur axe à droite, le chiffre d'affaires toujours en barres.",
        "t": 184,
        "phase": 5,
@@ -5380,11 +5635,16 @@
         "ancre": "change-the-display-type-for-a-series",
         "titre": "Changer le type d’affichage d’une série",
         "extrait": "Chaque série peut avoir son propre type d'affichage, quel que soit le type du graphique : une série en courbe sur un graphique en barres, par exemple."
-       }
+       },
+       "gestes": [
+        "Dans la petite fenêtre, sous « Type d’affichage », clique sur la première icône, à gauche (la courbe).",
+        "Sous « Position de l’axe des ordonnées », clique sur « Droite ».",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Lis les commandes de Doohickey",
-       "clics": "Survole le point de la courbe placé au-dessus de Doohickey.",
+       "clics": "Sur le graphique, survole le point de la courbe placé au-dessus de la barre « Doohickey ». Dans l'infobulle, lis la ligne « Commandes ».",
        "voir": "une infobulle avec les deux séries de Doohickey : « Somme de Total » et « Commandes ».",
        "piege": "Tu veux garder ce graphique ? Choisis « Enregistrer en tant que nouvelle question » : la question d'origine doit rester un simple graphique en barres.",
        "t": 188,
@@ -5394,7 +5654,11 @@
         "ancre": null,
         "titre": "Infobulles",
         "extrait": "Au survol d'un point de données, une infobulle donne ses informations. Avec deux métriques, tu peux aussi n'en garder qu'une sur le graphique et ajouter l'autre dans l'infobulle."
-       }
+       },
+       "gestes": [
+        "Sur le graphique, survole le point de la courbe placé au-dessus de la barre « Doohickey ».",
+        "Dans l'infobulle, lis la ligne « Commandes »."
+       ]
       }
      ],
      "reponse": {
@@ -5433,7 +5697,7 @@
      "etapes": [
       {
        "texte": "Affiche la table Products",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Products ». Les noms des tables restent en anglais. Clique sur « Visualiser ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ». Dans la liste des tables, clique sur « Products ». En bas de l'éditeur, clique sur « Visualiser ».",
        "voir": "le tableau des 200 produits.",
        "t": 315,
        "phase": 7,
@@ -5442,11 +5706,18 @@
         "ancre": null,
         "titre": "Tableaux",
         "extrait": "Dans un tableau, tu peux organiser, masquer, redimensionner, figer et mettre en forme les colonnes, ajouter une mise en forme conditionnelle, et filtrer ou résumer depuis un en-tête."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Products ».",
+        "En bas de l'éditeur, clique sur « Visualiser »."
+       ]
       },
       {
        "texte": "Masque la colonne du fournisseur",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Dans l'onglet « Colonnes », clique sur l'œil à droite de « Vendor ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau, vérifie que l'onglet « Colonnes » est sélectionné ; sinon, clique dessus. Dans la liste des colonnes, clique sur l'icône en forme d'œil à droite de « Vendor ».",
        "voir": "la colonne Vendor disparaît du tableau.",
        "t": 323,
        "phase": 7,
@@ -5455,11 +5726,16 @@
         "ancre": "rearranging-adding-and-hiding-columns",
         "titre": "Réorganiser, ajouter et masquer des colonnes",
         "extrait": "Masquer une colonne ne change que l'affichage : même une personne qui peut seulement consulter la question peut la réafficher. Pour la retirer des résultats, décoche-la dans l'éditeur."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau, vérifie que l'onglet « Colonnes » est sélectionné ; sinon, clique dessus.",
+        "Dans la liste des colonnes, clique sur l'icône en forme d'œil à droite de « Vendor »."
+       ]
       },
       {
        "texte": "Ajoute des mini barres aux prix",
-       "clics": "Toujours dans « Colonnes », clique sur « … » à droite de « Price », puis active « Afficher un mini diagramme en barres ».",
+       "clics": "Dans l'onglet « Colonnes », clique sur les trois points « … » à droite de « Price ». Dans la fenêtre qui s'ouvre, clique sur l'interrupteur à droite de « Afficher un mini diagramme en barres ».",
        "voir": "une petite barre dans chaque cellule de Price.",
        "t": 328,
        "phase": 7,
@@ -5468,11 +5744,15 @@
         "ancre": "show-a-mini-bar-chart",
         "titre": "Afficher un mini diagramme en barres",
         "extrait": "Chaque nombre de la colonne reçoit une petite barre horizontale qui montre sa taille par rapport aux autres valeurs : tu compares les prix d'un coup d'œil."
-       }
+       },
+       "gestes": [
+        "Dans l'onglet « Colonnes », clique sur les trois points « … » à droite de « Price ».",
+        "Dans la fenêtre qui s'ouvre, clique sur l'interrupteur à droite de « Afficher un mini diagramme en barres »."
+       ]
       },
       {
        "texte": "Crée une règle sur la note",
-       "clics": "Clique sur l'onglet « Mise en forme conditionnelle », puis sur « Ajouter une règle ». Dans « Choisissez une colonne », choisis « Rating ».",
+       "clics": "En haut du panneau de gauche, clique sur l'onglet « Mise en forme conditionnelle ». Clique sur « Ajouter une règle ». Dans la liste ouverte sous « Quelles colonnes doivent être concernées ? », clique sur « Rating ». Si la liste reste ouverte, clique dans une zone vide du panneau, plus bas, pour la fermer.",
        "voir": "les réglages de la règle, avec « Couleur unique » et « Plage de couleurs ».",
        "piege": "La liste des colonnes reste ouverte après ton choix ? Clique dans une zone vide du panneau pour la fermer et voir la suite des réglages.",
        "t": 344,
@@ -5482,11 +5762,17 @@
         "ancre": "conditional-table-formatting",
         "titre": "Mise en forme conditionnelle des tableaux",
         "extrait": "Une règle porte sur une ou plusieurs colonnes : « Couleur unique » selon une condition, ou « Plage de couleurs » du plus petit au plus grand, réservée aux colonnes numériques."
-       }
+       },
+       "gestes": [
+        "En haut du panneau de gauche, clique sur l'onglet « Mise en forme conditionnelle ».",
+        "Clique sur « Ajouter une règle ».",
+        "Dans la liste ouverte sous « Quelles colonnes doivent être concernées ? », clique sur « Rating ».",
+        "Si la liste reste ouverte, clique dans une zone vide du panneau, plus bas, pour la fermer."
+       ]
       },
       {
        "texte": "Colore en rouge sous 3",
-       "clics": "Garde « Couleur unique ». Remplace « est égal à » par « est inférieur à » et tape 3. Choisis un rouge dans la pastille de couleur, active « Mettre en surbrillance toute la ligne », puis clique sur « Ajouter la règle » et sur « Terminé ».",
+       "clics": "Sous « Style de mise en forme », laisse « Couleur unique » sélectionné. Sous « Quand une cellule de cette colonne… », clique sur la liste qui affiche « est égal à ». Dans la liste, clique sur « est inférieur à ». Clique dans le champ juste en dessous (0 écrit en gris). Tape 3. Sous « …changez son arrière-plan en cette couleur : », clique sur la pastille ronde bleue. Dans la grille de couleurs, clique sur la pastille rouge, quatrième de la première ligne. Clique sur l'interrupteur gris juste sous « Mettre en surbrillance toute la ligne » (pas sur le texte, qui ne l'active pas). Clique sur « Ajouter la règle ». En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "des lignes entières surlignées en rouge.",
        "t": 358,
        "phase": 8,
@@ -5495,11 +5781,23 @@
         "ancre": "conditional-table-formatting",
         "titre": "Mise en forme conditionnelle des tableaux",
         "extrait": "Tu peux cumuler les règles ; si elles se contredisent, celle du haut de la liste l'emporte. Glisse les règles pour changer leur ordre, et clique sur une règle pour la modifier."
-       }
+       },
+       "gestes": [
+        "Sous « Style de mise en forme », laisse « Couleur unique » sélectionné.",
+        "Sous « Quand une cellule de cette colonne… », clique sur la liste qui affiche « est égal à ».",
+        "Dans la liste, clique sur « est inférieur à ».",
+        "Clique dans le champ juste en dessous (0 écrit en gris).",
+        "Tape 3.",
+        "Sous « …changez son arrière-plan en cette couleur : », clique sur la pastille ronde bleue.",
+        "Dans la grille de couleurs, clique sur la pastille rouge, quatrième de la première ligne.",
+        "Clique sur l'interrupteur gris juste sous « Mettre en surbrillance toute la ligne » (pas sur le texte, qui ne l'active pas).",
+        "Clique sur « Ajouter la règle ».",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Range les mal notés en haut",
-       "clics": "Clique sur l'en-tête de colonne « Rating », puis sur la flèche vers le haut (tri croissant).",
+       "clics": "Dans le tableau, clique sur l'en-tête de colonne « Rating ». Dans le petit menu, clique sur la flèche vers le haut (infobulle « Trier par ordre croissant »).",
        "voir": "les lignes rouges regroupées en haut du tableau.",
        "t": 364,
        "phase": 8,
@@ -5508,7 +5806,11 @@
         "ancre": "sort-results",
         "titre": "Trier les résultats",
         "extrait": "Le tri peut aussi faire partie de la requête, avec une étape de tri dans l'éditeur : la flèche vers le haut trie par ordre croissant, vers le bas par ordre décroissant."
-       }
+       },
+       "gestes": [
+        "Dans le tableau, clique sur l'en-tête de colonne « Rating ».",
+        "Dans le petit menu, clique sur la flèche vers le haut (infobulle « Trier par ordre croissant »)."
+       ]
       }
      ],
      "reponse": {
@@ -5722,7 +6024,7 @@
      "etapes": [
       {
        "texte": "Affiche la table People",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « People ». Les noms des tables restent en anglais. Clique sur « Visualiser ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ». Dans la liste des tables, clique sur « People ». En bas de l'éditeur, clique sur « Visualiser ».",
        "voir": "un tableau très large : il faut faire défiler vers la droite pour voir toutes les colonnes.",
        "t": 8,
        "phase": 2,
@@ -5731,11 +6033,18 @@
         "ancre": null,
         "titre": "Tableaux",
         "extrait": "Un tableau se règle depuis la roue dentée : ordre et affichage des colonnes, figeage, mise en forme conditionnelle. Tu peux aussi filtrer ou résumer depuis un en-tête de colonne."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « People ».",
+        "En bas de l'éditeur, clique sur « Visualiser »."
+       ]
       },
       {
        "texte": "Active le figeage des colonnes",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Clique sur l'onglet « Affichage », puis active « Figer les colonnes ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau de gauche, clique sur l'onglet « Affichage ». Clique sur l'interrupteur à droite de « Figer les colonnes ».",
        "voir": "un champ « Nombre de colonnes à figer ».",
        "t": 11,
        "phase": 2,
@@ -5744,11 +6053,16 @@
         "ancre": "freeze-columns-or-rows",
         "titre": "Figer des colonnes ou des lignes",
         "extrait": "Le figeage se règle dans l'onglet « Affichage » : « Figer les colonnes » et « Figer les lignes » s'activent séparément, chacun avec le nombre à figer."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau de gauche, clique sur l'onglet « Affichage ».",
+        "Clique sur l'interrupteur à droite de « Figer les colonnes »."
+       ]
       },
       {
        "texte": "Fige les cinq premières colonnes",
-       "clics": "Dans « Nombre de colonnes à figer », tape 5. Clique sur « Terminé ».",
+       "clics": "Clique dans le champ vide sous « Nombre de colonnes à figer ». Tape 5. En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "le tableau, avec les cinq premières colonnes séparées des autres.",
        "t": 17,
        "phase": 2,
@@ -5757,11 +6071,16 @@
         "ancre": "freeze-columns-or-rows",
         "titre": "Figer des colonnes ou des lignes",
         "extrait": "Les colonnes figées sont les premières du tableau. Pour figer une autre colonne, réorganise d'abord les colonnes pour la placer en tête."
-       }
+       },
+       "gestes": [
+        "Clique dans le champ vide sous « Nombre de colonnes à figer ».",
+        "Tape 5.",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Fais défiler vers la droite",
-       "clics": "Place la souris sur le tableau et fais-le défiler vers la droite (Maj + molette, ou la barre de défilement en bas) jusqu'à « Created At ».",
+       "clics": "Place la souris au milieu du tableau. Fais défiler vers la droite (Maj + molette, ou la barre de défilement en bas) jusqu'à la colonne « Created At ». Regarde la dernière colonne restée à gauche, juste avant celles qui défilent.",
        "voir": "les colonnes figées restent à gauche, les autres passent dessous.",
        "piege": "Sur un très grand écran, le tableau tient sans défilement : repère alors le trait vertical qui sépare les colonnes figées des autres.",
        "t": 21,
@@ -5771,7 +6090,12 @@
         "ancre": "freeze-columns-or-rows",
         "titre": "Figer des colonnes ou des lignes",
         "extrait": "Pendant le défilement, les colonnes figées restent à l'écran : celle qui identifie la ligne, comme un nom de compte, reste visible pendant que tu parcours les autres."
-       }
+       },
+       "gestes": [
+        "Place la souris au milieu du tableau.",
+        "Fais défiler vers la droite (Maj + molette, ou la barre de défilement en bas) jusqu'à la colonne « Created At ».",
+        "Regarde la dernière colonne restée à gauche, juste avant celles qui défilent."
+       ]
       }
      ],
      "reponse": {
@@ -5813,7 +6137,7 @@
      "etapes": [
       {
        "texte": "Additionne Total sur Orders",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais. Puis, dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », sur « Somme de ... » et sur « Total ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste, clique sur « Somme de ... ». Dans la liste des colonnes qui s'affiche, clique sur « Total ».",
        "voir": "une pastille « Somme de Total ».",
        "t": 29,
        "phase": 4,
@@ -5822,11 +6146,20 @@
         "ancre": "summary-metrics",
         "titre": "Métriques de synthèse",
         "extrait": "« Somme de ... » additionne toutes les valeurs d'une colonne. Tu peux choisir une ou plusieurs métriques dans le même bloc « Résumer », puis les regrouper."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste, clique sur « Somme de ... ».",
+        "Dans la liste des colonnes qui s'affiche, clique sur « Total »."
+       ]
       },
       {
        "texte": "Regroupe par année et catégorie",
-       "clics": "Clique sur « Choisissez une colonne pour regrouper par ». Survole « Created At », clique sur la période affichée à sa droite (« par mois ») et choisis « Année ». Clique ensuite sur le petit « + » à droite de la pastille, puis sur la section « Product » pour la déplier, et sur « Category ».",
+       "clics": "À droite de la pastille « Somme de Total », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste, survole « Created At » sans cliquer : « par mois » apparaît à sa droite. Clique sur « par mois ». Dans la liste des périodes, clique sur « Année ». Clique sur le petit « + » vert juste à droite de la pastille « Created At: Année ». Dans la liste, clique sur la section « Product » pour la déplier. Dans la section « Product » dépliée, clique sur « Category ».",
        "voir": "deux pastilles : « Created At: Année » et « Product → Category ».",
        "t": 31,
        "phase": 4,
@@ -5835,11 +6168,20 @@
         "ancre": "grouping-your-metrics",
         "titre": "Regrouper vos métriques",
         "extrait": "Sur une date, clique sur « par mois » pour passer au jour, à la semaine, au trimestre ou à l'année. Le « + » à droite d'une colonne ajoute un regroupement sans remplacer le premier."
-       }
+       },
+       "gestes": [
+        "À droite de la pastille « Somme de Total », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste, survole « Created At » sans cliquer : « par mois » apparaît à sa droite.",
+        "Clique sur « par mois ».",
+        "Dans la liste des périodes, clique sur « Année ».",
+        "Clique sur le petit « + » vert juste à droite de la pastille « Created At: Année ».",
+        "Dans la liste, clique sur la section « Product » pour la déplier.",
+        "Dans la section « Product » dépliée, clique sur « Category »."
+       ]
       },
       {
        "texte": "Affiche les courbes",
-       "clics": "Clique sur « Visualiser », en bas de l'éditeur.",
+       "clics": "En bas de l'éditeur, clique sur « Visualiser ».",
        "voir": "quatre courbes de couleur, une par catégorie, sur un même graphique.",
        "t": 31,
        "phase": 4,
@@ -5848,11 +6190,14 @@
         "ancre": "ask-a-question-that-involves-multiple-dimensions",
         "titre": "Poser une question portant sur plusieurs dimensions",
         "extrait": "Regroupé par une date et par une catégorie, le résultat devient une courbe à plusieurs séries, une par catégorie. Metabase affiche au plus 100 valeurs distinctes d'une dimension."
-       }
+       },
+       "gestes": [
+        "En bas de l'éditeur, clique sur « Visualiser »."
+       ]
       },
       {
        "texte": "Sépare les séries en panneaux",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Clique sur l'onglet « Affichage », puis active « Empiler les séries ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau de gauche, clique sur l'onglet « Affichage ». Clique sur l'interrupteur à droite de « Empiler les séries ».",
        "voir": "un panneau par catégorie, chacun avec son axe Y, et un axe X commun en bas.",
        "t": 38,
        "phase": 5,
@@ -5861,11 +6206,16 @@
         "ancre": "stack-series",
         "titre": "Empiler les séries",
         "extrait": "Chaque série obtient son panneau et son propre axe des ordonnées. Il faut au moins deux regroupements ou deux métriques, et les options d'« Empilement » sont alors masquées."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau de gauche, clique sur l'onglet « Affichage ».",
+        "Clique sur l'interrupteur à droite de « Empiler les séries »."
+       ]
       },
       {
        "texte": "Passe Doohickey en barres",
-       "clics": "Clique sur l'onglet « Données », puis sur « … » à droite de « Doohickey ». Sous « Type d’affichage », clique sur la troisième icône (les barres). Clique sur « Terminé ».",
+       "clics": "En haut du panneau de gauche, clique sur l'onglet « Données ». Clique sur les trois points « … » à droite de « Doohickey ». Dans la petite fenêtre, sous « Type d’affichage », clique sur la troisième icône (les barres). En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "Doohickey en barres dans son panneau, les autres catégories toujours en courbes.",
        "t": 51,
        "phase": 6,
@@ -5874,7 +6224,13 @@
         "ancre": "change-the-display-type-for-a-series",
         "titre": "Changer le type d’affichage d’une série",
         "extrait": "Chaque série peut avoir son propre type d'affichage, quel que soit le type du graphique. Avec « Empiler les séries », tu mêles ainsi barres, courbe et aire d'un panneau à l'autre."
-       }
+       },
+       "gestes": [
+        "En haut du panneau de gauche, clique sur l'onglet « Données ».",
+        "Clique sur les trois points « … » à droite de « Doohickey ».",
+        "Dans la petite fenêtre, sous « Type d’affichage », clique sur la troisième icône (les barres).",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       }
      ],
      "reponse": {
@@ -6102,7 +6458,7 @@
      "etapes": [
       {
        "texte": "Compte les commandes d'Orders",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais. Puis, dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique » et sur « Nombre de lignes ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste « Fonctions de base », clique sur « Nombre de lignes ».",
        "voir": "une pastille « Nombre » dans le bloc « Résumer ».",
        "t": 19,
        "phase": 2,
@@ -6111,11 +6467,19 @@
         "ancre": "how-to-create-a-pivot-table",
         "titre": "Créer un tableau croisé dynamique",
         "extrait": "Le tableau croisé dynamique part d'une question du constructeur de requêtes avec un résumé et au moins un regroupement. Une question écrite en SQL ne le permet pas directement."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste « Fonctions de base », clique sur « Nombre de lignes »."
+       ]
       },
       {
        "texte": "Regroupe par catégorie puis source",
-       "clics": "Clique sur « Choisissez une colonne pour regrouper par », puis sur la section « Product », en bas de la liste, pour la déplier, et sur « Category ». Clique sur le petit « + » à droite, puis sur la section « User » pour la déplier, et sur « Source ». Clique sur « Visualiser ».",
+       "clics": "À droite de la pastille « Nombre », clique sur « Choisissez une colonne pour regrouper par ». En bas de la liste, clique sur la section « Product » pour la déplier (fais défiler la liste si besoin). Dans la section « Product » dépliée, clique sur « Category ». Clique sur le petit « + » vert juste à droite de la pastille « Product → Category ». En bas de la liste, clique sur la section « User » pour la déplier (fais défiler la liste si besoin). Dans la section « User » dépliée, clique sur « Source ». En bas de l'éditeur, clique sur « Visualiser ».",
        "voir": "un graphique en barres groupées : cinq groupes, un par source, avec quatre couleurs, une par catégorie.",
        "t": 31,
        "phase": 2,
@@ -6124,11 +6488,20 @@
         "ancre": "pivot-tables-vs-regular-tables",
         "titre": "Tableaux croisés dynamiques et tableaux classiques",
         "extrait": "Dans un tableau classique, chaque regroupement occupe une colonne. Le tableau croisé fait pivoter une colonne pour que ses valeurs deviennent elles-mêmes des en-têtes de colonnes."
-       }
+       },
+       "gestes": [
+        "À droite de la pastille « Nombre », clique sur « Choisissez une colonne pour regrouper par ».",
+        "En bas de la liste, clique sur la section « Product » pour la déplier (fais défiler la liste si besoin).",
+        "Dans la section « Product » dépliée, clique sur « Category ».",
+        "Clique sur le petit « + » vert juste à droite de la pastille « Product → Category ».",
+        "En bas de la liste, clique sur la section « User » pour la déplier (fais défiler la liste si besoin).",
+        "Dans la section « User » dépliée, clique sur « Source ».",
+        "En bas de l'éditeur, clique sur « Visualiser »."
+       ]
       },
       {
        "texte": "Passe en tableau croisé dynamique",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Tableau croisé dynamique ».",
+       "clics": "En bas à gauche, clique sur « Visualisation ». Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Tableau croisé dynamique » (pas sur le mot).",
        "voir": "un tableau à double entrée, avec des totaux.",
        "t": 60,
        "phase": 3,
@@ -6137,11 +6510,15 @@
         "ancre": "pivot-tables",
         "titre": "Tableaux croisés dynamiques",
         "extrait": "Le tableau croisé dynamique permet de permuter lignes et colonnes, de regrouper les données et d'inclure des sous-totaux, pour une ou plusieurs métriques selon une ou plusieurs dimensions."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Tableau croisé dynamique » (pas sur le mot)."
+       ]
       },
       {
        "texte": "Range catégories en lignes, sources en colonnes",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». D'office, « User → Source » est sous « Lignes » et « Product → Category » sous « Colonnes » : glisse « Product → Category » dans « Lignes », puis « User → Source » dans « Colonnes ». Clique sur « Terminé ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». Dans le panneau, repère « User → Source » sous « Lignes » et « Product → Category » sous « Colonnes ». Place la souris sur les six petits points à gauche de « Product → Category ». Maintiens le bouton enfoncé, glisse la ligne dans le cadre « Lignes », juste sous « User → Source », puis relâche. Place la souris sur les six petits points à gauche de « User → Source ». Maintiens le bouton enfoncé, glisse la ligne dans la zone grise « Faites glisser des champs ici », sous « Colonnes », puis relâche. En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "les quatre catégories en lignes et les cinq sources en colonnes.",
        "t": 76,
        "phase": 4,
@@ -6150,11 +6527,20 @@
         "ancre": "how-to-create-a-pivot-table",
         "titre": "Créer un tableau croisé dynamique",
         "extrait": "Les champs se répartissent en « Lignes », « Colonnes » et « Mesures ». L'ordre compte : chaque champ ajouté dans un compartiment s'imbrique dans le précédent."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "Dans le panneau, repère « User → Source » sous « Lignes » et « Product → Category » sous « Colonnes ».",
+        "Place la souris sur les six petits points à gauche de « Product → Category ».",
+        "Maintiens le bouton enfoncé, glisse la ligne dans le cadre « Lignes », juste sous « User → Source », puis relâche.",
+        "Place la souris sur les six petits points à gauche de « User → Source ».",
+        "Maintiens le bouton enfoncé, glisse la ligne dans la zone grise « Faites glisser des champs ici », sous « Colonnes », puis relâche.",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Repère les totaux des lignes",
-       "clics": "Regarde la dernière colonne à droite, « Totaux des lignes » (en-tête parfois coupé en « Totaux des lig… »), et la dernière ligne en bas, « Totaux généraux ».",
+       "clics": "Regarde la dernière colonne à droite, « Totaux des lignes » (en-tête parfois coupé en « Totaux des lig… »). Regarde la dernière ligne en bas, « Totaux généraux ».",
        "voir": "un total à droite de chaque catégorie et un total sous chaque source.",
        "t": 86,
        "phase": 4,
@@ -6163,7 +6549,11 @@
         "ancre": "totals-and-grand-totals",
         "titre": "Totaux et totaux généraux",
         "extrait": "Metabase ajoute de lui-même des sous-totaux aux lignes regroupées. Les boutons moins et plus replient ou déplient un groupe, et cet état est mémorisé à l'enregistrement."
-       }
+       },
+       "gestes": [
+        "Regarde la dernière colonne à droite, « Totaux des lignes » (en-tête parfois coupé en « Totaux des lig… »).",
+        "Regarde la dernière ligne en bas, « Totaux généraux »."
+       ]
       }
      ],
      "reponse": {
@@ -6205,7 +6595,7 @@
      "etapes": [
       {
        "texte": "Échange lignes et colonnes",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Glisse « User → Source » de « Colonnes » vers « Lignes », puis « Product → Category » de « Lignes » vers « Colonnes ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». Place la souris sur les six petits points à gauche de « User → Source ». Maintiens le bouton enfoncé, glisse la ligne du cadre « Colonnes » au cadre « Lignes », sous « Product → Category », puis relâche. Place la souris sur les six petits points à gauche de « Product → Category ». Maintiens le bouton enfoncé, glisse la ligne dans la zone grise « Faites glisser des champs ici », sous « Colonnes », puis relâche.",
        "voir": "les cinq sources en lignes, les quatre catégories en colonnes.",
        "piege": "Tu as refait le tableau croisé sans passer par la mission 1 ? Les sources sont alors déjà en lignes : passe à l'étape suivante.",
        "t": 125,
@@ -6215,11 +6605,18 @@
         "ancre": "how-to-create-a-pivot-table",
         "titre": "Créer un tableau croisé dynamique",
         "extrait": "Toutes les dimensions de la requête doivent figurer en lignes, en colonnes ou en mesures : pour en retirer une, il faut la supprimer de la requête."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "Place la souris sur les six petits points à gauche de « User → Source ».",
+        "Maintiens le bouton enfoncé, glisse la ligne du cadre « Colonnes » au cadre « Lignes », sous « Product → Category », puis relâche.",
+        "Place la souris sur les six petits points à gauche de « Product → Category ».",
+        "Maintiens le bouton enfoncé, glisse la ligne dans la zone grise « Faites glisser des champs ici », sous « Colonnes », puis relâche."
+       ]
       },
       {
        "texte": "Masque les totaux des lignes",
-       "clics": "Dans le même panneau, désactive « Afficher les totaux des lignes ». Clique sur « Terminé ».",
+       "clics": "Dans le même panneau, clique sur l'interrupteur à droite de « Afficher les totaux des lignes » pour le désactiver. En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "la colonne des totaux a disparu à droite ; la ligne « Totaux généraux » reste en bas.",
        "t": 109,
        "phase": 5,
@@ -6228,11 +6625,15 @@
         "ancre": "totals-and-grand-totals",
         "titre": "Totaux et totaux généraux",
         "extrait": "L'option se réactive à tout moment. Pour alléger sans tout masquer, replie plutôt un groupe avec le bouton moins : Metabase mémorise cet état à l'enregistrement."
-       }
+       },
+       "gestes": [
+        "Dans le même panneau, clique sur l'interrupteur à droite de « Afficher les totaux des lignes » pour le désactiver.",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Repère la case la plus faible",
-       "clics": "Parcours les 20 cases du détail, sans regarder la ligne des totaux.",
+       "clics": "Regarde une à une les 20 cases du détail : 5 lignes de sources, 4 colonnes de catégories. Laisse de côté la ligne « Totaux généraux », en bas.",
        "voir": "chaque case donne le nombre de commandes d'une catégorie pour une source.",
        "t": 142,
        "phase": 7,
@@ -6241,7 +6642,11 @@
         "ancre": "using-pivot-tables-as-heatmaps",
         "titre": "Utiliser les tableaux croisés dynamiques comme cartes de chaleur",
         "extrait": "Une mise en forme conditionnelle « Plage de couleurs » transforme le tableau croisé en carte de chaleur : avec deux regroupements, la case la plus faible saute aux yeux."
-       }
+       },
+       "gestes": [
+        "Regarde une à une les 20 cases du détail : 5 lignes de sources, 4 colonnes de catégories.",
+        "Laisse de côté la ligne « Totaux généraux », en bas."
+       ]
       }
      ],
      "reponse": {
@@ -6477,7 +6882,7 @@
      "etapes": [
       {
        "texte": "Calcule la moyenne de Total",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais. Puis, dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », sur « Moyenne de ... » et sur « Total ». Clique sur « Visualiser ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste, clique sur « Moyenne de ... ». Dans la liste des colonnes qui s'affiche, clique sur « Total ». En bas de l'éditeur, clique sur « Visualiser ».",
        "voir": "un seul grand nombre : Metabase choisit d'office la carte « Nombre ».",
        "t": 14,
        "phase": 2,
@@ -6486,11 +6891,21 @@
         "ancre": "create-a-number-chart",
         "titre": "Créer un graphique Nombre",
         "extrait": "La carte « Nombre » demande une requête qui renvoie un seul enregistrement avec au moins un nombre. Si plusieurs valeurs reviennent, choisis dans les réglages celle à afficher en grand."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste, clique sur « Moyenne de ... ».",
+        "Dans la liste des colonnes qui s'affiche, clique sur « Total ».",
+        "En bas de l'éditeur, clique sur « Visualiser »."
+       ]
       },
       {
        "texte": "Supprime les décimales",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Dans « Nombre de décimales », tape 0.",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». Dans l'onglet « Mise en forme », clique dans le champ « Nombre de décimales ». Tape 0.",
        "voir": "un nombre entier.",
        "t": 16,
        "phase": 2,
@@ -6499,11 +6914,16 @@
         "ancre": "formatting-options",
         "titre": "Options de mise en forme",
         "extrait": "Les options de mise en forme fixent les décimales, ajoutent un préfixe ou un suffixe, ou multiplient le résultat : par 100 pour un pourcentage, par 0,01 pour diviser par 100."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "Dans l'onglet « Mise en forme », clique dans le champ « Nombre de décimales ».",
+        "Tape 0."
+       ]
       },
       {
        "texte": "Ajoute le symbole euro après",
-       "clics": "Dans « Ajouter un suffixe », tape une espace puis €. Clique sur « Terminé ».",
+       "clics": "Clique dans le champ « Ajouter un suffixe », qui affiche « dollars » en gris. Tape une espace, puis « € ». En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "le nombre suivi de « € ».",
        "t": 20,
        "phase": 2,
@@ -6512,11 +6932,16 @@
         "ancre": "add-a-prefixsuffix",
         "titre": "Ajouter un préfixe/suffixe",
         "extrait": "Un préfixe ou un suffixe place un symbole, un mot ou autre chose avant ou après la valeur : ici, l'espace puis € s'écrivent juste après le montant."
-       }
+       },
+       "gestes": [
+        "Clique dans le champ « Ajouter un suffixe », qui affiche « dollars » en gris.",
+        "Tape une espace, puis « € ».",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Passe en barre de progression",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Progression ».",
+       "clics": "En bas à gauche, clique sur « Visualisation ». Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Progression » (pas sur le mot).",
        "voir": "une barre et le message « Objectif dépassé » : tant que tu ne l'as pas réglé, l'objectif vaut 0.",
        "t": 77,
        "phase": 6,
@@ -6525,11 +6950,15 @@
         "ancre": "when-to-use-a-progress-bar",
         "titre": "Quand utiliser une barre de progression",
         "extrait": "La barre de progression montre l'avancée d'une métrique vers un objectif, comme un KPI. Elle permet aussi une alerte chaque fois que le résultat atteint l'objectif."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Progression » (pas sur le mot)."
+       ]
       },
       {
        "texte": "Fixe l'objectif à 100",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Dans « Objectif », tape 100. Clique sur « Terminé ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». Dans l'onglet « Affichage », clique dans le champ « Objectif », qui affiche 0. Efface « 0 » (Ctrl + A, puis Suppr). Tape 100. En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "une barre remplie aux quatre cinquièmes environ, avec « Objectif 100 € » écrit sous la barre.",
        "t": 81,
        "phase": 6,
@@ -6538,7 +6967,14 @@
         "ancre": "use-a-constant-goal",
         "titre": "Utiliser un objectif constant",
         "extrait": "Quand le résultat n'a qu'une colonne, tu vois directement un champ pour taper l'objectif. Avec plusieurs colonnes, l'objectif peut aussi venir d'une autre colonne de la même requête."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "Dans l'onglet « Affichage », clique dans le champ « Objectif », qui affiche 0.",
+        "Efface « 0 » (Ctrl + A, puis Suppr).",
+        "Tape 100.",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       }
      ],
      "reponse": {
@@ -6580,7 +7016,7 @@
      "etapes": [
       {
        "texte": "Additionne Total par mois",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais. Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », sur « Somme de ... » et sur « Total ». Clique sur « Choisissez une colonne pour regrouper par », puis sur « Created At » (regroupé par mois d'office). Clique sur « Visualiser ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste, clique sur « Somme de ... ». Dans la liste des colonnes qui s'affiche, clique sur « Total ». À droite de la pastille « Somme de Total », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste, clique sur « Created At » (regroupé par mois d'office). En bas de l'éditeur, clique sur « Visualiser ».",
        "voir": "une courbe du chiffre d'affaires, mois par mois.",
        "t": 25,
        "phase": 2,
@@ -6589,11 +7025,23 @@
         "ancre": null,
         "titre": "Tendance",
         "extrait": "La carte « Tendance » demande un seul nombre regroupé par un champ de date. La période suit ce regroupement : par mois, le dernier mois est comparé au précédent."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste, clique sur « Somme de ... ».",
+        "Dans la liste des colonnes qui s'affiche, clique sur « Total ».",
+        "À droite de la pastille « Somme de Total », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste, clique sur « Created At » (regroupé par mois d'office).",
+        "En bas de l'éditeur, clique sur « Visualiser »."
+       ]
       },
       {
        "texte": "Passe en carte de tendance",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Tendance ». Clique sur « Terminé ».",
+       "clics": "En bas à gauche, clique sur « Visualisation ». Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Tendance » (pas sur le mot). En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "un grand nombre, celui du dernier mois, et dessous son évolution en pourcentage, en vert ou en rouge, suivie de « MdM ».",
        "t": 31,
        "phase": 3,
@@ -6602,11 +7050,16 @@
         "ancre": "one-measure-over-time",
         "titre": "Une mesure dans le temps",
         "extrait": "La tendance est une série temporelle condensée : la valeur actuelle et la précédente. Si le dernier écart compte peu, une courbe montre mieux la forme de la métrique dans le temps."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Tendance » (pas sur le mot).",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Ajoute un objectif de comparaison",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Clique sur « Ajouter une comparaison », puis sur « Valeur personnalisée… ». Dans « Valeur », tape 25000 ; dans « Libellé », tape Objectif. Clique sur le bouton « Terminé » de cette petite fenêtre.",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». Dans l'onglet « Données », sous « Comparaisons », clique sur « Ajouter une comparaison ». Dans le menu ouvert sous la nouvelle ligne « Mois précédent », clique sur « Valeur personnalisée… ». Clique dans le champ « Valeur », qui affiche 0. Efface « 0 » (Ctrl + A, puis Suppr). Tape 25000. Clique dans le champ « Libellé ». Tape « Objectif ». En bas de cette petite fenêtre, clique sur « Terminé ».",
        "voir": "sous le nombre, deux lignes de comparaison : « vs. mois précédent » et « vs. Objectif ».",
        "piege": "Laisse le panneau des réglages ouvert : l'étape suivante s'y passe. Fermé par erreur ? Rouvre-le avec la roue dentée.",
        "t": 36,
@@ -6616,11 +7069,22 @@
         "ancre": "adding-comparisons",
         "titre": "Ajouter des comparaisons",
         "extrait": "Tu peux comparer à la période précédente, à la valeur précédente, à une valeur personnalisée ou à une autre colonne, jusqu'à trois comparaisons à la fois."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "Dans l'onglet « Données », sous « Comparaisons », clique sur « Ajouter une comparaison ».",
+        "Dans le menu ouvert sous la nouvelle ligne « Mois précédent », clique sur « Valeur personnalisée… ».",
+        "Clique dans le champ « Valeur », qui affiche 0.",
+        "Efface « 0 » (Ctrl + A, puis Suppr).",
+        "Tape 25000.",
+        "Clique dans le champ « Libellé ».",
+        "Tape « Objectif ».",
+        "En bas de cette petite fenêtre, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Affiche le nombre en format compact",
-       "clics": "Clique sur l'onglet « Affichage », puis active l'interrupteur « Nombre compact ».",
+       "clics": "En haut du panneau de gauche, clique sur l'onglet « Affichage ». Clique sur l'interrupteur à droite de « Nombre compact ».",
        "voir": "un nombre abrégé, avec un « k » pour les milliers.",
        "t": 49,
        "phase": 4,
@@ -6629,7 +7093,11 @@
         "ancre": "autoformatting",
         "titre": "Mise en forme automatique",
         "extrait": "Metabase peut abréger les nombres pour rendre l'affichage plus lisible : 42 000 devient 42k. La doc présente cette mise en forme automatique pour les graphiques en courbes et en barres."
-       }
+       },
+       "gestes": [
+        "En haut du panneau de gauche, clique sur l'onglet « Affichage ».",
+        "Clique sur l'interrupteur à droite de « Nombre compact »."
+       ]
       }
      ],
      "reponse": {
@@ -6671,7 +7139,7 @@
      "etapes": [
       {
        "texte": "Calcule la note moyenne des produits",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Products ». Les noms des tables restent en anglais. Puis, dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », sur « Moyenne de ... » et sur « Rating ». Clique sur « Visualiser ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ». Dans la liste des tables, clique sur « Products ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste, clique sur « Moyenne de ... ». Dans la liste des colonnes qui s'affiche, clique sur « Rating ». En bas de l'éditeur, clique sur « Visualiser ».",
        "voir": "un seul nombre, en carte « Nombre ».",
        "t": 57,
        "phase": 5,
@@ -6680,11 +7148,21 @@
         "ancre": "how-to-create-a-gauge-chart",
         "titre": "Créer un graphique en jauge",
         "extrait": "La jauge demande une requête qui renvoie un nombre unique. Si plusieurs métriques reviennent sur une même ligne, elle prend celle de la première colonne."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste ouverte sous « Choisissez vos données de départ », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Products ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste, clique sur « Moyenne de ... ».",
+        "Dans la liste des colonnes qui s'affiche, clique sur « Rating ».",
+        "En bas de l'éditeur, clique sur « Visualiser »."
+       ]
       },
       {
        "texte": "Passe en jauge",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Jauge ».",
+       "clics": "En bas à gauche, clique sur « Visualisation ». Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Jauge » (pas sur le mot).",
        "voir": "un demi-cercle coloré avec une aiguille.",
        "t": 57,
        "phase": 5,
@@ -6693,11 +7171,15 @@
         "ancre": "when-to-use-a-gauge-chart",
         "titre": "Quand utiliser un graphique en jauge",
         "extrait": "La jauge montre une progression ou un statut par rapport à des seuils bien distincts : indicateur de performance, évaluation de risque…"
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Jauge » (pas sur le mot)."
+       ]
       },
       {
        "texte": "Règle les trois plages",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Dans l'onglet « Plages », remplace les bornes Min et Max de chaque ligne : 0 et 2,5 pour la première (rouge), 2,5 et 4 pour la deuxième (jaune), 4 et 5 pour la troisième (vert). Clique sur « Terminé ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau, vérifie que l'onglet « Plages » est ouvert ; sinon, clique dessus. Sur la première ligne (rouge), laisse 0 dans « Min » ; clique dans la case « Max », efface 1.73575 (Ctrl + A, puis Suppr) et tape 2,5. Fais de même sur la deuxième ligne (jaune) : tape 2,5 dans « Min », puis 4 dans « Max ». Fais de même sur la troisième ligne (verte) : tape 4 dans « Min », puis 5 dans « Max ». En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "une jauge de 0 à 5 en trois couleurs.",
        "piege": "Metabase propose des bornes calculées d'office (1.73575, 3.4715, 6.943) : remplace-les toutes, y compris la dernière. La virgule est acceptée : 2,5 s'affiche 2.5.",
        "t": 62,
@@ -6707,7 +7189,15 @@
         "ancre": "gauge-chart-settings",
         "titre": "Paramètres du graphique en jauge",
         "extrait": "Chaque plage a ses bornes, sa couleur et un libellé facultatif. Les options de format s'appliquent aussi aux bornes : « Multiplier par un nombre » les multiplie également."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau, vérifie que l'onglet « Plages » est ouvert ; sinon, clique dessus.",
+        "Sur la première ligne (rouge), laisse 0 dans « Min » ; clique dans la case « Max », efface 1.73575 (Ctrl + A, puis Suppr) et tape 2,5.",
+        "Fais de même sur la deuxième ligne (jaune) : tape 2,5 dans « Min », puis 4 dans « Max ».",
+        "Fais de même sur la troisième ligne (verte) : tape 4 dans « Min », puis 5 dans « Max ».",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       }
      ],
      "reponse": {
