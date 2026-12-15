@@ -7463,7 +7463,7 @@
      "etapes": [
       {
        "texte": "Crée un nouveau tableau de bord",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Tableau de bord ».",
+       "clics": "En haut à droite, clique sur « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Tableau de bord ».",
        "voir": "une fenêtre « Nouveau tableau de bord », avec un champ « Nom » et, dessous, « Dans quelle collection cela doit-il aller ? ».",
        "t": 60,
        "phase": 3,
@@ -7472,11 +7472,15 @@
         "ancre": "how-to-create-a-dashboard",
         "titre": "Créer un tableau de bord",
         "extrait": "Tu peux aussi donner une description au tableau de bord dès sa création. Après « Créer », Metabase t'ouvre directement ton nouveau tableau de bord, qu'il reste à remplir de questions."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Tableau de bord »."
+       ]
       },
       {
        "texte": "Nomme-le et range-le",
-       "clics": "Dans « Nom », tape « Enquête sur les ventes ». Clique sur le champ « Dans quelle collection cela doit-il aller ? » (il propose « Nos analyses »). Dans la fenêtre « Sélectionner une collection », clique sur « Collection personnelle de … » (suivi de ton nom), puis sur « Sélectionner ». Clique enfin sur « Créer ».",
+       "clics": "Dans la fenêtre « Nouveau tableau de bord », clique dans le champ « Nom ». Tape « Enquête sur les ventes ». Sous « Dans quelle collection cela doit-il aller ? », clique sur le champ qui affiche « Nos analyses ». Dans la fenêtre « Sélectionner une collection », clique sur « Collection personnelle de … » (suivi de ton nom). En bas à droite de cette fenêtre, clique sur « Sélectionner ». Vérifie que le champ affiche maintenant « Collection personnelle de … » (suivi de ton nom). En bas à droite, clique sur « Créer ».",
        "voir": "un tableau de bord vide en mode édition, avec « Onglet 1 » en haut et « Ajouter un graphique » au centre.",
        "piege": "Le nom du tableau de bord est imposé : les leçons suivantes le retrouvent sous ce nom exact. Vérifie l'orthographe, et vérifie que le champ de collection n'est plus sur « Nos analyses ».",
        "t": 65,
@@ -7486,11 +7490,20 @@
         "ancre": "adding-a-question-saved-to-a-collection",
         "titre": "Ajouter une question enregistrée dans une collection",
         "extrait": "Une question rangée dans ta collection personnelle ne s'ajoute qu'à un tableau de bord lui aussi rangé dans ta collection personnelle. D'où le choix de « Collection personnelle de … » pour ce tableau de bord."
-       }
+       },
+       "gestes": [
+        "Dans la fenêtre « Nouveau tableau de bord », clique dans le champ « Nom ».",
+        "Tape « Enquête sur les ventes ».",
+        "Sous « Dans quelle collection cela doit-il aller ? », clique sur le champ qui affiche « Nos analyses ».",
+        "Dans la fenêtre « Sélectionner une collection », clique sur « Collection personnelle de … » (suivi de ton nom).",
+        "En bas à droite de cette fenêtre, clique sur « Sélectionner ».",
+        "Vérifie que le champ affiche maintenant « Collection personnelle de … » (suivi de ton nom).",
+        "En bas à droite, clique sur « Créer »."
+       ]
       },
       {
        "texte": "Ajoute les deux questions du fil rouge",
-       "clics": "Au centre du tableau de bord vide, clique sur « Ajouter un graphique » (ou, en haut à droite, sur l'icône « + », infobulle « Ajouter des questions »). Dans la barre latérale qui s'ouvre à droite, clique sur « Chiffre d'affaires par catégorie », puis sur « Commandes par catégorie » (tape le début du nom dans la recherche si tu ne les vois pas).",
+       "clics": "Au centre du tableau de bord vide, clique sur le bouton bleu « Ajouter un graphique ». Dans la barre latérale qui s'ouvre à droite, clique sur « Chiffre d'affaires par catégorie ». Dans la barre latérale de droite, toujours ouverte, clique ensuite sur « Commandes par catégorie ». Si une question n'apparaît pas, tape le début de son nom dans le champ « Rechercher… », en haut de la barre latérale.",
        "voir": "deux cartes sur la grille, avec leurs graphiques, en général déjà côte à côte.",
        "t": 84,
        "phase": 4,
@@ -7499,11 +7512,17 @@
         "ancre": "from-a-dashboard",
         "titre": "Depuis un tableau de bord",
         "extrait": "En mode édition, l'icône « + » ajoute une question existante, mais aussi une nouvelle question ou une requête SQL. Une question enregistrée dans un autre tableau de bord, elle, ne peut pas être ajoutée."
-       }
+       },
+       "gestes": [
+        "Au centre du tableau de bord vide, clique sur le bouton bleu « Ajouter un graphique ».",
+        "Dans la barre latérale qui s'ouvre à droite, clique sur « Chiffre d'affaires par catégorie ».",
+        "Dans la barre latérale de droite, toujours ouverte, clique ensuite sur « Commandes par catégorie ».",
+        "Si une question n'apparaît pas, tape le début de son nom dans le champ « Rechercher… », en haut de la barre latérale."
+       ]
       },
       {
        "texte": "Mets les cartes côte à côte",
-       "clics": "Metabase place d'habitude la deuxième carte à droite de la première. Sinon, attrape une carte par sa bande de titre et fais-la glisser à côté de l'autre ; pour la redimensionner, tire le coin en bas à droite de la carte.",
+       "clics": "Regarde la grille : « Commandes par catégorie » est d'habitude déjà à droite de « Chiffre d'affaires par catégorie ». Si elle est dessous, maintiens le clic sur sa bande de titre, tout en haut de la carte, et fais-la glisser à droite de l'autre carte. Si une carte est plus petite que l'autre, fais glisser son coin en bas à droite jusqu'à la hauteur de l'autre carte.",
        "voir": "deux cartes de même hauteur, l'une à côté de l'autre.",
        "piege": "La carte ne bouge pas ? Tu as cliqué dans le graphique. Attrape-la par la bande du titre, tout en haut de la carte.",
        "t": 98,
@@ -7513,7 +7532,12 @@
         "ancre": "moving-cards-around",
         "titre": "Déplacer les cartes",
         "extrait": "En mode édition, les cartes s'alignent d'elles-mêmes sur la grille et leurs voisines s'écartent quand tu en déplaces ou en agrandis une. Metabase adapte l'affichage du graphique à la taille de la carte."
-       }
+       },
+       "gestes": [
+        "Regarde la grille : « Commandes par catégorie » est d'habitude déjà à droite de « Chiffre d'affaires par catégorie ».",
+        "Si elle est dessous, maintiens le clic sur sa bande de titre, tout en haut de la carte, et fais-la glisser à droite de l'autre carte.",
+        "Si une carte est plus petite que l'autre, fais glisser son coin en bas à droite jusqu'à la hauteur de l'autre carte."
+       ]
       },
       {
        "texte": "Enregistre le tableau de bord",
@@ -7526,7 +7550,10 @@
         "ancre": "history-for-questions-dashboards-metrics-and-models",
         "titre": "Historique des questions, tableaux de bord, métriques et modèles",
         "extrait": "Chaque enregistrement crée une version du tableau de bord. Metabase garde les quinze dernières : l'onglet « Historique » du panneau d'informations les affiche et permet de revenir à l'une d'elles."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -7573,7 +7600,7 @@
      "etapes": [
       {
        "texte": "Repasse en mode édition",
-       "clics": "Dans la barre latérale à gauche (icône ☰ en haut à gauche si elle est fermée), clique sur « Votre collection personnelle », puis sur le tableau de bord « Enquête sur les ventes ». En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »).",
+       "clics": "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ». En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »).",
        "voir": "un bandeau en haut : « Vous êtes en train d'éditer ce tableau de bord », et les boutons d'édition à droite.",
        "t": 154,
        "phase": 6,
@@ -7582,11 +7609,17 @@
         "ancre": "arranging-dashboard-cards",
         "titre": "Disposer les cartes du tableau de bord",
         "extrait": "L'icône crayon ouvre l'interface d'édition du tableau de bord : une grille apparaît, sur laquelle tu peux déplacer, redimensionner, dupliquer, remplacer ou supprimer les cartes."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ».",
+        "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »)."
+       ]
       },
       {
        "texte": "Ajoute une carte de texte",
-       "clics": "En haut à droite, clique sur l'icône « T » (infobulle « Ajouter un titre ou du texte »), puis sur « Texte ». Dans la carte qui apparaît, tape « # Enquête sur les ventes », passe à la ligne, puis tape « Ce que vend l'entreprise, et combien. ».",
+       "clics": "En haut à droite, clique sur l'icône « T » (infobulle « Ajouter un titre ou du texte »). Dans le menu qui s'ouvre, clique sur « Texte ». Dans la nouvelle carte, sous les graphiques (le curseur y est déjà), tape « # Enquête sur les ventes ». Appuie sur Entrée. Tape « Ce que vend l'entreprise, et combien. ».",
        "voir": "une nouvelle carte sous les graphiques, avec ton texte encore brut (avec le #) tant que tu écris dedans.",
        "piege": "Le # doit être le tout premier caractère de la ligne, suivi d'une espace. Sinon, Markdown ne le transforme pas en titre.",
        "t": 122,
@@ -7596,11 +7629,18 @@
         "ancre": "headings",
         "titre": "Titres",
         "extrait": "Plus tu mets de # en début de ligne, plus le titre est petit : de # (le plus grand) à ###### (le plus petit). Mets toujours une espace après les #."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur l'icône « T » (infobulle « Ajouter un titre ou du texte »).",
+        "Dans le menu qui s'ouvre, clique sur « Texte ».",
+        "Dans la nouvelle carte, sous les graphiques (le curseur y est déjà), tape « # Enquête sur les ventes ».",
+        "Appuie sur Entrée.",
+        "Tape « Ce que vend l'entreprise, et combien. »."
+       ]
       },
       {
        "texte": "Ajoute le titre Ventes",
-       "clics": "Clique de nouveau sur l'icône « T », puis sur « Titre ». Tape « Ventes ».",
+       "clics": "En haut à droite, clique de nouveau sur l'icône « T » (infobulle « Ajouter un titre ou du texte »). Dans le menu, clique sur « Titre ». Dans la carte fine qui apparaît en bas de la grille (le curseur y est déjà), tape « Ventes ».",
        "voir": "une carte fine, sur toute la largeur, sous les autres, avec le mot Ventes en gras.",
        "t": 114,
        "phase": 6,
@@ -7609,11 +7649,16 @@
         "ancre": "heading-cards",
         "titre": "Cartes de titre",
         "extrait": "Une carte de titre tient sur une seule ligne, toujours alignée à gauche, et sert à nommer une section de graphiques. Le Markdown n'y marche pas : il s'affiche en texte brut."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique de nouveau sur l'icône « T » (infobulle « Ajouter un titre ou du texte »).",
+        "Dans le menu, clique sur « Titre ».",
+        "Dans la carte fine qui apparaît en bas de la grille (le curseur y est déjà), tape « Ventes »."
+       ]
       },
       {
        "texte": "Place-les tout en haut",
-       "clics": "Fais glisser la carte de texte tout en haut de la grille, puis la carte « Ventes » juste dessous. Si « Commandes par catégorie » reste en haut, à droite du texte, fais-la glisser par son titre à côté de « Chiffre d'affaires par catégorie ». Attrape la carte de texte et « Ventes » par leur bord gauche, hors du texte.",
+       "clics": "Maintiens le clic sur le bord gauche de la carte « Ventes », hors du texte, et fais-la glisser tout en haut de la grille. Maintiens le clic sur le bord gauche de la carte de texte, hors du texte, et fais-la glisser tout en haut de la grille, au-dessus de « Ventes ». Vérifie l'ordre, de haut en bas : la carte de texte, la carte « Ventes », puis les deux graphiques côte à côte. Si « Commandes par catégorie » est restée en haut, à droite du texte, maintiens le clic sur sa bande de titre et fais-la glisser à droite de « Chiffre d'affaires par catégorie ».",
        "voir": "dans l'ordre : le texte, le titre « Ventes », puis les graphiques.",
        "piege": "Le texte se sélectionne au lieu de bouger ? Tu as attrapé le texte : prends la carte tout au bord, à gauche. Et ne tire pas le coin en bas à droite : il change la taille de la carte.",
        "t": 158,
@@ -7623,11 +7668,17 @@
         "ancre": "arrange-items-to-communicate-their-relative-importance",
         "titre": "Disposez les éléments de façon à refléter leur importance relative",
         "extrait": "Sur un tableau de bord, l'importance décroît de haut en bas : on place l'essentiel en haut. Les cartes de texte servent aussi de titres de section ou d'espaceurs pour regrouper les cartes d'un même sujet."
-       }
+       },
+       "gestes": [
+        "Maintiens le clic sur le bord gauche de la carte « Ventes », hors du texte, et fais-la glisser tout en haut de la grille.",
+        "Maintiens le clic sur le bord gauche de la carte de texte, hors du texte, et fais-la glisser tout en haut de la grille, au-dessus de « Ventes ».",
+        "Vérifie l'ordre, de haut en bas : la carte de texte, la carte « Ventes », puis les deux graphiques côte à côte.",
+        "Si « Commandes par catégorie » est restée en haut, à droite du texte, maintiens le clic sur sa bande de titre et fais-la glisser à droite de « Chiffre d'affaires par catégorie »."
+       ]
       },
       {
        "texte": "Enregistre et regarde le rendu",
-       "clics": "En haut à droite, clique sur « Sauvegarder ».",
+       "clics": "En haut à droite, clique sur « Sauvegarder ». Regarde la carte de texte, en haut : « Enquête sur les ventes » s'affiche en gros titre, ta phrase en dessous.",
        "voir": "le texte mis en forme : « Enquête sur les ventes » en gros titre, ta phrase en dessous.",
        "t": 143,
        "phase": 6,
@@ -7636,7 +7687,11 @@
         "ancre": "text-cards",
         "titre": "Cartes de texte",
         "extrait": "Une carte de texte affiche ton Markdown mis en forme : gras, listes, liens, images. Ses options de visualisation règlent l'alignement du texte et permettent de retirer son arrière-plan blanc."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "Regarde la carte de texte, en haut : « Enquête sur les ventes » s'affiche en gros titre, ta phrase en dessous."
+       ]
       }
      ],
      "reponse": {
@@ -7680,7 +7735,7 @@
      "etapes": [
       {
        "texte": "Repasse en mode édition",
-       "clics": "Dans la barre latérale à gauche (icône ☰ en haut à gauche si elle est fermée), clique sur « Votre collection personnelle », puis sur le tableau de bord « Enquête sur les ventes ». En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »).",
+       "clics": "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ». En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »).",
        "voir": "un bandeau en haut : « Vous êtes en train d'éditer ce tableau de bord », et les boutons d'édition à droite.",
        "t": 154,
        "phase": 6,
@@ -7689,11 +7744,17 @@
         "ancre": "arranging-dashboard-cards",
         "titre": "Disposer les cartes du tableau de bord",
         "extrait": "L'icône crayon ouvre l'interface d'édition du tableau de bord : une grille apparaît, sur laquelle tu peux déplacer, redimensionner, dupliquer, remplacer ou supprimer les cartes."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ».",
+        "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »)."
+       ]
       },
       {
        "texte": "Crée un deuxième onglet",
-       "clics": "En haut à gauche, juste sous le nom du tableau de bord, clique sur l'icône « + » à droite de « Onglet 1 ».",
+       "clics": "En haut à gauche, sous le nom du tableau de bord, clique sur l'icône « + » juste à droite de « Onglet 1 ».",
        "voir": "deux onglets : « Onglet 1 » (tes cartes) et « Onglet 2 », ouvert, vide, avec « Ajouter un graphique » au centre.",
        "t": 169,
        "phase": 7,
@@ -7702,11 +7763,14 @@
         "ancre": "dashboard-tabs",
         "titre": "Onglets de tableau de bord",
         "extrait": "Les onglets gardent les cartes d'un tableau de bord organisées. En mode édition, la flèche vers le bas à côté d'un onglet permet aussi de le dupliquer avec toutes ses cartes."
-       }
+       },
+       "gestes": [
+        "En haut à gauche, sous le nom du tableau de bord, clique sur l'icône « + » juste à droite de « Onglet 1 »."
+       ]
       },
       {
        "texte": "Ajoute la question des clients",
-       "clics": "Au centre, clique sur « Ajouter un graphique », puis, dans la barre latérale, sur « Clients par source ».",
+       "clics": "Au centre de « Onglet 2 », clique sur le bouton bleu « Ajouter un graphique ». Dans la barre latérale de droite, clique sur « Clients par source ».",
        "voir": "la carte « Clients par source » seule dans « Onglet 2 ».",
        "piege": "Tes graphiques ont disparu ? Non : ils sont restés dans « Onglet 1 ». Clique dessus pour vérifier.",
        "t": 198,
@@ -7716,11 +7780,15 @@
         "ancre": "dashboard-sections",
         "titre": "Sections de tableau de bord",
         "extrait": "Pour aller plus vite, une section pose un titre et des cartes déjà disposées : il ne reste qu'à choisir une question par carte. Une carte laissée sans question reste vide."
-       }
+       },
+       "gestes": [
+        "Au centre de « Onglet 2 », clique sur le bouton bleu « Ajouter un graphique ».",
+        "Dans la barre latérale de droite, clique sur « Clients par source »."
+       ]
       },
       {
        "texte": "Enregistre puis change d'onglet",
-       "clics": "En haut à droite, clique sur « Sauvegarder ». Clique ensuite sur « Onglet 1 », puis sur « Onglet 2 ».",
+       "clics": "En haut à droite, clique sur « Sauvegarder ». En haut, sous le nom du tableau de bord, clique sur l'onglet « Onglet 1 ». Clique ensuite sur l'onglet « Onglet 2 ».",
        "voir": "les ventes dans « Onglet 1 », les clients dans « Onglet 2 ».",
        "t": 255,
        "phase": 9,
@@ -7729,7 +7797,12 @@
         "ancre": "moving-cards-around",
         "titre": "Déplacer les cartes",
         "extrait": "Une carte est dans le mauvais onglet ? En mode édition, survole-la, clique sur l'icône de déplacement et choisis l'onglet de destination."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "En haut, sous le nom du tableau de bord, clique sur l'onglet « Onglet 1 ».",
+        "Clique ensuite sur l'onglet « Onglet 2 »."
+       ]
       }
      ],
      "reponse": {
@@ -7937,7 +8010,7 @@
      "etapes": [
       {
        "texte": "Ouvre une question sur Orders",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ».",
+       "clics": "En haut à droite, clique sur « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste des données, clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ».",
        "voir": "l'éditeur : « Données » avec le bloc « Orders » en haut, puis les sections « Filtre » et « Résumer ».",
        "t": 20,
        "phase": 2,
@@ -7946,11 +8019,17 @@
         "ancre": "creating-a-new-question",
         "titre": "Créer une nouvelle question",
         "extrait": "« + Nouveau » propose aussi une requête SQL. Même si tu connais le SQL, la doc conseille le constructeur de requêtes graphique : il donne des graphiques interactifs."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste des données, clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders »."
+       ]
       },
       {
        "texte": "Compte les commandes par État",
-       "clics": "Dans la section « Résumer », clique sur « Choisissez une fonction ou une métrique », puis sur « Nombre de lignes ». Juste à droite, clique sur « Choisissez une colonne pour regrouper par », ouvre la section « User » (en bas de la liste) et clique sur « State ». Clique sur « Visualiser », en bas de l'éditeur.",
+       "clics": "Dans la section « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste, clique sur « Nombre de lignes ». Juste à droite, après « par », clique sur « Choisissez une colonne pour regrouper par ». Fais défiler la liste des colonnes jusqu'en bas, jusqu'à la section « User ». Clique sur « User » pour déplier la section. Dans la section « User », clique sur « State ». En bas de l'éditeur, clique sur « Visualiser ».",
        "voir": "une carte des États-Unis, colorée selon le nombre de commandes (Metabase la choisit d'office).",
        "piege": "Tu vois un tableau au lieu d'une carte ? Vérifie le regroupement : il doit être sur « State » de la section « User », pas sur une autre colonne.",
        "t": 20,
@@ -7960,11 +8039,20 @@
         "ancre": "united-states-map",
         "titre": "Carte des États-Unis",
         "extrait": "Quand le résultat contient une colonne d'États (nom ou code à deux lettres, comme TX), Metabase dessine d'office une carte des États-Unis. Sinon, choisis cette colonne dans les paramètres de visualisation."
-       }
+       },
+       "gestes": [
+        "Dans la section « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste, clique sur « Nombre de lignes ».",
+        "Juste à droite, après « par », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Fais défiler la liste des colonnes jusqu'en bas, jusqu'à la section « User ».",
+        "Clique sur « User » pour déplier la section.",
+        "Dans la section « User », clique sur « State ».",
+        "En bas de l'éditeur, clique sur « Visualiser »."
+       ]
       },
       {
        "texte": "Lance l'enregistrement et nomme-la",
-       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans « Nom », tape « Commandes par État ».",
+       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ». Appuie sur Ctrl + A pour sélectionner le nom proposé (« Orders, Nombre, Regroupé par User → State »). Tape « Commandes par État ».",
        "voir": "la fenêtre « Enregistrer une nouvelle question », avec le champ « Où souhaitez-vous enregistrer ceci ? » sous le nom, déjà rempli avec le dernier emplacement utilisé.",
        "t": 22,
        "phase": 2,
@@ -7973,11 +8061,17 @@
         "ancre": "saving-questions",
         "titre": "Sauvegarder des questions",
         "extrait": "En plus du nom, tu peux ajouter une description à la question. Sa destination peut être une collection ou directement un tableau de bord."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ».",
+        "Appuie sur Ctrl + A pour sélectionner le nom proposé (« Orders, Nombre, Regroupé par User → State »).",
+        "Tape « Commandes par État »."
+       ]
       },
       {
        "texte": "Choisis le tableau de bord comme destination",
-       "clics": "Clique sur le champ « Où souhaitez-vous enregistrer ceci ? ». Dans la fenêtre « Sélectionner une collection ou un tableau de bord », ouvre « Collection personnelle de … » (suivi de ton nom), clique sur le tableau de bord « Enquête sur les ventes », puis sur « Sélectionner ce tableau de bord ». Dans le champ « Dans quel onglet l’enregistrer ? » qui apparaît, garde « Onglet 1 ». Clique enfin sur « Sauvegarder ».",
+       "clics": "Clique sur le champ « Où souhaitez-vous enregistrer ceci ? ». Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de … » (suivi de ton nom). Dans la colonne de droite, clique sur le tableau de bord « Enquête sur les ventes ». En bas à droite, clique sur « Sélectionner ce tableau de bord ». Sous « Dans quel onglet l’enregistrer ? », laisse « Onglet 1 ». En bas de la fenêtre, clique sur « Sauvegarder ».",
        "voir": "le tableau de bord qui s'ouvre en mode édition, avec la nouvelle carte déjà placée sous les autres.",
        "piege": "Tu as cliqué sur une collection au lieu du tableau de bord ? La question irait dans la collection. Reviens au champ et clique bien sur « Enquête sur les ventes ».",
        "t": 27,
@@ -7987,7 +8081,15 @@
         "ancre": "saving-questions-to-dashboards",
         "titre": "Sauvegarder des questions dans des tableaux de bord",
         "extrait": "Une question enregistrée dans un tableau de bord n'est visible que là : aucun autre tableau de bord ni aucune nouvelle question ne peut s'en servir. Pour la réutiliser ailleurs, déplace-la dans une collection."
-       }
+       },
+       "gestes": [
+        "Clique sur le champ « Où souhaitez-vous enregistrer ceci ? ».",
+        "Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de … » (suivi de ton nom).",
+        "Dans la colonne de droite, clique sur le tableau de bord « Enquête sur les ventes ».",
+        "En bas à droite, clique sur « Sélectionner ce tableau de bord ».",
+        "Sous « Dans quel onglet l’enregistrer ? », laisse « Onglet 1 ».",
+        "En bas de la fenêtre, clique sur « Sauvegarder »."
+       ]
       },
       {
        "texte": "Enregistre le tableau de bord",
@@ -8000,11 +8102,14 @@
         "ancre": "saving-questions-to-dashboards",
         "titre": "Sauvegarder des questions dans des tableaux de bord",
         "extrait": "Enregistrer une question dans un tableau de bord ne suffit pas : sa carte doit être placée sur un onglet, puis le tableau de bord lui-même doit être sauvegardé."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder »."
+       ]
       },
       {
        "texte": "Vérifie ta collection personnelle",
-       "clics": "Dans la barre latérale à gauche, clique sur « Votre collection personnelle ».",
+       "clics": "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Lis les noms de la liste : « Commandes par État » n'y figure pas comme question séparée.",
        "voir": "la liste de ta collection : « Commandes par État » n'y apparaît pas comme une question séparée ; elle est rangée dans son tableau de bord.",
        "t": 47,
        "phase": 3,
@@ -8013,7 +8118,12 @@
         "ancre": "moving-questions-into-dashboards",
         "titre": "Déplacer des questions dans des tableaux de bord",
         "extrait": "Une collection encombrée ? Un administrateur trouve dans son menu « … » « Déplacer les questions dans leurs tableaux de bord » : chaque question présente dans un seul tableau de bord y est rangée, après un aperçu."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Lis les noms de la liste : « Commandes par État » n'y figure pas comme question séparée."
+       ]
       }
      ],
      "reponse": {
@@ -8242,7 +8352,7 @@
      "etapes": [
       {
        "texte": "Passe le tableau de bord en édition",
-       "clics": "Dans la barre latérale à gauche (icône ☰ en haut à gauche si elle est fermée), clique sur « Votre collection personnelle », puis sur le tableau de bord « Enquête sur les ventes ». En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »).",
+       "clics": "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ». En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »).",
        "voir": "un bandeau en haut : « Vous êtes en train d'éditer ce tableau de bord », et les boutons d'édition à droite.",
        "t": 32,
        "phase": 3,
@@ -8251,11 +8361,17 @@
         "ancre": "arranging-dashboard-cards",
         "titre": "Disposer les cartes du tableau de bord",
         "extrait": "L'icône crayon ouvre l'interface d'édition du tableau de bord : une grille apparaît, et chaque carte survolée montre ses propres icônes pour la modifier."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ».",
+        "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »)."
+       ]
       },
       {
        "texte": "Ouvre la carte du chiffre d'affaires",
-       "clics": "Survole la carte « Chiffre d'affaires par catégorie ». Dans la petite barre d'icônes qui apparaît en haut à droite de la carte, clique sur « Visualiser autrement ».",
+       "clics": "Survole la carte « Chiffre d'affaires par catégorie ». Dans la barre d'icônes apparue en haut à droite de la carte, clique sur la troisième icône, un petit graphique (infobulle « Visualiser autrement »).",
        "voir": "une grande fenêtre : « Gérer les données » à gauche, le graphique au centre et, en bas à gauche, une rangée de petites icônes : les types de graphique.",
        "t": 35,
        "phase": 3,
@@ -8264,11 +8380,15 @@
         "ancre": "combining-multiple-questions-on-one-dashboard-card",
         "titre": "Combiner plusieurs questions sur une même carte de tableau de bord",
         "extrait": "Dans cette fenêtre, le panneau « Gérer les données » permet aussi d'ajouter d'autres questions sur la même carte, en général des courbes ou des barres qui partagent une dimension comme le temps."
-       }
+       },
+       "gestes": [
+        "Survole la carte « Chiffre d'affaires par catégorie ».",
+        "Dans la barre d'icônes apparue en haut à droite de la carte, clique sur la troisième icône, un petit graphique (infobulle « Visualiser autrement »)."
+       ]
       },
       {
        "texte": "Essaie un autre type",
-       "clics": "En bas à gauche de la fenêtre, clique sur la première icône (une ligne brisée) : c'est la courbe. Ces icônes n'affichent pas leur nom, même au survol.",
+       "clics": "En bas à gauche de la grande fenêtre, repère la rangée de petites icônes : ce sont les types de graphique, sans nom. Clique sur la première icône de la rangée, une ligne brisée : la courbe.",
        "voir": "le même chiffre d'affaires dessiné en courbe.",
        "t": 43,
        "phase": 4,
@@ -8277,11 +8397,15 @@
         "ancre": "line-charts",
         "titre": "Graphiques en courbes",
         "extrait": "Une courbe montre surtout la tendance d'un nombre au fil du temps, quand l'axe des abscisses compte beaucoup de valeurs. Sur un tableau de bord, on l'associe volontiers à un graphique Tendance."
-       }
+       },
+       "gestes": [
+        "En bas à gauche de la grande fenêtre, repère la rangée de petites icônes : ce sont les types de graphique, sans nom.",
+        "Clique sur la première icône de la rangée, une ligne brisée : la courbe."
+       ]
       },
       {
        "texte": "Passe en camembert",
-       "clics": "Toujours en bas à gauche, clique sur la sixième icône, un disque partagé en parts : c'est le camembert.",
+       "clics": "En bas à gauche de la fenêtre, dans la rangée d'icônes, clique sur la sixième, un disque partagé en parts : le camembert.",
        "voir": "un anneau en quatre parts, une par catégorie.",
        "t": 54,
        "phase": 5,
@@ -8290,11 +8414,14 @@
         "ancre": "when-to-use-a-pie-or-sunburst-chart",
         "titre": "Quand utiliser un graphique en camembert ou en anneaux hiérarchiques",
         "extrait": "Un camembert montre une métrique comme une partie d'un tout. Réserve-le aux métriques dont la somme fait 100 %, comme une somme de total, avec peu de valeurs de ventilation."
-       }
+       },
+       "gestes": [
+        "En bas à gauche de la fenêtre, dans la rangée d'icônes, clique sur la sixième, un disque partagé en parts : le camembert."
+       ]
       },
       {
        "texte": "Renomme la carte et enregistre",
-       "clics": "Tout en haut de la fenêtre, clique sur le titre (champ « Ajouter un titre »), sélectionne tout (Ctrl + A) et tape « Part du chiffre d'affaires par catégorie ». Clique sur « Sauvegarder », en haut à droite de la fenêtre, puis sur « Sauvegarder » du tableau de bord, en haut à droite.",
+       "clics": "Tout en haut de la fenêtre, clique sur le titre « Chiffre d'affaires par catégorie » (champ « Ajouter un titre »). Appuie sur Ctrl + A pour sélectionner tout le titre. Tape « Part du chiffre d'affaires par catégorie ». En haut à droite de la fenêtre, clique sur « Sauvegarder ». En haut à droite du tableau de bord, clique sur « Sauvegarder ».",
        "voir": "la carte en camembert sur le tableau de bord, sous son nouveau nom.",
        "t": 58,
        "phase": 6,
@@ -8303,11 +8430,18 @@
         "ancre": "resetting-a-cards-visualization-settings",
         "titre": "Réinitialiser les réglages de visualisation d’une carte",
         "extrait": "Pour retrouver plus tard l'affichage d'origine de la carte, rouvre ses réglages en mode édition et réinitialise-les aux valeurs par défaut, puis sauvegarde le tableau de bord."
-       }
+       },
+       "gestes": [
+        "Tout en haut de la fenêtre, clique sur le titre « Chiffre d'affaires par catégorie » (champ « Ajouter un titre »).",
+        "Appuie sur Ctrl + A pour sélectionner tout le titre.",
+        "Tape « Part du chiffre d'affaires par catégorie ».",
+        "En haut à droite de la fenêtre, clique sur « Sauvegarder ».",
+        "En haut à droite du tableau de bord, clique sur « Sauvegarder »."
+       ]
       },
       {
        "texte": "Vérifie la question d'origine",
-       "clics": "Dans la barre latérale à gauche, ouvre « Votre collection personnelle », puis la question « Chiffre d'affaires par catégorie ».",
+       "clics": "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Dans la liste, clique sur la question « Chiffre d'affaires par catégorie ». Regarde le graphique : il est toujours en barres.",
        "voir": "la question toujours en barres : seule la carte du tableau de bord a changé.",
        "t": 68,
        "phase": 7,
@@ -8316,7 +8450,13 @@
         "ancre": "changing-a-cards-visualization-settings",
         "titre": "Modifier les réglages de visualisation d’une carte",
         "extrait": "Les réglages changés sur une carte ne concernent que l'affichage de la question sur cette carte : ceux de la question d'origine ne bougent pas. Tu peux aussi y ajouter une ligne d'objectif."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste, clique sur la question « Chiffre d'affaires par catégorie ».",
+        "Regarde le graphique : il est toujours en barres."
+       ]
       }
      ],
      "reponse": {
@@ -8591,7 +8731,7 @@
      "etapes": [
       {
        "texte": "Passe le tableau de bord en édition",
-       "clics": "Dans la barre latérale à gauche (icône ☰ en haut à gauche si elle est fermée), clique sur « Votre collection personnelle », puis sur le tableau de bord « Enquête sur les ventes ». En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »).",
+       "clics": "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ». En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »).",
        "voir": "un bandeau en haut : « Vous êtes en train d'éditer ce tableau de bord », et les boutons d'édition à droite.",
        "t": 84,
        "phase": 2,
@@ -8600,11 +8740,17 @@
         "ancre": "add-a-filter-or-parameter-to-a-dashboard",
         "titre": "Ajouter un filtre ou un paramètre à un tableau de bord",
         "extrait": "Un filtre se pose sur tout le tableau de bord, sur une carte de titre ou sur une seule carte. Celui de l'en-tête vaut pour tout le tableau de bord, mais doit être relié aux cartes qu'il filtre."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ».",
+        "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »)."
+       ]
       },
       {
        "texte": "Ajoute un filtre texte ou catégorie",
-       "clics": "En haut à droite, clique sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre »), puis, dans la liste des types, sur « Texte ou catégorie ».",
+       "clics": "En haut à droite, clique sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre »). Dans la liste des types, clique sur « Texte ou catégorie ».",
        "voir": "un panneau « Paramètres du filtre » à droite et, sur chaque carte, « Colonne à filtrer » avec un bouton « Sélectionner... ».",
        "t": 86,
        "phase": 2,
@@ -8613,11 +8759,15 @@
         "ancre": "text-or-category-filter",
         "titre": "Filtre de texte ou de catégorie",
         "extrait": "Avec l'opérateur Est, on choisit une ou plusieurs valeurs dans une liste. Avec Contient ou Commence par, on filtre sur un texte saisi."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre »).",
+        "Dans la liste des types, clique sur « Texte ou catégorie »."
+       ]
       },
       {
        "texte": "Nomme le filtre Catégorie",
-       "clics": "Dans le panneau de droite, dans le champ « Libellé », efface le nom proposé et tape « Catégorie ».",
+       "clics": "Dans le panneau de droite, clique dans le champ « Libellé ». Appuie sur Ctrl + A pour sélectionner le nom proposé (« Texte »). Tape « Catégorie ».",
        "voir": "le nouveau nom dans la pastille du filtre, en haut du tableau de bord.",
        "piege": "Le nom « Catégorie » est imposé : les leçons suivantes le retrouvent sous ce nom.",
        "t": 98,
@@ -8627,11 +8777,16 @@
         "ancre": "rename-a-dashboard-widget",
         "titre": "Renommer un widget de tableau de bord",
         "extrait": "Renommer le filtre ne change que son affichage : le « Libellé » n'a aucun effet sur les colonnes que Metabase filtre. Ce sont les liens vers les cartes qui comptent."
-       }
+       },
+       "gestes": [
+        "Dans le panneau de droite, clique dans le champ « Libellé ».",
+        "Appuie sur Ctrl + A pour sélectionner le nom proposé (« Texte »).",
+        "Tape « Catégorie »."
+       ]
       },
       {
        "texte": "Relie le filtre aux cartes",
-       "clics": "Sur la carte « Commandes par catégorie », clique sur « Sélectionner... », descends jusqu'à la section « PRODUCT » et clique sur « Category ». Le message « Connecter automatiquement ce filtre… » apparaît : clique sur « Connexion automatique ». Vérifie ensuite chaque carte de commandes : celles qui affichent encore « Sélectionner... », relie-les toi-même de la même façon.",
+       "clics": "Sur la carte « Commandes par catégorie », clique sur « Sélectionner... ». Dans la liste qui s'ouvre, sous « PRODUCT », clique sur « Category ». En bas à gauche de l'écran, dans le message « Connecter automatiquement ce filtre… », clique sur « Connexion automatique ». Regarde chaque carte de commandes : elle affiche « Product.Category », avec « Connecté automatiquement » pour les autres. Si une carte de commandes affiche encore « Sélectionner... », clique dessus, puis sur « Category » sous « PRODUCT ».",
        "voir": "« Product.Category » sur « Commandes par catégorie », et « Connecté automatiquement » sur les autres cartes de commandes.",
        "piege": "« Clients par source » (Onglet 2) part de la table People, qui n'a pas de catégorie : il est normal qu'elle reste sans lien.",
        "t": 102,
@@ -8641,11 +8796,18 @@
         "ancre": "auto-connecting-filters-to-cards",
         "titre": "Connexion automatique des filtres aux cartes",
         "extrait": "Metabase propose de relier aussi les cartes de l'onglet ouvert qui contiennent le même champ, pas celles des autres onglets. Pour défaire un lien, clique sur le X à côté du champ connecté."
-       }
+       },
+       "gestes": [
+        "Sur la carte « Commandes par catégorie », clique sur « Sélectionner... ».",
+        "Dans la liste qui s'ouvre, sous « PRODUCT », clique sur « Category ».",
+        "En bas à gauche de l'écran, dans le message « Connecter automatiquement ce filtre… », clique sur « Connexion automatique ».",
+        "Regarde chaque carte de commandes : elle affiche « Product.Category », avec « Connecté automatiquement » pour les autres.",
+        "Si une carte de commandes affiche encore « Sélectionner... », clique dessus, puis sur « Category » sous « PRODUCT »."
+       ]
       },
       {
        "texte": "Termine et enregistre",
-       "clics": "En bas du panneau de droite, clique sur « Terminé », puis, en haut à droite, sur « Sauvegarder ».",
+       "clics": "En bas du panneau de droite, clique sur « Terminé ». En haut à droite, clique sur « Sauvegarder ».",
        "voir": "le tableau de bord en lecture, avec une pastille « Catégorie » en haut.",
        "t": 134,
        "phase": 2,
@@ -8654,11 +8816,15 @@
         "ancre": "connecting-a-filter-or-parameter-widget-to-dashboard-cards",
         "titre": "Connecter un widget de filtre ou de paramètre aux cartes du tableau de bord",
         "extrait": "Avant « Terminé », vérifie chaque carte : un filtre ne peut se relier qu'aux cartes qui contiennent un champ pertinent, et il n'agit que sur celles qui sont reliées."
-       }
+       },
+       "gestes": [
+        "En bas du panneau de droite, clique sur « Terminé ».",
+        "En haut à droite, clique sur « Sauvegarder »."
+       ]
       },
       {
        "texte": "Choisis la catégorie Doohickey",
-       "clics": "Clique sur la pastille « Catégorie », coche « Doohickey », puis clique sur « Ajouter un filtre ».",
+       "clics": "En haut du tableau de bord, clique sur la pastille « Catégorie ». Dans la liste, coche « Doohickey ». En bas de la liste, clique sur « Ajouter un filtre ».",
        "voir": "les cartes recalculées : il ne reste qu'une barre sur « Commandes par catégorie ».",
        "t": 143,
        "phase": 3,
@@ -8667,7 +8833,12 @@
         "ancre": "using-filter-widgets",
         "titre": "Utiliser les widgets de filtre",
         "extrait": "Clique sur la pastille pour choisir une valeur, et sur le X bleu pour ne plus filtrer. Ton filtre ne vaut que pour ton propre affichage : un collègue qui ouvre le même tableau de bord ne le voit pas."
-       }
+       },
+       "gestes": [
+        "En haut du tableau de bord, clique sur la pastille « Catégorie ».",
+        "Dans la liste, coche « Doohickey ».",
+        "En bas de la liste, clique sur « Ajouter un filtre »."
+       ]
       }
      ],
      "reponse": {
@@ -8707,7 +8878,7 @@
      "etapes": [
       {
        "texte": "Ajoute un filtre de type nombre",
-       "clics": "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »). En haut à droite, clique sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre »), puis sur « Nombre ». Dans « Libellé », tape « Total minimum ».",
+       "clics": "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »). En haut à droite, clique sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre »). Dans la liste des types, clique sur « Nombre ». Dans le panneau de droite, clique dans le champ « Libellé ». Appuie sur Ctrl + A pour sélectionner le nom proposé (« Nombre »). Tape « Total minimum ».",
        "voir": "le panneau « Paramètres du filtre », avec un champ « Opérateur de filtre ».",
        "t": 329,
        "phase": 7,
@@ -8716,11 +8887,19 @@
         "ancre": "number-filter",
         "titre": "Filtre de nombre",
         "extrait": "Le filtre de nombre propose les opérateurs « Égal à », « Différent de », « Entre », « Supérieur ou égal à » et « Inférieur ou égal à »."
-       }
+       },
+       "gestes": [
+        "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »).",
+        "En haut à droite, clique sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre »).",
+        "Dans la liste des types, clique sur « Nombre ».",
+        "Dans le panneau de droite, clique dans le champ « Libellé ».",
+        "Appuie sur Ctrl + A pour sélectionner le nom proposé (« Nombre »).",
+        "Tape « Total minimum »."
+       ]
       },
       {
        "texte": "Choisis l'opérateur supérieur ou égal",
-       "clics": "Dans le panneau de droite, clique sur le champ « Opérateur de filtre » et choisis « Supérieur ou égal à ».",
+       "clics": "Dans le panneau de droite, clique sur le champ « Opérateur de filtre », qui affiche « Égal à ». Dans la liste, clique sur « Supérieur ou égal à ».",
        "voir": "« Supérieur ou égal à » affiché dans le champ.",
        "t": 331,
        "phase": 7,
@@ -8729,11 +8908,15 @@
         "ancre": "change-filter-operator",
         "titre": "Changer l’opérateur de filtre",
         "extrait": "L'opérateur dit comment Metabase utilise la valeur saisie : valeurs égales, supérieures ou inférieures. Les choix dépendent du type de filtre, et certains types, comme ID, n'en proposent aucun."
-       }
+       },
+       "gestes": [
+        "Dans le panneau de droite, clique sur le champ « Opérateur de filtre », qui affiche « Égal à ».",
+        "Dans la liste, clique sur « Supérieur ou égal à »."
+       ]
       },
       {
        "texte": "Relie-le à la colonne Total",
-       "clics": "Sur une carte de commandes, clique sur « Sélectionner... », puis, dans la section « ORDERS », sur « Total ». Clique sur « Connexion automatique » quand le message apparaît, et vérifie les autres cartes de commandes.",
+       "clics": "Sur la carte « Commandes par catégorie », clique sur « Sélectionner... ». Dans la liste, sous « ORDERS », clique sur « Total ». En bas à gauche de l'écran, dans le message « Connecter automatiquement ce filtre… », clique sur « Connexion automatique ». Vérifie les autres cartes de commandes : chacune affiche « Orders.Total » et « Connecté automatiquement ».",
        "voir": "« Orders.Total » ou « Connecté automatiquement » sur chaque carte de commandes.",
        "t": 334,
        "phase": 7,
@@ -8742,11 +8925,17 @@
         "ancre": "connecting-a-filter-or-parameter-widget-to-dashboard-cards",
         "titre": "Connecter un widget de filtre ou de paramètre aux cartes du tableau de bord",
         "extrait": "Pour chaque filtre, tu indiques sur chaque carte la colonne qu'il doit mettre à jour. Seules les cartes qui contiennent un champ pertinent, ici Total, peuvent être reliées."
-       }
+       },
+       "gestes": [
+        "Sur la carte « Commandes par catégorie », clique sur « Sélectionner... ».",
+        "Dans la liste, sous « ORDERS », clique sur « Total ».",
+        "En bas à gauche de l'écran, dans le message « Connecter automatiquement ce filtre… », clique sur « Connexion automatique ».",
+        "Vérifie les autres cartes de commandes : chacune affiche « Orders.Total » et « Connecté automatiquement »."
+       ]
       },
       {
        "texte": "Enregistre puis saisis 100",
-       "clics": "Clique sur « Terminé », puis sur « Sauvegarder », en haut à droite. Clique sur la pastille « Total minimum », tape 100 dans le champ « Saisir un nombre », sous « Supérieur ou égal à… », puis clique sur « Ajouter un filtre ».",
+       "clics": "En bas du panneau de droite, clique sur « Terminé ». En haut à droite, clique sur « Sauvegarder ». En haut du tableau de bord, clique sur la pastille « Total minimum ». Clique dans le champ « Saisir un nombre », sous « Supérieur ou égal à… ». Tape « 100 ». Clique sur « Ajouter un filtre ». Vérifie que la pastille « Catégorie » affiche toujours « Doohickey ».",
        "voir": "deux pastilles remplies en haut : « Catégorie: Doohickey » et « Total minimum: 100 ».",
        "piege": "La pastille « Catégorie » est vide ? Choisis de nouveau Doohickey : la question porte sur les deux filtres ensemble.",
        "t": 338,
@@ -8756,7 +8945,16 @@
         "ancre": "auto-apply-filters",
         "titre": "Appliquer automatiquement les filtres",
         "extrait": "Chaque changement de valeur actualise toutes les cartes. Sur un tableau de bord lent, ou pour régler plusieurs filtres d'un coup, tu peux désactiver l'application automatique et valider avec « Appliquer »."
-       }
+       },
+       "gestes": [
+        "En bas du panneau de droite, clique sur « Terminé ».",
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "En haut du tableau de bord, clique sur la pastille « Total minimum ».",
+        "Clique dans le champ « Saisir un nombre », sous « Supérieur ou égal à… ».",
+        "Tape « 100 ».",
+        "Clique sur « Ajouter un filtre ».",
+        "Vérifie que la pastille « Catégorie » affiche toujours « Doohickey »."
+       ]
       }
      ],
      "reponse": {
@@ -8796,7 +8994,7 @@
      "etapes": [
       {
        "texte": "Ajoute un filtre d'emplacement",
-       "clics": "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »). En haut à droite, clique sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre »), puis sur « Emplacement ». Dans « Libellé », tape « État ».",
+       "clics": "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »). En haut à droite, clique sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre »). Dans la liste des types, clique sur « Emplacement ». Dans le panneau de droite, clique dans le champ « Libellé ». Appuie sur Ctrl + A pour sélectionner le nom proposé (« Emplacement »). Tape « État ».",
        "voir": "le panneau « Paramètres du filtre » et les boutons « Sélectionner... » sur les cartes.",
        "t": 313,
        "phase": 6,
@@ -8805,11 +9003,19 @@
         "ancre": "location-filters",
         "titre": "Filtres d’emplacement",
         "extrait": "Le filtre d'emplacement existe en quatre variantes : ville, État, code postal ou pays. Comme pour le texte, son opérateur peut être Est, N'est pas, Contient ou Commence par."
-       }
+       },
+       "gestes": [
+        "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »).",
+        "En haut à droite, clique sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre »).",
+        "Dans la liste des types, clique sur « Emplacement ».",
+        "Dans le panneau de droite, clique dans le champ « Libellé ».",
+        "Appuie sur Ctrl + A pour sélectionner le nom proposé (« Emplacement »).",
+        "Tape « État »."
+       ]
       },
       {
        "texte": "Relie-le à l'État du client",
-       "clics": "Sur une carte de « Onglet 1 », clique sur « Sélectionner... », puis, dans la section « USER », sur « State », et accepte la « Connexion automatique ». Le message le dit : « dans l’onglet actuel ». Elle ne relie donc pas l'autre onglet : clique sur l'onglet « Onglet 2 », puis, sur « Clients par source », sur « Sélectionner... » et sur « State ».",
+       "clics": "Dans « Onglet 1 », sur la carte « Commandes par catégorie », clique sur « Sélectionner... ». Dans la liste, sous « USER », clique sur « State ». En bas à gauche, dans le message « … dans l’onglet actuel ? », clique sur « Connexion automatique ». En haut, sous le nom du tableau de bord, clique sur l'onglet « Onglet 2 ». Sur la carte « Clients par source », clique sur « Sélectionner... ». Dans la liste, clique sur « State ».",
        "voir": "« User.State » ou « Connecté automatiquement » sur les cartes de « Onglet 1 », « People.State » sur celle de « Onglet 2 ».",
        "piege": "Le filtre n'agit que sur les cartes reliées. Oublie l'onglet 2 et ta réponse sera fausse.",
        "t": 315,
@@ -8819,11 +9025,19 @@
         "ancre": "add-widgets-to-the-whole-dashboard-a-heading-or-a-single-card",
         "titre": "Ajouter des widgets à l’ensemble du tableau de bord, à un titre ou à une seule carte",
         "extrait": "Un filtre posé sur tout le tableau de bord peut se connecter aux cartes de tous les onglets. Un filtre posé sur un titre ou sur une carte reste limité à son onglet ou à cette carte."
-       }
+       },
+       "gestes": [
+        "Dans « Onglet 1 », sur la carte « Commandes par catégorie », clique sur « Sélectionner... ».",
+        "Dans la liste, sous « USER », clique sur « State ».",
+        "En bas à gauche, dans le message « … dans l’onglet actuel ? », clique sur « Connexion automatique ».",
+        "En haut, sous le nom du tableau de bord, clique sur l'onglet « Onglet 2 ».",
+        "Sur la carte « Clients par source », clique sur « Sélectionner... ».",
+        "Dans la liste, clique sur « State »."
+       ]
       },
       {
        "texte": "Enregistre et choisis le Texas",
-       "clics": "Clique sur « Terminé », puis sur « Sauvegarder ». Clique sur la pastille « État », tape TX dans « Recherche dans la liste », coche « TX » (ou clique sur « Sélectionner ceux-ci »), puis clique sur « Ajouter un filtre ».",
+       "clics": "En bas du panneau de droite, clique sur « Terminé ». En haut à droite, clique sur « Sauvegarder ». En haut du tableau de bord, clique sur la pastille « État ». Clique dans le champ « Recherche dans la liste ». Tape « TX ». Dans la liste, coche « TX ». Clique sur « Ajouter un filtre ».",
        "voir": "la pastille « État » qui affiche TX.",
        "t": 319,
        "phase": 6,
@@ -8832,11 +9046,20 @@
         "ancre": "metabase-remembers-your-last-filter-values",
         "titre": "Metabase mémorise vos dernières valeurs de filtre",
         "extrait": "Metabase retient ta dernière valeur de filtre : à ta prochaine visite, il réapplique TX au lieu de la valeur par défaut. Tes valeurs ne changent rien à l'affichage des autres."
-       }
+       },
+       "gestes": [
+        "En bas du panneau de droite, clique sur « Terminé ».",
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "En haut du tableau de bord, clique sur la pastille « État ».",
+        "Clique dans le champ « Recherche dans la liste ».",
+        "Tape « TX ».",
+        "Dans la liste, coche « TX ».",
+        "Clique sur « Ajouter un filtre »."
+       ]
       },
       {
        "texte": "Regarde les clients du Texas",
-       "clics": "Clique sur l'onglet « Onglet 2 ».",
+       "clics": "Si « Onglet 2 » n'est pas déjà ouvert, clique sur l'onglet « Onglet 2 », en haut. Regarde la carte « Clients par source » : ses barres sont bien plus basses qu'avant. Regarde au-dessus de la carte : seule la pastille « État: TX » est affichée.",
        "voir": "« Clients par source » recalculée : les barres sont bien plus basses qu'avant. En haut, seule la pastille « État: TX » reste : les filtres sans carte dans cet onglet sont masqués.",
        "t": 63,
        "phase": 1,
@@ -8845,7 +9068,12 @@
         "ancre": "add-a-filter-or-parameter-to-a-dashboard",
         "titre": "Ajouter un filtre ou un paramètre à un tableau de bord",
         "extrait": "Un filtre de tableau de bord ne s'affiche que s'il est relié à une carte de l'onglet ouvert. Relié aux deux onglets, « État » reste donc visible et actif dans « Onglet 2 »."
-       }
+       },
+       "gestes": [
+        "Si « Onglet 2 » n'est pas déjà ouvert, clique sur l'onglet « Onglet 2 », en haut.",
+        "Regarde la carte « Clients par source » : ses barres sont bien plus basses qu'avant.",
+        "Regarde au-dessus de la carte : seule la pastille « État: TX » est affichée."
+       ]
       }
      ],
      "reponse": {
@@ -9109,7 +9337,7 @@
      "etapes": [
       {
        "texte": "Vide les filtres du haut",
-       "clics": "En haut du tableau de bord, sur chaque pastille de filtre qui affiche une valeur (« Catégorie », « Total minimum », « État »…), clique sur la petite croix à sa droite.",
+       "clics": "En haut, sous le nom du tableau de bord, clique sur l'onglet « Onglet 1 ». Sur la pastille « Catégorie: Doohickey », clique sur la petite croix, à droite. Sur la pastille « Total minimum: 100 », clique sur la petite croix, à droite. Sur la pastille « État: TX », clique sur la petite croix, à droite. Si une autre pastille affiche encore une valeur après les deux-points (« : »), clique aussi sur sa petite croix.",
        "voir": "toutes les pastilles vides : les cartes montrent de nouveau toutes les commandes.",
        "t": 38,
        "phase": 3,
@@ -9118,11 +9346,18 @@
         "ancre": "using-filter-widgets",
         "titre": "Utiliser les widgets de filtre",
         "extrait": "La croix d'une pastille retire sa valeur et arrête ce filtre. Un filtre actif ne s'applique qu'à ton propre affichage du tableau de bord, pas à celui des autres."
-       }
+       },
+       "gestes": [
+        "En haut, sous le nom du tableau de bord, clique sur l'onglet « Onglet 1 ».",
+        "Sur la pastille « Catégorie: Doohickey », clique sur la petite croix, à droite.",
+        "Sur la pastille « Total minimum: 100 », clique sur la petite croix, à droite.",
+        "Sur la pastille « État: TX », clique sur la petite croix, à droite.",
+        "Si une autre pastille affiche encore une valeur après les deux-points (« : »), clique aussi sur sa petite croix."
+       ]
       },
       {
        "texte": "Ajoute un filtre sur le titre",
-       "clics": "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »). Survole le titre « Ventes », clique sur « Ajouter un filtre » dans sa barre d'icônes, puis sur « Texte ou catégorie ».",
+       "clics": "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »). Survole la carte de titre « Ventes ». Dans la barre d'icônes apparue à droite du titre, clique sur l'icône entonnoir (infobulle « Ajouter un filtre »). Dans la liste des types, clique sur « Texte ou catégorie ».",
        "voir": "le panneau « Paramètres du filtre » à droite, et une pastille de filtre à droite de la ligne du titre « Ventes ».",
        "t": 71,
        "phase": 5,
@@ -9131,11 +9366,17 @@
         "ancre": "add-a-filter-or-parameter-to-a-dashboard",
         "titre": "Ajouter un filtre ou un paramètre à un tableau de bord",
         "extrait": "Seules les cartes de titre acceptent un filtre, pas les cartes de texte. Un filtre de titre ne peut se relier qu'aux cartes du même onglet que ce titre."
-       }
+       },
+       "gestes": [
+        "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »).",
+        "Survole la carte de titre « Ventes ».",
+        "Dans la barre d'icônes apparue à droite du titre, clique sur l'icône entonnoir (infobulle « Ajouter un filtre »).",
+        "Dans la liste des types, clique sur « Texte ou catégorie »."
+       ]
       },
       {
        "texte": "Nomme le filtre Source",
-       "clics": "Dans le champ « Libellé », efface le nom proposé et tape « Source ».",
+       "clics": "Dans le panneau de droite, clique dans le champ « Libellé ». Appuie sur Ctrl + A pour sélectionner le nom proposé (« Texte »). Tape « Source ».",
        "voir": "« Source » sur la pastille, sur la ligne du titre.",
        "t": 81,
        "phase": 5,
@@ -9144,11 +9385,16 @@
         "ancre": "rename-a-dashboard-widget",
         "titre": "Renommer un widget de tableau de bord",
         "extrait": "Le « Libellé » ne change que l'affichage du filtre : c'est la colonne choisie sur chaque carte, ici Source, qui décide de ce qui est filtré."
-       }
+       },
+       "gestes": [
+        "Dans le panneau de droite, clique dans le champ « Libellé ».",
+        "Appuie sur Ctrl + A pour sélectionner le nom proposé (« Texte »).",
+        "Tape « Source »."
+       ]
       },
       {
        "texte": "Relie-le aux cartes des ventes",
-       "clics": "Ici, pas de « Connexion automatique » : sur chacune des trois cartes sous le titre « Ventes » (y compris « Commandes par État »), clique sur « Sélectionner... », descends jusqu'à la section « USER » et clique sur « Source ». Puis clique sur « Terminé » et sur « Sauvegarder ».",
+       "clics": "Sur la carte « Part du chiffre d'affaires par catégorie » (le camembert), clique sur « Sélectionner... ». Dans la liste, sous « USER », clique sur « Source ». Sur la carte « Commandes par catégorie », clique sur « Sélectionner... ». Dans la liste, sous « USER », clique sur « Source ». Sur la carte « Commandes par État », clique sur « Sélectionner... ». Dans la liste, sous « USER », clique sur « Source ». En bas du panneau de droite, clique sur « Terminé ». En haut à droite, clique sur « Sauvegarder ».",
        "voir": "le tableau de bord en lecture, avec la pastille « Source » sur la ligne du titre « Ventes ».",
        "piege": "Une carte affiche encore « Sélectionner... » ? Elle ne sera pas filtrée : relie-la aussi à « Source ».",
        "t": 84,
@@ -9158,11 +9404,21 @@
         "ancre": "add-widgets-to-the-whole-dashboard-a-heading-or-a-single-card",
         "titre": "Ajouter des widgets à l’ensemble du tableau de bord, à un titre ou à une seule carte",
         "extrait": "Pour un filtre de titre, limite son effet à la section placée juste en dessous : relie seulement les cartes de cette section."
-       }
+       },
+       "gestes": [
+        "Sur la carte « Part du chiffre d'affaires par catégorie » (le camembert), clique sur « Sélectionner... ».",
+        "Dans la liste, sous « USER », clique sur « Source ».",
+        "Sur la carte « Commandes par catégorie », clique sur « Sélectionner... ».",
+        "Dans la liste, sous « USER », clique sur « Source ».",
+        "Sur la carte « Commandes par État », clique sur « Sélectionner... ».",
+        "Dans la liste, sous « USER », clique sur « Source ».",
+        "En bas du panneau de droite, clique sur « Terminé ».",
+        "En haut à droite, clique sur « Sauvegarder »."
+       ]
       },
       {
        "texte": "Choisis la source Facebook",
-       "clics": "Clique sur la pastille « Source » du titre, coche « Facebook », puis clique sur « Ajouter un filtre ».",
+       "clics": "À droite de la ligne du titre « Ventes », clique sur la pastille « Source ». Dans la liste, coche « Facebook ». Clique sur « Ajouter un filtre ». Regarde les pastilles du haut (« Catégorie », « Total minimum », « État ») : elles restent vides.",
        "voir": "seules les cartes de la section changent ; les pastilles du haut restent vides.",
        "t": 107,
        "phase": 6,
@@ -9171,7 +9427,13 @@
         "ancre": "add-filter-values-to-a-card",
         "titre": "Ajouter des valeurs de filtre à une carte",
         "extrait": "Une carte de titre ou de texte peut afficher la valeur d'un filtre : écris une variable entre doubles accolades, comme {{Date}}, puis connecte-lui le filtre. Le texte suit alors la valeur choisie."
-       }
+       },
+       "gestes": [
+        "À droite de la ligne du titre « Ventes », clique sur la pastille « Source ».",
+        "Dans la liste, coche « Facebook ».",
+        "Clique sur « Ajouter un filtre ».",
+        "Regarde les pastilles du haut (« Catégorie », « Total minimum », « État ») : elles restent vides."
+       ]
       }
      ],
      "reponse": {
@@ -9211,7 +9473,7 @@
      "etapes": [
       {
        "texte": "Vide le filtre de section",
-       "clics": "Sur la ligne du titre « Ventes », clique sur la petite croix de la pastille « Source ».",
+       "clics": "À droite de la ligne du titre « Ventes », sur la pastille « Source: Facebook », clique sur la petite croix.",
        "voir": "toutes les pastilles vides.",
        "t": 102,
        "phase": 6,
@@ -9220,11 +9482,14 @@
         "ancre": "metabase-remembers-your-last-filter-values",
         "titre": "Metabase mémorise vos dernières valeurs de filtre",
         "extrait": "Metabase retient tes dernières valeurs de filtre et les réapplique à ta prochaine visite : un filtre oublié reste donc actif tant que tu ne le vides pas."
-       }
+       },
+       "gestes": [
+        "À droite de la ligne du titre « Ventes », sur la pastille « Source: Facebook », clique sur la petite croix."
+       ]
       },
       {
        "texte": "Ajoute un filtre sur la carte",
-       "clics": "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »). Survole la carte « Commandes par État », clique sur « Ajouter un filtre » dans sa barre d'icônes, en haut à droite de la carte, puis sur « Texte ou catégorie ».",
+       "clics": "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »). Survole la carte « Commandes par État ». Dans la barre d'icônes apparue en haut à droite de la carte, clique sur l'icône entonnoir (infobulle « Ajouter un filtre »). Dans la liste des types, clique sur « Texte ou catégorie ».",
        "voir": "le panneau « Paramètres du filtre » à droite ; seule cette carte propose « Sélectionner... », les autres affichent « Ce filtre ne peut se connecter qu’à sa propre carte. ».",
        "t": 140,
        "phase": 8,
@@ -9233,11 +9498,17 @@
         "ancre": "add-widgets-to-the-whole-dashboard-a-heading-or-a-single-card",
         "titre": "Ajouter des widgets à l’ensemble du tableau de bord, à un titre ou à une seule carte",
         "extrait": "Un filtre posé sur une carte ne peut se relier qu'à cette carte : utilise-le quand un filtre ne doit agir que sur un seul graphique."
-       }
+       },
+       "gestes": [
+        "En haut à droite du tableau de bord, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »).",
+        "Survole la carte « Commandes par État ».",
+        "Dans la barre d'icônes apparue en haut à droite de la carte, clique sur l'icône entonnoir (infobulle « Ajouter un filtre »).",
+        "Dans la liste des types, clique sur « Texte ou catégorie »."
+       ]
       },
       {
        "texte": "Nomme-le et relie-le",
-       "clics": "Dans « Libellé », tape « Catégorie carte ». Sur la carte, clique sur « Sélectionner... », section « PRODUCT », puis « Category ».",
+       "clics": "Dans le panneau de droite, clique dans le champ « Libellé ». Appuie sur Ctrl + A pour sélectionner le nom proposé (« Texte »). Tape « Catégorie carte ». Sur la carte « Commandes par État », clique sur « Sélectionner... ». Dans la liste, sous « PRODUCT », clique sur « Category ».",
        "voir": "« Product.Category » sur cette seule carte : un filtre de question ne se relie qu'à sa propre carte.",
        "t": 149,
        "phase": 8,
@@ -9246,11 +9517,18 @@
         "ancre": "connecting-a-filter-or-parameter-widget-to-dashboard-cards",
         "titre": "Connecter un widget de filtre ou de paramètre aux cartes du tableau de bord",
         "extrait": "Seuls les filtres du tableau de bord peuvent se relier aux cartes de tous les onglets. Ceux posés sur un titre ou une carte restent limités à leur onglet."
-       }
+       },
+       "gestes": [
+        "Dans le panneau de droite, clique dans le champ « Libellé ».",
+        "Appuie sur Ctrl + A pour sélectionner le nom proposé (« Texte »).",
+        "Tape « Catégorie carte ».",
+        "Sur la carte « Commandes par État », clique sur « Sélectionner... ».",
+        "Dans la liste, sous « PRODUCT », clique sur « Category »."
+       ]
       },
       {
        "texte": "Termine et enregistre",
-       "clics": "Clique sur « Terminé », puis sur « Sauvegarder », en haut à droite.",
+       "clics": "En bas du panneau de droite, clique sur « Terminé ». En haut à droite, clique sur « Sauvegarder ».",
        "voir": "la pastille « Catégorie carte » dans l'en-tête de la carte « Commandes par État ».",
        "t": 164,
        "phase": 8,
@@ -9259,11 +9537,15 @@
         "ancre": "move-a-filter-or-parameter",
         "titre": "Déplacer un filtre ou un paramètre",
         "extrait": "Pour changer plus tard le niveau d'un filtre, de la carte au tableau de bord par exemple, passe par ses réglages en mode édition : on ne peut pas le faire glisser d'un niveau à l'autre."
-       }
+       },
+       "gestes": [
+        "En bas du panneau de droite, clique sur « Terminé ».",
+        "En haut à droite, clique sur « Sauvegarder »."
+       ]
       },
       {
        "texte": "Choisis Gizmo sur la carte",
-       "clics": "Clique sur la pastille « Catégorie carte », coche « Gizmo », puis clique sur « Ajouter un filtre ». Survole le Texas.",
+       "clics": "Dans l'en-tête de la carte « Commandes par État », clique sur la pastille « Catégorie carte ». Dans la liste, coche « Gizmo ». Clique sur « Ajouter un filtre ». Fais défiler la page vers le bas jusqu'à la carte « Commandes par État » en entier. Sur la carte, survole le Texas, le grand État en bas au centre, et lis le nombre dans l'infobulle. Regarde les autres cartes : elles montrent toujours les quatre catégories.",
        "voir": "seule la carte « Commandes par État » a changé ; les autres cartes montrent toujours toutes les catégories.",
        "t": 167,
        "phase": 9,
@@ -9272,7 +9554,15 @@
         "ancre": "add-widgets-to-the-whole-dashboard-a-heading-or-a-single-card",
         "titre": "Ajouter des widgets à l’ensemble du tableau de bord, à un titre ou à une seule carte",
         "extrait": "Un filtre de carte n'agit que sur un seul graphique, pratique pour comparer. Par défaut, garde pourtant tes filtres au niveau du tableau de bord, et ne descends d'un niveau que si c'est utile."
-       }
+       },
+       "gestes": [
+        "Dans l'en-tête de la carte « Commandes par État », clique sur la pastille « Catégorie carte ».",
+        "Dans la liste, coche « Gizmo ».",
+        "Clique sur « Ajouter un filtre ».",
+        "Fais défiler la page vers le bas jusqu'à la carte « Commandes par État » en entier.",
+        "Sur la carte, survole le Texas, le grand État en bas au centre, et lis le nombre dans l'infobulle.",
+        "Regarde les autres cartes : elles montrent toujours les quatre catégories."
+       ]
       }
      ],
      "reponse": {
@@ -9453,7 +9743,7 @@
      "etapes": [
       {
        "texte": "Vide les filtres du tableau de bord",
-       "clics": "Dans la barre latérale à gauche (icône ☰ en haut à gauche si elle est fermée), clique sur « Votre collection personnelle », puis sur le tableau de bord « Enquête sur les ventes ». Sur chaque pastille de filtre qui affiche une valeur, clique sur la petite croix à sa droite.",
+       "clics": "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ». En haut, sous le nom du tableau de bord, clique sur l'onglet « Onglet 1 ». Sur chaque pastille de filtre qui affiche une valeur après les deux-points (« Catégorie: … », « Source: … »…), clique sur la petite croix, à droite.",
        "voir": "les quatre catégories sur la carte « Commandes par catégorie ».",
        "t": 12,
        "phase": 2,
@@ -9462,11 +9752,18 @@
         "ancre": "using-filter-widgets",
         "titre": "Utiliser les widgets de filtre",
         "extrait": "Pour ne plus filtrer, clique sur la croix de la pastille. Un filtre actif ne vaut que pour ton propre affichage du tableau de bord : les autres ne le voient pas."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ».",
+        "En haut, sous le nom du tableau de bord, clique sur l'onglet « Onglet 1 ».",
+        "Sur chaque pastille de filtre qui affiche une valeur après les deux-points (« Catégorie: … », « Source: … »…), clique sur la petite croix, à droite."
+       ]
       },
       {
        "texte": "Ouvre le menu de la carte",
-       "clics": "Survole la carte « Commandes par catégorie » et clique sur les trois points « … », en haut à droite de la carte.",
+       "clics": "Survole la carte « Commandes par catégorie ». En haut à droite de la carte, clique sur les trois points « … ».",
        "voir": "un petit menu : « Modifier la question » et « Télécharger les résultats ».",
        "t": 15,
        "phase": 2,
@@ -9475,11 +9772,15 @@
         "ancre": "exporting-results-from-a-dashboard",
         "titre": "Exporter les résultats d’un tableau de bord",
         "extrait": "Depuis un tableau de bord, tu peux exporter les résultats d'une seule question, par le menu de sa carte, ou exporter tout le tableau de bord en PDF."
-       }
+       },
+       "gestes": [
+        "Survole la carte « Commandes par catégorie ».",
+        "En haut à droite de la carte, clique sur les trois points « … »."
+       ]
       },
       {
        "texte": "Demande le téléchargement",
-       "clics": "Clique sur « Télécharger les résultats ».",
+       "clics": "Dans le petit menu, clique sur « Télécharger les résultats ».",
        "voir": "un panneau « Télécharger les données » : « .csv » (déjà choisi), « .xlsx » (Excel), « .json » ou « .png », et la case « Conserver les données formatées », déjà cochée.",
        "t": 17,
        "phase": 2,
@@ -9488,11 +9789,14 @@
         "ancre": "exporting-results-of-a-question",
         "titre": "Exporter les résultats d’une question",
         "extrait": "Avec « Conserver les données formatées », l'export garde la mise en forme appliquée dans Metabase. Décochée, tu obtiens les valeurs brutes, par exemple avec toutes leurs décimales."
-       }
+       },
+       "gestes": [
+        "Dans le petit menu, clique sur « Télécharger les résultats »."
+       ]
       },
       {
        "texte": "Choisis le format CSV",
-       "clics": "Garde « .csv ». Laisse la case « Conserver les données formatées » comme elle est (ici, peu importe), puis clique sur « Télécharger ».",
+       "clics": "Dans le panneau « Télécharger les données », laisse « .csv » choisi. Laisse la case « Conserver les données formatées » comme elle est. En bas du panneau, clique sur « Télécharger ».",
        "voir": "un fichier CSV dans le dossier des téléchargements de ton navigateur.",
        "piege": "Tu ne vois pas « Télécharger les résultats » ? Le téléchargement a peut-être été désactivé pour toi par un administrateur.",
        "t": 21,
@@ -9502,11 +9806,16 @@
         "ancre": "setting-the-field-separator-for-csv-exports",
         "titre": "Définir le séparateur de champs des exports CSV",
         "extrait": "Par défaut, le CSV sépare les champs par une virgule. Une variable d'environnement permet de passer au point-virgule, courant dans certains paramètres régionaux, ou à la tabulation."
-       }
+       },
+       "gestes": [
+        "Dans le panneau « Télécharger les données », laisse « .csv » choisi.",
+        "Laisse la case « Conserver les données formatées » comme elle est.",
+        "En bas du panneau, clique sur « Télécharger »."
+       ]
       },
       {
        "texte": "Ouvre le fichier et compte",
-       "clics": "Ouvre le fichier avec ton tableur (Excel, LibreOffice Calc…).",
+       "clics": "Ouvre le dossier des téléchargements de ton navigateur. Ouvre le fichier CSV (son nom commence par « commandes_par_categorie ») avec ton tableur : Excel, LibreOffice Calc… Compte les lignes sous la ligne d'en-tête.",
        "voir": "une ligne d'en-tête avec le nom des colonnes, puis une ligne par catégorie.",
        "t": 26,
        "phase": 3,
@@ -9515,7 +9824,12 @@
         "ancre": "row-limit",
         "titre": "Limite de lignes",
         "extrait": "Par défaut, un export contient au plus les 1048575 premières lignes. En .xlsx, c'est la limite d'Excel, plus la ligne d'en-tête : celle que tu ne comptes pas."
-       }
+       },
+       "gestes": [
+        "Ouvre le dossier des téléchargements de ton navigateur.",
+        "Ouvre le fichier CSV (son nom commence par « commandes_par_categorie ») avec ton tableur : Excel, LibreOffice Calc…",
+        "Compte les lignes sous la ligne d'en-tête."
+       ]
       }
      ],
      "reponse": {
@@ -9702,7 +10016,7 @@
      "etapes": [
       {
        "texte": "Ouvre l'abonnement du tableau de bord",
-       "clics": "Dans la barre latérale à gauche (icône ☰ en haut à gauche si elle est fermée), clique sur « Votre collection personnelle », puis sur le tableau de bord « Enquête sur les ventes ». En haut à droite du tableau de bord, clique sur l'icône enveloppe (infobulle « Abonnements »).",
+       "clics": "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ». En haut à droite du tableau de bord, clique sur l'icône enveloppe (infobulle « Abonnements »). Si Metabase te propose e-mail ou Slack, clique sur l'e-mail.",
        "voir": "un panneau à droite : « Envoyer ce tableau de bord par e-mail », avec les champs « To » et « Subject » (restés en anglais).",
        "piege": "Pas d'icône enveloppe ? L'envoi d'e-mails n'est pas configuré : préviens l'administrateur. Si Metabase te propose e-mail ou Slack, choisis l'e-mail.",
        "t": 9,
@@ -9712,11 +10026,18 @@
         "ancre": "enabling-dashboard-subscriptions",
         "titre": "Activer les abonnements aux tableaux de bord",
         "extrait": "Les abonnements ne fonctionnent que si un administrateur a configuré l'e-mail ou Slack pour ton Metabase. Sans cela, aucun envoi n'est possible."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ».",
+        "En haut à droite du tableau de bord, clique sur l'icône enveloppe (infobulle « Abonnements »).",
+        "Si Metabase te propose e-mail ou Slack, clique sur l'e-mail."
+       ]
       },
       {
        "texte": "Ajoute-toi comme destinataire",
-       "clics": "Clique dans le champ « To » (« Saisissez des noms d’utilisateur ou des adresses e-mail »), tape ton prénom et clique sur ton nom dans la liste.",
+       "clics": "Dans le panneau de droite, clique dans le champ « To » (« Saisissez des noms d’utilisateur ou des adresses e-mail »). Tape ton prénom. Dans la liste qui s'ouvre, clique sur ton nom.",
        "voir": "ton nom dans une pastille, dans le champ « To ».",
        "piege": "Ajoute-toi seul : les destinataires verront les données comme toi, quels que soient leurs droits (c'est l'avertissement affiché en haut du panneau).",
        "t": 17,
@@ -9726,11 +10047,16 @@
         "ancre": "email",
         "titre": "E-mail",
         "extrait": "Tu peux ajouter des personnes qui ont un compte Metabase, en tapant leur nom, mais aussi des personnes extérieures à Metabase, en tapant leur adresse e-mail."
-       }
+       },
+       "gestes": [
+        "Dans le panneau de droite, clique dans le champ « To » (« Saisissez des noms d’utilisateur ou des adresses e-mail »).",
+        "Tape ton prénom.",
+        "Dans la liste qui s'ouvre, clique sur ton nom."
+       ]
       },
       {
        "texte": "Choisis la fréquence d'envoi",
-       "clics": "Sous « Envoyé », garde « toutes les heures ». Pour un autre rythme, ouvre la liste et choisis « tous les jours », « toutes les semaines » ou « tous les mois », puis règle le jour et l'heure (« le », « à »).",
+       "clics": "À droite de « Envoyé », laisse « toutes les heures ». Si tu veux un autre rythme, ouvre la liste « toutes les heures » et choisis « tous les jours », « toutes les semaines » ou « tous les mois ». Dans ce cas, règle aussi le jour (« le ») et l'heure (« à ») qui apparaissent : sinon « Terminé » reste grisé.",
        "voir": "la fréquence choisie affichée sous « Envoyé ».",
        "t": 27,
        "phase": 2,
@@ -9739,11 +10065,16 @@
         "ancre": "frequency-and-timing",
         "titre": "Fréquence et horaire",
         "extrait": "L'envoi part à l'heure choisie, dans le fuseau horaire des rapports de ton Metabase, ou celui du serveur. Pour un envoi hebdomadaire ou mensuel, tu choisis aussi le jour."
-       }
+       },
+       "gestes": [
+        "À droite de « Envoyé », laisse « toutes les heures ».",
+        "Si tu veux un autre rythme, ouvre la liste « toutes les heures » et choisis « tous les jours », « toutes les semaines » ou « tous les mois ».",
+        "Dans ce cas, règle aussi le jour (« le ») et l'heure (« à ») qui apparaissent : sinon « Terminé » reste grisé."
+       ]
       },
       {
        "texte": "Joins le PDF du tableau",
-       "clics": "Plus bas dans le panneau, active l'interrupteur « Joindre un PDF du Tableau de bord ».",
+       "clics": "Fais défiler le panneau de droite vers le bas, jusqu'à « Joindre un PDF du Tableau de bord ». Clique sur l'interrupteur à droite de « Joindre un PDF du Tableau de bord » pour l'activer. Laisse désactivé le nouvel interrupteur « N’envoyer que les pièces jointes (pas de graphiques) ».",
        "voir": "l'interrupteur activé, et une nouvelle option « N’envoyer que les pièces jointes (pas de graphiques) », que tu laisses désactivée.",
        "t": 31,
        "phase": 3,
@@ -9752,11 +10083,16 @@
         "ancre": "attach-a-pdf-of-the-dashboard",
         "titre": "Joindre un PDF du tableau de bord",
         "extrait": "Le PDF reprend la mise en page du tableau de bord, chaque onglet sur une nouvelle page. Généré sur le serveur, il peut prendre une minute ou plus et utilise toujours un thème clair."
-       }
+       },
+       "gestes": [
+        "Fais défiler le panneau de droite vers le bas, jusqu'à « Joindre un PDF du Tableau de bord ».",
+        "Clique sur l'interrupteur à droite de « Joindre un PDF du Tableau de bord » pour l'activer.",
+        "Laisse désactivé le nouvel interrupteur « N’envoyer que les pièces jointes (pas de graphiques) »."
+       ]
       },
       {
        "texte": "Envoie un e-mail de test",
-       "clics": "Clique sur « Envoyer l’e-mail maintenant ». Ouvre ensuite ta messagerie et le message « Enquête sur les ventes ».",
+       "clics": "Sous « Envoyé », clique sur « Envoyer l’e-mail maintenant ». Attends que le bouton passe de « Envoi… » à « E-mail envoyé ». Ouvre ta messagerie. Ouvre le message « Enquête sur les ventes ».",
        "voir": "le bouton affiche « Envoi… » puis « E-mail envoyé » ; dans ta messagerie, l'e-mail avec les cartes des deux onglets et un PDF joint.",
        "piege": "Rien dans ta boîte de réception ? Attends une minute et regarde aussi les courriers indésirables.",
        "t": 37,
@@ -9766,11 +10102,17 @@
         "ancre": "test-subscription",
         "titre": "Tester l’abonnement",
         "extrait": "Le test part tout de suite à tous les destinataires. La doc conseille de tester d'abord avec une adresse de test, puis de mettre les vrais destinataires une fois satisfait."
-       }
+       },
+       "gestes": [
+        "Sous « Envoyé », clique sur « Envoyer l’e-mail maintenant ».",
+        "Attends que le bouton passe de « Envoi… » à « E-mail envoyé ».",
+        "Ouvre ta messagerie.",
+        "Ouvre le message « Enquête sur les ventes »."
+       ]
       },
       {
        "texte": "Ferme sans garder l'abonnement",
-       "clics": "Dans le panneau, en bas, clique sur « Annuler ».",
+       "clics": "En bas à gauche du panneau, clique sur « Annuler ».",
        "voir": "le panneau se ferme : aucun abonnement n'est enregistré, l'e-mail de test est déjà parti.",
        "piege": "Tu as cliqué sur « Terminé » ? L'abonnement existe et t'écrira à chaque envoi. Rouvre l'icône enveloppe, clique sur l'abonnement (« Emailed toutes les heures »), puis sur « Supprimer cet abonnement » ; dans la fenêtre, coche la case « Ce tableau de bord ne sera plus envoyé… » (sinon « Supprimer » reste grisé), puis clique sur « Supprimer ».",
        "t": 40,
@@ -9780,7 +10122,10 @@
         "ancre": "deleting-a-subscription",
         "titre": "Supprimer un abonnement",
         "extrait": "Un abonnement enregistré par erreur se retire depuis le panneau : sélectionne-le, clique sur « Supprimer cet abonnement » en bas, puis confirme dans la fenêtre qui s'ouvre."
-       }
+       },
+       "gestes": [
+        "En bas à gauche du panneau, clique sur « Annuler »."
+       ]
       }
      ],
      "reponse": {
@@ -10024,7 +10369,7 @@
      "etapes": [
       {
        "texte": "Compte les commandes par mois",
-       "clics": "Clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Dans la section « Résumer », clique sur « Choisissez une fonction ou une métrique », puis sur « Nombre de lignes ». Clique sur « Choisissez une colonne pour regrouper par », puis sur « Created At ». Clique sur « Visualiser ».",
+       "clics": "En haut à droite, clique sur « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste des données, clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ». Dans la section « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste, clique sur « Nombre de lignes ». Juste à droite, après « par », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste des colonnes, sous « Orders », clique sur « Created At ». En bas de l'éditeur, clique sur « Visualiser ».",
        "voir": "une courbe du nombre de commandes ; le regroupement affiche « Created At: Mois ».",
        "t": 7,
        "phase": 2,
@@ -10033,11 +10378,22 @@
         "ancre": "grouping-your-metrics",
         "titre": "Regrouper vos métriques",
         "extrait": "Regrouper par une colonne de date donne d'office une courbe. Un clic sur la granularité affichée fait passer du mois au jour, à la semaine, au trimestre ou à l'année."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste des données, clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders ».",
+        "Dans la section « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste, clique sur « Nombre de lignes ».",
+        "Juste à droite, après « par », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste des colonnes, sous « Orders », clique sur « Created At ».",
+        "En bas de l'éditeur, clique sur « Visualiser »."
+       ]
       },
       {
        "texte": "Ouvre les réglages du graphique",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation », puis sur l'onglet « Affichage ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite du bouton « Visualisation ». En haut du panneau de gauche, clique sur l'onglet « Affichage ».",
        "voir": "les réglages d'affichage, dont l'interrupteur « Ligne d’objectif ».",
        "t": 7,
        "phase": 2,
@@ -10046,11 +10402,15 @@
         "ancre": "goal-line-alerts",
         "titre": "Alertes sur une ligne d’objectif",
         "extrait": "Une alerte sur objectif exige une courbe, des barres ou des aires qui montrent un nombre au fil du temps, avec une ligne d'objectif réglée dans l'onglet « Affichage » des réglages."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite du bouton « Visualisation ».",
+        "En haut du panneau de gauche, clique sur l'onglet « Affichage »."
+       ]
       },
       {
        "texte": "Trace l'objectif à 400",
-       "clics": "Active « Ligne d’objectif ». Dans « Valeur d’objectif », tape 400. Clique sur « Terminé ».",
+       "clics": "Clique sur l'interrupteur « Ligne d’objectif » pour l'activer. Clique dans le champ « Valeur d’objectif », qui affiche 0. Appuie sur Ctrl + A pour sélectionner le 0. Tape « 400 ». En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "une ligne horizontale à 400 sur la courbe.",
        "t": 7,
        "phase": 2,
@@ -10059,11 +10419,18 @@
         "ancre": "goal-lines",
         "titre": "Lignes d’objectif",
         "extrait": "La ligne d'objectif ne sert pas qu'à l'œil : associée à une alerte, elle permet de recevoir un e-mail ou un message Slack quand ta métrique la franchit."
-       }
+       },
+       "gestes": [
+        "Clique sur l'interrupteur « Ligne d’objectif » pour l'activer.",
+        "Clique dans le champ « Valeur d’objectif », qui affiche 0.",
+        "Appuie sur Ctrl + A pour sélectionner le 0.",
+        "Tape « 400 ».",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Enregistre dans ta collection",
-       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans « Nom », tape « Commandes par mois ». Clique sur le champ « Où souhaitez-vous enregistrer ceci ? », choisis « Collection personnelle de … » (suivi de ton nom), puis « Sélectionner cette collection ». Clique enfin sur « Sauvegarder ».",
+       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ». Appuie sur Ctrl + A pour sélectionner le nom proposé. Tape « Commandes par mois ». Clique sur le champ « Où souhaitez-vous enregistrer ceci ? » (il peut afficher « Enquête sur les ventes »). Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de … » (suivi de ton nom). En bas à droite, clique sur « Sélectionner cette collection ». Vérifie que « Dans quel onglet l’enregistrer ? » a disparu. En bas de la fenêtre, clique sur « Sauvegarder ».",
        "voir": "la question enregistrée, avec son nom en haut à gauche.",
        "piege": "Le champ reprend le dernier emplacement utilisé, parfois le tableau de bord « Enquête sur les ventes » (avec « Dans quel onglet l’enregistrer ? ») : la question irait dans le tableau de bord. Change l'emplacement avant de sauvegarder.",
        "t": 7,
@@ -10073,7 +10440,18 @@
         "ancre": "alert-expiration-and-special-cases",
         "titre": "Expiration des alertes et cas particuliers",
         "extrait": "Garde la ligne d'objectif : si tu la retires, l'alerte sur objectif devient une simple alerte sur les résultats. Et supprimer la question supprime toutes ses alertes."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ».",
+        "Appuie sur Ctrl + A pour sélectionner le nom proposé.",
+        "Tape « Commandes par mois ».",
+        "Clique sur le champ « Où souhaitez-vous enregistrer ceci ? » (il peut afficher « Enquête sur les ventes »).",
+        "Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de … » (suivi de ton nom).",
+        "En bas à droite, clique sur « Sélectionner cette collection ».",
+        "Vérifie que « Dans quel onglet l’enregistrer ? » a disparu.",
+        "En bas de la fenêtre, clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -10117,7 +10495,7 @@
      "etapes": [
       {
        "texte": "Crée une alerte sur la question",
-       "clics": "Dans la barre latérale à gauche, clique sur « Votre collection personnelle », puis sur « Commandes par mois ». En haut à droite, clique sur « … » (infobulle « Déplacer, mettre à la corbeille, et plus… »), puis sur « Créer une alerte ».",
+       "clics": "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Dans la liste, clique sur la question « Commandes par mois ». En haut à droite, clique sur l'icône « … » (infobulle « Déplacer, mettre à la corbeille, et plus… »). Dans le menu, clique sur « Créer une alerte ».",
        "voir": "une fenêtre « Nouvelle alerte ».",
        "t": 15,
        "phase": 3,
@@ -10126,11 +10504,18 @@
         "ancre": "prerequisite-for-alerts",
         "titre": "Prérequis pour les alertes",
         "extrait": "Les alertes demandent qu'un administrateur ait configuré au moins un canal de notification : e-mail, Slack ou webhook. Seuls les administrateurs et les personnes ayant accès aux paramètres peuvent utiliser les webhooks."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste, clique sur la question « Commandes par mois ».",
+        "En haut à droite, clique sur l'icône « … » (infobulle « Déplacer, mettre à la corbeille, et plus… »).",
+        "Dans le menu, clique sur « Créer une alerte »."
+       ]
       },
       {
        "texte": "Choisis le déclencheur sur objectif",
-       "clics": "Sous « À propos de quoi voulez-vous être alerté ? », choisis « Quand les résultats dépassent l’objectif ».",
+       "clics": "Sous « À propos de quoi voulez-vous être alerté ? », clique sur la liste qui affiche « Quand cette question a des résultats ». Dans la liste, clique sur « Quand les résultats dépassent l’objectif ».",
        "voir": "le déclencheur choisi.",
        "piege": "Seul « Quand cette question a des résultats » est proposé ? La question n'a pas de ligne d'objectif, ou n'est pas une courbe dans le temps : refais la mission 1.",
        "t": 18,
@@ -10140,11 +10525,15 @@
         "ancre": "goal-line-alerts",
         "titre": "Alertes sur une ligne d’objectif",
         "extrait": "Tu peux être alerté quand la série passe au-dessus de l'objectif ou en dessous. L'interrupteur « Supprimer cette alerte après son déclenchement » limite l'alerte à un seul envoi."
-       }
+       },
+       "gestes": [
+        "Sous « À propos de quoi voulez-vous être alerté ? », clique sur la liste qui affiche « Quand cette question a des résultats ».",
+        "Dans la liste, clique sur « Quand les résultats dépassent l’objectif »."
+       ]
       },
       {
        "texte": "Règle la fréquence et le destinataire",
-       "clics": "Sous « Quand voulez-vous vérifier cela ? », garde « Vérifier » « tous les jours ». À côté de « à », ouvre la liste « HH:MM », choisis une heure (par exemple 8:00) et garde « AM ». Sous « Où voulez-vous envoyer les résultats ? », vérifie que l'e-mail part vers toi (ton nom est déjà là).",
+       "clics": "Sous « Quand voulez-vous vérifier cela ? », à droite de « Vérifier », laisse « tous les jours ». À droite de « à », clique sur la liste « HH:MM ». Dans la liste des heures, clique sur « 8:00 ». Juste à droite, laisse « AM » sélectionné. Sous « Où voulez-vous envoyer les résultats ? », vérifie que ton nom figure dans le cadre « E-mail ».",
        "voir": "la phrase « Les alertes seront envoyées à 8:00 AM … », qui rappelle le fuseau horaire de Metabase.",
        "t": 28,
        "phase": 4,
@@ -10154,11 +10543,18 @@
         "titre": "Créer une alerte",
         "extrait": "La vérification peut aussi se faire toutes les minutes, heures, semaines, mois, ou selon une planification personnalisée. Les heures suivent le fuseau horaire des rapports de ton Metabase."
        },
-       "piege": "« Terminé » reste grisé ? L'heure n'est pas choisie : ouvre la liste « HH:MM »."
+       "piege": "« Terminé » reste grisé ? L'heure n'est pas choisie : ouvre la liste « HH:MM ».",
+       "gestes": [
+        "Sous « Quand voulez-vous vérifier cela ? », à droite de « Vérifier », laisse « tous les jours ».",
+        "À droite de « à », clique sur la liste « HH:MM ».",
+        "Dans la liste des heures, clique sur « 8:00 ».",
+        "Juste à droite, laisse « AM » sélectionné.",
+        "Sous « Où voulez-vous envoyer les résultats ? », vérifie que ton nom figure dans le cadre « E-mail »."
+       ]
       },
       {
        "texte": "Envoie un e-mail de test",
-       "clics": "En bas de la fenêtre, clique sur « Envoyer maintenant ». Ouvre ta messagerie et le nouvel e-mail.",
+       "clics": "En bas de la fenêtre, clique sur « Envoyer maintenant ». Ouvre ta messagerie. Ouvre le nouvel e-mail « Alerte : Commandes par mois a atteint son objectif ».",
        "voir": "un e-mail avec le graphique et un fichier CSV joint.",
        "t": 40,
        "phase": 4,
@@ -10167,11 +10563,16 @@
         "ancre": "testing-alerts",
         "titre": "Tester les alertes",
         "extrait": "« Envoyer maintenant » déclenche l'alerte tout de suite. Vérifie d'abord que la question renvoie des résultats : sans résultat, Metabase n'envoie rien."
-       }
+       },
+       "gestes": [
+        "En bas de la fenêtre, clique sur « Envoyer maintenant ».",
+        "Ouvre ta messagerie.",
+        "Ouvre le nouvel e-mail « Alerte : Commandes par mois a atteint son objectif »."
+       ]
       },
       {
        "texte": "Enregistre l'alerte sur objectif",
-       "clics": "Dans la fenêtre « Nouvelle alerte », clique sur « Terminé ».",
+       "clics": "En bas à droite de la fenêtre « Nouvelle alerte », clique sur « Terminé ».",
        "voir": "la fenêtre se ferme, avec le message « Votre Alerte est configurée. » ; un e-mail (en anglais) te confirme la création de l'alerte.",
        "t": 44,
        "phase": 4,
@@ -10180,11 +10581,14 @@
         "ancre": "email-alerts-include-the-results-as-a-csv-file",
         "titre": "Les alertes par e-mail incluent les résultats dans un fichier CSV",
         "extrait": "Chaque e-mail d'alerte joint les résultats en CSV, si le créateur de l'alerte a le droit de télécharger les résultats. Au-delà de 10 Mo, le fichier n'est pas joint."
-       }
+       },
+       "gestes": [
+        "En bas à droite de la fenêtre « Nouvelle alerte », clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Supprime l'alerte de test",
-       "clics": "Clique de nouveau sur « … », en haut à droite, puis sur « Modifier les alertes ». Survole ton alerte et clique sur l'icône corbeille (infobulle « Supprimer cette alerte »), puis sur « Supprimez-le ».",
+       "clics": "En haut à droite, clique sur l'icône « … » (infobulle « Déplacer, mettre à la corbeille, et plus… »). Dans le menu, clique sur « Modifier les alertes ». Dans la fenêtre « Modifier les alertes », survole ton alerte « Alerter quand ceci atteint un objectif ». À droite de l'alerte, clique sur l'icône corbeille (infobulle « Supprimer cette alerte »). Dans la fenêtre « Supprimer cette alerte ? », clique sur « Supprimez-le ».",
        "voir": "plus aucune alerte sur la question.",
        "piege": "Sans cette étape, l'alerte t'écrira chaque jour où l'objectif est dépassé.",
        "t": 56,
@@ -10194,7 +10598,14 @@
         "ancre": "editing-deleting-and-unsubscribing-from-alerts",
         "titre": "Modifier, supprimer des alertes et s’en désabonner",
         "extrait": "Tu peux modifier ou supprimer les alertes que tu as créées toi-même. Pour te désabonner d'une alerte que tu reçois, ouvre les paramètres de ton compte, puis Notifications."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur l'icône « … » (infobulle « Déplacer, mettre à la corbeille, et plus… »).",
+        "Dans le menu, clique sur « Modifier les alertes ».",
+        "Dans la fenêtre « Modifier les alertes », survole ton alerte « Alerter quand ceci atteint un objectif ».",
+        "À droite de l'alerte, clique sur l'icône corbeille (infobulle « Supprimer cette alerte »).",
+        "Dans la fenêtre « Supprimer cette alerte ? », clique sur « Supprimez-le »."
+       ]
       }
      ],
      "reponse": {
@@ -10456,7 +10867,7 @@
      "etapes": [
       {
        "texte": "Ouvre la question des commandes",
-       "clics": "Dans la barre latérale à gauche, clique sur « Votre collection personnelle », puis sur la question « Commandes par catégorie ».",
+       "clics": "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Dans la liste, clique sur la question « Commandes par catégorie ».",
        "voir": "le graphique des commandes par catégorie.",
        "t": 72,
        "phase": 5,
@@ -10465,11 +10876,16 @@
         "ancre": "collection-vs-data-permissions",
         "titre": "Permissions de collection et permissions de données",
         "extrait": "Les droits de collection règlent la consultation des questions existantes. Pour modifier la requête d'une question ou en créer une, il faut aussi des droits sur les données sous-jacentes."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste, clique sur la question « Commandes par catégorie »."
+       ]
       },
       {
        "texte": "Passe-la en camembert",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône du camembert. Si un bouton « Terminé » apparaît en bas du panneau de gauche, clique dessus.",
+       "clics": "En bas à gauche, clique sur « Visualisation ». Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Camembert » (le nom seul ne réagit pas). En bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "un anneau en quatre parts.",
        "t": 77,
        "phase": 5,
@@ -10478,7 +10894,12 @@
         "ancre": "how-to-create-a-pie-or-sunburst-chart",
         "titre": "Créer un graphique en camembert ou en anneaux hiérarchiques",
         "extrait": "Un camembert affiche une seule métrique selon une ventilation, comme ici le nombre de lignes par catégorie. Avec plusieurs métriques, tu choisis laquelle dans les réglages du graphique."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans le panneau de gauche, clique sur l'icône ronde au-dessus de « Camembert » (le nom seul ne réagit pas).",
+        "En bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Lance l'enregistrement de la question",
@@ -10492,11 +10913,14 @@
         "ancre": "saving-questions-to-collections",
         "titre": "Sauvegarder des questions dans des collections",
         "extrait": "Une question rangée dans une collection peut servir à plusieurs tableaux de bord : la remplacer la modifie donc partout où elle est utilisée."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder »."
+       ]
       },
       {
        "texte": "Enregistre comme nouvelle question",
-       "clics": "Coche « Enregistrer en tant que nouvelle question ». Dans « Nom », efface le nom proposé (« Commandes par catégorie - Modifié ») et tape « Commandes par catégorie en anneau ».",
+       "clics": "Dans la fenêtre « Enregistrer la question », coche « Enregistrer en tant que nouvelle question ». Clique dans le champ « Nom » qui apparaît. Appuie sur Ctrl + A pour sélectionner le nom proposé (« Commandes par catégorie - Modifié »). Tape « Commandes par catégorie en anneau ».",
        "voir": "le champ du nom et, dessous, l'endroit où ranger la question.",
        "t": 92,
        "phase": 6,
@@ -10505,11 +10929,17 @@
         "ancre": "collection-permission-levels",
         "titre": "Niveaux de permission des collections",
         "extrait": "Avec l'accès « Voir » sur une collection, tu consultes ses questions sans pouvoir les modifier ni les déplacer. Seul l'accès « Gérer » permet d'y enregistrer de nouveaux éléments."
-       }
+       },
+       "gestes": [
+        "Dans la fenêtre « Enregistrer la question », coche « Enregistrer en tant que nouvelle question ».",
+        "Clique dans le champ « Nom » qui apparaît.",
+        "Appuie sur Ctrl + A pour sélectionner le nom proposé (« Commandes par catégorie - Modifié »).",
+        "Tape « Commandes par catégorie en anneau »."
+       ]
       },
       {
        "texte": "Range-la dans ta collection",
-       "clics": "Vérifie que « Où souhaitez-vous enregistrer ceci ? » indique « Collection personnelle de … » (suivi de ton nom) (sinon, clique dessus pour la choisir), puis clique sur « Sauvegarder ».",
+       "clics": "Regarde le champ « Où souhaitez-vous enregistrer ceci ? » : il doit afficher « Collection personnelle de … » (suivi de ton nom). Si un autre emplacement s'affiche, clique sur ce champ. Dans ce cas, clique sur « Collection personnelle de … » (suivi de ton nom). Puis clique sur « Sélectionner cette collection ». En bas de la fenêtre, clique sur « Sauvegarder ».",
        "voir": "dans ta collection, deux questions : « Commandes par catégorie » (en barres) et « Commandes par catégorie en anneau ».",
        "t": 97,
        "phase": 6,
@@ -10518,7 +10948,14 @@
         "ancre": "your-personal-collection",
         "titre": "Votre collection personnelle",
         "extrait": "Ta collection personnelle, que seuls toi et les administrateurs voient, sert de brouillon. Pour partager une question, ou l'ajouter à un tableau de bord public, déplace-la d'abord vers une collection publique."
-       }
+       },
+       "gestes": [
+        "Regarde le champ « Où souhaitez-vous enregistrer ceci ? » : il doit afficher « Collection personnelle de … » (suivi de ton nom).",
+        "Si un autre emplacement s'affiche, clique sur ce champ.",
+        "Dans ce cas, clique sur « Collection personnelle de … » (suivi de ton nom).",
+        "Puis clique sur « Sélectionner cette collection ».",
+        "En bas de la fenêtre, clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -10788,7 +11225,7 @@
      "etapes": [
       {
        "texte": "Crée un nouveau document",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Document ».",
+       "clics": "En haut à droite, clique sur « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Document ».",
        "voir": "une page blanche, avec « Nouveau document » en grisé à la place du titre.",
        "t": 50,
        "phase": 3,
@@ -10797,11 +11234,15 @@
         "ancre": "when-to-use-a-document-vs-a-dashboard",
         "titre": "Quand utiliser un document plutôt qu’un tableau de bord",
         "extrait": "Préfère un document pour raconter une histoire avec des données, ouvrir une analyse aux commentaires ou explorer. Pour surveiller des chiffres chaque semaine ou filtrer plusieurs graphiques à la fois, un tableau de bord convient mieux."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Document »."
+       ]
       },
       {
        "texte": "Donne-lui un titre",
-       "clics": "Clique dans la zone de titre, en haut de la page, et tape « Note sur les ventes ».",
+       "clics": "En haut de la page, clique sur « Nouveau document », écrit en gris. Tape « Note sur les ventes ».",
        "voir": "ton titre en gros, en haut de la page.",
        "t": 55,
        "phase": 3,
@@ -10810,11 +11251,15 @@
         "ancre": "create-a-document",
         "titre": "Créer un document",
         "extrait": "Un document se crée par « + Nouveau », puis « Document » : tu fais ton travail, puis tu cliques sur « Sauvegarder » pour l'enregistrer."
-       }
+       },
+       "gestes": [
+        "En haut de la page, clique sur « Nouveau document », écrit en gris.",
+        "Tape « Note sur les ventes »."
+       ]
       },
       {
        "texte": "Écris une phrase d'introduction",
-       "clics": "Clique sous le titre et tape : « Voici le chiffre d'affaires de chacune de nos quatre catégories. »",
+       "clics": "Clique juste sous le titre, sur la ligne « Commencez à écrire… ». Tape « Voici le chiffre d'affaires de chacune de nos quatre catégories. ».",
        "voir": "ta phrase, comme dans un traitement de texte.",
        "t": 59,
        "phase": 3,
@@ -10823,11 +11268,15 @@
         "ancre": "mention-items-with-",
         "titre": "Mentionner des éléments avec @",
         "extrait": "Dans ton texte, tape @ pour mentionner une question, un tableau de bord ou un autre élément de ton Metabase : la mention s'affiche avec une petite icône."
-       }
+       },
+       "gestes": [
+        "Clique juste sous le titre, sur la ligne « Commencez à écrire… ».",
+        "Tape « Voici le chiffre d'affaires de chacune de nos quatre catégories. »."
+       ]
       },
       {
        "texte": "Insère la question du fil rouge",
-       "clics": "Passe à la ligne, tape « / » et clique sur « Graphique ». Dans la liste, clique sur « Chiffre d'affaires par catégorie » (sinon, sur « Parcourir tout » pour la chercher).",
+       "clics": "Appuie sur Entrée. Tape « / ». Dans le menu qui s'ouvre, clique sur « Graphique ». Dans la liste, clique sur « Chiffre d'affaires par catégorie ». Si elle n'y est pas, clique sur « Parcourir tout », en bas de la liste, pour la chercher.",
        "voir": "le graphique du chiffre d'affaires dans la page, sous ta phrase.",
        "t": 65,
        "phase": 4,
@@ -10836,11 +11285,18 @@
         "ancre": "adding-a-chart-copies-it-to-the-document",
         "titre": "Ajouter un graphique le copie dans le document",
         "extrait": "Insérer une question de ta collection en crée une copie dans le document : modifier l'une ne change pas l'autre. Une copie supprimée du document ne se récupère pas dans la corbeille."
-       }
+       },
+       "gestes": [
+        "Appuie sur Entrée.",
+        "Tape « / ».",
+        "Dans le menu qui s'ouvre, clique sur « Graphique ».",
+        "Dans la liste, clique sur « Chiffre d'affaires par catégorie ».",
+        "Si elle n'y est pas, clique sur « Parcourir tout », en bas de la liste, pour la chercher."
+       ]
       },
       {
        "texte": "Enregistre dans ta collection",
-       "clics": "En haut, à droite du titre, clique sur « Sauvegarder ». Dans la fenêtre « Où devons-nous enregistrer ce document ? », clique sur « Collection personnelle de … » (suivi de ton nom), puis sur « Sélectionner ».",
+       "clics": "En haut, à droite du titre, clique sur « Sauvegarder ». Dans la fenêtre « Où devons-nous enregistrer ce document ? », clique sur « Collection personnelle de … » (suivi de ton nom). En bas à droite, clique sur « Sélectionner ».",
        "voir": "le message « Document créé » ; le document apparaît dans ta collection personnelle.",
        "t": 78,
        "phase": 5,
@@ -10849,7 +11305,12 @@
         "ancre": "document-permissions",
         "titre": "Autorisations des documents",
         "extrait": "Qui peut lire ou modifier ton document dépend de ses droits sur la collection où tu le ranges, et de ses droits sur les données de ses graphiques."
-       }
+       },
+       "gestes": [
+        "En haut, à droite du titre, clique sur « Sauvegarder ».",
+        "Dans la fenêtre « Où devons-nous enregistrer ce document ? », clique sur « Collection personnelle de … » (suivi de ton nom).",
+        "En bas à droite, clique sur « Sélectionner »."
+       ]
       }
      ],
      "reponse": {
@@ -10896,7 +11357,7 @@
      "etapes": [
       {
        "texte": "Ajoute un titre de niveau 1",
-       "clics": "Ouvre le document depuis ta collection personnelle. Clique en bas du texte, passe à la ligne, tape « / » et, sous « Mise en forme », choisis « Titre 1 ». Tape « Panier moyen ».",
+       "clics": "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Dans la liste, clique sur le document « Note sur les ventes ». Fais défiler la page jusqu'en bas du document. Clique sur la ligne vide sous le graphique, tout en bas du document. Tape « / ». Dans le menu, sous « Mise en forme », clique sur « Titre 1 ». Tape « Panier moyen ».",
        "voir": "« Panier moyen » en gros caractères.",
        "t": 92,
        "phase": 6,
@@ -10905,11 +11366,21 @@
         "ancre": "formatting-text",
         "titre": "Mettre en forme le texte",
         "extrait": "Le texte accepte Markdown : # pour un titre, > pour une citation, trois accents graves pour du code. Taper « / » donne aussi accès à ces options de mise en forme."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste, clique sur le document « Note sur les ventes ».",
+        "Fais défiler la page jusqu'en bas du document.",
+        "Clique sur la ligne vide sous le graphique, tout en bas du document.",
+        "Tape « / ».",
+        "Dans le menu, sous « Mise en forme », clique sur « Titre 1 ».",
+        "Tape « Panier moyen »."
+       ]
       },
       {
        "texte": "Crée un nouveau graphique",
-       "clics": "Passe à la ligne, tape « / », clique sur « Graphique », puis sur « Nouveau graphique » et sur « Nouvelle Question ».",
+       "clics": "Appuie sur Entrée. Tape « / ». Dans le menu, clique sur « Graphique ». En bas de la liste, sous le trait, clique sur « Nouveau graphique » (fais défiler la page si la liste est coupée). Dans le petit menu suivant, clique sur « Nouvelle Question ».",
        "voir": "une fenêtre « Créer une nouvelle question », qui te demande tes données de départ.",
        "t": 99,
        "phase": 6,
@@ -10918,11 +11389,18 @@
         "ancre": "list-commands-with-",
         "titre": "Lister les commandes avec /",
         "extrait": "« Graphique » insère une question ou un modèle, pas un tableau de bord ni un autre document : ceux-là se mentionnent avec @. « Demander à Metabot » n'apparaît que si l'IA est configurée."
-       }
+       },
+       "gestes": [
+        "Appuie sur Entrée.",
+        "Tape « / ».",
+        "Dans le menu, clique sur « Graphique ».",
+        "En bas de la liste, sous le trait, clique sur « Nouveau graphique » (fais défiler la page si la liste est coupée).",
+        "Dans le petit menu suivant, clique sur « Nouvelle Question »."
+       ]
       },
       {
        "texte": "Calcule la moyenne par catégorie",
-       "clics": "Choisis « Sample Database », puis « Orders ». Dans la section « Résumer », clique sur « Choisissez une fonction ou une métrique », sur « Moyenne de ... », puis sur « Total ». Clique sur « Choisissez une colonne pour regrouper par », ouvre la section « Product » et clique sur « Category ».",
+       "clics": "Dans la fenêtre « Créer une nouvelle question », clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ». Dans la section « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste, clique sur « Moyenne de ... ». Dans la liste des colonnes, clique sur « Total ». Juste à droite, après « par », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste des colonnes, clique sur la section « Product » pour la déplier. Dans la section « Product », clique sur « Category ».",
        "voir": "dans la section « Résumer » : « Moyenne de Total » par « Product → Category ».",
        "t": 108,
        "phase": 6,
@@ -10931,11 +11409,21 @@
         "ancre": "creating-new-questions-in-documents",
         "titre": "Créer de nouvelles questions dans les documents",
         "extrait": "« Nouveau graphique » ouvre au choix le constructeur de requêtes (« Nouvelle Question ») ou l'éditeur SQL. Ensuite, un clic sur le titre du graphique ouvre sa question en plein écran."
-       }
+       },
+       "gestes": [
+        "Dans la fenêtre « Créer une nouvelle question », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders ».",
+        "Dans la section « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste, clique sur « Moyenne de ... ».",
+        "Dans la liste des colonnes, clique sur « Total ».",
+        "Juste à droite, après « par », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste des colonnes, clique sur la section « Product » pour la déplier.",
+        "Dans la section « Product », clique sur « Category »."
+       ]
       },
       {
        "texte": "Insère-le dans le document",
-       "clics": "En bas de la fenêtre, clique sur « Enregistrer et utiliser ».",
+       "clics": "En bas à droite de la fenêtre, clique sur « Enregistrer et utiliser ».",
        "voir": "le graphique dans le document, titré « Orders, Moyenne de Total, Regroupé par Product → Category ». Il n'existe que là, pas dans tes collections.",
        "t": 110,
        "phase": 6,
@@ -10944,11 +11432,14 @@
         "ancre": "charts-created-in-documents-only-exist-in-the-document",
         "titre": "Les graphiques créés dans les documents n’existent que dans le document",
         "extrait": "Un graphique créé sur place est enregistré dans le document seul, hors de tes collections. Supprimé du document, il est perdu pour de bon : il ne passe pas par la corbeille."
-       }
+       },
+       "gestes": [
+        "En bas à droite de la fenêtre, clique sur « Enregistrer et utiliser »."
+       ]
       },
       {
        "texte": "Enregistre le document",
-       "clics": "En haut à droite, clique sur « Sauvegarder ».",
+       "clics": "En haut, à droite du titre, clique sur « Sauvegarder ».",
        "voir": "le message « Document enregistré » : le document est à jour, avec ses deux graphiques.",
        "t": 129,
        "phase": 7,
@@ -10957,7 +11448,10 @@
         "ancre": "editing-charts",
         "titre": "Modifier des graphiques",
         "extrait": "Le menu « … » d'un graphique permet ensuite d'ajouter un texte d'accompagnement, de modifier sa visualisation ou sa requête, de le remplacer ou de télécharger ses résultats."
-       }
+       },
+       "gestes": [
+        "En haut, à droite du titre, clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -11504,7 +11998,7 @@
      "etapes": [
       {
        "texte": "Ouvre la palette de commandes",
-       "clics": "Appuie sur Ctrl + K (Cmd + K sur Mac).",
+       "clics": "Clique dans une zone vide de la page d'accueil. Appuie sur Ctrl + K (Cmd + K sur Mac).",
        "voir": "une fenêtre de recherche au centre, avec tes éléments « Récents ».",
        "t": 112,
        "phase": 5,
@@ -11513,11 +12007,15 @@
         "ancre": "command-palette",
         "titre": "Palette de commandes",
         "extrait": "La palette ne sert pas qu'à chercher : elle crée aussi de nouveaux éléments, comme un tableau de bord, et mène directement aux paramètres de ton compte ou d'administration."
-       }
+       },
+       "gestes": [
+        "Clique dans une zone vide de la page d'accueil.",
+        "Appuie sur Ctrl + K (Cmd + K sur Mac)."
+       ]
       },
       {
        "texte": "Ouvre la table Orders",
-       "clics": "Tape « orders », puis clique sur la table Orders (rangée dans Sample Database).",
+       "clics": "Tape « orders ». Dans les « Résultats », clique sur la ligne « Orders » qui affiche « Sample Database » à droite (icône de tableau).",
        "voir": "la table Orders : ses colonnes et ses lignes.",
        "piege": "Plusieurs résultats contiennent « orders » ? Prends celui qui est une table de « Sample Database », pas une question.",
        "t": 114,
@@ -11527,11 +12025,15 @@
         "ancre": "search",
         "titre": "Rechercher",
         "extrait": "La recherche porte sur les noms, descriptions et métadonnées. Avec beaucoup d'éléments, « orders » peut renvoyer des dizaines de résultats : la table Orders, mais aussi des questions qui en parlent."
-       }
+       },
+       "gestes": [
+        "Tape « orders ».",
+        "Dans les « Résultats », clique sur la ligne « Orders » qui affiche « Sample Database » à droite (icône de tableau)."
+       ]
       },
       {
        "texte": "Remonte à la base de données",
-       "clics": "En haut à gauche, au-dessus du tableau, clique sur « Sample Database ».",
+       "clics": "En haut à gauche, au-dessus du tableau, clique sur « Sample Database », juste avant « / Orders ».",
        "voir": "la page « Bases de données », avec les tables de la base en tuiles.",
        "t": 134,
        "phase": 6,
@@ -11540,11 +12042,14 @@
         "ancre": "browse-databases-and-tables",
         "titre": "Parcourir les bases de données et les tables",
         "extrait": "La barre latérale mène aussi à la liste des bases de données que tu peux interroger. La base d'exemple contient les données d'une boutique en ligne fictive, celles du tableau de bord d'exemple."
-       }
+       },
+       "gestes": [
+        "En haut à gauche, au-dessus du tableau, clique sur « Sample Database », juste avant « / Orders »."
+       ]
       },
       {
        "texte": "Ouvre la fiche de la table",
-       "clics": "Survole la tuile « Orders » et clique sur l'icône livre qui apparaît (infobulle « En savoir plus sur cette table »).",
+       "clics": "Survole la tuile « Orders ». À droite de la tuile, clique sur l'icône livre ouvert (infobulle « En savoir plus sur cette table »).",
        "voir": "une page de détails, avec « Pourquoi cette table est intéressante » et « Points à connaître à propos de cette table ».",
        "t": 138,
        "phase": 6,
@@ -11553,11 +12058,15 @@
         "ancre": "browse-your-databases",
         "titre": "Parcourir vos bases de données",
         "extrait": "Sur une table, l'icône livre ouvre sa fiche : ses champs, leurs descriptions, les questions qui l'utilisent. L'icône éclair, elle, lance une radiographie automatique de la table."
-       }
+       },
+       "gestes": [
+        "Survole la tuile « Orders ».",
+        "À droite de la tuile, clique sur l'icône livre ouvert (infobulle « En savoir plus sur cette table »)."
+       ]
       },
       {
        "texte": "Affiche les champs de la table",
-       "clics": "Dans le menu de cette page, clique sur « Champs de cette table ».",
+       "clics": "Dans le menu à gauche de la page, sous « Détails », clique sur « Champs de cette table ». Compte les champs de la liste.",
        "voir": "la liste des champs, avec leur type.",
        "t": 166,
        "phase": 7,
@@ -11566,7 +12075,11 @@
         "ancre": "database-details",
         "titre": "Détails de la base de données",
         "extrait": "La fiche d'une table montre ses champs avec leur type et leur description, des exemples de valeurs et les questions qui l'utilisent. Les administrateurs peuvent en modifier les métadonnées avec « Modifier »."
-       }
+       },
+       "gestes": [
+        "Dans le menu à gauche de la page, sous « Détails », clique sur « Champs de cette table ».",
+        "Compte les champs de la liste."
+       ]
       }
      ],
      "reponse": {
@@ -11607,7 +12120,7 @@
      "etapes": [
       {
        "texte": "Ouvre ta collection personnelle",
-       "clics": "Dans la barre latérale à gauche (icône ☰ en haut à gauche si elle est fermée), clique sur « Votre collection personnelle ».",
+       "clics": "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
        "voir": "la liste de tes questions, tableau de bord et document.",
        "t": 224,
        "phase": 8,
@@ -11616,11 +12129,15 @@
         "ancre": "exploring-collections",
         "titre": "Explorer les collections",
         "extrait": "Les collections fonctionnent comme des dossiers : en haut, les éléments épinglés ; dessous, tous les autres. Les sous-collections apparaissent dans la barre latérale."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle »."
+       ]
       },
       {
        "texte": "Épingle la question du chiffre d'affaires",
-       "clics": "Sur la ligne « Chiffre d'affaires par catégorie », clique sur les trois points « … », tout à droite, puis sur « Épingler ceci ».",
+       "clics": "Sur la ligne « Chiffre d'affaires par catégorie », tout à droite, clique sur les trois points « … ». Dans le menu, clique sur « Épingler ceci ».",
        "voir": "la question en carte, en haut de la collection.",
        "t": 246,
        "phase": 9,
@@ -11629,11 +12146,15 @@
         "ancre": "pinned-items",
         "titre": "Éléments épinglés",
         "extrait": "Un élément épinglé reste en haut de la collection, en grande carte, pour tous ceux qui la consultent. Épingler demande l'accès « Gérer » sur la collection."
-       }
+       },
+       "gestes": [
+        "Sur la ligne « Chiffre d'affaires par catégorie », tout à droite, clique sur les trois points « … ».",
+        "Dans le menu, clique sur « Épingler ceci »."
+       ]
       },
       {
        "texte": "Mets le tableau de bord en favori",
-       "clics": "Sur la ligne « Enquête sur les ventes », clique sur les trois points « … », puis sur « Ajouter aux favoris ».",
+       "clics": "Sur la ligne « Enquête sur les ventes », tout à droite, clique sur les trois points « … ». Dans le menu, clique sur « Ajouter aux favoris ».",
        "voir": "rien ne change dans la liste ; regarde la barre latérale.",
        "t": 258,
        "phase": 9,
@@ -11642,11 +12163,15 @@
         "ancre": "bookmarks",
         "titre": "Favoris",
         "extrait": "Tes favoris sont personnels : personne d'autre ne les voit. Ils remontent aussi dans tes résultats de recherche. Questions, modèles, tableaux de bord et collections peuvent être mis en favori."
-       }
+       },
+       "gestes": [
+        "Sur la ligne « Enquête sur les ventes », tout à droite, clique sur les trois points « … ».",
+        "Dans le menu, clique sur « Ajouter aux favoris »."
+       ]
       },
       {
        "texte": "Retrouve-le dans la barre latérale",
-       "clics": "Regarde la barre latérale, à gauche.",
+       "clics": "Regarde la barre latérale de gauche, entre « Examples » et « COLLECTIONS ». Repère la nouvelle section « FAVORIS » et, dessous, « Enquête sur les ventes ».",
        "voir": "« Enquête sur les ventes » sous une nouvelle section de la barre latérale.",
        "t": 264,
        "phase": 9,
@@ -11655,7 +12180,11 @@
         "ancre": "bookmarks",
         "titre": "Favoris",
         "extrait": "Les favoris s'affichent dans la barre latérale, au-dessus des collections. Si la liste s'allonge, réduis cette section ou retire des favoris par le même menu « … »."
-       }
+       },
+       "gestes": [
+        "Regarde la barre latérale de gauche, entre « Examples » et « COLLECTIONS ».",
+        "Repère la nouvelle section « FAVORIS » et, dessous, « Enquête sur les ventes »."
+       ]
       }
      ],
      "reponse": {
@@ -11834,7 +12363,7 @@
      "etapes": [
       {
        "texte": "Ouvre ton tableau de bord",
-       "clics": "Dans la barre latérale à gauche (icône ☰ en haut à gauche si elle est fermée), clique sur « Votre collection personnelle », puis sur le tableau de bord « Enquête sur les ventes ». Clique ensuite dans une zone vide du tableau de bord, hors de toute carte.",
+       "clics": "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ». Clique dans une zone vide du tableau de bord, à droite des cartes, hors de toute carte et de tout champ.",
        "voir": "le tableau de bord, avec « Onglet 1 » et « Onglet 2 » en haut.",
        "piege": "Si le curseur clignote dans un champ (recherche, filtre), les touches s'y écrivent au lieu d'agir. Clique d'abord dans une zone vide.",
        "t": 3,
@@ -11844,11 +12373,17 @@
         "ancre": "global",
         "titre": "Général",
         "extrait": "Certains raccourcis marchent partout : g puis p ouvre ta collection personnelle, g puis h ramène à l'accueil. Ils évitent de passer par la barre latérale."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale de gauche est fermée, clique sur l'icône ☰, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ».",
+        "Clique dans une zone vide du tableau de bord, à droite des cartes, hors de toute carte et de tout champ."
+       ]
       },
       {
        "texte": "Change d'onglet au clavier",
-       "clics": "Appuie sur la touche 2, puis sur la touche 1. Sur un clavier AZERTY, utilise les chiffres du pavé numérique (Verr Num allumé).",
+       "clics": "Appuie sur la touche « 2 » (sur un clavier AZERTY : le 2 du pavé numérique, Verr Num allumé). Regarde les onglets, en haut : « Onglet 2 » est ouvert. Appuie sur la touche « 1 » (sur un clavier AZERTY : le 1 du pavé numérique).",
        "voir": "« Onglet 2 » s'ouvre, puis « Onglet 1 ».",
        "piege": "Sur un clavier AZERTY, les chiffres du haut ne marchent pas, même avec Maj : Metabase attend la touche chiffre seule. Passe par le pavé numérique.",
        "t": 5,
@@ -11858,11 +12393,16 @@
         "ancre": "dashboard",
         "titre": "Tableau de bord",
         "extrait": "Sur un tableau de bord, les chiffres 1, 2, 3… changent d'onglet. D'autres touches seules y agissent aussi : e pour modifier le tableau de bord, s pour l'enregistrer, f pour ajouter un filtre."
-       }
+       },
+       "gestes": [
+        "Appuie sur la touche « 2 » (sur un clavier AZERTY : le 2 du pavé numérique, Verr Num allumé).",
+        "Regarde les onglets, en haut : « Onglet 2 » est ouvert.",
+        "Appuie sur la touche « 1 » (sur un clavier AZERTY : le 1 du pavé numérique)."
+       ]
       },
       {
        "texte": "Masque puis affiche la barre latérale",
-       "clics": "Appuie sur Ctrl + « . » (sur un clavier AZERTY : Ctrl + Maj + « ; »), puis recommence. Sur un clavier anglais, la touche « [ » de la vidéo fait la même chose.",
+       "clics": "Appuie sur Ctrl + « . » (sur un clavier AZERTY : Ctrl + Maj + « ; »). Regarde à gauche : la barre latérale s'est ouverte (ou fermée, si elle était ouverte). Appuie de nouveau sur Ctrl + « . » (AZERTY : Ctrl + Maj + « ; »).",
        "voir": "la barre latérale de gauche s'ouvre, puis se referme (ou l'inverse, si elle était déjà ouverte).",
        "piege": "Sur un clavier AZERTY, « [ » (AltGr + 5) ne marche pas : Metabase ignore la touche quand Ctrl ou Alt est enfoncé. La fenêtre « Raccourcis » (étape 4) indique les deux touches : « [ » et « Ctrl . ».",
        "t": 11,
@@ -11872,11 +12412,16 @@
         "ancre": "global",
         "titre": "Général",
         "extrait": "Sur un clavier anglais, « [ » affiche ou masque la barre latérale. C'est un raccourci général, valable sur toutes les pages, comme c puis q pour créer une question."
-       }
+       },
+       "gestes": [
+        "Appuie sur Ctrl + « . » (sur un clavier AZERTY : Ctrl + Maj + « ; »).",
+        "Regarde à gauche : la barre latérale s'est ouverte (ou fermée, si elle était ouverte).",
+        "Appuie de nouveau sur Ctrl + « . » (AZERTY : Ctrl + Maj + « ; »)."
+       ]
       },
       {
        "texte": "Affiche tous les raccourcis",
-       "clics": "Appuie sur « ? » (Maj + la touche virgule sur un clavier AZERTY).",
+       "clics": "Appuie sur « ? » (sur un clavier AZERTY : Maj + la touche virgule). Dans la fenêtre « Raccourcis », ouverte sur « Général », regarde les rubriques à gauche : « Tableaux de bord », « Collections », « Questions »…",
        "voir": "une fenêtre « Raccourcis », ouverte sur « Général », avec à gauche « Tableaux de bord », « Collections », « Questions »…",
        "t": 21,
        "phase": 3,
@@ -11885,7 +12430,11 @@
         "ancre": null,
         "titre": "Raccourcis clavier",
         "extrait": "Les raccourcis changent selon la page où tu es. La liste s'ouvre aussi sans clavier : icône de profil en haut à droite, Aide, puis Raccourcis clavier."
-       }
+       },
+       "gestes": [
+        "Appuie sur « ? » (sur un clavier AZERTY : Maj + la touche virgule).",
+        "Dans la fenêtre « Raccourcis », ouverte sur « Général », regarde les rubriques à gauche : « Tableaux de bord », « Collections », « Questions »…"
+       ]
       }
      ],
      "reponse": {
