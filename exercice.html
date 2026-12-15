@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercice · Formation Metabase</title>
+<link rel="icon" href="assets/img/metabase.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="lien-evitement" href="#mission">Aller à la mission</a>
+<header class="entete" id="entete"><div class="barre" id="barre"></div></header>
+<div class="exo-grille" id="page">
+  <main id="emplacement">
+    <section class="exo" id="mission" aria-live="polite" tabindex="-1"></section>
+    <div class="vide-pip" id="vide-pip" hidden>
+      <p><strong>La mission flotte au-dessus de Metabase.</strong><br>Coche tes étapes dans la fenêtre flottante. Ferme-la pour ramener la mission ici, à la même étape.</p>
+      <button type="button" class="btn btn-contour" id="ramener">Ramener la mission dans la page</button>
+    </div>
+    <p class="info-fenetre" id="info-fenetre" hidden></p>
+  </main>
+  <aside class="panneau" id="panneau" aria-label="Documentation et vidéo de l’étape">
+    <div class="recherche" role="search">
+      <label class="sr" for="q">Chercher dans la documentation</label>
+      <span id="loupe"></span>
+      <input id="q" type="search" placeholder="Chercher dans la documentation" autocomplete="off">
+      <ul class="resultats" id="resultats" hidden></ul>
+    </div>
+    <div id="doc-etape"></div>
+    <hr>
+    <p class="k"><span class="pt" aria-hidden="true"></span><span id="video-k"></span></p>
+    <div class="mini-video"><iframe id="mini" title="Passage vidéo de l’étape" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="legende-video" id="legende"></p>
+    <p class="note" id="note-video"></p>
+  </aside>
+</div>
+<script src="donnees/config.js"></script>
+<script src="donnees/formation.js"></script>
+<script src="donnees/recherche.js"></script>
+<script src="assets/js/vendor/peertube-player.min.js"></script>
+<script src="assets/js/commun.js"></script>
+<script src="assets/js/exercice.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formation Metabase · Métropole de Lyon</title>
+<link rel="icon" href="assets/img/metabase.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete"><div class="barre" id="barre"></div></header>
+<main id="contenu" class="accueil">
+  <div class="hero">
+    <div>
+      <p class="surtitre" id="surtitre"></p>
+      <h1 id="titre"></h1>
+      <p class="pres" id="presentation"></p>
+    </div>
+    <aside class="deux-ecrans" aria-labelledby="deux-ecrans-titre">
+      <div class="ecrans" aria-hidden="true">
+        <figure>
+          <svg viewBox="0 0 80 70"><rect x="3" y="3" width="74" height="50" rx="3" fill="#fff" stroke="#1A1A1A" stroke-width="3"/><rect x="14" y="36" width="7" height="10" fill="#509EE3"/><rect x="25" y="26" width="7" height="20" fill="#509EE3"/><rect x="36" y="16" width="7" height="30" fill="#509EE3"/><rect x="47" y="28" width="7" height="18" fill="#509EE3"/><rect x="58" y="20" width="7" height="26" fill="#509EE3"/><path d="M40 53v8M26 64h28" stroke="#1A1A1A" stroke-width="3"/></svg>
+          Metabase
+        </figure>
+        <figure>
+          <svg viewBox="0 0 80 70"><rect x="3" y="3" width="74" height="50" rx="3" fill="#fff" stroke="#1A1A1A" stroke-width="3"/><rect x="10" y="12" width="32" height="22" fill="#E4002B"/><path d="M22 17l10 6-10 6z" fill="#fff"/><path d="M48 15h22M48 23h22M48 31h16M10 42h60" stroke="#1A1A1A" stroke-width="3"/><path d="M40 53v8M26 64h28" stroke="#1A1A1A" stroke-width="3"/></svg>
+          La formation
+        </figure>
+      </div>
+      <div><h2 id="deux-ecrans-titre"></h2><p id="deux-ecrans-texte"></p></div>
+    </aside>
+  </div>
+
+  <div class="choix">
+    <section aria-labelledby="t-parcours">
+      <h2 id="t-parcours"><span class="num">1.</span> Ton parcours</h2>
+      <p class="aide-titre">La quantité de vidéos et leur niveau d’approfondissement.</p>
+      <div class="cartes-parcours" role="radiogroup" aria-labelledby="t-parcours" id="parcours"></div>
+    </section>
+    <section aria-labelledby="t-aide">
+      <h2 id="t-aide"><span class="num">2.</span> Les exercices</h2>
+      <p class="aide-titre">Combien d’aide veux-tu ? Tu pourras changer dans chaque exercice.</p>
+      <div class="cartes-aide" role="radiogroup" aria-labelledby="t-aide" id="aides"></div>
+    </section>
+  </div>
+
+  <div class="recap" aria-live="polite">
+    <div><div class="lbl">Ton choix</div><div class="val" id="recap"></div></div>
+    <span class="espace"></span>
+    <a class="btn btn-rouge" id="commencer" href="#">Commencer la formation <span id="fl"></span></a>
+  </div>
+  <p class="reprendre" id="reprendre" hidden></p>
+</main>
+<p class="pied" id="pied"></p>
+<script src="donnees/config.js"></script>
+<script src="donnees/formation.js"></script>
+<script src="assets/js/commun.js"></script>
+<script src="assets/js/accueil.js"></script>
+</body>
+</html>
