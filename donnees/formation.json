@@ -14893,7 +14893,9 @@
      "erreurs": {
       "5061": "C'est le nombre de commandes de Widget. Lis la ligne de la moyenne de Total, dans la même infobulle.",
       "83": "Presque : arrondis à l'unité la plus proche, au lieu de couper les décimales.",
-      "75": "C'est le panier moyen d'une autre catégorie. Place la souris sur la barre Widget."
+      "75": "C'est le panier moyen d'une autre catégorie. Place la souris sur la barre Widget.",
+      "83.71": "Arrondis à l'unité : la réponse attend un nombre entier. Ici le point sépare les décimales (format anglais).",
+      "83,71": "Arrondis à l'unité : la réponse attend un nombre entier, sans décimales."
      },
      "verifie": true,
      "video_url": "https://videos.grandlyon.com/w/eGEkYqgB14XbtHhd4ZPogK?start=49",
@@ -15558,7 +15560,7 @@
       },
       {
        "texte": "Affiche des barres",
-       "clics": "Clique sur « Visualiser ». Puis clique sur « Visualisation », en bas à gauche, ouvre « Autres graphiques » et choisis « Barres ».",
+       "clics": "Clique sur « Visualiser ». Puis clique sur « Visualisation », en bas à gauche, et choisis « Barres » dans la liste « Autres graphiques » (déjà dépliée, puisque la question est en courbe).",
        "voir": "deux barres côte à côte pour chaque mois de l'année en cours (les premiers mois de la base n'ont pas de barre « Il y a 1 an »).",
        "t": 200,
        "phase": 7,
@@ -15862,7 +15864,7 @@
       },
       {
        "texte": "Filtre en dessinant un rectangle",
-       "clics": "En haut à droite de la carte, clique sur « Dessiner un rectangle pour filtrer ». Maintiens le clic et trace un rectangle autour d'un État, par exemple le Kansas, au centre du pays.",
+       "clics": "Passe la souris sur la carte : deux boutons apparaissent en haut à droite. Clique sur « Dessiner un rectangle pour filtrer ». Maintiens le clic et trace un rectangle autour d'un État, par exemple le Kansas, au centre du pays.",
        "voir": "une pastille « Latitude est compris entre … et Longitude est compris entre … » au-dessus du graphique, et beaucoup moins d'épingles.",
        "t": 59,
        "phase": 3,
@@ -17243,7 +17245,7 @@
       },
       {
        "texte": "Enregistre-la dans le tableau de bord",
-       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans « Nom », tape Note moyenne par catégorie. Clique sur le champ « Où souhaitez-vous enregistrer ceci ? », ouvre « Collection personnelle de … » (ta collection personnelle), clique sur le tableau de bord « Enquête sur les ventes », puis sur « Sélectionner ce tableau de bord ». Clique sur « Sauvegarder » ; à « Dans quel onglet l'enregistrer ? », garde « Onglet 1 ». Le tableau de bord s'ouvre en mode édition : clique encore sur « Sauvegarder », en haut à droite.",
+       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans « Nom », tape Note moyenne par catégorie. Clique sur le champ « Où souhaitez-vous enregistrer ceci ? », ouvre « Collection personnelle de … » (ta collection personnelle), clique sur le tableau de bord « Enquête sur les ventes », puis sur « Sélectionner ce tableau de bord ». Clique sur « Sauvegarder » ; à « Dans quel onglet l’enregistrer ? », garde « Onglet 1 ». Le tableau de bord s'ouvre en mode édition : clique encore sur « Sauvegarder », en haut à droite.",
        "voir": "« Enquête sur les ventes » avec la nouvelle carte « Note moyenne par catégorie », placée d'office.",
        "t": 85,
        "phase": 4,
@@ -17647,7 +17649,7 @@
       {
        "texte": "Ouvre le comportement au clic de la carte",
        "clics": "En haut à droite, clique sur le crayon « Modifier le tableau de bord ». Dans « Onglet 1 », survole la carte « Commandes par État » et clique sur l'icône « Comportement au clic », en haut à droite de la carte.",
-       "voir": "un panneau à droite, avec « Ouvrir le menu d'exploration détaillée Metabase » choisi par défaut.",
+       "voir": "un panneau à droite, avec « Ouvrir le menu d’exploration détaillée Metabase » choisi par défaut.",
        "t": 50,
        "phase": 3,
        "doc": {
@@ -17765,8 +17767,8 @@
      "etapes": [
       {
        "texte": "Ajoute un filtre sur la ville",
-       "clics": "En mode édition (crayon « Modifier le tableau de bord », en haut à droite), clique sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre ») et choisis « Emplacement ». Dans le panneau de droite, dans « Libellé », tape Ville. Sur une carte qui affiche « Sélectionner... », clique dessus et choisis « City », section « User » : Metabase relie aussi les autres cartes (message « Connexion automatique »).",
-       "voir": "un nouveau filtre « Ville » en haut, et « User.City » sur chaque carte reliée.",
+       "clics": "En mode édition (crayon « Modifier le tableau de bord », en haut à droite), clique sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre ») et choisis « Emplacement ». Dans le panneau de droite, dans « Libellé », tape Ville. Sur une carte qui affiche « Sélectionner... », clique dessus et choisis « City », section « User ». En bas à gauche, un message propose de relier les autres cartes de l'onglet : clique sur « Connexion automatique ».",
+       "voir": "un nouveau filtre « Ville » en haut, et « User.City » sur les cartes reliées, avec la mention « Connecté automatiquement ».",
        "piege": "Ne crée pas de second filtre « État » : celui de la leçon 19 est déjà là, relié à State.",
        "t": 136,
        "phase": 5,
@@ -17774,7 +17776,7 @@
         "chemin": "doc_fr/dashboards/filters.html",
         "ancre": "auto-connecting-filters-to-cards",
         "titre": "Connexion automatique des filtres aux cartes",
-        "extrait": "Metabase propose de connecter le filtre aux autres cartes qui contiennent le même champ, y compris sur d'autres onglets ; un clic sur la notification annule cette connexion automatique."
+        "extrait": "Metabase propose de connecter le filtre aux autres cartes de l'onglet qui contiennent le même champ : clique sur « Connexion automatique », dans la notification, pour accepter."
        }
       },
       {
@@ -18202,7 +18204,7 @@
       },
       {
        "texte": "Vise le tableau de bord de la fiche",
-       "clics": "Clique sur « Aller vers une destination personnalisée », puis, à « Lier à », sur « Tableau de bord ». Dans « Choisir un tableau de bord vers lequel créer un lien », prends « Fiche catégorie », dans ta collection personnelle.",
+       "clics": "Clique sur « Aller vers une destination personnalisée », puis, à « Lier à », sur « Tableau de bord ». Dans « Choisir un tableau de bord vers lequel créer un lien », clique sur « Collection personnelle de … » (ta collection personnelle), puis sur « Fiche catégorie ».",
        "voir": "sous la destination, la liste des filtres de la fiche, dont « Catégorie ».",
        "t": 50,
        "phase": 3,
@@ -18628,7 +18630,7 @@
       },
       {
        "texte": "Garde l'événement sur la question",
-       "clics": "Survole l'icône pour voir son nom et sa date. Si le bouton « Sauvegarder » est de nouveau actif en haut à droite, clique dessus et choisis « Remplacer la question d’origine ».",
+       "clics": "Survole l'icône pour voir son nom et sa date. Le bouton « Sauvegarder » est réapparu en haut à droite : clique dessus, garde « Remplacer la question d’origine » et clique sur « Sauvegarder ». Sans cela, l'événement est masqué à la prochaine ouverture de la question.",
        "voir": "la question enregistrée, l'événement toujours sous l'axe.",
        "t": 127,
        "phase": 5,
