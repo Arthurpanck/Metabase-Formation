@@ -55,7 +55,7 @@ de la phase suivante.
 | `ecran` | `motion`, `metabase` ou `mixte`. |
 | `titre` | 2 à 7 mots. |
 | `resume` | Une phrase. |
-| `chapitre` | Indice, à partir de 0, du chapitre de `chapitres[]` qui tombe dans la phase, ou `null`. |
+| `chapitre` | Indice, à partir de 0, du chapitre de `chapitres[]` que la phase illustre, ou `null`. Les chapitres sont calés sur la voix : 9 d'entre eux commencent 1 à 3 s avant leur phase. |
 | `video_url` | L'URL PeerTube qui démarre au début de la phase. |
 
 ## Mission (`missions[]`)

@@ -173,10 +173,59 @@ sont restées dans l'espace de travail de la session (non versionnées).
 
 - **Sources** : transcriptions datées des 59 vidéos publiées pour les chapitres et `video_t` ; textes des voix,
   scénarios rejoués et glossaire 0.65 pour la première rédaction ; écran de la 64 pour la version finale.
-- **`video.ref`** : aucun identifiant PeerTube disponible ; le champ contient le chemin du fichier dans
-  `videos_fr_entreprise/` (ex. `1-debutant/04 - ….mp4`), à remplacer par l'URL PeerTube.
+- **`video.ref`** : chemin du fichier dans `videos_fr_entreprise/`. Les liens PeerTube sont dans `video.peertube`
+  (voir plus bas).
 - **Données** : aucune réponse ne dépend d'une année ni d'une date relative. Deux produits distincts s'appellent
   « Incredible Aluminum Knife » : regroupé par Title, ce nom passe en tête (17 186,82 $) devant Rustic Paper Bench ;
   aucun exercice ne pose cette question. Le chiffre d'affaires de Widget (423 667,4975 $) s'affiche 423 667 sans décimale.
 - **Le seul signalement du contrôle automatique** est la date d'exemple « 31/01/2024 » du quiz sur l'import CSV, qui porte
   sur le format d'écriture d'une date et non sur les données.
+
+## Plateforme : vidéos PeerTube, phases et documentation
+
+Le format des champs ajoutés est décrit dans [`FORMAT.md`](FORMAT.md).
+
+- **PeerTube** : la chaîne `formation__interne` de videos.grandlyon.com contient trois playlists publiques,
+  « Tutoriel Metabase - Debutant / Intermédiaire / Avancé », avec 28, 21 et 10 vidéos. Les 59 vidéos correspondent
+  aux leçons par rang, par titre exact et par durée, avec au plus 1 s d'écart avec les fichiers de
+  `videos_fr_entreprise/`. Les horodatages des transcriptions restent donc valables en ligne. Chaque leçon reçoit
+  l'URL de lecture, l'embed, la miniature et la position dans la playlist. Les chapitres, les phases et les missions
+  ont une `video_url` en `?start=<s>`.
+- **Phases** : 616 phases contiguës, de 6 à 12 par vidéo, qui couvrent chaque vidéo de 0 à la fin. On compte 337
+  démonstrations, 63 concepts, 55 introductions, 43 récapitulatifs, 59 miniatures et 59 fins.
+  - Méthode : la transcription de l'audio livré, plus des planches-contacts à une image toutes les 3 s, toutes
+    regardées, plus la détection des changements de plan.
+  - Chaque mission pointe vers les phases qui montrent son geste.
+  - Neuf chapitres du Débutant 10 à 15 sont calés sur la voix, 1 à 3 s avant leur phase visuelle. Ils sont rattachés à
+    la phase qu'ils annoncent.
+- **Documentation** : 375 liens vers `doc_fr/` (105 pages distinctes), tous vérifiés (page et ancre présentes).
+  - Pour chaque leçon, 1 à 3 pages : une page principale, puis des compléments, souvent un tutoriel Learn. Cela fait
+    156 liens.
+  - Pour chaque mission, 1 ou 2 liens au plus près du geste. Cela fait 219 liens, dont 215 vers une section précise.
+- **`video_t` corrigés** grâce aux phases. Dix instants tombaient un peu avant le geste, ou dans une animation qui le
+  précède :
+  - 02-04 M2 : 1:37 ;
+  - 04-12 M1 : 1:05 ;
+  - 04-15 M1 et M2 : 0:14 et 0:26 ;
+  - 05-20 M1 : 1:11 ;
+  - 09-35 M1 et M2 : 1:15 et 1:07 ;
+  - 11-45 M2 : 2:18 ;
+  - 11-46 M2 et M3 : 0:36 et 2:06.
+- **La vidéo ne montre pas tout ce que demande la mission.** C'est voulu : la mission transpose le geste sur le fil
+  rouge. Les cas à connaître pour l'aide en ligne :
+  - 02-05 : Orders par Category n'est pas montré (la vidéo travaille sur Accounts) ;
+  - 04-08 : la vidéo visite un tableau de bord tout fait ;
+  - 06-23 : la ligne d'objectif n'est pas tracée dans la vidéo ;
+  - 10-44 M1 et 11-46 M1 : la préparation de la question ou de la fiche n'est pas filmée ;
+  - plusieurs vidéos utilisent d'autres données : PostgreSQL en 08-30, Invoices en 09-34 et 10-42, Taco Shop en 04-11.
+- **Écarts entre la doc v65 et l'écran 64**, à garder en tête quand on renvoie vers la doc :
+  - la doc dit « Studio de données » là où la 64 dit Admin › « Métadonnées des tables » ;
+  - la doc dit « Afficher l'éditeur », l'écran « Éditeur » ;
+  - la doc dit « Explorateur de fonctions », l'écran « Navigateur de fonctions » ;
+  - la doc dit « Carte en grille », la vidéo « carte de chaleur » ;
+  - l'accès aux abonnements et l'export non formaté (touche Alt en v65, case « Conserver les données formatées » en 64)
+    diffèrent ;
+  - la page Modèles parle des transformations, et la page Métriques du Studio de données ;
+  - « Nombre compact » n'est décrit nulle part.
+- **Défaut d'interface vu dans la vidéo 16-59** (à 3:01) : les onglets Tâches et Exécutions de « Transformation des
+  données » s'affichent tous les deux « Exécutions ». C'est la traduction française de la 64.
