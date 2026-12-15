@@ -13,7 +13,7 @@
 | D11 | Un responsable des opérations (autre direction) utilise la métrique commerciale | OK (référentiel commun) | [['COM-NORD', 15319800.0], ['COM-SUD', 15302000.0]] | oui |
 | D12 | Le Comité publie une question et un tableau de bord de référence avec filtre « Délégation » | 200 | 200 | oui |
 | D13 | Un commercial filtre le tableau de bord de référence sur COM-SUD | ≈ 15,3 M€ | 15302000.0 | oui |
-| D14 | Le Comité épingle la métrique ; le commercial la voit épinglée | épinglée | ['✅ TEST-D CA HT'] | oui |
+| D14 | Le Comité épingle la métrique ; le commercial la voit épinglée | épinglée | ['✅ CA HT', '✅ TEST-D CA HT'] | oui |
 | D15 | Un commercial duplique une question homologuée dans son atelier sous un nom « ✅ … » | possible (pas de verrou) | copie sur place 403 ; duplication dans l'atelier 200 | oui |
 | D16 | Lucas (Comité ET référent) homologue sa propre métrique | techniquement possible | 200 | oui |
 | D17 | Le contrôle détecte le faux « ✅ » rangé hors référentiel | NOM TROMPEUR | détecté | oui |
@@ -25,5 +25,5 @@
 | D23 | Modifier le MODÈLE source (même par un admin) fait dériver les métriques, questions et tableaux qui en dépendent | DÉRIVE en cascade | 5 éléments | oui |
 | D24 | Restauration en cascade : modèle et métrique reviennent | [[30621800.0]] | [[30621800.0]] | oui |
 | D25 | Mise à la corbeille d'une métrique homologuée : signalée « SORTI DU RÉFÉRENTIEL » | SORTI | détecté | oui |
-| D26 | Un commercial consulte le catalogue (statuts de contrôle) dans la vitrine | OK | [['AUTO-HOMOLOGATION', 2], ['OK', 2], ['SORTI DU RÉFÉRENTIEL | oui |
+| D26 | Un commercial consulte le catalogue (statuts de contrôle) dans la vitrine | OK | [['AUTO-HOMOLOGATION', 2], ['OK', 19], ['SORTI DU RÉFÉRENTIE | oui |
 | D27 | La recherche Metabase trouve-t-elle les éléments préfixés « ✅ » ? | non (l'emoji est ignoré) | aucun résultat | oui |

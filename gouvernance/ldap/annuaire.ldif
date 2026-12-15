@@ -270,9 +270,34 @@ cn: svc-ops-log-transport
 description: Service OPS-LOG-TRANSPORT (nouveau)
 member: uid=nlambert,ou=people,dc=altair,dc=local
 
-dn: cn=comite-data,ou=groups,dc=altair,dc=local
+dn: cn=comite-data-transverse,ou=groups,dc=altair,dc=local
 objectClass: groupOfNames
-cn: comite-data
-description: Comité data : homologation des métriques, modèles et questions de référence
+cn: comite-data-transverse
+description: Comité data – Transverse : responsables de l'homologation du domaine
 member: uid=lfournier,ou=people,dc=altair,dc=local
 member: uid=mgarcia,ou=people,dc=altair,dc=local
+
+dn: cn=comite-data-commercial,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: comite-data-commercial
+description: Comité data – Commercial : responsables de l'homologation du domaine
+member: uid=cmartin,ou=people,dc=altair,dc=local
+member: uid=lfournier,ou=people,dc=altair,dc=local
+
+dn: cn=comite-data-finance,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: comite-data-finance
+description: Comité data – Finance : responsables de l'homologation du domaine
+member: uid=jpetit,ou=people,dc=altair,dc=local
+
+dn: cn=comite-data-rh,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: comite-data-rh
+description: Comité data – RH : responsables de l'homologation du domaine
+member: uid=mgarcia,ou=people,dc=altair,dc=local
+
+dn: cn=comite-data-operations,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: comite-data-operations
+description: Comité data – Opérations : responsables de l'homologation du domaine
+member: uid=nlambert,ou=people,dc=altair,dc=local

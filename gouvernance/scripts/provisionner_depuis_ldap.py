@@ -10,7 +10,7 @@ pas de création de collections). Ce script, à lancer à chaque changement d'or
   5. désactive dans Metabase les comptes LDAP absents de l'annuaire (OSS ne le fait pas).
 Usage : python3 provisionner_depuis_ldap.py [--appliquer]   (sans option : simulation, affiche le plan)
 """
-import sys, re
+import sys, re, os, json
 from ldap3 import Server, Connection, SUBTREE
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from commun import req, groups, LB
@@ -29,6 +29,16 @@ for cn in ldap_groups:
     if m:
         d, dl, s = (x.upper() for x in m.groups())
         svc[cn] = (d, f"{d}-{dl}", f"{d}-{dl}-{s}")
+DOMAINES = json.load(open(__file__.rsplit("/", 2)[0] + "/config/domaines.json")) if os.path.exists(__file__.rsplit("/", 2)[0] + "/config/domaines.json") else {}
+
+def nom_comite(cn):
+    """comite-data-<domaine> -> « Comité data – <Libellé> » (domaines.json) ; comite-<x> -> « Comité <x> »."""
+    rest = cn[len("comite-"):]
+    if rest.startswith("data-"):
+        cle = rest[5:]
+        return "Comité data – " + (DOMAINES.get(cle, {}).get("libelle") or cle.capitalize())
+    return "Comité " + rest
+
 wanted = set()
 for d, dl, s in svc.values():
     wanted |= {f"Dir {d}", f"Del {dl}", f"Svc {s}"}
@@ -38,7 +48,7 @@ for cn in ldap_groups:
     if cn.startswith("encadrement-"):
         wanted.add("Encadrement " + cn[len("encadrement-"):].upper())
     if cn.startswith("comite-"):
-        wanted.add("Comité " + cn[len("comite-"):])
+        wanted.add(nom_comite(cn))
 existing = groups()
 for name in sorted(wanted - set(existing)):
     plan.append(f"créer le groupe Metabase « {name} »")
@@ -53,7 +63,7 @@ for cn in ldap_groups:
     if cn.startswith("encadrement-"):
         mappings[f"cn={cn},ou=groups,{LB}"] = ["Encadrement " + cn[12:].upper()]
     if cn.startswith("comite-"):
-        mappings[f"cn={cn},ou=groups,{LB}"] = ["Comité " + cn[7:]]
+        mappings[f"cn={cn},ou=groups,{LB}"] = [nom_comite(cn)]
     if re.fullmatch(r"dir-[a-z]+", cn):  # membres directs d'une direction (directeurs)
         mappings[f"cn={cn},ou=groups,{LB}"] = [f"Dir {cn[4:].upper()}"]
 for k, v in sorted(mappings.items()):
@@ -89,5 +99,27 @@ for u in users["data"]:
         plan.append(f"désactiver {u['email']} (absent du LDAP ; ses sessions restent sinon valides jusqu'à expiration)")
         if APPLY:
             req("DELETE", f"/api/user/{u['id']}")
+# membres des groupes de RÔLE (comités, référents) : synchronisés chaque nuit, sans attendre la connexion
+# (la synchronisation LDAP de Metabase OSS n'agit qu'à la connexion : un responsable retiré garderait ses droits d'écriture)
+role_groups = {cn: e for cn, e in ldap_groups.items() if cn.startswith(("comite-", "referents-data-"))}
+existing = groups()
+s, allu = req("GET", "/api/user?include_deactivated=false")
+uid2id = {u["email"].split("@")[0]: u["id"] for u in allu["data"]}
+for cn, e in sorted(role_groups.items()):
+    nom = mappings.get(f"cn={cn},ou=groups,{LB}", [None])[0]
+    if not nom or nom not in existing:
+        continue
+    voulus = {re.match(r"uid=([^,]+)", str(m)).group(1) for m in (e.member.values if e.member else [])}
+    voulus = {u for u in voulus if u in uid2id}                 # comptes déjà créés dans Metabase
+    s, gd = req("GET", f"/api/permissions/group/{existing[nom]}")
+    actuels = {m["email"].split("@")[0]: m["membership_id"] for m in gd.get("members", [])}
+    for u in sorted(voulus - set(actuels)):
+        plan.append(f"ajouter {u} au groupe « {nom} »")
+        if APPLY:
+            req("POST", "/api/permissions/membership", {"group_id": existing[nom], "user_id": uid2id[u]})
+    for u in sorted(set(actuels) - voulus):
+        plan.append(f"retirer {u} du groupe « {nom} » (absent du groupe LDAP {cn})")
+        if APPLY:
+            req("DELETE", f"/api/permissions/membership/{actuels[u]}")
 print(("APPLIQUÉ" if APPLY else "SIMULATION") + f" : {len(plan)} actions")
 print("\n".join("- " + p for p in plan))

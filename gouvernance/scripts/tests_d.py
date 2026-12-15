@@ -23,6 +23,21 @@ def controle(*args):
 F = lambda n, t="type/Text": ["field", n, {"base-type": t}]
 FICHE = lambda d: (f"DÉFINITION : {d} | CALCUL : voir requête | SOURCE : modèle homologué | PÉRIMÈTRE : Direction commerciale | "
                    "PROPRIÉTAIRE : Claire Martin | HOMOLOGUÉ PAR : Comité data | VERSION : v1 du 14/12/2026")
+# Scénario D : la référente auteure n'est PAS membre du comité de son domaine. Depuis la gouvernance E (comités par domaine),
+# Claire est membre du Comité data – Commercial : on l'en retire le temps des tests (LDAP + synchronisation), puis on la remet.
+from ldap3 import Server, Connection, MODIFY_ADD, MODIFY_DELETE
+import atexit
+_ldap = Connection(Server("localhost", port=389), f"cn=admin,{LB}", "ldapadmin", auto_bind=True)
+_g = f"cn=comite-data-commercial,ou=groups,{LB}"
+_ldap.search(_g, "(member=uid=cmartin,ou=people," + LB + ")")
+if _ldap.entries:
+    _ldap.modify(_g, {"member": [(MODIFY_DELETE, [f"uid=cmartin,ou=people,{LB}"])]})
+    subprocess.run(["python3", BASE + "/scripts/provisionner_depuis_ldap.py", "--appliquer"], capture_output=True)
+    def _remettre():
+        _ldap.modify(_g, {"member": [(MODIFY_ADD, [f"uid=cmartin,ou=people,{LB}"])]})
+        subprocess.run(["python3", BASE + "/scripts/provisionner_depuis_ldap.py", "--appliquer"], capture_output=True)
+        print("Claire remise dans le Comité data – Commercial")
+    atexit.register(_remettre)
 for u in ["cmartin", "lfournier", "mgarcia", "kbenali", "sleroy", "tnguyen"]:
     login(u)
 
@@ -39,15 +54,15 @@ s, met = as_("cmartin", "POST", "/api/card", {"name": "TEST-D CA HT", "type": "m
     "collection_id": C["lib-Commercial"], "visualization_settings": {}, "dataset_query": mq, "description": FICHE("chiffre d'affaires hors taxes")})
 check("D02", "La référente propose une métrique candidate (sur le modèle)", "200", s, s == 200); created.append(("card", met["id"]))
 s, r = as_("cmartin", "POST", "/api/card", {"name": "TEST-D direct", "type": "metric", "display": "scalar",
-    "collection_id": C["ref-metriques"], "visualization_settings": {}, "dataset_query": mq})
+    "collection_id": C["ref-commercial-metriques"], "visualization_settings": {}, "dataset_query": mq})
 check("D03", "La référente enregistre directement dans le Référentiel homologué", "403", s, s == 403)
 if s == 200: created.append(("card", r["id"]))
-s, r = as_("cmartin", "PUT", f"/api/card/{met['id']}", {"collection_id": C["ref-metriques"]})
+s, r = as_("cmartin", "PUT", f"/api/card/{met['id']}", {"collection_id": C["ref-commercial-metriques"]})
 check("D04", "La référente déplace elle-même sa métrique dans le Référentiel", "403", s, s == 403)
 
 # --- Homologation par le Comité (Marie) -----------------------------------------------------
-s1, _ = as_("mgarcia", "PUT", f"/api/card/{mod['id']}", {"collection_id": C["ref-modeles"], "name": "✅ TEST-D [Modèle] Ventes"})
-s2, _ = as_("mgarcia", "PUT", f"/api/card/{met['id']}", {"collection_id": C["ref-metriques"], "name": "✅ TEST-D CA HT"})
+s1, _ = as_("mgarcia", "PUT", f"/api/card/{mod['id']}", {"collection_id": C["ref-commercial-modeles"], "name": "✅ TEST-D [Modèle] Ventes"})
+s2, _ = as_("mgarcia", "PUT", f"/api/card/{met['id']}", {"collection_id": C["ref-commercial-metriques"], "name": "✅ TEST-D CA HT"})
 check("D05", "Le Comité data homologue (déplace + préfixe ✅) le modèle et la métrique", "200/200", f"{s1}/{s2}", s1 == 200 and s2 == 200)
 s, r = as_("kbenali", "POST", f"/api/card/{met['id']}/query", {})
 check("D06", "Un commercial (sans droit sur les tables) exécute la métrique homologuée", "OK", rows(r), ok_q(r))
@@ -71,9 +86,9 @@ check("D11", "Un responsable des opérations (autre direction) utilise la métri
 qref = {"database": 2, "type": "query", "query": {"source-table": SRC, "aggregation": [["metric", met["id"]]],
         "breakout": [["field", "date_vente", {"base-type": "type/Date", "temporal-unit": "month"}]]}}
 s, qr = as_("mgarcia", "POST", "/api/card", {"name": "✅ TEST-D CA HT par mois", "type": "question", "display": "line",
-    "collection_id": C["ref-questions"], "visualization_settings": {}, "dataset_query": qref, "description": FICHE("CA HT mensuel")})
+    "collection_id": C["ref-commercial-questions"], "visualization_settings": {}, "dataset_query": qref, "description": FICHE("CA HT mensuel")})
 created.append(("card", qr.get("id")))
-s, db = as_("mgarcia", "POST", "/api/dashboard", {"name": "✅ TEST-D Pilotage commercial", "collection_id": C["ref-dashboards"],
+s, db = as_("mgarcia", "POST", "/api/dashboard", {"name": "✅ TEST-D Pilotage commercial", "collection_id": C["ref-commercial-questions"],
     "description": FICHE("pilotage commercial de référence")})
 created.append(("dashboard", db.get("id")))
 P = {"id": "deleg", "name": "Délégation", "slug": "delegation", "type": "string/=", "sectionId": "string"}
@@ -89,7 +104,7 @@ s, r = as_("kbenali", "POST", f"/api/dashboard/{db['id']}/dashcard/{dc['id']}/ca
 tot = sum(x[1] for x in r["data"]["rows"]) if ok_q(r) else None
 check("D13", "Un commercial filtre le tableau de bord de référence sur COM-SUD", "≈ 15,3 M€", tot, ok_q(r) and tot and abs(tot - 15302000) < 1)
 s, _ = as_("mgarcia", "PUT", f"/api/card/{met['id']}", {"collection_position": 1})
-s2, items = as_("kbenali", "GET", f"/api/collection/{C['ref-metriques']}/items")
+s2, items = as_("kbenali", "GET", f"/api/collection/{C['ref-commercial-metriques']}/items")
 pinned = [i["name"] for i in items["data"] if i.get("collection_position")]
 check("D14", "Le Comité épingle la métrique ; le commercial la voit épinglée", "épinglée", pinned, "✅ TEST-D CA HT" in pinned)
 
@@ -106,7 +121,7 @@ s, lm = as_("lfournier", "POST", "/api/card", {"name": "✅ TEST-D Panier moyen"
     "collection_id": C["lib-Commercial"], "visualization_settings": {}, "description": FICHE("panier moyen"),
     "dataset_query": {"database": 2, "type": "query", "query": {"source-table": SRC, "aggregation": [["avg", F("montant_ht", "type/Decimal")]]}}})
 created.append(("card", lm.get("id")))
-s, _ = as_("lfournier", "PUT", f"/api/card/{lm['id']}", {"collection_id": C["ref-metriques"]})
+s, _ = as_("lfournier", "PUT", f"/api/card/{lm['id']}", {"collection_id": C["ref-commercial-metriques"]})
 check("D16", "Lucas (Comité ET référent) homologue sa propre métrique", "techniquement possible", s, s == 200)
 res = controle()
 al = "\n".join(res["alertes"])
@@ -160,8 +175,9 @@ md += [f"| {r['test']} | {r['description']} | {r['attendu']} | {str(r['obtenu'])
 open(OUT + ".md", "w").write("\n".join(md))
 if "--garder" not in sys.argv:
     for kind, i in reversed(created):
-        if i: req("DELETE", f"/api/{kind}/{i}")
+        if i: req("PUT", f"/api/{kind}/{i}", {"archived": True}); req("DELETE", f"/api/{kind}/{i}")
     cx = psycopg2.connect(host="localhost", dbname="entrepot", user="postgres", password="pgpass"); cx.autocommit = True
     cx.cursor().execute("delete from vitrine.catalogue_homologation where nom like '%%TEST-D%%' or element_id in %s",
                         (tuple(i if k == "card" else -i for k, i in created if i) or (0,),))
-    print("objets de test supprimés")
+    req("POST", "/api/search/re-init")                    # sinon les objets supprimés restent dans la recherche
+    print("objets de test supprimés, recherche réindexée")

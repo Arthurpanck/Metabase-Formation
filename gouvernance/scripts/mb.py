@@ -14,7 +14,8 @@ Commandes :
   sql <collection_id> <nom> <requete_sql> [--display table|bar|line|scalar|pie] [--model] [--desc TXT]
   gui <collection_id> <nom> <table_id|card__ID> [--count] [--sum COL] [--group COL] [--filter COL=VAL]
                                        [--display ...] [--model] [--desc TXT]
-  metric <collection_id> <nom> <card__ID> (--sum COL|--avg COL|--count) [--filter COL=VAL] [--exclude COL=VAL] [--desc TXT]
+  metric <collection_id> <nom> <card__ID> (--sum COL|--avg COL|--count|--ratio COL_A/COL_B) [--filter COL=VAL] [--exclude COL=VAL] [--desc TXT]
+                                       (--ratio : somme de COL_A divisée par somme de COL_B, ex. loyer au m²)
                                        créer une métrique (toujours sur un modèle : card__ID)
   gui ... [--metric ID] [--avg COL]    utiliser une métrique (ou une moyenne) dans une question
           [--group "delegation,date_vente:month"]  plusieurs regroupements, par jour/semaine/mois/trimestre/année
@@ -317,13 +318,17 @@ def main():
         out = {"collection_id": r["id"]} if status == 200 else r
     elif cmd == "metric":
         desc = opt(args, "--desc"); sm = opt(args, "--sum"); avg = opt(args, "--avg")
-        cnt = opt(args, "--count", flag=True); flt = opt(args, "--filter"); exc = opt(args, "--exclude")
+        cnt = opt(args, "--count", flag=True); flt = opt(args, "--filter"); exc = opt(args, "--exclude"); rat = opt(args, "--ratio")
         col, name, src = args[0], args[1], args[2]
         if not src.startswith("card__"):
             src = "card__" + src
         s_, card = c.call("GET", f"/api/card/{src[6:]}")
-        q = {"source-table": src, "aggregation": [["count"]] if cnt else
-             [["sum", field_ref(c, src, sm)]] if sm else [["avg", field_ref(c, src, avg)]]}
+        if rat:
+            a_, b_ = rat.split("/", 1)
+            agg = ["/", ["sum", field_ref(c, src, a_)], ["sum", field_ref(c, src, b_)]]
+        else:
+            agg = ["count"] if cnt else ["sum", field_ref(c, src, sm)] if sm else ["avg", field_ref(c, src, avg)]
+        q = {"source-table": src, "aggregation": [agg]}
         if flt or exc:
             q["filter"] = filters(c, src, flt, exc)
         body = {"name": name, "type": "metric", "display": "scalar", "visualization_settings": {},
@@ -401,7 +406,7 @@ def main():
             status, r = c.call("POST", "/api/dataset", {"database": t["db_id"], "type": "query", "query": {"source-table": t["id"]}})
             if isinstance(r, dict) and r.get("status") == "completed":
                 cols_ = [x["name"] for x in r["data"]["cols"]]
-                keep = ["element_id", "type", "nom", "auteur", "homologue_par", "statut_controle", "detail_controle"]
+                keep = [k for k in ["element_id", "domaine", "type", "nom", "auteur", "homologue_par", "responsables", "statut_controle", "detail_controle"] if k in cols_]
                 out = [{k: row[cols_.index(k)] for k in keep} for row in r["data"]["rows"]]
             else:
                 out = r

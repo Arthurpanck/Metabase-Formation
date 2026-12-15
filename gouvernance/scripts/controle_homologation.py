@@ -5,6 +5,9 @@ Pour chaque élément du « ✅ Référentiel homologué » : empreinte de la d�
 auteur, homologateur (celui qui l'a déplacé dans le référentiel, d'après l'historique des révisions), contrôles :
   FICHE INCOMPLÈTE, NOM NON PRÉFIXÉ, AUTO-HOMOLOGATION (auteur = homologateur), DÉPENDANCE NON HOMOLOGUÉE,
   DÉRIVE (définition modifiée depuis l'homologation), SORTI DU RÉFÉRENTIEL (archivé ou déplacé),
+  et, si le référentiel est découpé par domaine (config/domaines.json, gouvernance_e.py) :
+  HOMOLOGATEUR NON HABILITÉ (ni comité du domaine, ni comité Transverse), MAUVAIS RANGEMENT (type ou niveau),
+  DÉPENDANCE HORS DOMAINE (un domaine ne s'appuie que sur lui-même ou sur le Transverse),
   et hors référentiel : NOM TROMPEUR (« ✅ » ou « homologué(e)(s) » dans le nom ; « à homologuer » est permis).
 Écrit le catalogue vitrine.catalogue_homologation (lu par tous) et un compte rendu resultats/controle_homologation.md.
 Options : --restaurer  remet chaque élément en dérive à sa révision homologuée (/api/revision/revert).
@@ -25,8 +28,27 @@ s, users = req("GET", "/api/user?include_deactivated=true")
 U = {u["id"]: u["email"].split("@")[0] for u in users["data"]}
 s, cols = req("GET", "/api/collection?archived=false")
 COL = {c["id"]: c for c in cols if isinstance(c.get("id"), int)}
-ref_ids = {cid for cid, c in COL.items() if cid == REF_ROOT or f"/{REF_ROOT}/" in (c.get("location") or "")}
-ref_names = {COL[c]["name"] for c in ref_ids}
+s, arch = req("GET", "/api/collection?archived=true")
+ALLC = {**COL, **{c["id"]: c for c in (arch or []) if isinstance(c.get("id"), int)}}
+sous_ref = lambda c: c["id"] == REF_ROOT or f"/{REF_ROOT}/" in (c.get("location") or "")
+ref_ids = {cid for cid, c in COL.items() if sous_ref(c)}            # référentiel actuel
+ref_all = {cid for cid, c in ALLC.items() if sous_ref(c)}           # y compris anciennes collections archivées
+
+# --- domaines (référentiel découpé) --------------------------------------------------------
+import os
+DOMF = __file__.rsplit("/", 2)[0] + "/config/domaines.json"
+DOM = {k: v for k, v in json.load(open(DOMF)).items() if not k.startswith("_")} if os.path.exists(DOMF) else {}
+COL2DOM = {}                                                         # collection -> (domaine, type ou None)
+for k in DOM:
+    if f"ref-dom-{k}" in C:
+        COL2DOM[C[f"ref-dom-{k}"]] = (k, None)
+        for t in ("modeles", "metriques", "questions"):
+            COL2DOM[C[f"ref-{k}-{t}"]] = (k, t)
+TYPE_ATTENDU = {"modèle": "modeles", "métrique": "metriques", "question": "questions", "tableau de bord": "questions"}
+def membres(nom_groupe):
+    gid = next((g["id"] for g in req("GET", "/api/permissions/group")[1] if g["name"] == nom_groupe), None)
+    return {m["email"].split("@")[0] for m in req("GET", f"/api/permissions/group/{gid}")[1].get("members", [])} if gid else set()
+COMITE = {k: membres(f"Comité data – {d['libelle']}") for k, d in DOM.items()}
 
 def norm(x):
     """Définition normalisée (sans les champs techniques qui bougent tout seuls)."""
@@ -72,10 +94,10 @@ def empreinte_dash(c):
 
 def homologateur(kind, iid, creator):
     s, revs = req("GET", f"/api/revision?entity={kind}&id={iid}")
-    for r in revs or []:  # du plus récent au plus ancien
-        desc = r.get("description") or ""
-        m = re.search(r"vers (.+?)\.?$", desc)
-        if "déplacé" in desc and m and any(n in m.group(1) for n in ref_names):
+    for r in revs or []:  # du plus récent au plus ancien : la dernière ENTRÉE dans le référentiel (pas un rangement interne)
+        dif = r.get("diff") or {}
+        b, a = (dif.get("before") or {}).get("collection_id"), (dif.get("after") or {}).get("collection_id")
+        if a in ref_all and b not in ref_all and "collection_id" in (dif.get("before") or {}):
             return U.get((r.get("user") or {}).get("id"), "?"), r["timestamp"], r["id"]
     last = (revs or [{}])[0]
     return creator, last.get("timestamp"), last.get("id")
@@ -96,9 +118,10 @@ for col in sorted(ref_ids):
 cx = psycopg2.connect(host="localhost", dbname="entrepot", user="postgres", password="pgpass")
 cx.autocommit = True
 cur = cx.cursor()
-cur.execute("alter table vitrine.catalogue_homologation add column if not exists revision_reference int")
-cur.execute("select element_id, empreinte, revision_reference, statut_controle, type from vitrine.catalogue_homologation")
-registre = {r[0]: {"empreinte": r[1], "rev": r[2], "statut": r[3], "type": r[4]} for r in cur.fetchall()}
+cur.execute("alter table vitrine.catalogue_homologation add column if not exists revision_reference int, "
+            "add column if not exists domaine text, add column if not exists responsables text")
+cur.execute("select element_id, empreinte, revision_reference, statut_controle, type, homologue_par from vitrine.catalogue_homologation")
+registre = {r[0]: {"empreinte": r[1], "rev": r[2], "statut": r[3], "type": r[4], "homo": r[5]} for r in cur.fetchall()}
 
 lignes, alertes = [], []
 vus = set()
@@ -127,6 +150,22 @@ for model, iid, col in elements:
     hors = [d for d in deps if (card(d) or {}).get("collection_id") not in ref_ids]
     if hors:
         statut.append("DÉPENDANCE NON HOMOLOGUÉE " + ",".join(map(str, hors)))
+    dom, rang = COL2DOM.get(col, (None, None))
+    if COL2DOM:
+        if auteur != "admin" and (rang is None or TYPE_ATTENDU.get(typ) != rang):
+            statut.append("MAUVAIS RANGEMENT")
+        # habilitation vérifiée à l'homologation (nouvel élément ou nouvel homologateur) : un responsable qui quitte
+        # son comité n'invalide pas ce qu'il a homologué quand il en avait le droit
+        deja = registre.get(key, {})
+        if dom and homo != "admin" and (deja.get("homo") != homo or "NON HABILITÉ" in (deja.get("statut") or "")) \
+                and homo not in COMITE.get(dom, set()) | COMITE.get("transverse", set()):
+            statut.append("HOMOLOGATEUR NON HABILITÉ")
+        if dom and dom != "transverse":
+            autres = sorted({COL2DOM.get((card(d) or {}).get("collection_id"), (None,))[0] for d in deps} - {dom, "transverse", None})
+            if autres:
+                statut.append("DÉPENDANCE HORS DOMAINE " + ",".join(DOM[a]["libelle"] for a in autres))
+    dom_lib = DOM[dom]["libelle"] if dom else ""
+    resp = ", ".join(sorted(COMITE.get(dom, set()))) if dom else ""
     detail = ""
     prev = registre.get(key)
     if REHOMO == iid and prev:
@@ -150,15 +189,16 @@ for model, iid, col in elements:
     if statut and statut != ["RESTAURÉ"]:
         alertes.append(f"{typ} {iid} « {c['name']} » : {st_txt} {detail}".strip())
     lignes.append((key, typ, c["name"], COL[col]["name"], desc[:500], auteur, homo, quand, ref_emp,
-                   ",".join(map(str, deps)), st_txt, detail, ref_rev))
+                   ",".join(map(str, deps)), st_txt, detail, ref_rev, dom_lib, resp))
     cur.execute("""insert into vitrine.catalogue_homologation (element_id,type,nom,collection,definition,auteur,homologue_par,
-        date_homologation,empreinte,dependances,statut_controle,detail_controle,controle_le,revision_reference)
-        values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,now(),%s)
+        date_homologation,empreinte,dependances,statut_controle,detail_controle,controle_le,revision_reference,domaine,responsables)
+        values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,now(),%s,%s,%s)
         on conflict (element_id) do update set type=excluded.type,nom=excluded.nom,collection=excluded.collection,
         definition=excluded.definition,auteur=excluded.auteur,homologue_par=excluded.homologue_par,
         date_homologation=coalesce(vitrine.catalogue_homologation.date_homologation, excluded.date_homologation),
         empreinte=excluded.empreinte,dependances=excluded.dependances,statut_controle=excluded.statut_controle,
-        detail_controle=excluded.detail_controle,controle_le=now(),revision_reference=excluded.revision_reference""",
+        detail_controle=excluded.detail_controle,controle_le=now(),revision_reference=excluded.revision_reference,
+        domaine=excluded.domaine,responsables=excluded.responsables""",
                 lignes[-1])
 
 # --- sortis du référentiel --------------------------------------------------------------
@@ -187,8 +227,8 @@ for t in trompeurs:
 
 ts = time.strftime("%Y-%m-%d %H:%M")
 md = [f"# Contrôle du référentiel homologué – {ts}", f"- éléments homologués : {len(lignes)}", f"- alertes : {len(alertes)}", "",
-      "| Élément | Type | Nom | Auteur | Homologué par | Statut |", "|---|---|---|---|---|---|"]
-md += [f"| {abs(l[0])} | {l[1]} | {l[2]} | {l[5]} | {l[6]} | {l[10]} |" for l in lignes]
+      "| Élément | Domaine | Type | Nom | Auteur | Homologué par | Statut |", "|---|---|---|---|---|---|---|"]
+md += [f"| {abs(l[0])} | {l[13] or '–'} | {l[1]} | {l[2]} | {l[5]} | {l[6]} | {l[10]} |" for l in lignes]
 md += ["", "## Alertes"] + [f"- {a}" for a in alertes]
 md += ["", "## À vérifier (information)"] + [f"- {m}" for m in mentions]
 open(OUT + "controle_homologation.md", "w").write("\n".join(md))

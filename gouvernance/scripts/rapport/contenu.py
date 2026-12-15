@@ -10,7 +10,11 @@ SC = J("stats_C.json")["total"] if os.path.exists(os.path.join(R, "stats_C.json"
 TD = J("tests_D.json")
 D = J("tour_D_synthese.json") if os.path.exists(os.path.join(R, "tour_D_synthese.json")) else None
 SD = J("stats_D.json")["total"] if os.path.exists(os.path.join(R, "stats_D.json")) else None
+CTRL_D = J("controle_homologation_D.json") if os.path.exists(os.path.join(R, "controle_homologation_D.json")) else None
 CTRL = J("controle_homologation.json") if os.path.exists(os.path.join(R, "controle_homologation.json")) else None
+TE = J("tests_E.json")
+E = J("tour_E_synthese.json") if os.path.exists(os.path.join(R, "tour_E_synthese.json")) else None
+SE = J("stats_E.json")["total"] if os.path.exists(os.path.join(R, "stats_E.json")) else None
 
 B = []
 h1 = lambda t, newpage=True: B.append({"t": "h1", "text": t, "newpage": newpage})
@@ -34,9 +38,9 @@ note("**Réponse courte.** Oui, une gouvernance solide est possible en Community
      "car l'OSS ne sait pas le faire finement.")
 p("Ce que j'ai fait : une instance Metabase Community Edition v0.65.9.3 avec Postgres, un annuaire OpenLDAP fictif (10 puis 11 salariés, "
   "3 directions, 4 délégations, 6 puis 7 services), une recherche documentaire (documentation Metabase, forum Discourse, Reddit), "
-  "54 tests automatisés (27 de droits, 27 d'homologation), puis **quatre tours de simulation de 5 agents Claude Haiku 5.5** jouant des salariés : "
-  f"{SA['actions'] + SB['actions'] + (SC['actions'] if SC else 0) + (SD['actions'] if SD else 0)} actions réelles dans Metabase, avec l'identité LDAP de chaque personnage.")
-h3("Les 10 conclusions à retenir")
+  "81 tests automatisés (27 de droits, 27 d'homologation, 27 de comités par domaine), puis **cinq tours de simulation de 5 agents Claude Haiku 5.5** jouant des salariés : "
+  f"{SA['actions'] + SB['actions'] + (SC['actions'] if SC else 0) + (SD['actions'] if SD else 0) + (SE['actions'] if SE else 0)} actions réelles dans Metabase, avec l'identité LDAP de chaque personnage.")
+h3("Les 11 conclusions à retenir")
 ol(1,
    "**Ton découpage est juste comme plan de classement, faux comme découpage des droits.** Au tour A, chaque commercial était membre "
    "du groupe de sa direction, donc pouvait modifier la collection de la Direction commerciale. Un commercial a renommé le tableau de bord "
@@ -73,11 +77,18 @@ ol(1,
    "contrôle automatique quotidien suffisent. Au tour D, 17 tentatives de modification hors Comité ont été refusées. L'auto-homologation, la modification "
    "silencieuse par un membre du Comité et le faux badge « ✅ » ont été détectés, puis corrigés, ou restaurés automatiquement dans le cas de la modification. À la fin, 17 éléments "
    "homologués, dont 16 par une autre personne que leur auteur, et 0 alerte. 27 tests automatisés le confirment.",
+   "**Le Comité data se découpe très bien par domaine** (section 11). Un dossier Transverse et un dossier par domaine (Commercial, Finance, RH, "
+   "Opérations, Immobilier), chacun avec Modèles, Métriques et Questions et son comité de responsables issu du LDAP. Chaque comité n'écrit que chez lui, "
+   "le Transverse écrit partout (indicateurs multi-domaines et quatre yeux des domaines à responsable unique), et ajouter un domaine prend une ligne "
+   "de configuration et un groupe LDAP. Deux règles sont imposées par Metabase : un domaine se lit d'un bloc (une métrique suit les droits de son modèle), "
+   "et un indicateur croisé doit tenir sur une seule connexion.",
 )
 h3("La gouvernance recommandée en une image")
 code("Notre analyse (racine)                 tous : lecture | admin : écriture",
-     "├── ✅ Référentiel homologué          tous : lecture | Comité data : écriture",
-     "│   └── Modèles / Métriques / Questions / Tableaux de bord de référence  (+ catalogue épinglé)",
+     "├── ✅ Référentiel homologué          tous : lecture | structure : admin",
+     "│   ├── Transverse                     Comité Transverse : écriture",
+     "│   └── Commercial, Finance, RH…       chaque comité de domaine (+ Transverse)",
+     "│       └── Modèles / Métriques / Questions – <domaine>   (+ catalogue épinglé)",
      "├── Bibliothèque de données           tous : lecture | référents : écriture",
      "│   └── Commercial / Finance / Opérations   modèles « [Modèle] Domaine – Objet »",
      "├── Direction X  = OFFICIEL            direction : lecture | référents, encadrement",
@@ -104,8 +115,9 @@ tab(["Élément", "Détail"], [
                "l'interface web, avec ses droits à lui). Chaque action est journalisée ; chaque agent rend un rapport."],
     ["Tours", "**A** : la gouvernance que tu as décrite. **B** : la gouvernance proposée, avec une charte. **C** : « un mois plus tard », "
               "avec d'autres salariés et des événements de cycle de vie (mutation, départ, nouveau service créé depuis le LDAP). "
-              "**D** : « trois mois plus tard », construction d'un référentiel de métriques et de questions homologuées par un Comité data."],
-    ["Contrôles", "27 tests de droits (`tests_b.py`) et 27 tests d'homologation (`tests_d.py`) automatisés, contrôle quotidien du référentiel (`controle_homologation.py`), audit de l'état après chaque tour (`audit.py` : historique des "
+              "**D** : « trois mois plus tard », construction d'un référentiel de métriques et de questions homologuées par un Comité data. "
+              "**E** : « six mois plus tard », Comité data découpé par domaine, avec un Comité Transverse."],
+    ["Contrôles", "27 tests de droits (`tests_b.py`) et 27 tests d'homologation (`tests_d.py`) et 27 tests des comités par domaine (`tests_e.py`) automatisés, contrôle quotidien du référentiel (`controle_homologation.py`), audit de l'état après chaque tour (`audit.py` : historique des "
                   "révisions, doublons, noms, corbeille), statistiques des journaux (`stats.py`)."],
 ], widths=[1, 4])
 warn("**Limites honnêtes.** (1) Les agents sont rapides : un tour a duré 2 à 4 minutes d'horloge pour 400 à 600 actions, "
@@ -240,7 +252,7 @@ ol(2, "Toujours partir d'un modèle de la Bibliothèque (`[Modèle] …`) avant 
 # ---------------------------------------------------------------- 7. Tests B
 h1("7. Tests de droits automatisés (gouvernance B)")
 p("27 tests rejoués par script (`scripts/tests_b.py`) avec les comptes LDAP. Les trois premiers ont échoué à la première exécution "
-  "(pièges de la section 11) et passent après correction.")
+  "(pièges de la section 12) et passent après correction.")
 tab(["Test", "Description", "Attendu", "Obtenu", "Conforme"],
     [[t["test"], t["description"], str(t["attendu"]), str(t["obtenu"])[:45], "oui" if t["conforme"] else "NON"] for t in TB],
     widths=[0.6, 4.0, 1.6, 1.7, 1.1], status=True)
@@ -336,6 +348,23 @@ tab(["Statut", "Ce qui est détecté", "Pourquoi l'outil ne l'empêche pas"], [
     ["NOM TROMPEUR", "« ✅ » ou « homologué » dans un nom hors du référentiel (inventaire complet, car la recherche de Metabase ignore « ✅ »)", "N'importe qui peut nommer sa question comme il veut"],
 ], widths=[1.8, 3.4, 2.4])
 
+h3("Pourquoi un contrôle quotidien, alors que les droits protègent déjà ?")
+p("Les droits de Metabase répondent à une seule question : **qui peut écrire dans cette collection ?** Ils empêchent bien tous les salariés "
+  "hors comité de toucher au référentiel (17 tentatives refusées au tour D). Mais ils ne voient ni l'auteur, ni l'historique, ni le contenu, "
+  "ni ce qui se passe hors du référentiel. Le contrôle quotidien couvre exactement ces angles morts :")
+tab(["Situation", "Les droits OSS", "Le contrôle quotidien"], [
+    ["Un salarié hors comité modifie, déplace ou archive un chiffre homologué", "Bloqué (403)", "Inutile"],
+    ["Un membre du comité homologue son propre travail", "Autorisé : il a le droit d'écrire", "Détecté : AUTO-HOMOLOGATION"],
+    ["Un membre du comité modifie la requête d'un chiffre homologué", "Autorisé, sans trace visible pour les lecteurs", "Détecté et annulé : DÉRIVE → RESTAURÉ"],
+    ["Un modèle source change, et tous les chiffres qui en dépendent avec", "Autorisé (le modèle est modifiable par son comité)", "Détecté en cascade"],
+    ["Quelqu'un nomme sa question « ✅ CA officiel » dans son atelier", "Autorisé : chacun nomme ses questions", "Détecté : NOM TROMPEUR"],
+    ["Fiche vide, nom sans « ✅ », métrique sur un modèle non homologué", "Rien ne l'exige", "Détecté"],
+    ["Le catalogue « qui a défini, qui a validé, quand, statut »", "N'existe pas en OSS", "Calculé chaque nuit, lisible par tous"],
+], widths=[3.2, 2.3, 2.5])
+p("En résumé : **les droits empêchent ceux qui ne doivent pas écrire ; le contrôle surveille ceux qui peuvent écrire.** "
+  "La version payante couvre une partie de ces angles morts (badge « vérifié » posé par une personne et retiré automatiquement si l'élément change, "
+  "historique d'usage) ; en OSS, ce script les remplace.")
+
 h2("10.2 Tests automatisés (27 tests, tous conformes)")
 p("Rejoués par script (`scripts/tests_d.py`) avec les comptes LDAP réels : une référente propose, le Comité homologue, des consommateurs utilisent, "
   "puis on joue les tricheries et les erreurs. Les objets de test sont supprimés à la fin.")
@@ -350,9 +379,9 @@ if D:
         tab(["Indicateur", "Tour D"], [["Actions journalisées (agents + épilogue de 50 actions)", str(SD["actions"])], ["Écritures réussies", str(SD["écritures"])],
                                        ["Refus (403)", str(SD["refusées"])]] + D.get("indicateurs", []), widths=[3, 5])
     h3("Contenu homologué à la fin du tour")
-    if CTRL:
+    if CTRL_D:
         tab(["Élément", "Type", "Nom", "Auteur", "Homologué par", "Statut du contrôle"],
-            [[str(abs(int(e[0]))), e[1], e[2], e[5], e[6], e[10]] for e in CTRL["elements"]],
+            [[str(abs(int(e[0]))), e[1], e[2], e[5], e[6], e[10]] for e in CTRL_D["elements"]],
             widths=[0.7, 1.1, 2.6, 0.9, 1.1, 2.2])
     h3("Ce qui s'est passé")
     ul(*D["faits"])
@@ -377,8 +406,86 @@ warn("**Limites qui restent en OSS.** (1) Entre deux contrôles, un membre du Co
      "(5) Avec Pro ou Enterprise, les collections officielles et la vérification de contenu donneraient un vrai badge, visible dans la recherche ; "
      "le circuit et le contrôle quotidien resteraient utiles.")
 
-# ---------------------------------------------------------------- 11. Pièges
-h1("11. Pièges découverts (à connaître avant de déployer)")
+# ---------------------------------------------------------------- 11. Comités par domaine
+h1("11. Un Comité data par domaine, plus un Transverse")
+note("**Réponse courte.** Oui, et c'est la meilleure organisation testée. Le référentiel est découpé en **un dossier Transverse et un dossier par "
+     "domaine de données** (Commercial, Finance, RH, Opérations, Immobilier…). Chacun a ses sous-collections Modèles, Métriques et Questions et son "
+     "**comité de responsables** géré dans l'annuaire LDAP. Metabase OSS l'applique avec les droits de collection : chaque comité n'écrit que dans "
+     "son domaine, le Comité Transverse écrit partout. Le contrôle quotidien ajoute ce que les droits ne savent pas faire : vérifier que "
+     "l'homologateur est habilité pour ce domaine, que tout est rangé au bon endroit, et qu'un domaine ne s'appuie que sur lui-même ou sur le Transverse. "
+     "**54 tests automatisés passent (27 de ce découpage, 27 de non-régression)**, et le tour E l'a fait vivre par 5 agents.")
+h2("11.1 L'organisation")
+code("✅ Référentiel homologué                tous : lecture | structure : admin",
+     "├── ✅ Catalogue (domaine, responsables, statut)",
+     "├── Transverse (multi-domaines)        Comité Transverse : écriture",
+     "│   └── Modèles / Métriques / Questions – Transverse",
+     "├── Commercial                         Comité Commercial (+ Transverse)",
+     "│   └── Modèles / Métriques / Questions – Commercial",
+     "├── Finance · RH · Opérations · Immobilier …   idem, un comité chacun",
+     "Bibliothèque > <domaine>               antichambre : on y propose",
+     "    (RH : lisible par la Paie et les comités seulement)")
+tab(["Règle", "Comment elle est appliquée", "Par qui"], [
+    ["Un comité n'écrit que dans son domaine", "Droit « écriture » sur les 3 sous-collections du domaine et sur sa Bibliothèque", "Metabase (droits)"],
+    ["Le Transverse écrit partout", "Indicateurs multi-domaines + quatre yeux des domaines à responsable unique", "Metabase (droits)"],
+    ["La structure ne bouge pas", "Les dossiers de domaine sont en lecture seule : seul l'admin crée ou renomme", "Metabase (droits)"],
+    ["Les responsables viennent de l'annuaire", "Groupes LDAP `comite-data-<domaine>` → groupes « Comité data – <Domaine> », synchronisés chaque nuit", "Script de provisionnement"],
+    ["Quatre yeux, homologateur habilité", "Homologateur ≠ auteur, et membre du comité du domaine ou du Transverse au moment de l'homologation", "Contrôle quotidien"],
+    ["Bon rangement", "Modèle dans Modèles, métrique dans Métriques, question ou tableau de bord dans Questions", "Contrôle quotidien"],
+    ["Pas de dépendance croisée entre domaines", "Un domaine s'appuie sur lui-même ou sur le Transverse ; sinon l'élément va en Transverse", "Contrôle quotidien"],
+    ["Ajouter un domaine", "Une entrée dans `config/domaines.json` + un groupe LDAP, puis deux scripts (7 secondes)", "Admin"],
+], widths=[2.4, 4.3, 1.6])
+h2("11.2 Tests automatisés (27 tests)")
+p("Rejoués par `scripts/tests_e.py` avec les comptes LDAP réels ; l'annuaire est modifié pendant les tests (départ et retour d'une responsable), "
+  "puis remis en état. Les 27 tests de la section 10 ont été rejoués sur la nouvelle arborescence : 27 conformes.")
+tab(["Test", "Description", "Attendu", "Obtenu", "Conforme"],
+    [[t["test"], t["description"], str(t["attendu"]), str(t["obtenu"])[:42], "oui" if t["conforme"] else "NON"] for t in TE],
+    widths=[0.6, 4.2, 1.5, 1.6, 1.1], status=True)
+h3("Ce que les tests ont appris")
+ul("**Une métrique n'est utilisable que par ceux qui peuvent lire son modèle.** Premier essai : modèles RH cachés, métriques RH publiques. "
+   "Résultat : « Vous n'avez pas les autorisations nécessaires pour voir la carte 144 » pour tous les consommateurs. On ne peut donc pas cacher les "
+   "modèles d'un domaine dont on publie les métriques : un domaine se lit d'un bloc, et pour la RH, **ce sont les modèles qui doivent être agrégés**. "
+   "La confidentialité se joue dans la Bibliothèque RH (candidats lisibles par la Paie seulement) et dans la connexion RH (données nominatives).",
+   "**Metabase ne croise pas deux connexions.** Joindre Ventes (connexion générale) et RH (connexion RH) est refusé. Un indicateur Transverse comme "
+   "« CA HT par ETP » (306 218 € par ETP à la Direction commerciale) passe par une vue agrégée de l'entrepôt (`vitrine.effectifs_par_direction`) sur la même connexion.",
+   "**La synchronisation LDAP de Metabase OSS n'agit qu'à la connexion.** Une responsable retirée du comité gardait l'écriture tant qu'elle ne se "
+   "reconnectait pas, et a pu homologuer pendant cette fenêtre. Le script de provisionnement synchronise désormais chaque nuit les groupes de rôle "
+   "(comités, référents) : le retrait s'applique sans reconnexion, et l'homologation faite dans la fenêtre est signalée HOMOLOGATEUR NON HABILITÉ.",
+   "**Un départ n'invalide pas le passé** : l'habilitation est vérifiée au moment de l'homologation. Ce qu'une responsable a homologué quand elle en avait le droit reste valide.",
+   "**Un responsable unique peut techniquement s'auto-homologuer** (les droits ne distinguent pas auteur et homologateur) : le contrôle le signale, "
+   "le Comité Transverse réhomologue.")
+
+h2("11.3 Tour E : les comités de domaine à l'usage")
+if E:
+    p(E["intro"])
+    if SE:
+        tab(["Indicateur", "Tour E"], [["Actions journalisées", str(SE["actions"])], ["Écritures réussies", str(SE["écritures"])],
+                                       ["Refus (403)", str(SE["refusées"])]] + E.get("indicateurs", []), widths=[3, 5])
+    h3("Contenu homologué à la fin du tour, par domaine")
+    if CTRL:
+        tab(["Domaine", "Élément", "Type", "Nom", "Auteur", "Homologué par", "Statut"],
+            [[e[13] or "–", str(abs(int(e[0]))), e[1], e[2], e[5], e[6], e[10]] for e in sorted(CTRL["elements"], key=lambda e: (e[13], e[1]))],
+            widths=[1.1, 0.7, 1.0, 2.6, 0.9, 1.0, 1.6])
+    h3("Ce qui s'est passé")
+    ul(*E["faits"])
+    h3("Enseignements")
+    ul(*E["enseignements"])
+else:
+    p("(tour E en cours au moment de la génération)")
+
+h2("11.4 Mon avis")
+ul("**Oui au découpage par domaine** : c'est plus propre et plus lisible, et chacun sait qui répond d'un chiffre (le catalogue affiche le domaine et les responsables). "
+   "Surtout, la charge d'homologation est répartie au lieu de reposer sur deux personnes.",
+   "**Garder les trois sous-collections** (Modèles, Métriques, Questions). Les consommateurs vont directement dans Métriques et Questions, et seuls "
+   "les comités fréquentent Modèles. Les tableaux de bord de référence vont dans Questions : une quatrième sous-collection allongerait la navigation pour peu de contenu.",
+   "**Le Transverse est indispensable**, pour deux raisons : les indicateurs multi-domaines, et les quatre yeux des domaines à responsable unique "
+   "(Finance, RH, Opérations, Immobilier ici). Il faut **au moins deux responsables par domaine**, ou accepter que le Transverse homologue à leur place.",
+   "**Un domaine se publie d'un bloc** : on ne peut pas montrer les métriques en cachant les modèles. Pour la RH, homologuer uniquement des "
+   "modèles agrégés, et garder le nominatif dans la connexion RH.",
+   "**Ne pas multiplier les domaines** : un domaine = un comité qui vit. Cinq ou six domaines suffisent pour une organisation comme Altaïr ; "
+   "un domaine sans responsable actif se range dans le Transverse.")
+
+# ---------------------------------------------------------------- 12. Pièges
+h1("12. Pièges découverts (à connaître avant de déployer)")
 tab(["Piège", "Conséquence observée", "Parade"], [
     ["Déplacer une collection ne réapplique pas les droits du nouveau parent", "Après la migration, l'ancien contenu « Archives / Tour A » restait accessible et modifiable par les anciens groupes, y compris le faux « restreint » (T01)", "Après chaque déplacement, réappliquer les droits (case « appliquer aussi aux sous-collections » ou script)"],
     ["Une collection mise à la corbeille garde ses droits", "Julien a modifié une carte d'« Examples » à la corbeille (T02)", "Retirer les droits avant de mettre à la corbeille"],
@@ -399,11 +506,14 @@ tab(["Piège", "Conséquence observée", "Parade"], [
     ["Un membre du Comité peut modifier un élément homologué sans trace visible", "Requête de « ✅ Panier moyen » changée par l'API (tour D)", "Contrôle d'empreinte quotidien (ou horaire) avec restauration automatique"],
     ["Modifier un modèle change tous les chiffres qui en dépendent", "Une retouche du modèle Ventes a fait dériver 5 éléments d'un coup (D23)", "Empreinte calculée dépendances comprises ; restauration en cascade (D24)"],
     ["Suppression définitive : fantômes dans la recherche", "Objets de test supprimés toujours listés (404 à l'ouverture), pris pour des éléments homologués par trois agents", "Archiver plutôt que supprimer ; sinon `POST /api/search/re-init` en admin"],
+    ["Une métrique suit les droits de lecture de son modèle", "Modèles RH cachés : les métriques RH publiques devenaient inutilisables pour tous (« pas les autorisations pour voir la carte 144 »)", "Un domaine se lit d'un bloc ; pour la RH, homologuer des modèles agrégés"],
+    ["Metabase ne joint pas deux connexions", "Impossible de croiser Ventes (connexion générale) et RH (connexion RH)", "Indicateurs transverses sur une vue agrégée de la même connexion (vitrine)"],
+    ["Groupes LDAP synchronisés à la connexion seulement", "Une responsable retirée du comité a encore homologué, session ouverte", "Synchronisation nocturne des groupes de rôle par script (ajout et retrait sans reconnexion)"],
     ["Partage public actif par défaut", "Lien public possible pour un admin (pas pour les autres, T25)", "Le désactiver si inutile (Admin > Paramètres > Partage public)"],
 ], widths=[2.6, 3.4, 3])
 
 # ---------------------------------------------------------------- 11. Payant
-h1("12. Ce qui resterait mieux résolu par Pro ou Enterprise")
+h1("13. Ce qui resterait mieux résolu par Pro ou Enterprise")
 p("Pour décider en connaissance de cause : voici ce que chaque fonction payante remplacerait dans le dispositif OSS. "
   "Tarifs non vérifiés ici.")
 tab(["Fonction payante", "Ce qu'elle remplace dans le dispositif OSS"], [
@@ -417,7 +527,7 @@ tab(["Fonction payante", "Ce qu'elle remplace dans le dispositif OSS"], [
 ], widths=[3, 6])
 
 # ---------------------------------------------------------------- 12. Plan
-h1("13. Plan de mise en œuvre conseillé")
+h1("14. Plan de mise en œuvre conseillé")
 ol(3,
    "**Base de données** : créer les rôles Postgres (`sql/roles.sql`) et les vues `vitrine` ; une connexion Metabase par périmètre sensible.",
    "**LDAP** : groupes à plat `svc-`, `referents-data-`, `encadrement-` ; configurer le LDAP et la synchronisation des groupes ; "
@@ -432,10 +542,13 @@ ol(3,
    "et `audit.py`).",
    "**Référentiel homologué** : créer le Comité data dans le LDAP (`comite-data`), lancer `gouvernance_d.py`, planifier `controle_homologation.py --restaurer` "
    "chaque nuit, homologuer d'abord les modèles, puis 3 à 5 métriques phares (CA, volumes, panier) et un tableau de bord de référence ; rejouer `tests_d.py`.",
+   "**Comités par domaine** : un groupe LDAP `comite-data-<domaine>` par domaine (au moins deux responsables si possible) et un `comite-data-transverse` ; "
+   "décrire les domaines dans `config/domaines.json`, lancer `provisionner_depuis_ldap.py --appliquer` puis `gouvernance_e.py --appliquer` ; "
+   "planifier chaque nuit le provisionnement **puis** le contrôle ; rejouer `tests_e.py`.",
    "**Réévaluer Pro** après 3 mois si le nombre de délégations, le besoin de filtrage par ligne ou le volume de contenus périmés le justifient.")
 
 # ---------------------------------------------------------------- 13. Annexes
-h1("14. Annexes : fichiers fournis")
+h1("15. Annexes : fichiers fournis")
 tab(["Fichier (dossier gouvernance/)", "Rôle"], [
     ["`scripts/gouvernance_a.py`, `gouvernance_b.py`, `gouvernance_b_prime.py`, `gouvernance_b_seconde.py`", "Mise en place des gouvernances A, B, B' et B'' (groupes, collections, droits)"],
     ["`scripts/config_ldap.py`, `provisionner_depuis_ldap.py`", "Configuration LDAP et provisionnement depuis l'annuaire"],
@@ -443,10 +556,13 @@ tab(["Fichier (dossier gouvernance/)", "Rôle"], [
     ["`scripts/gouvernance_d.py`", "Référentiel homologué : collections, droits du Comité data, table catalogue"],
     ["`scripts/controle_homologation.py`", "Contrôle quotidien (cron admin) : empreintes, quatre yeux, dérive et restauration, faux badges, catalogue"],
     ["`scripts/tests_d.py`", "27 tests du circuit d'homologation"],
+    ["`scripts/gouvernance_e.py`, `config/domaines.json`", "Référentiel découpé par domaine + Transverse : arborescence, droits, migration (ajouter un domaine = une entrée)"],
+    ["`scripts/tests_e.py`", "27 tests des comités par domaine (droits, RH, Transverse, contrôles, rotation LDAP, ajout d'un domaine)"],
+    ["`sql/immobilier.sql`", "Données fictives du domaine Immobilier"],
     ["`scripts/mb.py`", "Client en ligne de commande utilisé par les agents"],
     ["`sql/entrepot.sql`, `sql/roles.sql`, `ldap/annuaire.ldif`", "Données fictives, rôles Postgres, annuaire fictif"],
-    ["`agents/tourA|B|C|D/<uid>/`", "Consignes, journaux (`journal.jsonl`) et rapports de chaque agent"],
-    ["`agents/charte_B.md`, `agents/charte_D.md`", "Charte utilisateur, puis charte complétée des règles d'homologation (10 à 16)"],
+    ["`agents/tourA|B|C|D|E/<uid>/`", "Consignes, journaux (`journal.jsonl`) et rapports de chaque agent"],
+    ["`agents/charte_B.md`, `charte_D.md`, `charte_E.md`", "Charte utilisateur, complétée des règles d'homologation (10 à 16) puis des comités par domaine (17 à 24)"],
     ["`resultats/controle_homologation.md`", "Dernier compte rendu du contrôle (éléments homologués, alertes)"],
     ["`resultats/`", "Audits, tests, statistiques, recherche documentaire (`recherche_forums.md`)"],
 ], widths=[4, 5])
@@ -463,7 +579,7 @@ doc = {"title": "Gouvernance Metabase Community Edition",
        "subtitle": "Tests sur une instance réelle, annuaire LDAP fictif et simulation par agents",
        "meta": ["Entreprise fictive : **Groupe Altaïr** (3 directions, 4 délégations, 7 services)",
                 "Metabase Community Edition **v0.65.9.3**, OpenLDAP, Postgres 16",
-                f"Simulation : 4 tours × 5 agents Claude Haiku 5.5, {SA['actions'] + SB['actions'] + (SC['actions'] if SC else 0) + (SD['actions'] if SD else 0)} actions journalisées",
+                f"Simulation : 5 tours × 5 agents Claude Haiku 5.5, {SA['actions'] + SB['actions'] + (SC['actions'] if SC else 0) + (SD['actions'] if SD else 0) + (SE['actions'] if SE else 0)} actions journalisées",
                 "Décembre 2026"],
        "footer": "Gouvernance Metabase CE – Groupe Altaïr (fictif)",
        "blocks": B}

@@ -126,6 +126,7 @@
   "description": "Le Comité épingle la métrique ; le commercial la voit épinglée",
   "attendu": "épinglée",
   "obtenu": [
+   "✅ CA HT",
    "✅ TEST-D CA HT"
   ],
   "conforme": true,
@@ -189,7 +190,7 @@
   "attendu": "DÉRIVE",
   "obtenu": "2 alerte(s)",
   "conforme": true,
-  "détail": "métrique 161 « ✅ TEST-D CA HT » : DÉRIVE définition modifiée depuis l'homologation (dernière modification : lfournier, « a modifié la requête et a modifié la position de l’épingle. ») | question 163 « ✅ TEST-D CA HT par mois » : AUTO-HOMOLOGATION ; DÉRIVE définition modifiée depuis l'homologation (d"
+  "détail": "métrique 277 « ✅ TEST-D CA HT » : DÉRIVE définition modifiée depuis l'homologation (dernière modification : lfournier, « a modifié la requête et a modifié la position de l’épingle. ») | question 279 « ✅ TEST-D CA HT par mois » : AUTO-HOMOLOGATION ; DÉRIVE définition modifiée depuis l'homologation (d"
  },
  {
   "test": "D22",
@@ -209,7 +210,7 @@
   "attendu": "DÉRIVE en cascade",
   "obtenu": "5 éléments",
   "conforme": true,
-  "détail": "modèle 160 « ✅ TEST-D [Modèle] Ventes » : DÉRIVE définition modifiée depuis l'homologation (dernière modification : admin, « a modifié la requête. ») | métrique 161 « ✅ TEST-D CA HT » : DÉRIVE définition modifiée depuis l'homologation (dernière modification : admin, « est revenu à une version antéri"
+  "détail": "modèle 276 « ✅ TEST-D [Modèle] Ventes » : DÉRIVE définition modifiée depuis l'homologation (dernière modification : admin, « a modifié la requête. ») | métrique 277 « ✅ TEST-D CA HT » : DÉRIVE définition modifiée depuis l'homologation (dernière modification : admin, « est revenu à une version antéri"
  },
  {
   "test": "D24",
@@ -242,7 +243,7 @@
    ],
    [
     "OK",
-    2
+    19
    ],
    [
     "SORTI DU RÉFÉRENTIEL",

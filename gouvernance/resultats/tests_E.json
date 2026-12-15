@@ -1,0 +1,273 @@
+[
+ {
+  "test": "E01",
+  "description": "Claire (Comité Commercial) propose ; Lucas (Comité Commercial) homologue dans Métriques – Commercial",
+  "attendu": "200/200",
+  "obtenu": "200/200",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E02",
+  "description": "Claire enregistre dans Métriques – Finance (autre domaine)",
+  "attendu": "403",
+  "obtenu": 403,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E03",
+  "description": "Claire enregistre dans Métriques – Transverse",
+  "attendu": "403",
+  "obtenu": 403,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E04",
+  "description": "Julien (Comité Finance) modifie / archive une métrique homologuée Commercial",
+  "attendu": "403/403",
+  "obtenu": "403/403",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E05",
+  "description": "Julien, seul responsable Finance, propose PUIS homologue lui-même (les droits le permettent)",
+  "attendu": "200/200",
+  "obtenu": "200/200",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E06",
+  "description": "Le contrôle signale l'auto-homologation du responsable unique",
+  "attendu": "AUTO-HOMOLOGATION",
+  "obtenu": "AUTO-HOMOLOGATION",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E07",
+  "description": "Marie (Comité Transverse) réhomologue (quatre yeux d'un domaine à responsable unique)",
+  "attendu": "OK",
+  "obtenu": "OK",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E08",
+  "description": "Le Comité Transverse peut écrire dans tous les domaines (ici Opérations)",
+  "attendu": "200",
+  "obtenu": 200,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E09",
+  "description": "Julien promeut lui-même sa métrique Finance en Transverse",
+  "attendu": "403",
+  "obtenu": 403,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E10",
+  "description": "Karim (consommateur) lit les métriques de tous les domaines, n'écrit nulle part",
+  "attendu": "200×5 / 403",
+  "obtenu": "200/200/200/200/200 / 403",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E11",
+  "description": "Karim ne voit ni la Bibliothèque > RH ni le modèle de masse salariale qui y attend (fuite du tour C corrigée)",
+  "attendu": "403/403",
+  "obtenu": "403/403",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E12",
+  "description": "Marie (Comité RH) propose une métrique RH agrégée ; Lucas (Transverse) homologue modèle et métrique",
+  "attendu": "200/200/200",
+  "obtenu": "200/200/200",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E13",
+  "description": "Karim (sans aucun droit sur la connexion RH) exécute la métrique RH homologuée",
+  "attendu": "OK (agrégat)",
+  "obtenu": [
+   [
+    300
+   ]
+  ],
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E14",
+  "description": "Il la ventile par direction (le modèle agrégé est lisible : pas de donnée nominative exposée)",
+  "attendu": "OK",
+  "obtenu": [
+   [
+    "COM",
+    100
+   ],
+   [
+    "FIN",
+    100
+   ],
+   [
+    "OPS",
+    100
+   ]
+  ],
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E15",
+  "description": "Croiser directement Ventes (connexion générale) et RH (connexion RH) dans une requête",
+  "attendu": "impossible (2 connexions)",
+  "obtenu": "refusé",
+  "conforme": true,
+  "détail": "La carte 144 n’existe pas."
+ },
+ {
+  "test": "E16",
+  "description": "Lucas crée un modèle transverse (vue agrégée des effectifs, même connexion) et la métrique « CA HT par ETP » ; Marie homologue",
+  "attendu": "200×4",
+  "obtenu": "200/200/200/200",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E17",
+  "description": "Karim utilise la métrique transverse par direction",
+  "attendu": "COM ≈ 306 218 €/ETP",
+  "obtenu": [
+   [
+    "COM",
+    306218.0
+   ],
+   [
+    "FIN",
+    0.0
+   ],
+   [
+    "OPS",
+    0.0
+   ]
+  ],
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E18",
+  "description": "Julien bâtit une métrique Finance sur le modèle Commercial : le contrôle signale la dépendance hors domaine",
+  "attendu": "DÉPENDANCE HORS DOMAINE",
+  "obtenu": "AUTO-HOMOLOGATION ; DÉPENDANCE HORS DOMAINE Commercial",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E19",
+  "description": "Une question Commercial qui s'appuie sur une métrique Transverse est admise",
+  "attendu": "OK",
+  "obtenu": "OK",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E20",
+  "description": "Une métrique rangée dans « Modèles – Commercial » est signalée",
+  "attendu": "MAUVAIS RANGEMENT",
+  "obtenu": "AUTO-HOMOLOGATION ; MAUVAIS RANGEMENT",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E21",
+  "description": "Un comité enregistre directement dans le conteneur « Commercial » (structure réservée à l'admin)",
+  "attendu": "403",
+  "obtenu": 403,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E22",
+  "description": "Avant la synchronisation de nuit, Claire (retirée du LDAP, session ouverte) homologue encore",
+  "attendu": "200 (fenêtre)",
+  "obtenu": 200,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E23",
+  "description": "Après la synchronisation de nuit : Claire perd l'écriture sans se reconnecter, et son homologation est signalée",
+  "attendu": "403 + NON HABILITÉ",
+  "obtenu": "403 + HOMOLOGATEUR NON HABILITÉ",
+  "conforme": true,
+  "détail": "retrait appliqué : True"
+ },
+ {
+  "test": "E24",
+  "description": "Marie quitte le Transverse : ce qu'elle a homologué quand elle en avait le droit reste valide",
+  "attendu": "OK",
+  "obtenu": "OK",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E25",
+  "description": "Retour dans le LDAP : droits rétablis à la synchronisation suivante, sans reconnexion",
+  "attendu": "200",
+  "obtenu": 200,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E26",
+  "description": "Ajouter le domaine Immobilier : 1 entrée de configuration + 1 groupe LDAP, puis les 2 scripts",
+  "attendu": "arborescence + droits",
+  "obtenu": "7 s ; Thao écrit en Immobilier 200, pas en Opérations 403",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "E27",
+  "description": "Karim lit le catalogue par domaine (nombre d'éléments homologués par domaine)",
+  "attendu": "OK",
+  "obtenu": [
+   [
+    "",
+    1
+   ],
+   [
+    "Commercial",
+    17
+   ],
+   [
+    "Finance",
+    5
+   ],
+   [
+    "Opérations",
+    1
+   ],
+   [
+    "RH",
+    2
+   ],
+   [
+    "Transverse",
+    2
+   ]
+  ],
+  "conforme": true,
+  "détail": ""
+ }
+]

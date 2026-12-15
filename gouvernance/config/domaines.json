@@ -1,0 +1,53 @@
+{
+ "_commentaire": "Domaines du référentiel homologué. Ajouter un domaine = une entrée ici + un groupe LDAP comite-data-<clé>, puis relancer provisionner_depuis_ldap.py --appliquer et gouvernance_e.py --appliquer. 'bibliotheque' = collection de la Bibliothèque où l'on propose (créée si absente). 'lecture' = qui lit le domaine homologué ENTIER ('tous' ou liste de groupes Metabase) : une métrique n'est utilisable que par qui peut lire son modèle, on ne cache donc pas les modèles d'un domaine dont on publie les métriques. 'lecture_bibliotheque' = qui lit les candidats (ex. RH : brouillons potentiellement nominatifs).",
+ "transverse": {
+  "libelle": "Transverse",
+  "titre": "Transverse (multi-domaines)",
+  "description": "Indicateurs qui croisent plusieurs domaines (ex. CA par ETP). Homologués par le Comité data – Transverse, qui peut aussi homologuer dans tous les domaines (quatre yeux quand un domaine n'a qu'un responsable).",
+  "bibliotheque": "Transverse",
+  "lecture": "tous",
+  "lecture_bibliotheque": "tous"
+ },
+ "commercial": {
+  "libelle": "Commercial",
+  "titre": "Commercial",
+  "bibliotheque": "Commercial",
+  "description": "Ventes, clients, objectifs.",
+  "lecture": "tous",
+  "lecture_bibliotheque": "tous"
+ },
+ "finance": {
+  "libelle": "Finance",
+  "titre": "Finance",
+  "bibliotheque": "Finance",
+  "description": "Budget, dépenses, réalisé.",
+  "lecture": "tous",
+  "lecture_bibliotheque": "tous"
+ },
+ "rh": {
+  "libelle": "RH",
+  "titre": "RH",
+  "bibliotheque": "RH",
+  "description": "Effectifs et masse salariale, UNIQUEMENT agrégés (jamais de nom ni de matricule dans un modèle homologué). Les candidats de la Bibliothèque > RH ne sont lisibles que par la Paie et les comités.",
+  "lecture": "tous",
+  "lecture_bibliotheque": [
+   "Svc FIN-CG-PAIE"
+  ]
+ },
+ "operations": {
+  "libelle": "Opérations",
+  "titre": "Opérations",
+  "bibliotheque": "Opérations",
+  "description": "Expéditions, entrepôts, transport.",
+  "lecture": "tous",
+  "lecture_bibliotheque": "tous"
+ },
+ "immobilier": {
+  "libelle": "Immobilier",
+  "titre": "Immobilier",
+  "bibliotheque": "Immobilier",
+  "description": "Sites, surfaces, loyers.",
+  "lecture": "tous",
+  "lecture_bibliotheque": "tous"
+ }
+}
