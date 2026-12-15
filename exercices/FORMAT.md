@@ -31,6 +31,7 @@ documentation française du dépôt (`doc_fr/`).
 | `chapitres` | liste | Les chapitres de la vidéo : `t` (`m:ss`), `titre`, `lien` (la mission ou l'étape liée, en texte) et `video_url`. |
 | `phases` | liste | Le découpage horodaté complet de la vidéo, voir ci-dessous. |
 | `documentation` | liste | De 1 à 3 pages de `doc_fr` : `chemin`, `ancre`, `titre`, `role` (`principale` pour la première, puis `complement`). |
+| `doc` | objet | La page de doc à lire pour toute la leçon : `chemin`, `ancre` (ou `null`), `titre` (titre exact de la section) et `extrait` (40 mots au plus, tutoiement). Elle peut différer de `documentation[0]`. |
 | `missions` | liste | Les exercices, voir ci-dessous. |
 
 ### `video.peertube`
@@ -64,13 +65,20 @@ de la phase suivante.
 |---|---|
 | `titre`, `objectif`, `pourquoi`, `depart` | L'énoncé. Le niveau 1 d'aide n'affiche que ces champs. |
 | `video_t` | L'instant (`m:ss`) de la vidéo où le geste est montré. |
-| `etapes[]` | `texte` (niveau 2), `clics` et `voir` (niveau 3), `piege` (facultatif). |
+| `etapes[]` | `texte` (niveau 2), `clics` et `voir` (niveau 3), `piege` (facultatif), puis `t`, `phase` et `doc` (voir ci-dessous). |
 | `reponse` | Le résultat attendu, en texte. Pour un quiz (`etapes` vide), une liste de questions `{type: "choix", question, options[], attendu}`, où `attendu` est l'indice de la bonne option, à partir de 0. |
 | `erreurs` | Les erreurs fréquentes et comment les corriger. |
 | `verifie` | `true` si la réponse a été vérifiée dans Metabase. |
 | `phases` | Indices, dans `phases[]` de la leçon, des phases qui montrent le geste. |
 | `documentation` | 1 ou 2 liens `doc_fr` au plus près du geste : `chemin`, `ancre` (id HTML, ou `null`) et `titre` (`Page › Section`). |
 | `video_url` | L'URL PeerTube qui démarre à `video_t`. |
+
+### Étape (`etapes[]`) : doc et vidéo
+| Clé | Contenu |
+|---|---|
+| `t` | L'instant, en secondes entières, où la vidéo publiée montre ce geste, ou le geste le plus proche si la vidéo ne le montre pas. Dans une mission, `t` ne croît pas toujours : la vidéo fait parfois les gestes dans un autre ordre. |
+| `phase` | L'indice, dans `phases[]` de la leçon, de la phase qui contient `t`. |
+| `doc` | La section de `doc_fr` qui explique ce geste : `chemin`, `ancre`, `titre` et `extrait`, comme `doc` de la leçon. |
 
 ## Conventions
 - `doc_fr/...` est un chemin relatif à la racine du dépôt. Le lien complet s'écrit `chemin` + `#` + `ancre`.
