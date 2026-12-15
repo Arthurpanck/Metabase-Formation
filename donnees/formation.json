@@ -1,7 +1,7 @@
 {
  "formation": "Formation Metabase — Métropole de Lyon",
  "base": "Sample Database",
- "version_metabase_visee": "64 (LTS)",
+ "version_metabase_visee": "65.10 (instance de la Métropole)",
  "peertube": {
   "instance": "https://videos.grandlyon.com",
   "chaine": "https://videos.grandlyon.com/c/formation__interne",
@@ -6797,9 +6797,9 @@
       },
       {
        "texte": "Place-les tout en haut",
-       "clics": "Fais glisser la carte de texte tout en haut de la grille, puis la carte « Ventes » juste dessous, au-dessus des deux graphiques. Attrape chaque carte par son bord, hors du texte.",
+       "clics": "Fais glisser la carte de texte tout en haut de la grille, puis la carte « Ventes » juste dessous. Si « Commandes par catégorie » reste en haut, à droite du texte, fais-la glisser par son titre à côté de « Chiffre d'affaires par catégorie ». Attrape la carte de texte et « Ventes » par leur bord gauche, hors du texte.",
        "voir": "dans l'ordre : le texte, le titre « Ventes », puis les graphiques.",
-       "piege": "Le texte se sélectionne au lieu de bouger ? Tu as attrapé le texte : prends la carte par son bord, ou par une zone vide de la carte.",
+       "piege": "Le texte se sélectionne au lieu de bouger ? Tu as attrapé le texte : prends la carte tout au bord, à gauche. Et ne tire pas le coin en bas à droite : il change la taille de la carte.",
        "t": 158,
        "phase": 6,
        "doc": {
@@ -6877,7 +6877,7 @@
       },
       {
        "texte": "Crée un deuxième onglet",
-       "clics": "En haut à gauche, juste sous le nom du tableau de bord, clique sur l'icône « + » à droite de « Onglet 1 » (infobulle « Créer un nouvel onglet »).",
+       "clics": "En haut à gauche, juste sous le nom du tableau de bord, clique sur l'icône « + » à droite de « Onglet 1 ».",
        "voir": "deux onglets : « Onglet 1 » (tes cartes) et « Onglet 2 », ouvert, vide, avec « Ajouter un graphique » au centre.",
        "t": 169,
        "phase": 7,
@@ -7122,7 +7122,7 @@
       {
        "texte": "Ouvre une question sur Orders",
        "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ».",
-       "voir": "l'éditeur, avec le bloc « Orders » en haut et le bouton « Résumer » dessous.",
+       "voir": "l'éditeur : « Données » avec le bloc « Orders » en haut, puis les sections « Filtre » et « Résumer ».",
        "t": 20,
        "phase": 2,
        "doc": {
@@ -7134,7 +7134,7 @@
       },
       {
        "texte": "Compte les commandes par État",
-       "clics": "Clique sur « Résumer », puis sur « Nombre de lignes ». Juste à droite, clique sur la case de regroupement (« Choisissez une colonne pour regrouper par »), descends jusqu'à la section « User » et clique sur « State ». Clique sur « Visualiser », en bas de l'éditeur.",
+       "clics": "Dans la section « Résumer », clique sur « Choisissez une fonction ou une métrique », puis sur « Nombre de lignes ». Juste à droite, clique sur « Choisissez une colonne pour regrouper par », ouvre la section « User » (en bas de la liste) et clique sur « State ». Clique sur « Visualiser », en bas de l'éditeur.",
        "voir": "une carte des États-Unis, colorée selon le nombre de commandes (Metabase la choisit d'office).",
        "piege": "Tu vois un tableau au lieu d'une carte ? Vérifie le regroupement : il doit être sur « State » de la section « User », pas sur une autre colonne.",
        "t": 20,
@@ -7196,7 +7196,7 @@
         "chemin": "doc_fr/exploration-and-organization/collections.html",
         "ancre": "moving-questions-into-dashboards",
         "titre": "Déplacer des questions dans des tableaux de bord",
-        "extrait": "Une collection déjà encombrée ? Son menu « … » propose « Déplacer les questions dans leurs tableaux de bord » : chaque question présente dans un seul tableau de bord de la collection y est rangée, avec un aperçu avant de confirmer."
+        "extrait": "Une collection encombrée ? Un administrateur trouve dans son menu « … » « Déplacer les questions dans leurs tableaux de bord » : chaque question présente dans un seul tableau de bord y est rangée, après un aperçu."
        }
       }
      ],
@@ -7824,7 +7824,7 @@
         "chemin": "doc_fr/dashboards/filters.html",
         "ancre": "auto-connecting-filters-to-cards",
         "titre": "Connexion automatique des filtres aux cartes",
-        "extrait": "Metabase propose de relier aussi les cartes qui contiennent le même champ, et tentera de relier les cartes ajoutées plus tard. Pour défaire un lien, clique sur le X à côté du champ connecté."
+        "extrait": "Metabase propose de relier aussi les cartes de l'onglet ouvert qui contiennent le même champ, pas celles des autres onglets. Pour défaire un lien, clique sur le X à côté du champ connecté."
        }
       },
       {
@@ -7930,8 +7930,8 @@
       },
       {
        "texte": "Enregistre puis saisis 100",
-       "clics": "Clique sur « Terminé », puis sur « Sauvegarder », en haut à droite. Clique sur la pastille « Total minimum », tape 100 dans le champ « Supérieur ou égal à… », puis clique sur « Ajouter un filtre ».",
-       "voir": "deux pastilles remplies en haut : « Catégorie » (Doohickey) et « Total minimum » (100).",
+       "clics": "Clique sur « Terminé », puis sur « Sauvegarder », en haut à droite. Clique sur la pastille « Total minimum », tape 100 dans le champ « Saisir un nombre », sous « Supérieur ou égal à… », puis clique sur « Ajouter un filtre ».",
+       "voir": "deux pastilles remplies en haut : « Catégorie: Doohickey » et « Total minimum: 100 ».",
        "piege": "La pastille « Catégorie » est vide ? Choisis de nouveau Doohickey : la question porte sur les deux filtres ensemble.",
        "t": 338,
        "phase": 7,
@@ -7975,7 +7975,7 @@
      "titre": "Filtrer les clients du Texas",
      "objectif": "Ajoute un filtre « Emplacement » nommé « État », relié à l'État du client sur les cartes des deux onglets, et choisis TX. Dans l'onglet 2, dis quelle source amène le plus de clients texans.",
      "pourquoi": "La direction veut savoir si ses clients du Texas, son premier marché, arrivent par les mêmes canaux que les autres.",
-     "depart": "Ton tableau de bord « Enquête sur les ventes » avec son « Onglet 2 » qui contient « Clients par source ». S'il te manque : en édition, icône « + » à droite de « Onglet 1 » (infobulle « Créer un nouvel onglet »), puis « Ajouter un graphique » et « Clients par source » (People, « Nombre de lignes » par Source).",
+     "depart": "Ton tableau de bord « Enquête sur les ventes » avec son « Onglet 2 » qui contient « Clients par source ». S'il te manque : en édition, icône « + » à droite de « Onglet 1 », puis « Ajouter un graphique » et « Clients par source » (People, « Nombre de lignes » par Source).",
      "video_t": "5:13",
      "etapes": [
       {
@@ -7993,7 +7993,7 @@
       },
       {
        "texte": "Relie-le à l'État du client",
-       "clics": "Sur une carte de « Onglet 1 », clique sur « Sélectionner... », puis, dans la section « USER », sur « State », et accepte la « Connexion automatique ». Elle ne relie que l'onglet ouvert : clique sur l'onglet « Onglet 2 », puis, sur « Clients par source », sur « Sélectionner... » et sur « State ».",
+       "clics": "Sur une carte de « Onglet 1 », clique sur « Sélectionner... », puis, dans la section « USER », sur « State », et accepte la « Connexion automatique ». Le message le dit : « dans l’onglet actuel ». Elle ne relie donc pas l'autre onglet : clique sur l'onglet « Onglet 2 », puis, sur « Clients par source », sur « Sélectionner... » et sur « State ».",
        "voir": "« User.State » ou « Connecté automatiquement » sur les cartes de « Onglet 1 », « People.State » sur celle de « Onglet 2 ».",
        "piege": "Le filtre n'agit que sur les cartes reliées. Oublie l'onglet 2 et ta réponse sera fausse.",
        "t": 315,
@@ -8021,7 +8021,7 @@
       {
        "texte": "Regarde les clients du Texas",
        "clics": "Clique sur l'onglet « Onglet 2 ».",
-       "voir": "« Clients par source » recalculée : les barres sont bien plus basses qu'avant.",
+       "voir": "« Clients par source » recalculée : les barres sont bien plus basses qu'avant. En haut, seule la pastille « État: TX » reste : les filtres sans carte dans cet onglet sont masqués.",
        "t": 63,
        "phase": 1,
        "doc": {
@@ -8650,7 +8650,7 @@
       },
       {
        "texte": "Ouvre le menu de la carte",
-       "clics": "Survole la carte « Commandes par catégorie » et clique sur les trois points « … », en haut à droite de la carte (infobulle « Plus d’options »).",
+       "clics": "Survole la carte « Commandes par catégorie » et clique sur les trois points « … », en haut à droite de la carte.",
        "voir": "un petit menu : « Modifier la question » et « Télécharger les résultats ».",
        "t": 15,
        "phase": 2,
@@ -8887,7 +8887,7 @@
       {
        "texte": "Ouvre l'abonnement du tableau de bord",
        "clics": "Dans la barre latérale à gauche (icône ☰ en haut à gauche si elle est fermée), clique sur « Votre collection personnelle », puis sur le tableau de bord « Enquête sur les ventes ». En haut à droite du tableau de bord, clique sur l'icône enveloppe (infobulle « Abonnements »).",
-       "voir": "un panneau à droite : « Envoyer ce tableau de bord par e-mail », avec le champ « À : ».",
+       "voir": "un panneau à droite : « Envoyer ce tableau de bord par e-mail », avec les champs « To » et « Subject » (restés en anglais).",
        "piege": "Pas d'icône enveloppe ? L'envoi d'e-mails n'est pas configuré : préviens l'administrateur. Si Metabase te propose e-mail ou Slack, choisis l'e-mail.",
        "t": 9,
        "phase": 1,
@@ -8900,8 +8900,8 @@
       },
       {
        "texte": "Ajoute-toi comme destinataire",
-       "clics": "Clique dans le champ « À : » (« Saisissez des noms d’utilisateur ou des adresses e-mail »), tape ton prénom et clique sur ton nom dans la liste.",
-       "voir": "ton nom dans une pastille, dans le champ « À : ».",
+       "clics": "Clique dans le champ « To » (« Saisissez des noms d’utilisateur ou des adresses e-mail »), tape ton prénom et clique sur ton nom dans la liste.",
+       "voir": "ton nom dans une pastille, dans le champ « To ».",
        "piege": "Ajoute-toi seul : les destinataires verront les données comme toi, quels que soient leurs droits (c'est l'avertissement affiché en haut du panneau).",
        "t": 17,
        "phase": 2,
@@ -8956,7 +8956,7 @@
        "texte": "Ferme sans garder l'abonnement",
        "clics": "Dans le panneau, en bas, clique sur « Annuler ».",
        "voir": "le panneau se ferme : aucun abonnement n'est enregistré, l'e-mail de test est déjà parti.",
-       "piege": "Tu as cliqué sur « Terminé » ? L'abonnement existe et t'écrira à chaque envoi. Rouvre l'icône enveloppe, clique sur l'abonnement, puis sur « Supprimer cet abonnement » ; dans la fenêtre, coche la case, puis clique sur « Supprimer ».",
+       "piege": "Tu as cliqué sur « Terminé » ? L'abonnement existe et t'écrira à chaque envoi. Rouvre l'icône enveloppe, clique sur l'abonnement (« Emailed toutes les heures »), puis sur « Supprimer cet abonnement » ; dans la fenêtre, coche la case « Ce tableau de bord ne sera plus envoyé… » (sinon « Supprimer » reste grisé), puis clique sur « Supprimer ».",
        "t": 40,
        "phase": 4,
        "doc": {
@@ -9208,7 +9208,7 @@
      "etapes": [
       {
        "texte": "Compte les commandes par mois",
-       "clics": "Clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Clique sur « Résumer », puis sur « Nombre de lignes ». Dans la case de regroupement, clique sur « Created At ». Clique sur « Visualiser ».",
+       "clics": "Clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Dans la section « Résumer », clique sur « Choisissez une fonction ou une métrique », puis sur « Nombre de lignes ». Clique sur « Choisissez une colonne pour regrouper par », puis sur « Created At ». Clique sur « Visualiser ».",
        "voir": "une courbe du nombre de commandes ; le regroupement affiche « Created At: Mois ».",
        "t": 7,
        "phase": 2,
@@ -9323,13 +9323,13 @@
         "chemin": "doc_fr/questions/alerts.html",
         "ancre": "goal-line-alerts",
         "titre": "Alertes sur une ligne d’objectif",
-        "extrait": "Tu peux être alerté quand la série passe au-dessus de l'objectif ou en dessous, et choisir d'être prévenu à chaque franchissement ou seulement la première fois."
+        "extrait": "Tu peux être alerté quand la série passe au-dessus de l'objectif ou en dessous. L'interrupteur « Supprimer cette alerte après son déclenchement » limite l'alerte à un seul envoi."
        }
       },
       {
        "texte": "Règle la fréquence et le destinataire",
-       "clics": "Sous « Quand voulez-vous vérifier cela ? », garde « Vérifier » « tous les jours » et l'heure proposée. Sous « Où voulez-vous envoyer les résultats ? », vérifie que l'e-mail part vers toi (ton nom est déjà là).",
-       "voir": "une phrase qui indique l'heure d'envoi des alertes et le fuseau horaire de Metabase.",
+       "clics": "Sous « Quand voulez-vous vérifier cela ? », garde « Vérifier » « tous les jours ». À côté de « à », ouvre la liste « HH:MM », choisis une heure (par exemple 8:00) et garde « AM ». Sous « Où voulez-vous envoyer les résultats ? », vérifie que l'e-mail part vers toi (ton nom est déjà là).",
+       "voir": "la phrase « Les alertes seront envoyées à 8:00 AM … », qui rappelle le fuseau horaire de Metabase.",
        "t": 28,
        "phase": 4,
        "doc": {
@@ -9337,7 +9337,8 @@
         "ancre": "creating-an-alert",
         "titre": "Créer une alerte",
         "extrait": "La vérification peut aussi se faire toutes les minutes, heures, semaines, mois, ou selon une planification personnalisée. Les heures suivent le fuseau horaire des rapports de ton Metabase."
-       }
+       },
+       "piege": "« Terminé » reste grisé ? L'heure n'est pas choisie : ouvre la liste « HH:MM »."
       },
       {
        "texte": "Envoie un e-mail de test",
@@ -9355,7 +9356,7 @@
       {
        "texte": "Enregistre l'alerte sur objectif",
        "clics": "Dans la fenêtre « Nouvelle alerte », clique sur « Terminé ».",
-       "voir": "la fenêtre se ferme ; un e-mail te confirme la création de l'alerte.",
+       "voir": "la fenêtre se ferme, avec le message « Votre Alerte est configurée. » ; un e-mail (en anglais) te confirme la création de l'alerte.",
        "t": 44,
        "phase": 4,
        "doc": {
@@ -9367,7 +9368,7 @@
       },
       {
        "texte": "Supprime l'alerte de test",
-       "clics": "Clique de nouveau sur « … », en haut à droite, puis sur « Modifier les alertes ». Sur ton alerte, clique sur l'icône corbeille (infobulle « Supprimer cette alerte »), puis sur « Supprimez-le ».",
+       "clics": "Clique de nouveau sur « … », en haut à droite, puis sur « Modifier les alertes ». Survole ton alerte et clique sur l'icône corbeille (infobulle « Supprimer cette alerte »), puis sur « Supprimez-le ».",
        "voir": "plus aucune alerte sur la question.",
        "piege": "Sans cette étape, l'alerte t'écrira chaque jour où l'objectif est dépassé.",
        "t": 56,
@@ -9666,7 +9667,7 @@
       {
        "texte": "Lance l'enregistrement de la question",
        "clics": "En haut à droite, clique sur « Sauvegarder ».",
-       "voir": "une fenêtre « Enregistrer la question » : « Remplacer ou enregistrer en tant que nouveau ? », avec deux choix, dont « Remplacer la question d’origine » déjà coché.",
+       "voir": "une fenêtre « Enregistrer la question » : « Remplacer ou enregistrer en tant que nouveau ? », avec deux choix, dont « Remplacer la question d’origine, \"Commandes par catégorie\" » déjà coché.",
        "piege": "Si tu cliques tout de suite sur « Sauvegarder », l'originale est remplacée : elle change partout où elle sert. Choisis l'autre option.",
        "t": 80,
        "phase": 5,
@@ -10100,13 +10101,13 @@
         "chemin": "doc_fr/documents/introduction.html",
         "ancre": "list-commands-with-",
         "titre": "Lister les commandes avec /",
-        "extrait": "Le menu « / » propose aussi « Demander à Metabot ». « Graphique » insère une question ou un modèle, mais pas un tableau de bord ni un autre document : ceux-là, tu peux seulement les mentionner."
+        "extrait": "« Graphique » insère une question ou un modèle, pas un tableau de bord ni un autre document : ceux-là se mentionnent avec @. « Demander à Metabot » n'apparaît que si l'IA est configurée."
        }
       },
       {
        "texte": "Calcule la moyenne par catégorie",
-       "clics": "Choisis « Sample Database », puis « Orders ». Clique sur « Résumer », sur « Moyenne de », puis sur « Total ». Dans la case de regroupement, section « Product », clique sur « Category ».",
-       "voir": "le bloc de résumé : « Moyenne de Total » par Category.",
+       "clics": "Choisis « Sample Database », puis « Orders ». Dans la section « Résumer », clique sur « Choisissez une fonction ou une métrique », sur « Moyenne de ... », puis sur « Total ». Clique sur « Choisissez une colonne pour regrouper par », ouvre la section « Product » et clique sur « Category ».",
+       "voir": "dans la section « Résumer » : « Moyenne de Total » par « Product → Category ».",
        "t": 108,
        "phase": 6,
        "doc": {
@@ -11012,7 +11013,7 @@
      "titre": "Naviguer au clavier",
      "objectif": "Sur « Enquête sur les ventes », change d'onglet avec les touches 1 et 2, masque puis affiche la barre latérale, puis ouvre la liste des raccourcis avec « ? » et trouve celui qui crée un nouveau tableau de bord.",
      "pourquoi": "Tu reviens chaque jour sur ton enquête : quelques touches font gagner beaucoup de clics.",
-     "depart": "Ton tableau de bord « Enquête sur les ventes » avec deux onglets (leçon 16, mission 3). S'il n'a qu'un onglet : en édition, clique sur l'icône « + » à droite de « Onglet 1 » (infobulle « Créer un nouvel onglet »), ajoute « Clients par source » et sauvegarde.",
+     "depart": "Ton tableau de bord « Enquête sur les ventes » avec deux onglets (leçon 16, mission 3). S'il n'a qu'un onglet : en édition, clique sur l'icône « + » à droite de « Onglet 1 », ajoute « Clients par source » et sauvegarde.",
      "video_t": "0:05",
      "etapes": [
       {
@@ -23534,17 +23535,37 @@
   {
    "lecon": "06-21-exporter",
    "mission": 1,
-   "quoi": "Faisabilité : en 64, un compte non administrateur peut télécharger (réglage par défaut d'un Metabase neuf, vérifié). À la Métropole, cela dépend du droit de téléchargement accordé au groupe des agents ; le piège de l'étape 4 couvre le cas où « Télécharger les résultats » manque."
+   "quoi": "Faisabilité : en 65.10, un compte non administrateur peut télécharger (réglage par défaut d'un Metabase neuf, vérifié ; case « Conserver les données formatées » cochée d'office). À la Métropole, cela dépend du droit de téléchargement du groupe des agents ; le piège de l'étape 4 couvre le cas où « Télécharger les résultats » manque."
+  },
+  {
+   "lecon": "06-22-abonnement",
+   "mission": 1,
+   "quoi": "Faisabilité : suppose l'e-mail configuré sur l'instance (vérifié en 65.10 avec un serveur factice : PDF de 2 pages reçu). Les champs « To » et « Subject » restent en anglais dans la 65.10."
+  },
+  {
+   "lecon": "06-23-alerte",
+   "mission": 1,
+   "quoi": "Faisabilité : suppose l'e-mail configuré sur l'instance (vérifié en 65.10 : e-mail « Alerte : Commandes par mois a atteint son objectif » avec CSV joint). Le fuseau horaire affiché dépend du réglage de l'instance."
   },
   {
    "lecon": "07-26-metabot",
    "mission": 1,
-   "quoi": "Faisabilité : sans modèle d'IA connecté, l'icône Metabot (infobulle « Discuter avec Metabot (Ctrl+E) ») et Ctrl + E ouvrent seulement le panneau « Demandez à votre administrateur de connecter un modèle pour utiliser Metabot. » (vérifié en 64, compte non administrateur). Quiz maintenu ; mission pratique possible si la Métropole connecte un modèle."
+   "quoi": "Faisabilité : sans modèle d'IA connecté, Metabot affiche seulement « Demandez à votre administrateur de connecter un modèle… » (vérifié en 65.10, compte non administrateur). Quiz maintenu ; mission pratique possible si la Métropole connecte un modèle."
   },
   {
    "lecon": "07-28-raccourcis",
    "mission": 1,
-   "quoi": "Faisabilité : AZERTY physique non testé. Tests de touches simulés en 64 : les onglets réagissent à la touche « 1 »/« 2 » sans Maj (pavé numérique OK, chiffres du haut KO, même avec Maj) ; « [ » est ignoré avec Ctrl ou Alt, donc AltGr + 5 ne marche pas ; Ctrl + « . » marche (y compris Ctrl + Maj + « ; » et le point du pavé) ; « ? » marche. À confirmer sur un poste de la Métropole."
+   "quoi": "Faisabilité : clavier AZERTY physique non testé (touches simulées en 65.10, comportement identique à la 64). À confirmer sur un poste de la Métropole."
+  },
+  {
+   "lecon": "09-35-metadonnees",
+   "mission": 1,
+   "quoi": "La réponse « Total (€) » suppose la devise EUR réglée au niveau de l'instance (c'est le cas sur metabase.projets.erasme.org)."
+  },
+  {
+   "lecon": "14-51-editeur-sql",
+   "mission": 1,
+   "quoi": "Faisabilité des leçons 50 à 57 : suppose le droit « Créer des requêtes » en « Constructeur de requêtes et natif » sur la Sample Database pour le groupe des agents (droit par défaut d'un Metabase neuf, vérifié en 65.10)."
   }
  ]
 }

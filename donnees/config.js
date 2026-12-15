@@ -43,6 +43,6 @@ window.CONFIG = {
     accueil_fini: "Tu as terminé le {parcours} : les {n} leçons. Bravo ! Tu peux passer au parcours suivant, ou revoir une leçon quand tu veux.",
     accueil_tout_fini: "Tu as terminé le {parcours} : les {n} leçons. Bravo, tu as fait le tour de la formation ! Tu peux revoir une leçon quand tu veux.",
     note_video: "Le passage démarre au bon moment. L’exercice reste à sa place.",
-    pied: "Exercices vérifiés sur la base d’exemple (Sample Database) de Metabase 64. La documentation est une traduction non officielle de la doc Metabase."
+    pied: "Exercices rejoués et vérifiés sur la base d’exemple (Sample Database) de Metabase 65.10, la version de l’instance de la Métropole. La documentation est une traduction non officielle de la doc Metabase 65."
   }
 };
