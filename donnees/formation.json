@@ -301,7 +301,7 @@
       },
       {
        "texte": "Essaie d'autres types de graphiques",
-       "clics": "En bas à gauche, clique sur « Visualisation ». Dans la liste des types, clique sur « Barres », puis sur « Aire », puis de nouveau sur « Courbe ».",
+       "clics": "En bas à gauche, clique sur « Visualisation ». Dans la liste des types, clique sur l'icône ronde au-dessus de « Barres », puis sur celle de « Aire », puis de nouveau sur celle de « Courbe ». Clique bien sur l'icône : le nom écrit dessous ne réagit pas.",
        "voir": "les mêmes chiffres dessinés en barres, puis en aire, puis de nouveau en courbe.",
        "t": 29,
        "phase": 3,
@@ -1168,7 +1168,7 @@
       {
        "texte": "Enregistre-la dans ta collection personnelle",
        "clics": "En haut à droite, clique sur « Sauvegarder ». Dans le champ « Nom », efface le nom proposé et tape « Chiffre d'affaires par catégorie ». Sous « Où souhaitez-vous enregistrer ceci ? », vérifie que le champ indique ta collection personnelle (« Collection personnelle de » suivi de ton nom) ; sinon (par exemple « Nos analyses »), clique sur ce champ, choisis ta collection personnelle, puis clique sur « Sélectionner cette collection ». Clique enfin sur « Sauvegarder », en bas de la fenêtre.",
-       "voir": "le titre « Chiffre d'affaires par catégorie » en haut de la page. Dans la barre latérale, « Votre collection personnelle » contient maintenant cette question.",
+       "voir": "le titre « Chiffre d'affaires par catégorie » en haut de la page. Tout en haut à gauche, à côté du logo, le nom de ta collection personnelle (« Collection personnelle de » suivi de ton nom).",
        "piege": "En bas à gauche, un petit message « Enregistré » propose « Ajouter ceci à un tableau de bord » : ignore-le pour l'instant, le tableau de bord de l'enquête viendra plus tard dans le parcours.",
        "t": 153,
        "phase": 8,
@@ -1225,7 +1225,7 @@
      "etapes": [
       {
        "texte": "Passe en vue tableau",
-       "clics": "En bas de la page, au centre, clique sur l'interrupteur qui passe en tableau (infobulle « Basculer vers les données »).",
+       "clics": "En bas de la page, au centre, il y a deux petites icônes côte à côte : clique sur celle de gauche, en forme de tableau.",
        "voir": "un tableau de 4 lignes, avec les colonnes « Product → Category » et « Somme de Total ».",
        "t": 157,
        "phase": 8,
@@ -1251,7 +1251,7 @@
       },
       {
        "texte": "Reviens au graphique",
-       "clics": "En bas de la page, au centre, clique de nouveau sur l'interrupteur (infobulle « Basculer vers la visualisation »).",
+       "clics": "En bas de la page, au centre, clique sur la petite icône de droite, en forme de graphique.",
        "voir": "les barres rangées de la plus haute à la plus basse.",
        "t": 166,
        "phase": 8,
@@ -1264,7 +1264,7 @@
       },
       {
        "texte": "Passe en barres horizontales",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Barres horizontales ». Clique ensuite sur « Terminé ».",
+       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Barres horizontales » (le nom écrit dessous ne réagit pas). Clique ensuite sur « Terminé ».",
        "voir": "des barres couchées, la plus longue en haut.",
        "piege": "Ne clique pas sur « Sauvegarder » : Metabase proposerait de remplacer ta question d'origine, qui doit rester en barres verticales pour la suite.",
        "t": 175,
@@ -1334,7 +1334,7 @@
      "etapes": [
       {
        "texte": "Ouvre l'éditeur de ta question",
-       "clics": "Rouvre « Chiffre d'affaires par catégorie » depuis « Votre collection personnelle », dans la barre latérale. Puis, en haut à droite, clique sur « Éditeur ».",
+       "clics": "Rouvre « Chiffre d'affaires par catégorie » depuis « Votre collection personnelle », dans la barre latérale (si elle est fermée, clique sur l'icône à trois traits, tout en haut à gauche). Puis, en haut à droite, clique sur « Éditeur ».",
        "voir": "les blocs Orders et Résumer, et en dessous une rangée de boutons.",
        "t": 196,
        "phase": 10,
@@ -2201,7 +2201,7 @@
       {
        "texte": "Enregistre-la dans ta collection personnelle",
        "clics": "En haut à droite, clique sur « Sauvegarder ». Dans le champ « Nom », efface le nom proposé et tape « Commandes par catégorie ». Sous « Où souhaitez-vous enregistrer ceci ? », vérifie que le champ indique ta collection personnelle (« Collection personnelle de » suivi de ton nom) ; sinon (par exemple « Nos analyses »), clique sur ce champ, choisis ta collection personnelle, puis clique sur « Sélectionner cette collection ». Clique enfin sur « Sauvegarder », en bas de la fenêtre.",
-       "voir": "le titre « Commandes par catégorie » en haut de la page. Dans la barre latérale, « Votre collection personnelle » contient maintenant cette question.",
+       "voir": "le titre « Commandes par catégorie » en haut de la page. Tout en haut à gauche, à côté du logo, le nom de ta collection personnelle (« Collection personnelle de » suivi de ton nom).",
        "piege": "En bas à gauche, un petit message « Enregistré » propose « Ajouter ceci à un tableau de bord » : ignore-le pour l'instant, le tableau de bord de l'enquête viendra plus tard dans le parcours.",
        "t": 241,
        "phase": 8,
@@ -2358,7 +2358,7 @@
       },
       {
        "texte": "Affiche les chiffres en tableau",
-       "clics": "En bas de la page, au centre, clique sur l'interrupteur qui passe en tableau (infobulle « Basculer vers les données »).",
+       "clics": "En bas de la page, au centre, il y a deux petites icônes côte à côte : clique sur celle de gauche, en forme de tableau.",
        "voir": "une ligne par période ; la colonne « Somme cumulée de Total » grossit de ligne en ligne.",
        "t": 198,
        "phase": 7,
@@ -2631,7 +2631,7 @@
       {
        "texte": "Ouvre la table Orders",
        "clics": "Dans la barre latérale à gauche, clique sur « Bases de données », puis sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais, même avec Metabase en français.",
-       "voir": "le tableau des commandes. L'en-tête « Discount ($) » porte un dollar : c'est un montant. « Total », lui, n'en a pas.",
+       "voir": "le tableau des commandes. L'en-tête « Discount (€) » porte le symbole de l'euro : c'est un montant. « Total », lui, n'en a pas.",
        "piege": "Pas de barre latérale à gauche ? Clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase, pour l'afficher.",
        "t": 3,
        "phase": 1,
@@ -2639,7 +2639,7 @@
         "chemin": "doc_fr/data-modeling/metadata/semantic-types.html",
         "ancre": "display-format",
         "titre": "Format d’affichage",
-        "extrait": "Le type sémantique « Devise » fait précéder les valeurs du symbole monétaire. Dans un tableau, ce symbole n'apparaît par défaut que dans l'en-tête, comme le $ de Discount."
+        "extrait": "Le type sémantique « Devise » fait précéder les valeurs du symbole monétaire. Dans un tableau, ce symbole n'apparaît par défaut que dans l'en-tête, comme le € de « Discount (€) »."
        }
       },
       {
@@ -2761,6 +2761,7 @@
        "texte": "Regroupe par État",
        "clics": "Dans le même panneau, sous « Regrouper par », clique sur « State ».",
        "voir": "une carte des États-Unis, dessinée d'office par Metabase.",
+       "piege": "Un petit triangle d'avertissement s'affiche en haut à droite de la carte ? Ignore-le : il rappelle seulement que les valeurs d'un même État sont additionnées.",
        "t": 106,
        "phase": 6,
        "doc": {
@@ -3058,10 +3059,10 @@
       },
       {
        "type": "choix",
-       "question": "Une cellule de montant affiche « 1 234,56 € ». Que faire avant l'import ?",
+       "question": "Une cellule de montant affiche « 1 234,56 € ». Ton Metabase écrit les décimales avec un point (comme 1,510,621.68). Que faire avant l'import ?",
        "options": [
         "Rien : Metabase retire le symbole tout seul",
-        "Écrire 1234,56 et mettre le € dans le nom de la colonne",
+        "Écrire 1234.56 et mettre le € dans le nom de la colonne",
         "Remplacer le montant par N/A"
        ],
        "attendu": 1
@@ -3083,7 +3084,7 @@
        "2": "Écrite en toutes lettres, la date resterait du texte. Metabase attend année, mois, jour, séparés par des tirets."
       },
       {
-       "0": "Le symbole et l'espace font passer toute la colonne en texte : plus de somme possible.",
+       "0": "Le symbole, l'espace et la virgule font passer toute la colonne en texte : plus de somme possible.",
        "2": "N/A ferait passer toute la colonne en texte. Et le montant serait perdu."
       },
       {
@@ -3347,7 +3348,7 @@
       {
        "texte": "Ouvre la table People",
        "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « People ». Les noms des tables restent en anglais.",
-       "voir": "l'éditeur, avec un bloc « People » en haut et, dessous, un bloc « Résumer » encore vide.",
+       "voir": "l'éditeur : en haut, le bloc « Données » avec « People » ; plus bas, les blocs « Filtre » et « Résumer », encore vides.",
        "t": 35,
        "phase": 3,
        "doc": {
@@ -3398,9 +3399,9 @@
       },
       {
        "texte": "Essaie le camembert, puis reviens",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Camembert ». Observe les parts, puis clique sur « Barres » et sur « Terminé », en bas du panneau.",
+       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Camembert ». Observe les parts, puis clique sur l'icône de « Barres » et sur « Terminé », en bas du panneau.",
        "voir": "en camembert, cinq parts presque identiques ; de retour en barres, les écarts se voient mieux.",
-       "piege": "Le panneau des graphiques reste ouvert et cache une partie de l'écran ? Clique sur « Terminé », en bas de ce panneau.",
+       "piege": "Rien ne change quand tu cliques sur le mot « Camembert » ? Clique sur l'icône ronde juste au-dessus. Le panneau des graphiques cache une partie de l'écran ? Clique sur « Terminé », en bas de ce panneau.",
        "t": 124,
        "phase": 6,
        "doc": {
@@ -3470,7 +3471,7 @@
       {
        "texte": "Ouvre la table Orders",
        "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais.",
-       "voir": "l'éditeur, avec un bloc « Orders » en haut et, dessous, un bloc « Résumer » encore vide.",
+       "voir": "l'éditeur : en haut, le bloc « Données » avec « Orders » ; plus bas, les blocs « Filtre » et « Résumer », encore vides.",
        "t": 69,
        "phase": 4,
        "doc": {
@@ -3804,7 +3805,7 @@
       },
       {
        "texte": "Trie les barres par ordre décroissant",
-       "clics": "En bas, au centre, clique sur l'interrupteur qui passe en tableau (infobulle « Basculer vers les données »). Clique sur l'en-tête « Nombre », puis sur la flèche vers le bas (« Trier par ordre décroissant »). Reviens au graphique avec le même interrupteur (« Basculer vers la visualisation »).",
+       "clics": "En bas, au centre, clique sur la petite icône de tableau, à gauche des deux icônes, pour afficher les données. Clique sur l'en-tête « Nombre », puis sur la flèche vers le bas (infobulle « Trier par ordre décroissant »). Reviens au graphique avec l'icône de droite (une courbe), au même endroit.",
        "voir": "les barres rangées de la plus haute à la plus basse.",
        "t": 57,
        "phase": 3,
@@ -3908,7 +3909,7 @@
       {
        "texte": "Ouvre la table Orders",
        "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais.",
-       "voir": "l'éditeur, avec un bloc « Orders » en haut et, dessous, un bloc « Résumer » encore vide.",
+       "voir": "l'éditeur : en haut, le bloc « Données » avec « Orders » ; plus bas, les blocs « Filtre » et « Résumer », encore vides.",
        "t": 131,
        "phase": 6,
        "doc": {
@@ -3947,7 +3948,7 @@
       },
       {
        "texte": "Affiche le résultat en barres",
-       "clics": "Clique sur « Visualiser ». Si ce ne sont pas des barres, clique en bas à gauche sur « Visualisation », puis sur « Barres » et sur « Terminé ».",
+       "clics": "Clique sur « Visualiser ». Si ce ne sont pas des barres, clique en bas à gauche sur « Visualisation », puis sur l'icône ronde au-dessus de « Barres » et sur « Terminé ».",
        "voir": "cinq groupes de quatre barres de couleur, une couleur par catégorie.",
        "t": 189,
        "phase": 7,
@@ -3992,7 +3993,8 @@
      },
      "erreurs": {
       "512": "C'est le nombre de clients venus de Facebook (table People). Ici, on compte les commandes de la table Orders.",
-      "1055": "C'est un seul morceau de la barre (Widget). Choisis « Total » sous « Valeurs empilées à afficher »."
+      "1055": "C'est un seul morceau de la barre (Widget). Choisis « Total » sous « Valeurs empilées à afficher ».",
+      "816": "C'est un seul morceau de la barre (Doohickey). Choisis « Total » sous « Valeurs empilées à afficher »."
      },
      "verifie": true,
      "video_url": "https://videos.grandlyon.com/w/mwq6FeG4ceRbCUwq9osd38?start=127",
@@ -4058,7 +4060,7 @@
         "chemin": "doc_fr/questions/visualizations/line-bar-and-area-charts.html",
         "ancre": "autoformatting",
         "titre": "Mise en forme automatique",
-        "extrait": "Pour écrire les nombres sur le graphique, Metabase peut les abréger afin de garder la lecture facile : 42 000 devient alors 42K."
+        "extrait": "Pour écrire les nombres sur le graphique, Metabase peut les abréger afin de garder la lecture facile : 42 000 devient alors 42k."
        }
       }
      ],
@@ -4258,7 +4260,7 @@
       {
        "texte": "Ouvre la table Orders",
        "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais.",
-       "voir": "l'éditeur, avec un bloc « Orders » en haut et, dessous, un bloc « Résumer » encore vide.",
+       "voir": "l'éditeur : en haut, le bloc « Données » avec « Orders » ; plus bas, les blocs « Filtre » et « Résumer », encore vides.",
        "t": 6,
        "phase": 2,
        "doc": {
@@ -4297,7 +4299,7 @@
       },
       {
        "texte": "Passe en camembert",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Camembert ». Clique sur « Terminé ».",
+       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Camembert ». Clique sur « Terminé ».",
        "voir": "un anneau à cinq parts, avec « Total » écrit au centre.",
        "t": 21,
        "phase": 3,
@@ -4310,9 +4312,9 @@
       },
       {
        "texte": "Affiche les montants en euros",
-       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Dans l'onglet « Données », sous « Mesure », clique sur « … » à droite de « Somme de Total ». Mets « Style » sur « Devise », « Unité de devise » sur « Euro », et tape 0 dans « Nombre de décimales ».",
+       "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Dans l'onglet « Données », sous « Mesure », clique sur « … » à droite de « Somme de Total ». Mets « Style » sur « Devise » : « Unité de devise » affiche alors « Euro » d'office. Tape 0 dans « Nombre de décimales ».",
        "voir": "des montants précédés du symbole €, sans centimes.",
-       "piege": "« Euro » n'est pas visible dans la longue liste des devises ? Tape « Euro » dans le champ « Unité de devise » pour la filtrer.",
+       "piege": "« Unité de devise » n'affiche pas « Euro » ? Clique dessus et tape « Euro » pour filtrer la longue liste des devises.",
        "t": 25,
        "phase": 4,
        "doc": {
@@ -4345,7 +4347,10 @@
       "314522": "Metabase arrondit à l'unité la plus proche, il ne coupe pas les centimes. Relis l'infobulle chiffre par chiffre.",
       "314522,91": "Il reste des centimes : tape 0 dans « Nombre de décimales » (étape 5).",
       "3906": "C'est un nombre de commandes : vérifie que tu as choisi « Somme de ... » Total, et non « Nombre de lignes ».",
-      "314522.91": "Il reste des centimes : tape 0 dans « Nombre de décimales » (étape 5)."
+      "314522.91": "Il reste des centimes : tape 0 dans « Nombre de décimales » (étape 5).",
+      "1510622": "C'est le total de toutes les sources, écrit au centre. Survole la part Facebook et lis son montant.",
+      "20.82": "C'est la part de Facebook en pourcentage. Tape le montant en euros de l'infobulle.",
+      "20.8": "C'est la part de Facebook en pourcentage, dans la légende. Survole la part et tape son montant en euros."
      },
      "verifie": true,
      "video_url": "https://videos.grandlyon.com/w/4n9Fpir2kGdAQuzeG3J5oZ?start=21",
@@ -4552,7 +4557,7 @@
       {
        "texte": "Ouvre la table People",
        "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « People ». Les noms des tables restent en anglais.",
-       "voir": "l'éditeur, avec un bloc « People » en haut et, dessous, un bloc « Résumer » encore vide.",
+       "voir": "l'éditeur : en haut, le bloc « Données » avec « People » ; plus bas, les blocs « Filtre » et « Résumer », encore vides.",
        "t": 10,
        "phase": 2,
        "doc": {
@@ -4577,7 +4582,7 @@
       },
       {
        "texte": "Passe en camembert",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Camembert ». Clique sur « Terminé ».",
+       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Camembert ». Clique sur « Terminé ».",
        "voir": "un camembert avec beaucoup de petites parts, et déjà une part « Autre ».",
        "t": 36,
        "phase": 3,
@@ -4922,7 +4927,7 @@
       {
        "texte": "Passe le style en devise",
        "clics": "Clique sur l'onglet « Mise en forme ». Dans « Style », remplace « Normal » par « Devise ».",
-       "voir": "de nouveaux champs, dont « Unité de devise ».",
+       "voir": "de nouveaux champs, dont « Unité de devise », déjà sur « Euro ».",
        "t": 65,
        "phase": 3,
        "doc": {
@@ -4934,9 +4939,9 @@
       },
       {
        "texte": "Choisis l'euro, sans décimale",
-       "clics": "Dans « Unité de devise », choisis « Euro ». Dans « Nombre de décimales », tape 0. Clique sur « Terminé ».",
+       "clics": "« Unité de devise » affiche déjà « Euro » : garde-le. Dans « Nombre de décimales », tape 0. Clique sur « Terminé ».",
        "voir": "l'axe vertical en euros, avec le symbole €.",
-       "piege": "La liste des devises est longue : tape « Euro » dans le champ pour la filtrer.",
+       "piege": "« Unité de devise » affiche une autre devise ? Clique dessus et tape « Euro » pour filtrer la longue liste.",
        "t": 74,
        "phase": 3,
        "doc": {
@@ -5054,7 +5059,7 @@
       {
        "texte": "Lis les commandes de Doohickey",
        "clics": "Survole le point de la courbe placé au-dessus de Doohickey.",
-       "voir": "une infobulle avec « Commandes » et sa valeur.",
+       "voir": "une infobulle avec les deux séries de Doohickey : « Somme de Total » et « Commandes ».",
        "piege": "Tu veux garder ce graphique ? Choisis « Enregistrer en tant que nouvelle question » : la question d'origine doit rester un simple graphique en barres.",
        "t": 188,
        "phase": 5,
@@ -5072,7 +5077,7 @@
       "attendu": "3976"
      },
      "erreurs": {
-      "297271": "C'est le chiffre d'affaires de Doohickey. Survole le point de la courbe, pas la barre.",
+      "297271": "C'est le chiffre d'affaires de Doohickey (« Somme de Total »). Dans l'infobulle, lis la ligne « Commandes ».",
       "5061": "C'est Widget. Survole le point placé au-dessus de Doohickey."
      },
      "verifie": true,
@@ -5785,7 +5790,7 @@
       {
        "texte": "Regroupe par catégorie puis source",
        "clics": "Clique sur « Choisissez une colonne pour regrouper par », puis sur la section « Product », en bas de la liste, pour la déplier, et sur « Category ». Clique sur le petit « + » à droite, puis sur la section « User » pour la déplier, et sur « Source ». Clique sur « Visualiser ».",
-       "voir": "un graphique en barres groupées : quatre catégories, cinq couleurs de sources.",
+       "voir": "un graphique en barres groupées : cinq groupes, un par source, avec quatre couleurs, une par catégorie.",
        "t": 31,
        "phase": 2,
        "doc": {
@@ -5797,7 +5802,7 @@
       },
       {
        "texte": "Passe en tableau croisé dynamique",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Tableau croisé dynamique ».",
+       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Tableau croisé dynamique ».",
        "voir": "un tableau à double entrée, avec des totaux.",
        "t": 60,
        "phase": 3,
@@ -5823,7 +5828,7 @@
       },
       {
        "texte": "Repère les totaux des lignes",
-       "clics": "Regarde la dernière colonne à droite, « Totaux des lignes », et la dernière ligne en bas, « Totaux généraux ».",
+       "clics": "Regarde la dernière colonne à droite, « Totaux des lignes » (en-tête parfois coupé en « Totaux des lig… »), et la dernière ligne en bas, « Totaux généraux ».",
        "voir": "un total à droite de chaque catégorie et un total sous chaque source.",
        "t": 86,
        "phase": 4,
@@ -6185,7 +6190,7 @@
       },
       {
        "texte": "Passe en barre de progression",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Progression ».",
+       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Progression ».",
        "voir": "une barre et le message « Objectif dépassé » : tant que tu ne l'as pas réglé, l'objectif vaut 0.",
        "t": 77,
        "phase": 6,
@@ -6262,7 +6267,7 @@
       },
       {
        "texte": "Passe en carte de tendance",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Tendance ». Clique sur « Terminé ».",
+       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Tendance ». Clique sur « Terminé ».",
        "voir": "un grand nombre, celui du dernier mois, et dessous son évolution en pourcentage, en vert ou en rouge, suivie de « MdM ».",
        "t": 31,
        "phase": 3,
@@ -6297,7 +6302,7 @@
         "chemin": "doc_fr/questions/visualizations/line-bar-and-area-charts.html",
         "ancre": "autoformatting",
         "titre": "Mise en forme automatique",
-        "extrait": "Metabase peut abréger les nombres pour rendre l'affichage plus lisible : 42 000 devient 42K. La doc présente cette mise en forme automatique pour les graphiques en courbes et en barres."
+        "extrait": "Metabase peut abréger les nombres pour rendre l'affichage plus lisible : 42 000 devient 42k. La doc présente cette mise en forme automatique pour les graphiques en courbes et en barres."
        }
       }
      ],
@@ -6353,7 +6358,7 @@
       },
       {
        "texte": "Passe en jauge",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Jauge ».",
+       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Jauge ».",
        "voir": "un demi-cercle coloré avec une aiguille.",
        "t": 57,
        "phase": 5,
