@@ -260,7 +260,7 @@
      "etapes": [
       {
        "texte": "Ouvre la table Orders",
-       "clics": "Dans la barre latérale à gauche, clique sur « Bases de données », puis sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais, même avec Metabase en français.",
+       "clics": "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase. Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ». Sur la page « Bases de données », clique sur la carte « Sample Database ». Dans la liste des tables, clique sur « Orders ».",
        "voir": "le tableau des commandes : une ligne par commande, avec les colonnes ID, User ID, Product ID, Subtotal, Tax, Total…",
        "piege": "Pas de barre latérale à gauche ? Clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase, pour l'afficher.",
        "t": 11,
@@ -270,11 +270,17 @@
         "ancre": "browse-your-databases",
         "titre": "Parcourir vos bases de données",
         "extrait": "La barre latérale gauche liste tes bases de données, tes modèles et tes métriques. Dans le navigateur, survole une table et clique sur l'icône livre pour voir ses champs et leurs descriptions."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase.",
+        "Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ».",
+        "Sur la page « Bases de données », clique sur la carte « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders »."
+       ]
       },
       {
        "texte": "Trace la somme des totaux dans le temps",
-       "clics": "Clique sur l'en-tête de la colonne « Total », tout en haut du tableau. Dans le petit menu qui s'ouvre, clique sur « Somme au fil du temps ».",
+       "clics": "Tout en haut du tableau, clique sur le titre de la colonne « Total » (pas sur une valeur). Dans le petit menu qui s'ouvre, clique sur « Somme au fil du temps ».",
        "voir": "une courbe : la somme des totaux, mois par mois.",
        "piege": "Le menu ne propose pas « Somme au fil du temps » ? Tu as cliqué sur une valeur du tableau. Clique bien sur le titre de la colonne, tout en haut.",
        "t": 19,
@@ -284,11 +290,15 @@
         "ancre": "tables",
         "titre": "Tableaux",
         "extrait": "« Somme au fil du temps » n'apparaît que sur une colonne numérique, quand la requête comporte une colonne de date et n'est pas encore résumée. Le clic sur une cellule ouvre un autre menu."
-       }
+       },
+       "gestes": [
+        "Tout en haut du tableau, clique sur le titre de la colonne « Total » (pas sur une valeur).",
+        "Dans le petit menu qui s'ouvre, clique sur « Somme au fil du temps »."
+       ]
       },
       {
        "texte": "Observe la tendance de la courbe",
-       "clics": "Survole la courbe avec la souris, du début à la fin : une infobulle donne le montant de chaque mois.",
+       "clics": "Survole avec la souris le premier point de la courbe, tout à gauche : une infobulle affiche le mois et la « Somme de Total ». Déplace lentement la souris vers la droite, le long de la courbe, jusqu'au dernier point, en lisant l'infobulle de chaque mois.",
        "voir": "le mois et le montant de chaque point, dans une infobulle.",
        "t": 24,
        "phase": 2,
@@ -297,11 +307,15 @@
         "ancre": "line-charts",
         "titre": "Graphiques en courbes",
         "extrait": "Une courbe montre la tendance d'un nombre au fil du temps. Si la période en cours est incluse, elle peut finir par une baisse trompeuse : le dernier mois ne contient que des données partielles."
-       }
+       },
+       "gestes": [
+        "Survole avec la souris le premier point de la courbe, tout à gauche : une infobulle affiche le mois et la « Somme de Total ».",
+        "Déplace lentement la souris vers la droite, le long de la courbe, jusqu'au dernier point, en lisant l'infobulle de chaque mois."
+       ]
       },
       {
        "texte": "Essaie d'autres types de graphiques",
-       "clics": "En bas à gauche, clique sur « Visualisation ». Dans la liste des types, clique sur l'icône ronde au-dessus de « Barres », puis sur celle de « Aire », puis de nouveau sur celle de « Courbe ». Clique bien sur l'icône : le nom écrit dessous ne réagit pas.",
+       "clics": "En bas à gauche, clique sur « Visualisation ». Dans la liste des types, clique sur l'icône ronde au-dessus de « Barres » (le nom écrit dessous ne réagit pas). Clique sur l'icône ronde au-dessus de « Aire ». Clique sur l'icône ronde au-dessus de « Courbe », en haut à gauche de la liste. En bas de la liste des types, clique sur « Terminé ».",
        "voir": "les mêmes chiffres dessinés en barres, puis en aire, puis de nouveau en courbe.",
        "t": 29,
        "phase": 3,
@@ -310,7 +324,14 @@
         "ancre": "change-visualization-type",
         "titre": "Changer le type de visualisation",
         "extrait": "Le bouton « Visualisation », en bas à gauche, ouvre la liste des graphiques. Ceux qui ont peu de sens pour ton résultat sont rangés dans « Autres graphiques » : il faudrait ajuster leurs options."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans la liste des types, clique sur l'icône ronde au-dessus de « Barres » (le nom écrit dessous ne réagit pas).",
+        "Clique sur l'icône ronde au-dessus de « Aire ».",
+        "Clique sur l'icône ronde au-dessus de « Courbe », en haut à gauche de la liste.",
+        "En bas de la liste des types, clique sur « Terminé »."
+       ]
       }
      ],
      "reponse": {
@@ -355,7 +376,7 @@
      "etapes": [
       {
        "texte": "Ouvre une nouvelle question",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ».",
        "voir": "une liste pour choisir tes données de départ, avec « Sample Database ».",
        "t": 59,
        "phase": 5,
@@ -364,11 +385,15 @@
         "ancre": "create-a-new-question-with-the-query-builder",
         "titre": "Créer une nouvelle question avec le constructeur de requêtes",
         "extrait": "Le constructeur de requêtes bâtit ta question étape par étape : choisir les données, joindre des tables, filtrer, résumer et regrouper, limiter les résultats, puis les visualiser en graphique."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question »."
+       ]
       },
       {
        "texte": "Choisis la table Orders",
-       "clics": "Clique sur « Sample Database », puis sur « Orders ».",
+       "clics": "Sous « Choisissez vos données de départ », dans la liste qui s'ouvre, clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ».",
        "voir": "l'éditeur, avec un bloc « Orders » en haut, puis des zones « Filtre » et « Résumer ».",
        "t": 68,
        "phase": 5,
@@ -377,11 +402,15 @@
         "ancre": "pick-data",
         "titre": "Choisir les données",
         "extrait": "Comme point de départ, tu peux prendre une table, un modèle, une métrique ou une question enregistrée, en tapant son nom ou en parcourant tes bases de données et tes collections."
-       }
+       },
+       "gestes": [
+        "Sous « Choisissez vos données de départ », dans la liste qui s'ouvre, clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders »."
+       ]
       },
       {
        "texte": "Garde les commandes de plus de 100",
-       "clics": "Clique dans la zone « Ajoutez des filtres pour affiner votre réponse », sous le bloc Orders, puis sur « Total ». En haut de la petite fenêtre, clique sur le menu de l'opérateur et choisis « Supérieur à ». Tape 100, puis clique sur « Ajouter un filtre ».",
+       "clics": "Sous le bloc « Orders », dans la zone « Filtre », clique sur « Ajoutez des filtres pour affiner votre réponse ». Dans la liste des colonnes, clique sur « Total ». En haut à droite de la petite fenêtre, clique sur le menu de l'opérateur, qui affiche « Entre ». Dans la liste des opérateurs, clique sur « Supérieur à ». Clique dans la case « Saisir un nombre », sous l'opérateur. Tape « 100 ». En bas de la petite fenêtre, clique sur « Ajouter un filtre ».",
        "voir": "un bloc violet « Total est supérieur à 100 ».",
        "t": 76,
        "phase": 5,
@@ -390,11 +419,20 @@
         "ancre": "3-filter-results",
         "titre": "3. Filtrer les résultats",
         "extrait": "Le filtre se règle dans le bloc violet « Filtre » : une colonne, puis un type de filtre comme « Supérieur à ». Le bouton en triangle à droite du bloc montre un aperçu du résultat filtré."
-       }
+       },
+       "gestes": [
+        "Sous le bloc « Orders », dans la zone « Filtre », clique sur « Ajoutez des filtres pour affiner votre réponse ».",
+        "Dans la liste des colonnes, clique sur « Total ».",
+        "En haut à droite de la petite fenêtre, clique sur le menu de l'opérateur, qui affiche « Entre ».",
+        "Dans la liste des opérateurs, clique sur « Supérieur à ».",
+        "Clique dans la case « Saisir un nombre », sous l'opérateur.",
+        "Tape « 100 ».",
+        "En bas de la petite fenêtre, clique sur « Ajouter un filtre »."
+       ]
       },
       {
        "texte": "Compte les commandes restantes",
-       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », puis sur « Nombre de lignes ».",
+       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste qui s'ouvre, clique sur « Nombre de lignes ».",
        "voir": "une pastille « Nombre » dans la partie gauche du bloc Résumer.",
        "t": 85,
        "phase": 5,
@@ -403,11 +441,15 @@
         "ancre": "summary-metrics",
         "titre": "Métriques de synthèse",
         "extrait": "« Nombre de lignes » compte les lignes de la table après application des filtres : seules les commandes qui passent ton filtre sur Total sont comptées."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste qui s'ouvre, clique sur « Nombre de lignes »."
+       ]
       },
       {
        "texte": "Regroupe par État du client",
-       "clics": "À droite, clique sur « Choisissez une colonne pour regrouper par ». En bas de la liste, clique sur la section « User » pour la déplier, puis sur « State ».",
+       "clics": "À droite de « par », clique sur « Choisissez une colonne pour regrouper par ». En bas de la liste, clique sur la section « User » pour la déplier. Dans la section « User », clique sur « State ».",
        "voir": "une pastille « User → State » dans la partie droite du bloc Résumer.",
        "piege": "State n'est pas une colonne de Orders : c'est l'État du client, rangé dans la table People. Metabase relie déjà les deux tables et range ces colonnes dans la section « User ». La vidéo joint People à la main : le résultat est le même.",
        "t": 89,
@@ -417,11 +459,16 @@
         "ancre": null,
         "titre": "Joindre des données",
         "extrait": "La vidéo joint People à la main. Quand la table jointe est liée par une clé étrangère, Metabase choisit tout seul les colonnes d'identifiant à faire correspondre."
-       }
+       },
+       "gestes": [
+        "À droite de « par », clique sur « Choisissez une colonne pour regrouper par ».",
+        "En bas de la liste, clique sur la section « User » pour la déplier.",
+        "Dans la section « User », clique sur « State »."
+       ]
       },
       {
        "texte": "Affiche la carte",
-       "clics": "En bas de l'éditeur, clique sur « Visualiser ». Survole ensuite le Texas, le grand État du sud.",
+       "clics": "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ». Sur la carte, survole le Texas : le grand État tout en bas, au centre, le plus foncé. Dans l'infobulle, lis le nombre écrit à droite de « Nombre ».",
        "voir": "une carte des États-Unis, choisie toute seule par Metabase ; l'infobulle du Texas donne son nombre de commandes.",
        "t": 93,
        "phase": 6,
@@ -430,7 +477,12 @@
         "ancre": "united-states-map",
         "titre": "Carte des États-Unis",
         "extrait": "Si le résultat contient une colonne de type sémantique « État », Metabase crée tout seul une carte des États-Unis. Sinon, choisis la colonne des États dans les paramètres de visualisation."
-       }
+       },
+       "gestes": [
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
+        "Sur la carte, survole le Texas : le grand État tout en bas, au centre, le plus foncé.",
+        "Dans l'infobulle, lis le nombre écrit à droite de « Nombre »."
+       ]
       }
      ],
      "reponse": {
@@ -696,7 +748,7 @@
      "etapes": [
       {
        "texte": "Ouvre une nouvelle question",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ».",
        "voir": "une liste pour choisir tes données de départ, avec « Sample Database ».",
        "t": 92,
        "phase": 3,
@@ -705,11 +757,15 @@
         "ancre": "query-builder",
         "titre": "Constructeur de requêtes",
         "extrait": "Le constructeur de requêtes crée des questions sans SQL, en pointer-cliquer. Ses graphiques sont interactifs : tu peux cliquer dedans pour explorer, ce que ne permettent pas les questions en code natif."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question »."
+       ]
       },
       {
        "texte": "Choisis la table Products",
-       "clics": "Clique sur « Sample Database », puis sur « Products ». Les noms des tables restent en anglais, même avec Metabase en français.",
+       "clics": "Sous « Choisissez vos données de départ », dans la liste qui s'ouvre, clique sur « Sample Database ». Dans la liste des tables, clique sur « Products ».",
        "voir": "l'éditeur, avec un bloc « Products » en haut, puis des zones « Filtre » et « Résumer ».",
        "t": 98,
        "phase": 4,
@@ -718,11 +774,15 @@
         "ancre": "1-select-the-data-source",
         "titre": "1. Sélectionner la source de données",
         "extrait": "Une fois la table choisie, Metabase t'amène dans le constructeur de requêtes avec les étapes Données, Filtre et Résumer ; l'étape Données contient le lien vers la table."
-       }
+       },
+       "gestes": [
+        "Sous « Choisissez vos données de départ », dans la liste qui s'ouvre, clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Products »."
+       ]
       },
       {
        "texte": "Compte les produits",
-       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », puis sur « Nombre de lignes ».",
+       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste qui s'ouvre, clique sur « Nombre de lignes ».",
        "voir": "une pastille « Nombre » dans la partie gauche du bloc Résumer.",
        "t": 109,
        "phase": 4,
@@ -731,11 +791,15 @@
         "ancre": "how-to-think-about-summaries",
         "titre": "Comment aborder les résumés",
         "extrait": "Un résumé combine plusieurs enregistrements en un seul nombre. Choisis la métrique (nombre, somme, moyenne), la colonne à combiner et, si besoin, une ventilation qui regroupe le résultat, par exemple par catégorie."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste qui s'ouvre, clique sur « Nombre de lignes »."
+       ]
       },
       {
        "texte": "Regroupe par catégorie et affiche",
-       "clics": "À droite, clique sur « Choisissez une colonne pour regrouper par », puis sur « Category ». En bas de l'éditeur, clique sur « Visualiser ».",
+       "clics": "À droite de « par », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste des colonnes, clique sur « Category ». En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
        "voir": "un graphique en barres : une barre par catégorie (Doohickey, Gadget, Gizmo, Widget).",
        "t": 113,
        "phase": 4,
@@ -744,11 +808,16 @@
         "ancre": "how-to-pick-a-chart-for-your-summaries",
         "titre": "Comment choisir un graphique pour vos résumés",
         "extrait": "Avec « Visualiser », Metabase choisit le graphique le plus adapté : une courbe pour une série chronologique, des barres pour un regroupement par catégorie. Tu peux ensuite changer de type."
-       }
+       },
+       "gestes": [
+        "À droite de « par », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste des colonnes, clique sur « Category ».",
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser »."
+       ]
       },
       {
        "texte": "Explore la barre Widget",
-       "clics": "Clique sur la barre « Widget », puis, dans le petit menu, sur « Voir ces enregistrements ».",
+       "clics": "Sur le graphique, clique sur la barre « Widget », la plus à droite. Dans le petit menu qui s'ouvre, clique sur « Voir ces enregistrements ».",
        "voir": "le tableau des produits, avec un filtre sur Widget rappelé en pastille au-dessus.",
        "t": 165,
        "phase": 6,
@@ -757,11 +826,15 @@
         "ancre": "how-drill-through-works",
         "titre": "Fonctionnement de l’exploration détaillée",
         "extrait": "Chaque exploration crée une nouvelle question, filtrée selon l'endroit où tu as cliqué, sans modifier la question d'origine. Il faut le droit de créer des requêtes sur ces données pour voir ce menu."
-       }
+       },
+       "gestes": [
+        "Sur le graphique, clique sur la barre « Widget », la plus à droite.",
+        "Dans le petit menu qui s'ouvre, clique sur « Voir ces enregistrements »."
+       ]
       },
       {
        "texte": "Compte les produits affichés",
-       "clics": "En bas de la page, lis le message « Affichage de … lignes ».",
+       "clics": "En bas à droite de la page, lis le message « Affichage de … lignes » : c'est le nombre de lignes affichées.",
        "voir": "le nombre de produits de la catégorie Widget.",
        "t": 171,
        "phase": 6,
@@ -770,7 +843,10 @@
         "ancre": "limit-data",
         "titre": "Limiter les données",
         "extrait": "Par défaut, Metabase n'affiche pas plus de 2 000 lignes (10 000 pour un résultat résumé). Un clic sur « Affichage de … lignes » permet de changer cette limite."
-       }
+       },
+       "gestes": [
+        "En bas à droite de la page, lis le message « Affichage de … lignes » : c'est le nombre de lignes affichées."
+       ]
       }
      ],
      "reponse": {
@@ -822,11 +898,14 @@
         "ancre": "exploring-collections",
         "titre": "Explorer les collections",
         "extrait": "Les collections ressemblent à des dossiers : Metabase y garde les tableaux de bord et graphiques de ton équipe. La barre latérale montre aussi les collections rangées dans celle que tu consultes."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase."
+       ]
       },
       {
        "texte": "Ouvre ta collection personnelle",
-       "clics": "Dans la barre latérale, clique sur « Votre collection personnelle ».",
+       "clics": "Dans la barre latérale, sous « COLLECTIONS », clique sur « Votre collection personnelle ».",
        "voir": "une page à ton nom, sans doute encore vide.",
        "t": 292,
        "phase": 9,
@@ -835,7 +914,10 @@
         "ancre": "your-personal-collection",
         "titre": "Votre collection personnelle",
         "extrait": "Elle sert d'espace brouillon pour tes essais. Pour partager un de ses éléments, par exemple sur un tableau de bord d'une collection publique, il faut d'abord le déplacer vers une collection publique."
-       }
+       },
+       "gestes": [
+        "Dans la barre latérale, sous « COLLECTIONS », clique sur « Votre collection personnelle »."
+       ]
       }
      ],
      "reponse": {
@@ -1099,7 +1181,7 @@
      "etapes": [
       {
        "texte": "Ouvre une nouvelle question",
-       "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ».",
        "voir": "une liste pour choisir tes données de départ, avec « Sample Database ».",
        "t": 58,
        "phase": 4,
@@ -1108,11 +1190,15 @@
         "ancre": "create-a-new-question-with-the-query-builder",
         "titre": "Créer une nouvelle question avec le constructeur de requêtes",
         "extrait": "« + Nouveau » puis « Question » ouvre une interface graphique : tu construis ta requête étape par étape, des données de départ jusqu'au graphique."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question »."
+       ]
       },
       {
        "texte": "Choisis la table Orders",
-       "clics": "Clique sur « Sample Database », puis sur « Orders ».",
+       "clics": "Sous « Choisissez vos données de départ », dans la liste qui s'ouvre, clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ».",
        "voir": "l'éditeur, avec un bloc « Orders » en haut. Le bouton en triangle à droite du bloc montre un « Aperçu » des données.",
        "t": 62,
        "phase": 4,
@@ -1121,11 +1207,15 @@
         "ancre": "preview-results",
         "titre": "Prévisualiser les résultats",
         "extrait": "À droite de chaque étape, le bouton en triangle affiche un « Aperçu » : les 10 premières lignes du résultat jusqu'à cette étape. Pratique pour contrôler chaque bloc avant de visualiser."
-       }
+       },
+       "gestes": [
+        "Sous « Choisissez vos données de départ », dans la liste qui s'ouvre, clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders »."
+       ]
       },
       {
        "texte": "Additionne la colonne Total",
-       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », puis sur « Somme de ... », puis sur « Total ».",
+       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste qui s'ouvre, clique sur « Somme de ... ». Dans la liste des colonnes, clique sur « Total ».",
        "voir": "« Somme de Total » dans la partie gauche du bloc Résumer.",
        "piege": "La vidéo additionne Price en partant de Products. Ici, on part de Orders et on additionne Total : c'est ce qui a vraiment été vendu.",
        "t": 126,
@@ -1135,11 +1225,16 @@
         "ancre": "summary-metrics",
         "titre": "Métriques de synthèse",
         "extrait": "« Somme de ... » additionne toutes les valeurs d'une colonne. Le même menu propose aussi la moyenne, le nombre de valeurs distinctes, le minimum, le maximum ou la somme cumulée."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste qui s'ouvre, clique sur « Somme de ... ».",
+        "Dans la liste des colonnes, clique sur « Total »."
+       ]
       },
       {
        "texte": "Regroupe par catégorie de produit",
-       "clics": "À droite, clique sur « Choisissez une colonne pour regrouper par ». En bas de la liste, clique sur la section « Product » pour la déplier, puis sur « Category ».",
+       "clics": "À droite de « par », clique sur « Choisissez une colonne pour regrouper par ». En bas de la liste, clique sur la section « Product » pour la déplier. Dans la section « Product », clique sur « Category ».",
        "voir": "une pastille « Product → Category » dans la partie droite du bloc Résumer.",
        "piege": "Tu ne trouves pas Category ? C'est normal : la colonne vient de la table Products, reliée à Orders. Elle est rangée dans la section Product, repliée en bas de la liste : clique sur son nom pour la déplier.",
        "t": 144,
@@ -1149,11 +1244,16 @@
         "ancre": "semantic-types-for-any-field",
         "titre": "Types sémantiques pour tous les champs",
         "extrait": "Une clé étrangère fait référence à la clé d'entité d'une autre table pour relier des tables liées. C'est par ce lien que Orders accède à Category, rangée dans la table Products."
-       }
+       },
+       "gestes": [
+        "À droite de « par », clique sur « Choisissez une colonne pour regrouper par ».",
+        "En bas de la liste, clique sur la section « Product » pour la déplier.",
+        "Dans la section « Product », clique sur « Category »."
+       ]
       },
       {
        "texte": "Affiche le résultat",
-       "clics": "En bas de l'éditeur, clique sur « Visualiser ».",
+       "clics": "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
        "voir": "un graphique en barres, choisi par Metabase : une barre par catégorie.",
        "piege": "Tu as ajouté un filtre de date comme dans la vidéo ? Retire-le : on veut le chiffre d'affaires de toutes les commandes.",
        "t": 148,
@@ -1163,11 +1263,14 @@
         "ancre": "visualizations",
         "titre": "Visualisations",
         "extrait": "Metabase choisit le graphique d'après le type de la colonne de regroupement : des barres pour du texte ou une catégorie, une courbe pour une date, une carte pour un pays ou un État."
-       }
+       },
+       "gestes": [
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser »."
+       ]
       },
       {
        "texte": "Enregistre-la dans ta collection personnelle",
-       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans le champ « Nom », efface le nom proposé et tape « Chiffre d'affaires par catégorie ». Sous « Où souhaitez-vous enregistrer ceci ? », vérifie que le champ indique ta collection personnelle (« Collection personnelle de » suivi de ton nom) ; sinon (par exemple « Nos analyses »), clique sur ce champ, choisis ta collection personnelle, puis clique sur « Sélectionner cette collection ». Clique enfin sur « Sauvegarder », en bas de la fenêtre.",
+       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ». Appuie sur Ctrl + A pour sélectionner tout le nom proposé. Tape « Chiffre d'affaires par catégorie ». Sous « Où souhaitez-vous enregistrer ceci ? », regarde le champ : s'il indique « Collection personnelle de » suivi de ton nom, passe directement au dernier geste. Si le champ indique autre chose (par exemple « Nos analyses »), clique sur ce champ. Dans la fenêtre « Sélectionner une collection ou un tableau de bord », colonne de gauche, clique sur « Collection personnelle de » suivi de ton nom. En bas à droite de cette fenêtre, clique sur « Sélectionner cette collection ». En bas à droite de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder ».",
        "voir": "le titre « Chiffre d'affaires par catégorie » en haut de la page. Tout en haut à gauche, à côté du logo, le nom de ta collection personnelle (« Collection personnelle de » suivi de ton nom).",
        "piege": "En bas à gauche, un petit message « Enregistré » propose « Ajouter ceci à un tableau de bord » : ignore-le pour l'instant, le tableau de bord de l'enquête viendra plus tard dans le parcours.",
        "t": 153,
@@ -1177,7 +1280,18 @@
         "ancre": "7-save",
         "titre": "7. Sauvegarder",
         "extrait": "Sauvegarder te permet de retrouver ton graphique plus tard ou de le partager. Metabase demande dans quelle collection le ranger : les collections fonctionnent comme des dossiers."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ».",
+        "Appuie sur Ctrl + A pour sélectionner tout le nom proposé.",
+        "Tape « Chiffre d'affaires par catégorie ».",
+        "Sous « Où souhaitez-vous enregistrer ceci ? », regarde le champ : s'il indique « Collection personnelle de » suivi de ton nom, passe directement au dernier geste.",
+        "Si le champ indique autre chose (par exemple « Nos analyses »), clique sur ce champ.",
+        "Dans la fenêtre « Sélectionner une collection ou un tableau de bord », colonne de gauche, clique sur « Collection personnelle de » suivi de ton nom.",
+        "En bas à droite de cette fenêtre, clique sur « Sélectionner cette collection ».",
+        "En bas à droite de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -1234,11 +1348,14 @@
         "ancre": "visualize-query-results",
         "titre": "Visualiser les résultats d’une requête",
         "extrait": "Tu peux basculer à tout moment entre la visualisation et le tableau des résultats, et passer du graphique au constructeur de requêtes avec le bouton « Éditeur », en haut à droite."
-       }
+       },
+       "gestes": [
+        "En bas de la page, au centre, il y a deux petites icônes côte à côte : clique sur celle de gauche, en forme de tableau."
+       ]
       },
       {
        "texte": "Trie du plus grand au plus petit",
-       "clics": "Clique sur l'en-tête « Somme de Total », puis, dans le petit menu, sur la flèche vers le bas (infobulle « Trier par ordre décroissant »).",
+       "clics": "Clique sur le titre de la colonne « Somme de Total ». Dans le petit menu, clique sur la flèche vers le bas, la seconde des deux flèches (infobulle « Trier par ordre décroissant »).",
        "voir": "Widget en première ligne, Doohickey en dernière.",
        "t": 162,
        "phase": 8,
@@ -1247,7 +1364,11 @@
         "ancre": "6-sort-your-results",
         "titre": "6. Trier les résultats",
         "extrait": "Un graphique en barres se lit mieux trié de la plus grande barre à la plus petite. Dans l'« Éditeur », un bloc Trier le permet aussi : sa flèche passe de l'ordre croissant au décroissant."
-       }
+       },
+       "gestes": [
+        "Clique sur le titre de la colonne « Somme de Total ».",
+        "Dans le petit menu, clique sur la flèche vers le bas, la seconde des deux flèches (infobulle « Trier par ordre décroissant »)."
+       ]
       },
       {
        "texte": "Reviens au graphique",
@@ -1260,11 +1381,14 @@
         "ancre": "bar-charts",
         "titre": "Graphiques en barres",
         "extrait": "Un graphique en barres est parfait pour afficher un nombre regroupé par catégorie, par exemple le nombre de tes utilisateurs par pays."
-       }
+       },
+       "gestes": [
+        "En bas de la page, au centre, clique sur la petite icône de droite, en forme de graphique."
+       ]
       },
       {
        "texte": "Passe en barres horizontales",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Barres horizontales » (le nom écrit dessous ne réagit pas). Clique ensuite sur « Terminé ».",
+       "clics": "En bas à gauche, clique sur « Visualisation ». Dans la liste des types, clique sur l'icône ronde au-dessus de « Barres horizontales » (le nom écrit dessous ne réagit pas). En bas de la liste des types, clique sur « Terminé ».",
        "voir": "des barres couchées, la plus longue en haut.",
        "piege": "Ne clique pas sur « Sauvegarder » : Metabase proposerait de remplacer ta question d'origine, qui doit rester en barres verticales pour la suite.",
        "t": 175,
@@ -1274,11 +1398,16 @@
         "ancre": "row-charts",
         "titre": "Graphiques en barres horizontales",
         "extrait": "Les barres horizontales conviennent bien quand la colonne de regroupement a beaucoup de valeurs possibles, comme un champ Vendor ou Product Title."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans la liste des types, clique sur l'icône ronde au-dessus de « Barres horizontales » (le nom écrit dessous ne réagit pas).",
+        "En bas de la liste des types, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Explore la plus petite barre",
-       "clics": "Clique sur la barre du bas, puis, dans le petit menu, sur « Voir ces enregistrements ».",
+       "clics": "Sur le graphique, clique sur la barre du bas, la plus courte. Dans le petit menu qui s'ouvre, clique sur « Voir ces enregistrements ».",
        "voir": "les commandes une à une, avec un filtre rappelé en pastille au-dessus du tableau.",
        "t": 183,
        "phase": 9,
@@ -1287,7 +1416,11 @@
         "ancre": "charts",
         "titre": "Graphiques",
         "extrait": "Sur une barre, « Voir ces enregistrements » apparaît pour les valeurs agrégées. Le même menu propose aussi « Ventiler par » une période, un lieu ou une catégorie."
-       }
+       },
+       "gestes": [
+        "Sur le graphique, clique sur la barre du bas, la plus courte.",
+        "Dans le petit menu qui s'ouvre, clique sur « Voir ces enregistrements »."
+       ]
       }
      ],
      "reponse": {
@@ -1334,7 +1467,7 @@
      "etapes": [
       {
        "texte": "Ouvre l'éditeur de ta question",
-       "clics": "Rouvre « Chiffre d'affaires par catégorie » depuis « Votre collection personnelle », dans la barre latérale (si elle est fermée, clique sur l'icône à trois traits, tout en haut à gauche). Puis, en haut à droite, clique sur « Éditeur ».",
+       "clics": "Si la barre latérale est fermée, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase. Dans la barre latérale, sous « COLLECTIONS », clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur « Chiffre d'affaires par catégorie ». En haut à droite de la question, clique sur « Éditeur ».",
        "voir": "les blocs Orders et Résumer, et en dessous une rangée de boutons.",
        "t": 196,
        "phase": 10,
@@ -1343,11 +1476,17 @@
         "ancre": "add-more-steps",
         "titre": "Ajouter d’autres étapes",
         "extrait": "Tu peux continuer à ajouter des étapes à ta question : d'autres filtres, d'autres résumés, ou même la jointure d'une nouvelle table. On y revient par le bouton « Éditeur », en haut à droite."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale est fermée, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase.",
+        "Dans la barre latérale, sous « COLLECTIONS », clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur « Chiffre d'affaires par catégorie ».",
+        "En haut à droite de la question, clique sur « Éditeur »."
+       ]
       },
       {
        "texte": "Ajoute un filtre après le résumé",
-       "clics": "Tout en bas, sous le bloc « Résumer », clique sur le bouton « Filtre ».",
+       "clics": "Tout en bas, dans la rangée de boutons sous le bloc « Résumer », clique sur « Filtre », le premier à gauche.",
        "voir": "un nouveau bloc Filtre ; sa liste, sous « Synthèses », ne propose que deux colonnes : « Product → Category » et « Somme de Total ».",
        "piege": "Tu vois toutes les colonnes de Orders ? Tu as cliqué sur la petite icône de filtre sous le bloc Orders, avant le résumé. Ferme cette fenêtre et utilise le bouton « Filtre » tout en bas.",
        "t": 207,
@@ -1357,11 +1496,14 @@
         "ancre": "filter-summarized-data",
         "titre": "Filtrer des données résumées",
         "extrait": "Pour filtrer un résumé dans l'éditeur, ajoute un bloc Filtre après le bloc Résumer. Depuis un graphique, le bouton « Filtre » propose aussi la section « Synthèses »."
-       }
+       },
+       "gestes": [
+        "Tout en bas, dans la rangée de boutons sous le bloc « Résumer », clique sur « Filtre », le premier à gauche."
+       ]
       },
       {
        "texte": "Garde les sommes supérieures à 400 000",
-       "clics": "Clique sur « Somme de Total ». Dans le menu de l'opérateur, choisis « Supérieur à ». Tape 400000, sans espace, puis clique sur « Ajouter un filtre ».",
+       "clics": "Dans la liste, sous « Synthèses », clique sur « Somme de Total ». En haut à droite de la petite fenêtre, clique sur le menu de l'opérateur, qui affiche « Entre ». Dans la liste des opérateurs, clique sur « Supérieur à ». Clique dans la case « Saisir un nombre », sous l'opérateur. Tape « 400000 », sans espace. En bas de la petite fenêtre, clique sur « Ajouter un filtre ».",
        "voir": "un bloc violet sous le résumé, qui rappelle ton filtre sur Somme de Total.",
        "t": 220,
        "phase": 10,
@@ -1370,11 +1512,19 @@
         "ancre": "filter-types",
         "titre": "Types de filtres",
         "extrait": "Une colonne numérique, comme Somme de Total, se filtre entre deux valeurs, au-dessus ou en dessous d'une valeur, ou à égalité exacte."
-       }
+       },
+       "gestes": [
+        "Dans la liste, sous « Synthèses », clique sur « Somme de Total ».",
+        "En haut à droite de la petite fenêtre, clique sur le menu de l'opérateur, qui affiche « Entre ».",
+        "Dans la liste des opérateurs, clique sur « Supérieur à ».",
+        "Clique dans la case « Saisir un nombre », sous l'opérateur.",
+        "Tape « 400000 », sans espace.",
+        "En bas de la petite fenêtre, clique sur « Ajouter un filtre »."
+       ]
       },
       {
        "texte": "Affiche le résultat",
-       "clics": "En bas de l'éditeur, clique sur « Visualiser ».",
+       "clics": "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ». En bas à droite de la page, lis le message « Affichage de … lignes » : c'est le nombre de lignes affichées. Quand tu quittes la page, si Metabase demande « Ignorer vos modifications ? », clique sur « Ignorer les modifications ».",
        "voir": "moins de barres qu'avant.",
        "piege": "Ne sauvegarde pas ce filtre : c'est un essai. Ta question « Chiffre d'affaires par catégorie » doit garder ses 4 catégories. En quittant la page, Metabase demande « Ignorer vos modifications ? » : clique sur « Ignorer les modifications ».",
        "t": 229,
@@ -1384,7 +1534,12 @@
         "ancre": "visualizing-your-data",
         "titre": "Visualiser vos données",
         "extrait": "« Visualiser » crée le graphique : Metabase choisit la visualisation la plus adaptée, que tu peux ensuite changer et personnaliser."
-       }
+       },
+       "gestes": [
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
+        "En bas à droite de la page, lis le message « Affichage de … lignes » : c'est le nombre de lignes affichées.",
+        "Quand tu quittes la page, si Metabase demande « Ignorer vos modifications ? », clique sur « Ignorer les modifications »."
+       ]
       }
      ],
      "reponse": {
@@ -1649,7 +1804,7 @@
      "etapes": [
       {
        "texte": "Ouvre la table People",
-       "clics": "Dans la barre latérale à gauche, clique sur « Bases de données », puis sur « Sample Database », puis sur « People ». Les noms des tables restent en anglais, même avec Metabase en français.",
+       "clics": "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase. Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ». Sur la page « Bases de données », clique sur la carte « Sample Database ». Dans la liste des tables, clique sur « People ».",
        "voir": "la liste des clients, avec les colonnes Name, City, State, Source…",
        "piege": "Pas de barre latérale à gauche ? Clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase, pour l'afficher.",
        "t": 19,
@@ -1659,11 +1814,17 @@
         "ancre": "browse-your-databases",
         "titre": "Parcourir vos bases de données",
         "extrait": "Le navigateur de bases de données liste toutes les bases connectées à ton Metabase. Survole une table et clique sur l'icône livre pour voir ses champs et leurs descriptions."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase.",
+        "Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ».",
+        "Sur la page « Bases de données », clique sur la carte « Sample Database ».",
+        "Dans la liste des tables, clique sur « People »."
+       ]
       },
       {
        "texte": "Clique sur une valeur Facebook",
-       "clics": "Dans la colonne « Source », clique sur une cellule qui contient « Facebook ».",
+       "clics": "Si la colonne « Source » n'est pas visible (barre latérale ouverte, elle est hors de l'écran à droite), fais défiler le tableau vers la droite. Dans la colonne « Source », clique sur une cellule qui contient « Facebook ».",
        "voir": "un petit menu avec « Filtrer par Source », qui propose « Est Facebook » et « N’est pas Facebook ».",
        "piege": "La colonne Source n'est pas visible ? Fais défiler le tableau vers la droite.",
        "t": 51,
@@ -1673,11 +1834,15 @@
         "ancre": "filter-based-on-a-data-point",
         "titre": "Filtrer à partir d’un point de données",
         "extrait": "Dans un tableau, un clic sur une cellule filtre tout le tableau selon sa valeur. Sur un graphique, cliquer sur une barre, un point ou une part de camembert filtre de la même façon."
-       }
+       },
+       "gestes": [
+        "Si la colonne « Source » n'est pas visible (barre latérale ouverte, elle est hors de l'écran à droite), fais défiler le tableau vers la droite.",
+        "Dans la colonne « Source », clique sur une cellule qui contient « Facebook »."
+       ]
       },
       {
        "texte": "Garde seulement cette valeur",
-       "clics": "Dans ce menu, clique sur « Est Facebook ».",
+       "clics": "Dans le petit menu, sous « Filtrer par Source », clique sur « Est Facebook ».",
        "voir": "une pastille de filtre au-dessus du tableau ; seule la valeur Facebook reste dans la colonne Source.",
        "t": 62,
        "phase": 3,
@@ -1686,11 +1851,14 @@
         "ancre": "tables",
         "titre": "Tableaux",
         "extrait": "Au clic sur une cellule, le filtre sur sa valeur est proposé pour toute colonne, sauf les clés primaires et étrangères. Sur une clé étrangère, tu peux plutôt voir l'enregistrement lié."
-       }
+       },
+       "gestes": [
+        "Dans le petit menu, sous « Filtrer par Source », clique sur « Est Facebook »."
+       ]
       },
       {
        "texte": "Compte les clients restants",
-       "clics": "En bas de la page, lis le message « Affichage de … lignes ».",
+       "clics": "En bas à droite de la page, lis le message « Affichage de … lignes » : c'est le nombre de lignes affichées.",
        "voir": "le nombre de clients venus de Facebook.",
        "t": 66,
        "phase": 3,
@@ -1699,7 +1867,10 @@
         "ancre": "limit-data",
         "titre": "Limiter les données",
         "extrait": "Le message « Affichage de … lignes » donne le nombre de lignes du résultat. Par défaut, Metabase n'en affiche pas plus de 2 000 (10 000 pour un résultat résumé)."
-       }
+       },
+       "gestes": [
+        "En bas à droite de la page, lis le message « Affichage de … lignes » : c'est le nombre de lignes affichées."
+       ]
       }
      ],
      "reponse": {
@@ -1738,7 +1909,7 @@
      "etapes": [
       {
        "texte": "Ouvre la table Products",
-       "clics": "Dans la barre latérale à gauche, clique sur « Bases de données », puis sur « Sample Database », puis sur « Products ». Les noms des tables restent en anglais, même avec Metabase en français.",
+       "clics": "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase. Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ». Sur la page « Bases de données », clique sur la carte « Sample Database ». Dans la liste des tables, clique sur « Products ».",
        "voir": "le catalogue des produits, avec les colonnes Title, Category, Vendor, Price, Rating…",
        "piege": "Pas de barre latérale à gauche ? Clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase, pour l'afficher.",
        "t": 97,
@@ -1748,11 +1919,17 @@
         "ancre": "search-within-a-question",
         "titre": "Rechercher dans une question",
         "extrait": "Le tutoriel part lui aussi de la table Products de Sample Database, puis cherche dans ses lignes avec le bouton « Filtre » et une colonne de texte, Title."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase.",
+        "Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ».",
+        "Sur la page « Bases de données », clique sur la carte « Sample Database ».",
+        "Dans la liste des tables, clique sur « Products »."
+       ]
       },
       {
        "texte": "Ouvre le filtre de la colonne Price",
-       "clics": "Clique sur l'en-tête de la colonne « Price », puis, dans le petit menu, sur « Filtrer par cette colonne ».",
+       "clics": "Tout en haut du tableau, clique sur le titre de la colonne « Price ». Dans le petit menu, clique sur « Filtrer par cette colonne ».",
        "voir": "une petite fenêtre de filtre, avec un menu d'opérateur en haut.",
        "t": 103,
        "phase": 4,
@@ -1761,11 +1938,15 @@
         "ancre": "column-heading-options-for-filtering-and-summarizing",
         "titre": "Options des en-têtes de colonnes pour filtrer et résumer",
         "extrait": "Un clic sur un en-tête de colonne propose des options rapides pour filtrer et résumer. Elles dépendent du type de données de la colonne : ID, texte, nombre ou date."
-       }
+       },
+       "gestes": [
+        "Tout en haut du tableau, clique sur le titre de la colonne « Price ».",
+        "Dans le petit menu, clique sur « Filtrer par cette colonne »."
+       ]
       },
       {
        "texte": "Choisis l'opérateur qui convient",
-       "clics": "En haut de la petite fenêtre, clique sur le menu de l'opérateur, puis sur « Supérieur à ».",
+       "clics": "En haut à droite de la petite fenêtre, clique sur le menu de l'opérateur, qui affiche « Entre ». Dans la liste des opérateurs, clique sur « Supérieur à ».",
        "voir": "une case pour taper un nombre. Sur une colonne de texte, ce menu proposerait plutôt « Est », « Contient »… : Metabase s'adapte au type de la colonne.",
        "t": 106,
        "phase": 4,
@@ -1774,11 +1955,15 @@
         "ancre": "filter-by-this-column",
         "titre": "Filtrer par cette colonne",
         "extrait": "Sur une colonne numérique, le menu de l'opérateur propose « Entre », « Supérieur à », « Inférieur à », leurs variantes « ou égal à », « Égal à », « Différent de », « Est vide » et « Non vide »."
-       }
+       },
+       "gestes": [
+        "En haut à droite de la petite fenêtre, clique sur le menu de l'opérateur, qui affiche « Entre ».",
+        "Dans la liste des opérateurs, clique sur « Supérieur à »."
+       ]
       },
       {
        "texte": "Garde les prix au-dessus de 50",
-       "clics": "Tape 50 dans la case, puis clique sur « Ajouter un filtre ».",
+       "clics": "Clique dans la case « Saisir un nombre », sous l'opérateur. Tape « 50 ». En bas de la petite fenêtre, clique sur « Ajouter un filtre ».",
        "voir": "une pastille de filtre au-dessus du tableau.",
        "t": 110,
        "phase": 4,
@@ -1787,11 +1972,16 @@
         "ancre": "filter-types",
         "titre": "Types de filtres",
         "extrait": "Une colonne numérique se filtre entre deux valeurs, au-dessus ou en dessous d'une valeur, ou à égalité exacte. Une colonne de texte propose plutôt de contenir, de commencer ou de finir par un texte."
-       }
+       },
+       "gestes": [
+        "Clique dans la case « Saisir un nombre », sous l'opérateur.",
+        "Tape « 50 ».",
+        "En bas de la petite fenêtre, clique sur « Ajouter un filtre »."
+       ]
       },
       {
        "texte": "Compte les produits restants",
-       "clics": "En bas de la page, lis le message « Affichage de … lignes ».",
+       "clics": "En bas à droite de la page, lis le message « Affichage de … lignes » : c'est le nombre de lignes affichées.",
        "voir": "le nombre de produits à plus de 50.",
        "t": 117,
        "phase": 4,
@@ -1800,7 +1990,10 @@
         "ancre": "filter-by-a-column",
         "titre": "Filtrer selon une colonne",
         "extrait": "Le même filtre se construit aussi dans l'éditeur : ajoute un bloc Filtre et choisis la colonne sur laquelle filtrer."
-       }
+       },
+       "gestes": [
+        "En bas à droite de la page, lis le message « Affichage de … lignes » : c'est le nombre de lignes affichées."
+       ]
       }
      ],
      "reponse": {
@@ -1839,7 +2032,7 @@
      "etapes": [
       {
        "texte": "Ouvre la table Orders",
-       "clics": "Dans la barre latérale à gauche, clique sur « Bases de données », puis sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais, même avec Metabase en français.",
+       "clics": "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase. Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ». Sur la page « Bases de données », clique sur la carte « Sample Database ». Dans la liste des tables, clique sur « Orders ».",
        "voir": "le tableau des commandes, avec un bouton « Filtre » en haut à droite.",
        "piege": "Pas de barre latérale à gauche ? Clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase, pour l'afficher.",
        "t": 183,
@@ -1849,11 +2042,17 @@
         "ancre": "introduction",
         "titre": "Introduction",
         "extrait": "Un filtre restreint les données affichées, comme « commandes du mois dernier » ou « clients du Canada ». Il s'ajoute aux tableaux comme aux graphiques."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase.",
+        "Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ».",
+        "Sur la page « Bases de données », clique sur la carte « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders »."
+       ]
       },
       {
        "texte": "Choisis d'abord la catégorie Widget",
-       "clics": "En haut à droite, clique sur « Filtre ». En bas de la liste des colonnes, clique sur la section « Product » pour la déplier, puis sur « Category ». Coche « Widget », puis clique sur le petit « + » collé à droite du bouton « Appliquer le filtre » (infobulle « Ajouter un autre filtre »).",
+       "clics": "En haut à droite, clique sur « Filtre ». En bas de la liste des colonnes, clique sur la section « Product » pour la déplier. Dans la section « Product », clique sur « Category ». Coche la case « Widget ». En bas à droite, clique sur le petit « + » collé à droite du bouton « Appliquer le filtre » (infobulle « Ajouter un autre filtre »).",
        "voir": "de nouveau la liste des colonnes : ton premier filtre attend, la requête n'est pas encore lancée.",
        "piege": "Tu ne trouves pas Category ? Elle vient de la table Products : elle est rangée dans la section Product, repliée en bas de la liste. Clique sur son nom pour la déplier.",
        "t": 223,
@@ -1863,11 +2062,18 @@
         "ancre": "add-multiple-filters-at-once",
         "titre": "Ajouter plusieurs filtres à la fois",
         "extrait": "Le petit « + » ajoute un filtre sans lancer la requête. Ajoutés un par un, les filtres envoient chacun une requête ; ensemble, une seule : utile sur les grandes tables."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Filtre ».",
+        "En bas de la liste des colonnes, clique sur la section « Product » pour la déplier.",
+        "Dans la section « Product », clique sur « Category ».",
+        "Coche la case « Widget ».",
+        "En bas à droite, clique sur le petit « + » collé à droite du bouton « Appliquer le filtre » (infobulle « Ajouter un autre filtre »)."
+       ]
       },
       {
        "texte": "Ajoute le seuil sur le total",
-       "clics": "Clique sur « Total ». Dans le menu de l'opérateur, choisis « Supérieur à », tape 100, puis clique sur « Appliquer le filtre ».",
+       "clics": "Dans la liste des colonnes, clique sur « Total ». En haut à droite de la petite fenêtre, clique sur le menu de l'opérateur, qui affiche « Entre ». Dans la liste des opérateurs, clique sur « Supérieur à ». Clique dans la case « Saisir un nombre », sous l'opérateur. Tape « 100 ». En bas de la petite fenêtre, clique sur « Appliquer le filtre ».",
        "voir": "deux pastilles au-dessus du tableau ; en bas, « Affichage de 1 652 lignes » (écrit 1,652 si Metabase affiche les nombres à l'anglaise) : les commandes Widget de plus de 100.",
        "t": 248,
        "phase": 8,
@@ -1876,11 +2082,19 @@
         "ancre": "add-multiple-filters-at-once",
         "titre": "Ajouter plusieurs filtres à la fois",
         "extrait": "Metabase garde les lignes qui remplissent toutes les conditions à la fois : les filtres se combinent avec un ET. Pour un OU entre deux filtres, il faut une expression personnalisée."
-       }
+       },
+       "gestes": [
+        "Dans la liste des colonnes, clique sur « Total ».",
+        "En haut à droite de la petite fenêtre, clique sur le menu de l'opérateur, qui affiche « Entre ».",
+        "Dans la liste des opérateurs, clique sur « Supérieur à ».",
+        "Clique dans la case « Saisir un nombre », sous l'opérateur.",
+        "Tape « 100 ».",
+        "En bas de la petite fenêtre, clique sur « Appliquer le filtre »."
+       ]
       },
       {
        "texte": "Remplace Widget par Gizmo",
-       "clics": "Clique sur la pastille du filtre de catégorie, au-dessus du tableau. Décoche « Widget », coche « Gizmo », puis clique sur « Mettre à jour le filtre ».",
+       "clics": "Au-dessus du tableau, clique sur la pastille « Product → Category is Widget ». Dans la petite fenêtre, décoche la case « Widget ». Coche la case « Gizmo ». En bas de la petite fenêtre, clique sur « Mettre à jour le filtre ».",
        "voir": "la pastille de catégorie mentionne maintenant Gizmo ; la pastille sur Total n'a pas bougé.",
        "t": 278,
        "phase": 9,
@@ -1889,11 +2103,17 @@
         "ancre": "update-your-search-filter",
         "titre": "Modifier votre filtre de recherche",
         "extrait": "Une fois appliqué, le filtre s'affiche au-dessus du tableau. Un clic sur sa description rouvre la fenêtre : tu peux y changer la valeur cherchée ou l'opérateur."
-       }
+       },
+       "gestes": [
+        "Au-dessus du tableau, clique sur la pastille « Product → Category is Widget ».",
+        "Dans la petite fenêtre, décoche la case « Widget ».",
+        "Coche la case « Gizmo ».",
+        "En bas de la petite fenêtre, clique sur « Mettre à jour le filtre »."
+       ]
       },
       {
        "texte": "Compte les commandes restantes",
-       "clics": "En bas de la page, lis le message « Affichage de … lignes ».",
+       "clics": "En bas à droite de la page, lis le message « Affichage de … lignes » : c'est le nombre de lignes affichées.",
        "voir": "le nombre de commandes Gizmo de plus de 100.",
        "t": 295,
        "phase": 9,
@@ -1902,7 +2122,10 @@
         "ancre": "filter-for-multiple-values",
         "titre": "Filtrer sur plusieurs valeurs",
         "extrait": "Dans un même filtre, les cases cochées se combinent en OU : laisser Widget coché avec Gizmo garderait les commandes des deux catégories."
-       }
+       },
+       "gestes": [
+        "En bas à droite de la page, lis le message « Affichage de … lignes » : c'est le nombre de lignes affichées."
+       ]
       }
      ],
      "reponse": {
@@ -2159,7 +2382,7 @@
      "etapes": [
       {
        "texte": "Ouvre la table Orders",
-       "clics": "Dans la barre latérale à gauche, clique sur « Bases de données », puis sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais, même avec Metabase en français.",
+       "clics": "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase. Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ». Sur la page « Bases de données », clique sur la carte « Sample Database ». Dans la liste des tables, clique sur « Orders ».",
        "voir": "le tableau des commandes, avec un bouton « Résumer » en haut à droite.",
        "piege": "Pas de barre latérale à gauche ? Clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase, pour l'afficher.",
        "t": 39,
@@ -2169,11 +2392,17 @@
         "ancre": "introduction",
         "titre": "Introduction",
         "extrait": "Demander « combien de personnes ont téléchargé l'application chaque jour la semaine dernière ? », c'est demander un résumé des données. Ce guide montre comment en ajouter aux graphiques comme aux tableaux."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase.",
+        "Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ».",
+        "Sur la page « Bases de données », clique sur la carte « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders »."
+       ]
       },
       {
        "texte": "Compte les commandes",
-       "clics": "En haut à droite, clique sur « Résumer ». Dans le panneau qui s'ouvre à droite, sous « Résumer par », vérifie que la pastille indique « Nombre » ; sinon, clique dessus et choisis « Nombre de lignes ».",
+       "clics": "En haut à droite, clique sur « Résumer ». Dans le panneau qui s'ouvre à droite, sous « Résumer par », vérifie que la pastille verte indique « Nombre ». Si elle indique autre chose, clique sur cette pastille. Si tu as ouvert la pastille, clique sur « Nombre de lignes » dans le menu.",
        "voir": "la pastille « Nombre » sous « Résumer par ». Le tableau ne change pas encore : le résultat s'affiche dès que tu choisis un regroupement.",
        "t": 54,
        "phase": 2,
@@ -2182,11 +2411,17 @@
         "ancre": "summarize-a-chart-or-a-table",
         "titre": "Résumer un graphique ou un tableau",
         "extrait": "Le bouton « Résumer » ouvre un panneau : « Résumer par » reçoit les métriques, « Regrouper par » les ventilations. Le « + » à côté d'un nom de colonne ajoute une ventilation de plus."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Résumer ».",
+        "Dans le panneau qui s'ouvre à droite, sous « Résumer par », vérifie que la pastille verte indique « Nombre ».",
+        "Si elle indique autre chose, clique sur cette pastille.",
+        "Si tu as ouvert la pastille, clique sur « Nombre de lignes » dans le menu."
+       ]
       },
       {
        "texte": "Regroupe par catégorie de produit",
-       "clics": "Dans le même panneau, sous « Regrouper par », descends jusqu'à la section « PRODUCT » (écrite en capitales, déjà dépliée) et clique sur « Category ».",
+       "clics": "Dans le même panneau, sous « Regrouper par », descends jusqu'à la section « PRODUCT » (écrite en capitales, déjà dépliée). Dans la section « PRODUCT », clique sur « Category ».",
        "voir": "un graphique en barres, choisi tout seul par Metabase : une barre par catégorie.",
        "piege": "Orders n'a pas de colonne Category à elle : prends bien celle de la section Product.",
        "t": 237,
@@ -2196,11 +2431,15 @@
         "ancre": "grouping-your-metrics",
         "titre": "Regrouper vos métriques",
         "extrait": "Metabase affiche le graphique qu'il juge le plus adapté au regroupement choisi. Cliquer sur une autre colonne remplace le regroupement ; l'icône X le supprime."
-       }
+       },
+       "gestes": [
+        "Dans le même panneau, sous « Regrouper par », descends jusqu'à la section « PRODUCT » (écrite en capitales, déjà dépliée).",
+        "Dans la section « PRODUCT », clique sur « Category »."
+       ]
       },
       {
        "texte": "Enregistre-la dans ta collection personnelle",
-       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans le champ « Nom », efface le nom proposé et tape « Commandes par catégorie ». Sous « Où souhaitez-vous enregistrer ceci ? », vérifie que le champ indique ta collection personnelle (« Collection personnelle de » suivi de ton nom) ; sinon (par exemple « Nos analyses »), clique sur ce champ, choisis ta collection personnelle, puis clique sur « Sélectionner cette collection ». Clique enfin sur « Sauvegarder », en bas de la fenêtre.",
+       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ». Appuie sur Ctrl + A pour sélectionner tout le nom proposé. Tape « Commandes par catégorie ». Sous « Où souhaitez-vous enregistrer ceci ? », regarde le champ : s'il indique « Collection personnelle de » suivi de ton nom, passe directement au dernier geste. Si le champ indique autre chose (par exemple « Nos analyses »), clique sur ce champ. Dans la fenêtre « Sélectionner une collection ou un tableau de bord », colonne de gauche, clique sur « Collection personnelle de » suivi de ton nom. En bas à droite de cette fenêtre, clique sur « Sélectionner cette collection ». En bas à droite de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder ».",
        "voir": "le titre « Commandes par catégorie » en haut de la page. Tout en haut à gauche, à côté du logo, le nom de ta collection personnelle (« Collection personnelle de » suivi de ton nom).",
        "piege": "En bas à gauche, un petit message « Enregistré » propose « Ajouter ceci à un tableau de bord » : ignore-le pour l'instant, le tableau de bord de l'enquête viendra plus tard dans le parcours.",
        "t": 241,
@@ -2210,7 +2449,18 @@
         "ancre": "7-save",
         "titre": "7. Sauvegarder",
         "extrait": "« Sauvegarder », en haut à droite, garde ta question pour la retrouver plus tard ou la partager. Metabase te demande la collection où la ranger, comme un dossier."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ».",
+        "Appuie sur Ctrl + A pour sélectionner tout le nom proposé.",
+        "Tape « Commandes par catégorie ».",
+        "Sous « Où souhaitez-vous enregistrer ceci ? », regarde le champ : s'il indique « Collection personnelle de » suivi de ton nom, passe directement au dernier geste.",
+        "Si le champ indique autre chose (par exemple « Nos analyses »), clique sur ce champ.",
+        "Dans la fenêtre « Sélectionner une collection ou un tableau de bord », colonne de gauche, clique sur « Collection personnelle de » suivi de ton nom.",
+        "En bas à droite de cette fenêtre, clique sur « Sélectionner cette collection ».",
+        "En bas à droite de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -2251,7 +2501,7 @@
      "etapes": [
       {
        "texte": "Ouvre la table Orders",
-       "clics": "Dans la barre latérale à gauche, clique sur « Bases de données », puis sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais, même avec Metabase en français.",
+       "clics": "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase. Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ». Sur la page « Bases de données », clique sur la carte « Sample Database ». Dans la liste des tables, clique sur « Orders ».",
        "voir": "le tableau des commandes, avec un bouton « Résumer » en haut à droite.",
        "t": 39,
        "phase": 2,
@@ -2260,11 +2510,17 @@
         "ancre": "how-to-think-about-summaries",
         "titre": "Comment aborder les résumés",
         "extrait": "Avant de résumer, repère la métrique (nombre, somme ou moyenne), la colonne dont les valeurs seront combinées, ici Total, et la ventilation éventuelle, ici la date de commande."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase.",
+        "Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ».",
+        "Sur la page « Bases de données », clique sur la carte « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders »."
+       ]
       },
       {
        "texte": "Additionne la colonne Total",
-       "clics": "En haut à droite, clique sur « Résumer ». Sous « Résumer par », clique sur la pastille « Nombre », puis sur « Somme de ... », puis sur « Total ».",
+       "clics": "En haut à droite, clique sur « Résumer ». Dans le panneau de droite, sous « Résumer par », clique sur la pastille verte « Nombre ». Dans le menu qui s'ouvre, clique sur « Somme de ... ». Dans la liste des colonnes, clique sur « Total ».",
        "voir": "un grand nombre au centre : le chiffre d'affaires de toutes les commandes.",
        "t": 81,
        "phase": 3,
@@ -2273,11 +2529,17 @@
         "ancre": "summary-metrics",
         "titre": "Métriques de synthèse",
         "extrait": "« Somme de ... » additionne toutes les valeurs d'une colonne, quand « Nombre de lignes » compte les lignes. Les métriques créées par tes administrateurs figurent aussi dans ce menu."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Résumer ».",
+        "Dans le panneau de droite, sous « Résumer par », clique sur la pastille verte « Nombre ».",
+        "Dans le menu qui s'ouvre, clique sur « Somme de ... ».",
+        "Dans la liste des colonnes, clique sur « Total »."
+       ]
       },
       {
        "texte": "Regroupe par date de commande",
-       "clics": "Dans le même panneau, sous « Regrouper par », clique sur « Created At ».",
+       "clics": "Dans le panneau de droite, sous « Regrouper par », dans la section « ORDERS », en haut, clique sur « Created At ».",
        "voir": "une courbe : le chiffre d'affaires mois par mois.",
        "t": 104,
        "phase": 4,
@@ -2286,11 +2548,14 @@
         "ancre": "how-to-pick-a-chart-for-your-summaries",
         "titre": "Comment choisir un graphique pour vos résumés",
         "extrait": "Regrouper par une colonne de série chronologique donne une courbe. Sur une courbe, la première ventilation sert d'axe des X ; une seconde, facultative, donne la couleur."
-       }
+       },
+       "gestes": [
+        "Dans le panneau de droite, sous « Regrouper par », dans la section « ORDERS », en haut, clique sur « Created At »."
+       ]
       },
       {
        "texte": "Passe du mois à l'année",
-       "clics": "Dans la liste « Regrouper par », à droite de « Created At », clique sur « par mois », puis choisis « Année ».",
+       "clics": "Sur la ligne « Created At », surlignée en vert, clique sur « par mois », juste à gauche de la croix. Dans le menu qui s'ouvre, clique sur « Année ».",
        "voir": "une courbe avec un seul point par année.",
        "t": 160,
        "phase": 6,
@@ -2299,7 +2564,11 @@
         "ancre": "group-by-dates-and-times",
         "titre": "Regrouper par dates et heures",
         "extrait": "Pour une colonne de date, Metabase choisit d'office un regroupement par mois. Pour changer de granularité, clique sur la période affichée à côté de la colonne."
-       }
+       },
+       "gestes": [
+        "Sur la ligne « Created At », surlignée en vert, clique sur « par mois », juste à gauche de la croix.",
+        "Dans le menu qui s'ouvre, clique sur « Année »."
+       ]
       }
      ],
      "reponse": {
@@ -2345,7 +2614,7 @@
      "etapes": [
       {
        "texte": "Passe à la somme cumulée",
-       "clics": "Dans le panneau de droite (rouvre-le avec « Résumer », en haut à droite, si besoin), clique sur la pastille « Somme de Total ». Si le menu montre directement les colonnes, clique sur « Somme de ... » en haut du menu pour revenir aux fonctions. Choisis « Somme cumulée de ... », puis « Total ».",
+       "clics": "Si le panneau de droite est fermé, clique sur « Résumer », en haut à droite. Dans le panneau de droite, sous « Résumer par », clique sur la pastille verte « Somme de Total ». Si le menu montre directement des colonnes (Subtotal, Tax, Total…), clique sur « Somme de ... », tout en haut du menu, pour revenir aux fonctions. Dans la liste des fonctions, clique sur « Somme cumulée de ... ». Dans la liste des colonnes, clique sur « Total ».",
        "voir": "une courbe qui ne fait que monter.",
        "t": 179,
        "phase": 7,
@@ -2354,7 +2623,14 @@
         "ancre": "cumulative-summaries",
         "titre": "Résumés cumulés",
         "extrait": "Pour chaque ligne, la somme cumulée additionne toutes les valeurs jusqu'à cette ligne. Son résultat dépend donc de l'ordre des lignes dans le tableau."
-       }
+       },
+       "gestes": [
+        "Si le panneau de droite est fermé, clique sur « Résumer », en haut à droite.",
+        "Dans le panneau de droite, sous « Résumer par », clique sur la pastille verte « Somme de Total ».",
+        "Si le menu montre directement des colonnes (Subtotal, Tax, Total…), clique sur « Somme de ... », tout en haut du menu, pour revenir aux fonctions.",
+        "Dans la liste des fonctions, clique sur « Somme cumulée de ... ».",
+        "Dans la liste des colonnes, clique sur « Total »."
+       ]
       },
       {
        "texte": "Affiche les chiffres en tableau",
@@ -2367,11 +2643,14 @@
         "ancre": "visualize-query-results",
         "titre": "Visualiser les résultats d’une requête",
         "extrait": "Tu peux basculer à tout moment entre la visualisation et le tableau des résultats : les mêmes chiffres, mais lisibles ligne par ligne."
-       }
+       },
+       "gestes": [
+        "En bas de la page, au centre, il y a deux petites icônes côte à côte : clique sur celle de gauche, en forme de tableau."
+       ]
       },
       {
        "texte": "Lis la dernière ligne",
-       "clics": "Fais défiler le tableau jusqu'en bas et regarde la dernière valeur de la colonne « Somme cumulée de Total ».",
+       "clics": "Si le tableau a beaucoup de lignes, fais défiler le tableau jusqu'à la dernière ligne. Sur la dernière ligne, lis la valeur de la colonne « Somme cumulée de Total ».",
        "voir": "le chiffre d'affaires cumulé à la fin de la dernière période.",
        "t": 201,
        "phase": 7,
@@ -2380,7 +2659,11 @@
         "ancre": "how-cumulative-metrics-are-computed",
         "titre": "Calcul des métriques cumulatives",
         "extrait": "Chaque groupe reçoit le total cumulé de tous les groupes précédents, le sien compris. Avec une seule ventilation, Metabase trie les lignes par ordre croissant de cette colonne."
-       }
+       },
+       "gestes": [
+        "Si le tableau a beaucoup de lignes, fais défiler le tableau jusqu'à la dernière ligne.",
+        "Sur la dernière ligne, lis la valeur de la colonne « Somme cumulée de Total »."
+       ]
       }
      ],
      "reponse": {
@@ -2630,7 +2913,7 @@
      "etapes": [
       {
        "texte": "Ouvre la table Orders",
-       "clics": "Dans la barre latérale à gauche, clique sur « Bases de données », puis sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais, même avec Metabase en français.",
+       "clics": "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase. Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ». Sur la page « Bases de données », clique sur la carte « Sample Database ». Dans la liste des tables, clique sur « Orders ». Regarde les titres des colonnes : « Discount (€) » porte le symbole de l'euro, « Total » n'en a pas.",
        "voir": "le tableau des commandes. L'en-tête « Discount (€) » porte le symbole de l'euro : c'est un montant. « Total », lui, n'en a pas.",
        "piege": "Pas de barre latérale à gauche ? Clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase, pour l'afficher.",
        "t": 3,
@@ -2640,11 +2923,18 @@
         "ancre": "display-format",
         "titre": "Format d’affichage",
         "extrait": "Le type sémantique « Devise » fait précéder les valeurs du symbole monétaire. Dans un tableau, ce symbole n'apparaît par défaut que dans l'en-tête, comme le € de « Discount (€) »."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase.",
+        "Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ».",
+        "Sur la page « Bases de données », clique sur la carte « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders ».",
+        "Regarde les titres des colonnes : « Discount (€) » porte le symbole de l'euro, « Total » n'en a pas."
+       ]
       },
       {
        "texte": "Ouvre la liste des filtres",
-       "clics": "En haut à droite, clique sur « Filtre ».",
+       "clics": "En haut à droite, clique sur « Filtre ». Dans la liste qui s'ouvre, regarde l'icône devant chaque colonne : un dièse (#) devant « Total », un calendrier devant « Created At ».",
        "voir": "la liste des colonnes, chacune précédée d'une icône : un dièse (#) devant Total, un calendrier devant Created At.",
        "t": 19,
        "phase": 2,
@@ -2653,11 +2943,15 @@
         "ancre": "data-types",
         "titre": "Types de données",
         "extrait": "Le type de données est celui défini dans ta base : numérique, temporel, texte, booléen… Metabase le lit pendant la synchronisation de la base de données."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Filtre ».",
+        "Dans la liste qui s'ouvre, regarde l'icône devant chaque colonne : un dièse (#) devant « Total », un calendrier devant « Created At »."
+       ]
       },
       {
        "texte": "Choisis la colonne Total",
-       "clics": "Dans la liste, clique sur « Total ».",
+       "clics": "Dans la liste des colonnes, clique sur « Total ». En haut à droite de la petite fenêtre, vérifie que l'opérateur affiche « Entre ».",
        "voir": "l'opérateur « Entre », avec deux cases : un minimum et un maximum.",
        "piege": "L'opérateur affiché n'est pas « Entre » ? Clique sur le menu de l'opérateur, en haut de la fenêtre, et choisis « Entre ».",
        "t": 30,
@@ -2667,11 +2961,15 @@
         "ancre": "filter-types",
         "titre": "Types de filtres",
         "extrait": "Les options de filtre dépendent du type de données : un nombre se filtre entre deux valeurs, au-dessus ou en dessous d'une valeur ; une date, par plages précises ou relatives."
-       }
+       },
+       "gestes": [
+        "Dans la liste des colonnes, clique sur « Total ».",
+        "En haut à droite de la petite fenêtre, vérifie que l'opérateur affiche « Entre »."
+       ]
       },
       {
        "texte": "Garde les totaux de 100 à 110",
-       "clics": "Tape 100 dans la première case et 110 dans la seconde, puis clique sur « Appliquer le filtre ».",
+       "clics": "Clique dans la première case, « Min ». Tape « 100 ». Clique dans la seconde case, « Max ». Tape « 110 ». En bas de la petite fenêtre, clique sur « Appliquer le filtre ».",
        "voir": "une pastille de filtre sur Total au-dessus du tableau.",
        "t": 36,
        "phase": 3,
@@ -2680,11 +2978,18 @@
         "ancre": "filter-by-this-column",
         "titre": "Filtrer par cette colonne",
         "extrait": "« Entre » fait partie des filtres numériques, avec « Supérieur à », « Inférieur à » ou « Égal à ». Une colonne de texte proposerait plutôt « Contient » ou « Commence par »."
-       }
+       },
+       "gestes": [
+        "Clique dans la première case, « Min ».",
+        "Tape « 100 ».",
+        "Clique dans la seconde case, « Max ».",
+        "Tape « 110 ».",
+        "En bas de la petite fenêtre, clique sur « Appliquer le filtre »."
+       ]
       },
       {
        "texte": "Compte les commandes restantes",
-       "clics": "En bas de la page, lis le message « Affichage de … lignes ».",
+       "clics": "En bas à droite de la page, lis le message « Affichage de … lignes » : c'est le nombre de lignes affichées.",
        "voir": "le nombre de commandes dont le Total est entre 100 et 110.",
        "t": 36,
        "phase": 3,
@@ -2693,7 +2998,10 @@
         "ancre": "limit-data",
         "titre": "Limiter les données",
         "extrait": "En bas, « Affichage de … lignes » donne le nombre de lignes du résultat. Par défaut, Metabase n'en affiche pas plus de 2 000 (10 000 pour un résultat résumé)."
-       }
+       },
+       "gestes": [
+        "En bas à droite de la page, lis le message « Affichage de … lignes » : c'est le nombre de lignes affichées."
+       ]
       }
      ],
      "reponse": {
@@ -2733,7 +3041,7 @@
      "etapes": [
       {
        "texte": "Ouvre la table People",
-       "clics": "Dans la barre latérale à gauche, clique sur « Bases de données », puis sur « Sample Database », puis sur « People ». Les noms des tables restent en anglais, même avec Metabase en français.",
+       "clics": "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase. Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ». Sur la page « Bases de données », clique sur la carte « Sample Database ». Dans la liste des tables, clique sur « People ». Regarde la colonne « Email » : les adresses s'affichent comme des liens.",
        "voir": "la liste des clients : les e-mails s'affichent comme des liens et les longitudes en degrés. C'est l'effet du type sémantique.",
        "t": 100,
        "phase": 6,
@@ -2742,11 +3050,18 @@
         "ancre": "display-format",
         "titre": "Format d’affichage",
         "extrait": "Certains types sémantiques changent l'affichage : un e-mail devient un lien mailto, une latitude ou une longitude s'écrit en coordonnées, et les clés sont mises en évidence."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale n'est pas visible à gauche, clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase.",
+        "Dans la barre latérale, sous « DONNÉES », clique sur « Bases de données ».",
+        "Sur la page « Bases de données », clique sur la carte « Sample Database ».",
+        "Dans la liste des tables, clique sur « People ».",
+        "Regarde la colonne « Email » : les adresses s'affichent comme des liens."
+       ]
       },
       {
        "texte": "Ouvre le panneau de résumé",
-       "clics": "En haut à droite, clique sur « Résumer ». Sous « Résumer par », garde la pastille « Nombre » (le nombre de lignes).",
+       "clics": "En haut à droite, clique sur « Résumer ». Dans le panneau de droite, sous « Résumer par », vérifie que la pastille verte indique « Nombre ».",
        "voir": "la pastille « Nombre » sous « Résumer par ». Le tableau ne change pas encore : le résultat s'affiche dès que tu choisis un regroupement.",
        "t": 104,
        "phase": 6,
@@ -2755,7 +3070,11 @@
         "ancre": "summary-metrics",
         "titre": "Métriques de synthèse",
         "extrait": "« Nombre de lignes » compte toutes les lignes de la table, après les éventuels filtres. Dans le panneau latéral, le haut choisit ce nombre, le bas comment le ventiler."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Résumer ».",
+        "Dans le panneau de droite, sous « Résumer par », vérifie que la pastille verte indique « Nombre »."
+       ]
       },
       {
        "texte": "Regroupe par État",
@@ -2769,11 +3088,14 @@
         "ancre": "visualizations",
         "titre": "Visualisations",
         "extrait": "Le graphique suit le type sémantique de la colonne de regroupement : une colonne d'États donne une carte des régions des États-Unis, une colonne de pays une carte du monde."
-       }
+       },
+       "gestes": [
+        "Dans le même panneau, sous « Regrouper par », clique sur « State »."
+       ]
       },
       {
        "texte": "Survole le Texas",
-       "clics": "Passe la souris sur le Texas, le grand État du sud.",
+       "clics": "Sur la carte, survole le Texas : le grand État tout en bas, au centre. Dans l'infobulle, lis le nombre écrit à droite de « Nombre ».",
        "voir": "une infobulle avec le nombre de clients du Texas.",
        "t": 110,
        "phase": 6,
@@ -2782,7 +3104,11 @@
         "ancre": "region-maps",
         "titre": "Cartes par région",
         "extrait": "Une carte par région montre une valeur agrégée par région. Pour les États-Unis, le nom d'État ou son code à deux lettres doit correspondre exactement, casse comprise."
-       }
+       },
+       "gestes": [
+        "Sur la carte, survole le Texas : le grand État tout en bas, au centre.",
+        "Dans l'infobulle, lis le nombre écrit à droite de « Nombre »."
+       ]
       }
      ],
      "reponse": {
