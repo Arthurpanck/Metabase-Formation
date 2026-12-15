@@ -10,7 +10,7 @@ documentation française du dépôt (`doc_fr/`).
 |---|---|---|
 | `formation` | texte | Nom du parcours. |
 | `base` | texte | Base utilisée par les exercices (Sample Database). |
-| `version_metabase_visee` | texte | `"64 (LTS)"`. |
+| `version_metabase_visee` | texte | `"65.10 (instance de la Métropole)"`. |
 | `peertube` | objet | `instance`, `chaine`, `playlists[]` (`niveau`, `nom`, `uuid`, `url`, `videos`), `horodatage` (règle d'URL). |
 | `documentation` | objet | `racine` (`doc_fr/`), `version_doc`, `note`. |
 | `lecons` | liste | Les leçons, voir plus bas. |
@@ -82,5 +82,5 @@ de la phase suivante.
 
 ## Conventions
 - `doc_fr/...` est un chemin relatif à la racine du dépôt. Le lien complet s'écrit `chemin` + `#` + `ancre`.
-- La documentation décrit Metabase 65, alors que la formation vise la 64 LTS. Les écarts connus sont dans `RAPPORT.md`.
+- La formation vise Metabase 65.10, la version de l'instance de la Métropole, et la documentation décrit la 65. Les écarts connus entre la doc et l'écran sont dans `RAPPORT.md`.
 - Les libellés de l'interface sont entre « », tels qu'ils s'affichent en français.

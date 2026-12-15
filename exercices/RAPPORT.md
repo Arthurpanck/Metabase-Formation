@@ -131,13 +131,17 @@ Fichier : `exercices.json` (59 leçons, 115 missions dont 110 pratiques et 5 qui
 | 58 | Metabot et SQL dans Metabase : générer, corriger, expliquer (3:34) | 1. Comprendre Metabot dans l'éditeur (quiz) | Dans l'éditeur SQL, Metabot génère, modifie, explique et corrige des requêtes, mais rien n'est exécuté sans toi : tu relis, puis tu acceptes. | Ctrl + Shift + i ; Le rouge, ce qui part ; le vert, ce qui arrive ; « Laissez Metabot le corriger » : tu relis sa correction, puis tu l'acceptes | oui |
 | 59 | Transformations Metabase : créer, enchaîner, planifier, accélérer (4:29) | 1. Comprendre les transformations (quiz) | Une transformation exécute une requête et écrit une vraie table dans la base : plus rapide qu'un modèle recalculé à chaque fois, mais à jour seulement à sa dernière exécution, d'où la planification et l'incrémental. | Elle exécute une requête et écrit une vraie table dans la base ; La planifier (avec un tag et une exécution planifiée, par exemple quotidienne) ou la rendre incrémentale ; À remplacer une ligne déjà présente au lieu de la dupliquer | oui |
 
-## Points à vérifier (`a_verifier`), par type
+## Points à vérifier (`a_verifier`) : ce qui dépend de l'instance
 
-### Faisabilité (3)
+État après le rejeu en 65.10 (7 points) :
 
-- **06-21-exporter**, mission 1 : en 64, un compte non administrateur peut télécharger (réglage par défaut d'un Metabase neuf, vérifié). À la Métropole, cela dépend du droit de téléchargement accordé au groupe des agents ; le piège de l'étape 4 couvre le cas où « Télécharger les résultats » manque.
-- **07-26-metabot**, mission 1 : sans modèle d'IA connecté, l'icône Metabot (infobulle « Discuter avec Metabot (Ctrl+E) ») et Ctrl + E ouvrent seulement le panneau « Demandez à votre administrateur de connecter un modèle pour utiliser Metabot. » (vérifié en 64, compte non administrateur). Quiz maintenu ; mission pratique possible si la Métropole connecte un modèle.
-- **07-28-raccourcis**, mission 1 : AZERTY physique non testé. Tests de touches simulés en 64 : les onglets réagissent à la touche « 1 »/« 2 » sans Maj (pavé numérique OK, chiffres du haut KO, même avec Maj) ; « [ » est ignoré avec Ctrl ou Alt, donc AltGr + 5 ne marche pas ; Ctrl + « . » marche (y compris Ctrl + Maj + « ; » et le point du pavé) ; « ? » marche. À confirmer sur un poste de la Métropole.
+- **06-21-exporter**, mission 1 : Faisabilité : en 65.10, un compte non administrateur peut télécharger (réglage par défaut d'un Metabase neuf, vérifié ; case « Conserver les données formatées » cochée d'office). À la Métropole, cela dépend du droit de téléchargement du groupe des agents ; le piège de l'étape 4 couvre le cas où « Télécharger les résultats » manque.
+- **06-22-abonnement**, mission 1 : Faisabilité : suppose l'e-mail configuré sur l'instance (vérifié en 65.10 avec un serveur factice : PDF de 2 pages reçu). Les champs « To » et « Subject » restent en anglais dans la 65.10.
+- **06-23-alerte**, mission 1 : Faisabilité : suppose l'e-mail configuré sur l'instance (vérifié en 65.10 : e-mail « Alerte : Commandes par mois a atteint son objectif » avec CSV joint). Le fuseau horaire affiché dépend du réglage de l'instance.
+- **07-26-metabot**, mission 1 : Faisabilité : sans modèle d'IA connecté, Metabot affiche seulement « Demandez à votre administrateur de connecter un modèle… » (vérifié en 65.10, compte non administrateur). Quiz maintenu ; mission pratique possible si la Métropole connecte un modèle.
+- **07-28-raccourcis**, mission 1 : Faisabilité : clavier AZERTY physique non testé (touches simulées en 65.10, comportement identique à la 64). À confirmer sur un poste de la Métropole.
+- **09-35-metadonnees**, mission 1 : La réponse « Total (€) » suppose la devise EUR réglée au niveau de l'instance (c'est le cas sur metabase.projets.erasme.org).
+- **14-51-editeur-sql**, mission 1 : Faisabilité des leçons 50 à 57 : suppose le droit « Créer des requêtes » en « Constructeur de requêtes et natif » sur la Sample Database pour le groupe des agents (droit par défaut d'un Metabase neuf, vérifié en 65.10).
 
 ## Rejeu dans Metabase 64 (v0.64.11.2)
 
@@ -157,6 +161,32 @@ sont restées dans l'espace de travail de la session (non versionnées).
   La leçon 47 (événements) repart de cette même question.
 - **Extraits SQL (57)** : les extraits sont communs à toute l'instance. Chaque agent nomme donc le sien « grosses commandes »
   suivi de ses initiales ; un nom unique éviterait que des dizaines d'agents se gênent.
+
+## Rejeu dans Metabase 65.10 (version de l'instance de la Métropole)
+
+L'instance utilisée par les agents, metabase.projets.erasme.org, tourne en **v0.65.10** (nombres au format anglais,
+devise EUR). Les 115 missions ont donc été rejouées une seconde fois, clic par clic, sur une 65.10 locale configurée de la
+même façon (français, mêmes formats, e-mail factice), avec des comptes neufs non administrateurs. La version visée devient
+`65.10 (instance de la Métropole)`.
+
+- **Réponses** : une seule change. En 09-35 M1, l'en-tête devient « Total (€) », parce que l'instance est en euro. Le quiz
+  sur l'import CSV (03-07) demande maintenant d'écrire les décimales avec un point (1234.56), comme l'instance. Les autres
+  réponses ont toutes été relues à l'écran sans changement.
+- **Gestes réécrits** :
+  - pour changer de graphique, il faut cliquer sur l'icône ronde : le nom écrit dessous ne réagit plus ;
+  - l'interrupteur tableau / graphique n'a plus d'infobulle et se décrit par ses icônes ;
+  - dans l'éditeur, les sections « Filtre » et « Résumer » sont affichées d'office ;
+  - la connexion automatique d'un filtre de tableau de bord est proposée par un message, pour l'onglet actuel seulement
+    (la doc v65 dit « y compris d'autres onglets », l'écran dit le contraire) ;
+  - événements : « Remplacer la question d'origine » est obligatoire ;
+  - métadonnées : Tab avant « Enregistrer les modifications », sinon la description est perdue.
+- **Libellés** : « Unité de devise » passe seule sur « Euro » ; abonnement par l'icône enveloppe, champs « To » et
+  « Subject » restés en anglais ; « Déplacer les questions dans leurs tableaux de bord » existe mais est réservé aux
+  administrateurs (l'étape 6 de 05-17 M1 ne demande qu'une vérification).
+- **Inchangé depuis la 64** : éditeur SQL (Échap avant Entrée ; le site affiche désormais les requêtes avec un bouton
+  « Copier »), export avec « Conserver les données formatées », Metabot sans modèle, raccourcis clavier.
+- **Nouveautés de la 65 vues en passant** : « Exploration IA » dans « + Nouveau », « Studio de données » réservé aux
+  administrateurs (un agent garde « Modèles » et « Métriques » dans la barre latérale).
 
 ## Ce qui dépend de l'instance de la Métropole
 

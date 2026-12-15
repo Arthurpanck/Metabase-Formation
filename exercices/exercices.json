@@ -1,7 +1,7 @@
 {
   "formation": "Formation Metabase — Métropole de Lyon",
   "base": "Sample Database",
-  "version_metabase_visee": "64 (LTS)",
+  "version_metabase_visee": "65.10 (instance de la Métropole)",
   "peertube": {
     "instance": "https://videos.grandlyon.com",
     "chaine": "https://videos.grandlyon.com/c/formation__interne",
@@ -301,7 +301,7 @@
             },
             {
               "texte": "Essaie d'autres types de graphiques",
-              "clics": "En bas à gauche, clique sur « Visualisation ». Dans la liste des types, clique sur « Barres », puis sur « Aire », puis de nouveau sur « Courbe ».",
+              "clics": "En bas à gauche, clique sur « Visualisation ». Dans la liste des types, clique sur l'icône ronde au-dessus de « Barres », puis sur celle de « Aire », puis de nouveau sur celle de « Courbe ». Clique bien sur l'icône : le nom écrit dessous ne réagit pas.",
               "voir": "les mêmes chiffres dessinés en barres, puis en aire, puis de nouveau en courbe.",
               "t": 29,
               "phase": 3,
@@ -1168,7 +1168,7 @@
             {
               "texte": "Enregistre-la dans ta collection personnelle",
               "clics": "En haut à droite, clique sur « Sauvegarder ». Dans le champ « Nom », efface le nom proposé et tape « Chiffre d'affaires par catégorie ». Sous « Où souhaitez-vous enregistrer ceci ? », vérifie que le champ indique ta collection personnelle (« Collection personnelle de » suivi de ton nom) ; sinon (par exemple « Nos analyses »), clique sur ce champ, choisis ta collection personnelle, puis clique sur « Sélectionner cette collection ». Clique enfin sur « Sauvegarder », en bas de la fenêtre.",
-              "voir": "le titre « Chiffre d'affaires par catégorie » en haut de la page. Dans la barre latérale, « Votre collection personnelle » contient maintenant cette question.",
+              "voir": "le titre « Chiffre d'affaires par catégorie » en haut de la page. Tout en haut à gauche, à côté du logo, le nom de ta collection personnelle (« Collection personnelle de » suivi de ton nom).",
               "piege": "En bas à gauche, un petit message « Enregistré » propose « Ajouter ceci à un tableau de bord » : ignore-le pour l'instant, le tableau de bord de l'enquête viendra plus tard dans le parcours.",
               "t": 153,
               "phase": 8,
@@ -1225,7 +1225,7 @@
           "etapes": [
             {
               "texte": "Passe en vue tableau",
-              "clics": "En bas de la page, au centre, clique sur l'interrupteur qui passe en tableau (infobulle « Basculer vers les données »).",
+              "clics": "En bas de la page, au centre, il y a deux petites icônes côte à côte : clique sur celle de gauche, en forme de tableau.",
               "voir": "un tableau de 4 lignes, avec les colonnes « Product → Category » et « Somme de Total ».",
               "t": 157,
               "phase": 8,
@@ -1251,7 +1251,7 @@
             },
             {
               "texte": "Reviens au graphique",
-              "clics": "En bas de la page, au centre, clique de nouveau sur l'interrupteur (infobulle « Basculer vers la visualisation »).",
+              "clics": "En bas de la page, au centre, clique sur la petite icône de droite, en forme de graphique.",
               "voir": "les barres rangées de la plus haute à la plus basse.",
               "t": 166,
               "phase": 8,
@@ -1264,7 +1264,7 @@
             },
             {
               "texte": "Passe en barres horizontales",
-              "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Barres horizontales ». Clique ensuite sur « Terminé ».",
+              "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Barres horizontales » (le nom écrit dessous ne réagit pas). Clique ensuite sur « Terminé ».",
               "voir": "des barres couchées, la plus longue en haut.",
               "piege": "Ne clique pas sur « Sauvegarder » : Metabase proposerait de remplacer ta question d'origine, qui doit rester en barres verticales pour la suite.",
               "t": 175,
@@ -1334,7 +1334,7 @@
           "etapes": [
             {
               "texte": "Ouvre l'éditeur de ta question",
-              "clics": "Rouvre « Chiffre d'affaires par catégorie » depuis « Votre collection personnelle », dans la barre latérale. Puis, en haut à droite, clique sur « Éditeur ».",
+              "clics": "Rouvre « Chiffre d'affaires par catégorie » depuis « Votre collection personnelle », dans la barre latérale (si elle est fermée, clique sur l'icône à trois traits, tout en haut à gauche). Puis, en haut à droite, clique sur « Éditeur ».",
               "voir": "les blocs Orders et Résumer, et en dessous une rangée de boutons.",
               "t": 196,
               "phase": 10,
@@ -2201,7 +2201,7 @@
             {
               "texte": "Enregistre-la dans ta collection personnelle",
               "clics": "En haut à droite, clique sur « Sauvegarder ». Dans le champ « Nom », efface le nom proposé et tape « Commandes par catégorie ». Sous « Où souhaitez-vous enregistrer ceci ? », vérifie que le champ indique ta collection personnelle (« Collection personnelle de » suivi de ton nom) ; sinon (par exemple « Nos analyses »), clique sur ce champ, choisis ta collection personnelle, puis clique sur « Sélectionner cette collection ». Clique enfin sur « Sauvegarder », en bas de la fenêtre.",
-              "voir": "le titre « Commandes par catégorie » en haut de la page. Dans la barre latérale, « Votre collection personnelle » contient maintenant cette question.",
+              "voir": "le titre « Commandes par catégorie » en haut de la page. Tout en haut à gauche, à côté du logo, le nom de ta collection personnelle (« Collection personnelle de » suivi de ton nom).",
               "piege": "En bas à gauche, un petit message « Enregistré » propose « Ajouter ceci à un tableau de bord » : ignore-le pour l'instant, le tableau de bord de l'enquête viendra plus tard dans le parcours.",
               "t": 241,
               "phase": 8,
@@ -2358,7 +2358,7 @@
             },
             {
               "texte": "Affiche les chiffres en tableau",
-              "clics": "En bas de la page, au centre, clique sur l'interrupteur qui passe en tableau (infobulle « Basculer vers les données »).",
+              "clics": "En bas de la page, au centre, il y a deux petites icônes côte à côte : clique sur celle de gauche, en forme de tableau.",
               "voir": "une ligne par période ; la colonne « Somme cumulée de Total » grossit de ligne en ligne.",
               "t": 198,
               "phase": 7,
@@ -2631,7 +2631,7 @@
             {
               "texte": "Ouvre la table Orders",
               "clics": "Dans la barre latérale à gauche, clique sur « Bases de données », puis sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais, même avec Metabase en français.",
-              "voir": "le tableau des commandes. L'en-tête « Discount ($) » porte un dollar : c'est un montant. « Total », lui, n'en a pas.",
+              "voir": "le tableau des commandes. L'en-tête « Discount (€) » porte le symbole de l'euro : c'est un montant. « Total », lui, n'en a pas.",
               "piege": "Pas de barre latérale à gauche ? Clique sur l'icône à trois traits, tout en haut à gauche, juste avant le logo Metabase, pour l'afficher.",
               "t": 3,
               "phase": 1,
@@ -2639,7 +2639,7 @@
                 "chemin": "doc_fr/data-modeling/metadata/semantic-types.html",
                 "ancre": "display-format",
                 "titre": "Format d’affichage",
-                "extrait": "Le type sémantique « Devise » fait précéder les valeurs du symbole monétaire. Dans un tableau, ce symbole n'apparaît par défaut que dans l'en-tête, comme le $ de Discount."
+                "extrait": "Le type sémantique « Devise » fait précéder les valeurs du symbole monétaire. Dans un tableau, ce symbole n'apparaît par défaut que dans l'en-tête, comme le € de « Discount (€) »."
               }
             },
             {
@@ -2761,6 +2761,7 @@
               "texte": "Regroupe par État",
               "clics": "Dans le même panneau, sous « Regrouper par », clique sur « State ».",
               "voir": "une carte des États-Unis, dessinée d'office par Metabase.",
+              "piege": "Un petit triangle d'avertissement s'affiche en haut à droite de la carte ? Ignore-le : il rappelle seulement que les valeurs d'un même État sont additionnées.",
               "t": 106,
               "phase": 6,
               "doc": {
@@ -3058,10 +3059,10 @@
             },
             {
               "type": "choix",
-              "question": "Une cellule de montant affiche « 1 234,56 € ». Que faire avant l'import ?",
+              "question": "Une cellule de montant affiche « 1 234,56 € ». Ton Metabase écrit les décimales avec un point (comme 1,510,621.68). Que faire avant l'import ?",
               "options": [
                 "Rien : Metabase retire le symbole tout seul",
-                "Écrire 1234,56 et mettre le € dans le nom de la colonne",
+                "Écrire 1234.56 et mettre le € dans le nom de la colonne",
                 "Remplacer le montant par N/A"
               ],
               "attendu": 1
@@ -3083,7 +3084,7 @@
               "2": "Écrite en toutes lettres, la date resterait du texte. Metabase attend année, mois, jour, séparés par des tirets."
             },
             {
-              "0": "Le symbole et l'espace font passer toute la colonne en texte : plus de somme possible.",
+              "0": "Le symbole, l'espace et la virgule font passer toute la colonne en texte : plus de somme possible.",
               "2": "N/A ferait passer toute la colonne en texte. Et le montant serait perdu."
             },
             {
@@ -3347,7 +3348,7 @@
             {
               "texte": "Ouvre la table People",
               "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « People ». Les noms des tables restent en anglais.",
-              "voir": "l'éditeur, avec un bloc « People » en haut et, dessous, un bloc « Résumer » encore vide.",
+              "voir": "l'éditeur : en haut, le bloc « Données » avec « People » ; plus bas, les blocs « Filtre » et « Résumer », encore vides.",
               "t": 35,
               "phase": 3,
               "doc": {
@@ -3398,9 +3399,9 @@
             },
             {
               "texte": "Essaie le camembert, puis reviens",
-              "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Camembert ». Observe les parts, puis clique sur « Barres » et sur « Terminé », en bas du panneau.",
+              "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Camembert ». Observe les parts, puis clique sur l'icône de « Barres » et sur « Terminé », en bas du panneau.",
               "voir": "en camembert, cinq parts presque identiques ; de retour en barres, les écarts se voient mieux.",
-              "piege": "Le panneau des graphiques reste ouvert et cache une partie de l'écran ? Clique sur « Terminé », en bas de ce panneau.",
+              "piege": "Rien ne change quand tu cliques sur le mot « Camembert » ? Clique sur l'icône ronde juste au-dessus. Le panneau des graphiques cache une partie de l'écran ? Clique sur « Terminé », en bas de ce panneau.",
               "t": 124,
               "phase": 6,
               "doc": {
@@ -3470,7 +3471,7 @@
             {
               "texte": "Ouvre la table Orders",
               "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais.",
-              "voir": "l'éditeur, avec un bloc « Orders » en haut et, dessous, un bloc « Résumer » encore vide.",
+              "voir": "l'éditeur : en haut, le bloc « Données » avec « Orders » ; plus bas, les blocs « Filtre » et « Résumer », encore vides.",
               "t": 69,
               "phase": 4,
               "doc": {
@@ -3804,7 +3805,7 @@
             },
             {
               "texte": "Trie les barres par ordre décroissant",
-              "clics": "En bas, au centre, clique sur l'interrupteur qui passe en tableau (infobulle « Basculer vers les données »). Clique sur l'en-tête « Nombre », puis sur la flèche vers le bas (« Trier par ordre décroissant »). Reviens au graphique avec le même interrupteur (« Basculer vers la visualisation »).",
+              "clics": "En bas, au centre, clique sur la petite icône de tableau, à gauche des deux icônes, pour afficher les données. Clique sur l'en-tête « Nombre », puis sur la flèche vers le bas (infobulle « Trier par ordre décroissant »). Reviens au graphique avec l'icône de droite (une courbe), au même endroit.",
               "voir": "les barres rangées de la plus haute à la plus basse.",
               "t": 57,
               "phase": 3,
@@ -3908,7 +3909,7 @@
             {
               "texte": "Ouvre la table Orders",
               "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais.",
-              "voir": "l'éditeur, avec un bloc « Orders » en haut et, dessous, un bloc « Résumer » encore vide.",
+              "voir": "l'éditeur : en haut, le bloc « Données » avec « Orders » ; plus bas, les blocs « Filtre » et « Résumer », encore vides.",
               "t": 131,
               "phase": 6,
               "doc": {
@@ -3947,7 +3948,7 @@
             },
             {
               "texte": "Affiche le résultat en barres",
-              "clics": "Clique sur « Visualiser ». Si ce ne sont pas des barres, clique en bas à gauche sur « Visualisation », puis sur « Barres » et sur « Terminé ».",
+              "clics": "Clique sur « Visualiser ». Si ce ne sont pas des barres, clique en bas à gauche sur « Visualisation », puis sur l'icône ronde au-dessus de « Barres » et sur « Terminé ».",
               "voir": "cinq groupes de quatre barres de couleur, une couleur par catégorie.",
               "t": 189,
               "phase": 7,
@@ -3992,7 +3993,8 @@
           },
           "erreurs": {
             "512": "C'est le nombre de clients venus de Facebook (table People). Ici, on compte les commandes de la table Orders.",
-            "1055": "C'est un seul morceau de la barre (Widget). Choisis « Total » sous « Valeurs empilées à afficher »."
+            "1055": "C'est un seul morceau de la barre (Widget). Choisis « Total » sous « Valeurs empilées à afficher ».",
+            "816": "C'est un seul morceau de la barre (Doohickey). Choisis « Total » sous « Valeurs empilées à afficher »."
           },
           "verifie": true,
           "video_url": "https://videos.grandlyon.com/w/mwq6FeG4ceRbCUwq9osd38?start=127",
@@ -4058,7 +4060,7 @@
                 "chemin": "doc_fr/questions/visualizations/line-bar-and-area-charts.html",
                 "ancre": "autoformatting",
                 "titre": "Mise en forme automatique",
-                "extrait": "Pour écrire les nombres sur le graphique, Metabase peut les abréger afin de garder la lecture facile : 42 000 devient alors 42K."
+                "extrait": "Pour écrire les nombres sur le graphique, Metabase peut les abréger afin de garder la lecture facile : 42 000 devient alors 42k."
               }
             }
           ],
@@ -4258,7 +4260,7 @@
             {
               "texte": "Ouvre la table Orders",
               "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Les noms des tables restent en anglais.",
-              "voir": "l'éditeur, avec un bloc « Orders » en haut et, dessous, un bloc « Résumer » encore vide.",
+              "voir": "l'éditeur : en haut, le bloc « Données » avec « Orders » ; plus bas, les blocs « Filtre » et « Résumer », encore vides.",
               "t": 6,
               "phase": 2,
               "doc": {
@@ -4297,7 +4299,7 @@
             },
             {
               "texte": "Passe en camembert",
-              "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Camembert ». Clique sur « Terminé ».",
+              "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Camembert ». Clique sur « Terminé ».",
               "voir": "un anneau à cinq parts, avec « Total » écrit au centre.",
               "t": 21,
               "phase": 3,
@@ -4310,9 +4312,9 @@
             },
             {
               "texte": "Affiche les montants en euros",
-              "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Dans l'onglet « Données », sous « Mesure », clique sur « … » à droite de « Somme de Total ». Mets « Style » sur « Devise », « Unité de devise » sur « Euro », et tape 0 dans « Nombre de décimales ».",
+              "clics": "En bas à gauche, clique sur la roue dentée, juste à droite du bouton « Visualisation ». Dans l'onglet « Données », sous « Mesure », clique sur « … » à droite de « Somme de Total ». Mets « Style » sur « Devise » : « Unité de devise » affiche alors « Euro » d'office. Tape 0 dans « Nombre de décimales ».",
               "voir": "des montants précédés du symbole €, sans centimes.",
-              "piege": "« Euro » n'est pas visible dans la longue liste des devises ? Tape « Euro » dans le champ « Unité de devise » pour la filtrer.",
+              "piege": "« Unité de devise » n'affiche pas « Euro » ? Clique dessus et tape « Euro » pour filtrer la longue liste des devises.",
               "t": 25,
               "phase": 4,
               "doc": {
@@ -4345,7 +4347,10 @@
             "314522": "Metabase arrondit à l'unité la plus proche, il ne coupe pas les centimes. Relis l'infobulle chiffre par chiffre.",
             "314522,91": "Il reste des centimes : tape 0 dans « Nombre de décimales » (étape 5).",
             "3906": "C'est un nombre de commandes : vérifie que tu as choisi « Somme de ... » Total, et non « Nombre de lignes ».",
-            "314522.91": "Il reste des centimes : tape 0 dans « Nombre de décimales » (étape 5)."
+            "314522.91": "Il reste des centimes : tape 0 dans « Nombre de décimales » (étape 5).",
+            "1510622": "C'est le total de toutes les sources, écrit au centre. Survole la part Facebook et lis son montant.",
+            "20.82": "C'est la part de Facebook en pourcentage. Tape le montant en euros de l'infobulle.",
+            "20.8": "C'est la part de Facebook en pourcentage, dans la légende. Survole la part et tape son montant en euros."
           },
           "verifie": true,
           "video_url": "https://videos.grandlyon.com/w/4n9Fpir2kGdAQuzeG3J5oZ?start=21",
@@ -4552,7 +4557,7 @@
             {
               "texte": "Ouvre la table People",
               "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « People ». Les noms des tables restent en anglais.",
-              "voir": "l'éditeur, avec un bloc « People » en haut et, dessous, un bloc « Résumer » encore vide.",
+              "voir": "l'éditeur : en haut, le bloc « Données » avec « People » ; plus bas, les blocs « Filtre » et « Résumer », encore vides.",
               "t": 10,
               "phase": 2,
               "doc": {
@@ -4577,7 +4582,7 @@
             },
             {
               "texte": "Passe en camembert",
-              "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Camembert ». Clique sur « Terminé ».",
+              "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Camembert ». Clique sur « Terminé ».",
               "voir": "un camembert avec beaucoup de petites parts, et déjà une part « Autre ».",
               "t": 36,
               "phase": 3,
@@ -4922,7 +4927,7 @@
             {
               "texte": "Passe le style en devise",
               "clics": "Clique sur l'onglet « Mise en forme ». Dans « Style », remplace « Normal » par « Devise ».",
-              "voir": "de nouveaux champs, dont « Unité de devise ».",
+              "voir": "de nouveaux champs, dont « Unité de devise », déjà sur « Euro ».",
               "t": 65,
               "phase": 3,
               "doc": {
@@ -4934,9 +4939,9 @@
             },
             {
               "texte": "Choisis l'euro, sans décimale",
-              "clics": "Dans « Unité de devise », choisis « Euro ». Dans « Nombre de décimales », tape 0. Clique sur « Terminé ».",
+              "clics": "« Unité de devise » affiche déjà « Euro » : garde-le. Dans « Nombre de décimales », tape 0. Clique sur « Terminé ».",
               "voir": "l'axe vertical en euros, avec le symbole €.",
-              "piege": "La liste des devises est longue : tape « Euro » dans le champ pour la filtrer.",
+              "piege": "« Unité de devise » affiche une autre devise ? Clique dessus et tape « Euro » pour filtrer la longue liste.",
               "t": 74,
               "phase": 3,
               "doc": {
@@ -5054,7 +5059,7 @@
             {
               "texte": "Lis les commandes de Doohickey",
               "clics": "Survole le point de la courbe placé au-dessus de Doohickey.",
-              "voir": "une infobulle avec « Commandes » et sa valeur.",
+              "voir": "une infobulle avec les deux séries de Doohickey : « Somme de Total » et « Commandes ».",
               "piege": "Tu veux garder ce graphique ? Choisis « Enregistrer en tant que nouvelle question » : la question d'origine doit rester un simple graphique en barres.",
               "t": 188,
               "phase": 5,
@@ -5072,7 +5077,7 @@
             "attendu": "3976"
           },
           "erreurs": {
-            "297271": "C'est le chiffre d'affaires de Doohickey. Survole le point de la courbe, pas la barre.",
+            "297271": "C'est le chiffre d'affaires de Doohickey (« Somme de Total »). Dans l'infobulle, lis la ligne « Commandes ».",
             "5061": "C'est Widget. Survole le point placé au-dessus de Doohickey."
           },
           "verifie": true,
@@ -5785,7 +5790,7 @@
             {
               "texte": "Regroupe par catégorie puis source",
               "clics": "Clique sur « Choisissez une colonne pour regrouper par », puis sur la section « Product », en bas de la liste, pour la déplier, et sur « Category ». Clique sur le petit « + » à droite, puis sur la section « User » pour la déplier, et sur « Source ». Clique sur « Visualiser ».",
-              "voir": "un graphique en barres groupées : quatre catégories, cinq couleurs de sources.",
+              "voir": "un graphique en barres groupées : cinq groupes, un par source, avec quatre couleurs, une par catégorie.",
               "t": 31,
               "phase": 2,
               "doc": {
@@ -5797,7 +5802,7 @@
             },
             {
               "texte": "Passe en tableau croisé dynamique",
-              "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Tableau croisé dynamique ».",
+              "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Tableau croisé dynamique ».",
               "voir": "un tableau à double entrée, avec des totaux.",
               "t": 60,
               "phase": 3,
@@ -5823,7 +5828,7 @@
             },
             {
               "texte": "Repère les totaux des lignes",
-              "clics": "Regarde la dernière colonne à droite, « Totaux des lignes », et la dernière ligne en bas, « Totaux généraux ».",
+              "clics": "Regarde la dernière colonne à droite, « Totaux des lignes » (en-tête parfois coupé en « Totaux des lig… »), et la dernière ligne en bas, « Totaux généraux ».",
               "voir": "un total à droite de chaque catégorie et un total sous chaque source.",
               "t": 86,
               "phase": 4,
@@ -6185,7 +6190,7 @@
             },
             {
               "texte": "Passe en barre de progression",
-              "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Progression ».",
+              "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Progression ».",
               "voir": "une barre et le message « Objectif dépassé » : tant que tu ne l'as pas réglé, l'objectif vaut 0.",
               "t": 77,
               "phase": 6,
@@ -6262,7 +6267,7 @@
             },
             {
               "texte": "Passe en carte de tendance",
-              "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Tendance ». Clique sur « Terminé ».",
+              "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Tendance ». Clique sur « Terminé ».",
               "voir": "un grand nombre, celui du dernier mois, et dessous son évolution en pourcentage, en vert ou en rouge, suivie de « MdM ».",
               "t": 31,
               "phase": 3,
@@ -6297,7 +6302,7 @@
                 "chemin": "doc_fr/questions/visualizations/line-bar-and-area-charts.html",
                 "ancre": "autoformatting",
                 "titre": "Mise en forme automatique",
-                "extrait": "Metabase peut abréger les nombres pour rendre l'affichage plus lisible : 42 000 devient 42K. La doc présente cette mise en forme automatique pour les graphiques en courbes et en barres."
+                "extrait": "Metabase peut abréger les nombres pour rendre l'affichage plus lisible : 42 000 devient 42k. La doc présente cette mise en forme automatique pour les graphiques en courbes et en barres."
               }
             }
           ],
@@ -6353,7 +6358,7 @@
             },
             {
               "texte": "Passe en jauge",
-              "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Jauge ».",
+              "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus de « Jauge ».",
               "voir": "un demi-cercle coloré avec une aiguille.",
               "t": 57,
               "phase": 5,
@@ -6792,9 +6797,9 @@
             },
             {
               "texte": "Place-les tout en haut",
-              "clics": "Fais glisser la carte de texte tout en haut de la grille, puis la carte « Ventes » juste dessous, au-dessus des deux graphiques. Attrape chaque carte par son bord, hors du texte.",
+              "clics": "Fais glisser la carte de texte tout en haut de la grille, puis la carte « Ventes » juste dessous. Si « Commandes par catégorie » reste en haut, à droite du texte, fais-la glisser par son titre à côté de « Chiffre d'affaires par catégorie ». Attrape la carte de texte et « Ventes » par leur bord gauche, hors du texte.",
               "voir": "dans l'ordre : le texte, le titre « Ventes », puis les graphiques.",
-              "piege": "Le texte se sélectionne au lieu de bouger ? Tu as attrapé le texte : prends la carte par son bord, ou par une zone vide de la carte.",
+              "piege": "Le texte se sélectionne au lieu de bouger ? Tu as attrapé le texte : prends la carte tout au bord, à gauche. Et ne tire pas le coin en bas à droite : il change la taille de la carte.",
               "t": 158,
               "phase": 6,
               "doc": {
@@ -6872,7 +6877,7 @@
             },
             {
               "texte": "Crée un deuxième onglet",
-              "clics": "En haut à gauche, juste sous le nom du tableau de bord, clique sur l'icône « + » à droite de « Onglet 1 » (infobulle « Créer un nouvel onglet »).",
+              "clics": "En haut à gauche, juste sous le nom du tableau de bord, clique sur l'icône « + » à droite de « Onglet 1 ».",
               "voir": "deux onglets : « Onglet 1 » (tes cartes) et « Onglet 2 », ouvert, vide, avec « Ajouter un graphique » au centre.",
               "t": 169,
               "phase": 7,
@@ -7117,7 +7122,7 @@
             {
               "texte": "Ouvre une question sur Orders",
               "clics": "Dans la barre du haut, à droite, clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ».",
-              "voir": "l'éditeur, avec le bloc « Orders » en haut et le bouton « Résumer » dessous.",
+              "voir": "l'éditeur : « Données » avec le bloc « Orders » en haut, puis les sections « Filtre » et « Résumer ».",
               "t": 20,
               "phase": 2,
               "doc": {
@@ -7129,7 +7134,7 @@
             },
             {
               "texte": "Compte les commandes par État",
-              "clics": "Clique sur « Résumer », puis sur « Nombre de lignes ». Juste à droite, clique sur la case de regroupement (« Choisissez une colonne pour regrouper par »), descends jusqu'à la section « User » et clique sur « State ». Clique sur « Visualiser », en bas de l'éditeur.",
+              "clics": "Dans la section « Résumer », clique sur « Choisissez une fonction ou une métrique », puis sur « Nombre de lignes ». Juste à droite, clique sur « Choisissez une colonne pour regrouper par », ouvre la section « User » (en bas de la liste) et clique sur « State ». Clique sur « Visualiser », en bas de l'éditeur.",
               "voir": "une carte des États-Unis, colorée selon le nombre de commandes (Metabase la choisit d'office).",
               "piege": "Tu vois un tableau au lieu d'une carte ? Vérifie le regroupement : il doit être sur « State » de la section « User », pas sur une autre colonne.",
               "t": 20,
@@ -7191,7 +7196,7 @@
                 "chemin": "doc_fr/exploration-and-organization/collections.html",
                 "ancre": "moving-questions-into-dashboards",
                 "titre": "Déplacer des questions dans des tableaux de bord",
-                "extrait": "Une collection déjà encombrée ? Son menu « … » propose « Déplacer les questions dans leurs tableaux de bord » : chaque question présente dans un seul tableau de bord de la collection y est rangée, avec un aperçu avant de confirmer."
+                "extrait": "Une collection encombrée ? Un administrateur trouve dans son menu « … » « Déplacer les questions dans leurs tableaux de bord » : chaque question présente dans un seul tableau de bord y est rangée, après un aperçu."
               }
             }
           ],
@@ -7819,7 +7824,7 @@
                 "chemin": "doc_fr/dashboards/filters.html",
                 "ancre": "auto-connecting-filters-to-cards",
                 "titre": "Connexion automatique des filtres aux cartes",
-                "extrait": "Metabase propose de relier aussi les cartes qui contiennent le même champ, et tentera de relier les cartes ajoutées plus tard. Pour défaire un lien, clique sur le X à côté du champ connecté."
+                "extrait": "Metabase propose de relier aussi les cartes de l'onglet ouvert qui contiennent le même champ, pas celles des autres onglets. Pour défaire un lien, clique sur le X à côté du champ connecté."
               }
             },
             {
@@ -7925,8 +7930,8 @@
             },
             {
               "texte": "Enregistre puis saisis 100",
-              "clics": "Clique sur « Terminé », puis sur « Sauvegarder », en haut à droite. Clique sur la pastille « Total minimum », tape 100 dans le champ « Supérieur ou égal à… », puis clique sur « Ajouter un filtre ».",
-              "voir": "deux pastilles remplies en haut : « Catégorie » (Doohickey) et « Total minimum » (100).",
+              "clics": "Clique sur « Terminé », puis sur « Sauvegarder », en haut à droite. Clique sur la pastille « Total minimum », tape 100 dans le champ « Saisir un nombre », sous « Supérieur ou égal à… », puis clique sur « Ajouter un filtre ».",
+              "voir": "deux pastilles remplies en haut : « Catégorie: Doohickey » et « Total minimum: 100 ».",
               "piege": "La pastille « Catégorie » est vide ? Choisis de nouveau Doohickey : la question porte sur les deux filtres ensemble.",
               "t": 338,
               "phase": 7,
@@ -7970,7 +7975,7 @@
           "titre": "Filtrer les clients du Texas",
           "objectif": "Ajoute un filtre « Emplacement » nommé « État », relié à l'État du client sur les cartes des deux onglets, et choisis TX. Dans l'onglet 2, dis quelle source amène le plus de clients texans.",
           "pourquoi": "La direction veut savoir si ses clients du Texas, son premier marché, arrivent par les mêmes canaux que les autres.",
-          "depart": "Ton tableau de bord « Enquête sur les ventes » avec son « Onglet 2 » qui contient « Clients par source ». S'il te manque : en édition, icône « + » à droite de « Onglet 1 » (infobulle « Créer un nouvel onglet »), puis « Ajouter un graphique » et « Clients par source » (People, « Nombre de lignes » par Source).",
+          "depart": "Ton tableau de bord « Enquête sur les ventes » avec son « Onglet 2 » qui contient « Clients par source ». S'il te manque : en édition, icône « + » à droite de « Onglet 1 », puis « Ajouter un graphique » et « Clients par source » (People, « Nombre de lignes » par Source).",
           "video_t": "5:13",
           "etapes": [
             {
@@ -7988,7 +7993,7 @@
             },
             {
               "texte": "Relie-le à l'État du client",
-              "clics": "Sur une carte de « Onglet 1 », clique sur « Sélectionner... », puis, dans la section « USER », sur « State », et accepte la « Connexion automatique ». Elle ne relie que l'onglet ouvert : clique sur l'onglet « Onglet 2 », puis, sur « Clients par source », sur « Sélectionner... » et sur « State ».",
+              "clics": "Sur une carte de « Onglet 1 », clique sur « Sélectionner... », puis, dans la section « USER », sur « State », et accepte la « Connexion automatique ». Le message le dit : « dans l’onglet actuel ». Elle ne relie donc pas l'autre onglet : clique sur l'onglet « Onglet 2 », puis, sur « Clients par source », sur « Sélectionner... » et sur « State ».",
               "voir": "« User.State » ou « Connecté automatiquement » sur les cartes de « Onglet 1 », « People.State » sur celle de « Onglet 2 ».",
               "piege": "Le filtre n'agit que sur les cartes reliées. Oublie l'onglet 2 et ta réponse sera fausse.",
               "t": 315,
@@ -8016,7 +8021,7 @@
             {
               "texte": "Regarde les clients du Texas",
               "clics": "Clique sur l'onglet « Onglet 2 ».",
-              "voir": "« Clients par source » recalculée : les barres sont bien plus basses qu'avant.",
+              "voir": "« Clients par source » recalculée : les barres sont bien plus basses qu'avant. En haut, seule la pastille « État: TX » reste : les filtres sans carte dans cet onglet sont masqués.",
               "t": 63,
               "phase": 1,
               "doc": {
@@ -8645,7 +8650,7 @@
             },
             {
               "texte": "Ouvre le menu de la carte",
-              "clics": "Survole la carte « Commandes par catégorie » et clique sur les trois points « … », en haut à droite de la carte (infobulle « Plus d’options »).",
+              "clics": "Survole la carte « Commandes par catégorie » et clique sur les trois points « … », en haut à droite de la carte.",
               "voir": "un petit menu : « Modifier la question » et « Télécharger les résultats ».",
               "t": 15,
               "phase": 2,
@@ -8882,7 +8887,7 @@
             {
               "texte": "Ouvre l'abonnement du tableau de bord",
               "clics": "Dans la barre latérale à gauche (icône ☰ en haut à gauche si elle est fermée), clique sur « Votre collection personnelle », puis sur le tableau de bord « Enquête sur les ventes ». En haut à droite du tableau de bord, clique sur l'icône enveloppe (infobulle « Abonnements »).",
-              "voir": "un panneau à droite : « Envoyer ce tableau de bord par e-mail », avec le champ « À : ».",
+              "voir": "un panneau à droite : « Envoyer ce tableau de bord par e-mail », avec les champs « To » et « Subject » (restés en anglais).",
               "piege": "Pas d'icône enveloppe ? L'envoi d'e-mails n'est pas configuré : préviens l'administrateur. Si Metabase te propose e-mail ou Slack, choisis l'e-mail.",
               "t": 9,
               "phase": 1,
@@ -8895,8 +8900,8 @@
             },
             {
               "texte": "Ajoute-toi comme destinataire",
-              "clics": "Clique dans le champ « À : » (« Saisissez des noms d’utilisateur ou des adresses e-mail »), tape ton prénom et clique sur ton nom dans la liste.",
-              "voir": "ton nom dans une pastille, dans le champ « À : ».",
+              "clics": "Clique dans le champ « To » (« Saisissez des noms d’utilisateur ou des adresses e-mail »), tape ton prénom et clique sur ton nom dans la liste.",
+              "voir": "ton nom dans une pastille, dans le champ « To ».",
               "piege": "Ajoute-toi seul : les destinataires verront les données comme toi, quels que soient leurs droits (c'est l'avertissement affiché en haut du panneau).",
               "t": 17,
               "phase": 2,
@@ -8951,7 +8956,7 @@
               "texte": "Ferme sans garder l'abonnement",
               "clics": "Dans le panneau, en bas, clique sur « Annuler ».",
               "voir": "le panneau se ferme : aucun abonnement n'est enregistré, l'e-mail de test est déjà parti.",
-              "piege": "Tu as cliqué sur « Terminé » ? L'abonnement existe et t'écrira à chaque envoi. Rouvre l'icône enveloppe, clique sur l'abonnement, puis sur « Supprimer cet abonnement » ; dans la fenêtre, coche la case, puis clique sur « Supprimer ».",
+              "piege": "Tu as cliqué sur « Terminé » ? L'abonnement existe et t'écrira à chaque envoi. Rouvre l'icône enveloppe, clique sur l'abonnement (« Emailed toutes les heures »), puis sur « Supprimer cet abonnement » ; dans la fenêtre, coche la case « Ce tableau de bord ne sera plus envoyé… » (sinon « Supprimer » reste grisé), puis clique sur « Supprimer ».",
               "t": 40,
               "phase": 4,
               "doc": {
@@ -9203,7 +9208,7 @@
           "etapes": [
             {
               "texte": "Compte les commandes par mois",
-              "clics": "Clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Clique sur « Résumer », puis sur « Nombre de lignes ». Dans la case de regroupement, clique sur « Created At ». Clique sur « Visualiser ».",
+              "clics": "Clique sur « + Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Dans la section « Résumer », clique sur « Choisissez une fonction ou une métrique », puis sur « Nombre de lignes ». Clique sur « Choisissez une colonne pour regrouper par », puis sur « Created At ». Clique sur « Visualiser ».",
               "voir": "une courbe du nombre de commandes ; le regroupement affiche « Created At: Mois ».",
               "t": 7,
               "phase": 2,
@@ -9318,13 +9323,13 @@
                 "chemin": "doc_fr/questions/alerts.html",
                 "ancre": "goal-line-alerts",
                 "titre": "Alertes sur une ligne d’objectif",
-                "extrait": "Tu peux être alerté quand la série passe au-dessus de l'objectif ou en dessous, et choisir d'être prévenu à chaque franchissement ou seulement la première fois."
+                "extrait": "Tu peux être alerté quand la série passe au-dessus de l'objectif ou en dessous. L'interrupteur « Supprimer cette alerte après son déclenchement » limite l'alerte à un seul envoi."
               }
             },
             {
               "texte": "Règle la fréquence et le destinataire",
-              "clics": "Sous « Quand voulez-vous vérifier cela ? », garde « Vérifier » « tous les jours » et l'heure proposée. Sous « Où voulez-vous envoyer les résultats ? », vérifie que l'e-mail part vers toi (ton nom est déjà là).",
-              "voir": "une phrase qui indique l'heure d'envoi des alertes et le fuseau horaire de Metabase.",
+              "clics": "Sous « Quand voulez-vous vérifier cela ? », garde « Vérifier » « tous les jours ». À côté de « à », ouvre la liste « HH:MM », choisis une heure (par exemple 8:00) et garde « AM ». Sous « Où voulez-vous envoyer les résultats ? », vérifie que l'e-mail part vers toi (ton nom est déjà là).",
+              "voir": "la phrase « Les alertes seront envoyées à 8:00 AM … », qui rappelle le fuseau horaire de Metabase.",
               "t": 28,
               "phase": 4,
               "doc": {
@@ -9332,7 +9337,8 @@
                 "ancre": "creating-an-alert",
                 "titre": "Créer une alerte",
                 "extrait": "La vérification peut aussi se faire toutes les minutes, heures, semaines, mois, ou selon une planification personnalisée. Les heures suivent le fuseau horaire des rapports de ton Metabase."
-              }
+              },
+              "piege": "« Terminé » reste grisé ? L'heure n'est pas choisie : ouvre la liste « HH:MM »."
             },
             {
               "texte": "Envoie un e-mail de test",
@@ -9350,7 +9356,7 @@
             {
               "texte": "Enregistre l'alerte sur objectif",
               "clics": "Dans la fenêtre « Nouvelle alerte », clique sur « Terminé ».",
-              "voir": "la fenêtre se ferme ; un e-mail te confirme la création de l'alerte.",
+              "voir": "la fenêtre se ferme, avec le message « Votre Alerte est configurée. » ; un e-mail (en anglais) te confirme la création de l'alerte.",
               "t": 44,
               "phase": 4,
               "doc": {
@@ -9362,7 +9368,7 @@
             },
             {
               "texte": "Supprime l'alerte de test",
-              "clics": "Clique de nouveau sur « … », en haut à droite, puis sur « Modifier les alertes ». Sur ton alerte, clique sur l'icône corbeille (infobulle « Supprimer cette alerte »), puis sur « Supprimez-le ».",
+              "clics": "Clique de nouveau sur « … », en haut à droite, puis sur « Modifier les alertes ». Survole ton alerte et clique sur l'icône corbeille (infobulle « Supprimer cette alerte »), puis sur « Supprimez-le ».",
               "voir": "plus aucune alerte sur la question.",
               "piege": "Sans cette étape, l'alerte t'écrira chaque jour où l'objectif est dépassé.",
               "t": 56,
@@ -9661,7 +9667,7 @@
             {
               "texte": "Lance l'enregistrement de la question",
               "clics": "En haut à droite, clique sur « Sauvegarder ».",
-              "voir": "une fenêtre « Enregistrer la question » : « Remplacer ou enregistrer en tant que nouveau ? », avec deux choix, dont « Remplacer la question d’origine » déjà coché.",
+              "voir": "une fenêtre « Enregistrer la question » : « Remplacer ou enregistrer en tant que nouveau ? », avec deux choix, dont « Remplacer la question d’origine, \"Commandes par catégorie\" » déjà coché.",
               "piege": "Si tu cliques tout de suite sur « Sauvegarder », l'originale est remplacée : elle change partout où elle sert. Choisis l'autre option.",
               "t": 80,
               "phase": 5,
@@ -10095,13 +10101,13 @@
                 "chemin": "doc_fr/documents/introduction.html",
                 "ancre": "list-commands-with-",
                 "titre": "Lister les commandes avec /",
-                "extrait": "Le menu « / » propose aussi « Demander à Metabot ». « Graphique » insère une question ou un modèle, mais pas un tableau de bord ni un autre document : ceux-là, tu peux seulement les mentionner."
+                "extrait": "« Graphique » insère une question ou un modèle, pas un tableau de bord ni un autre document : ceux-là se mentionnent avec @. « Demander à Metabot » n'apparaît que si l'IA est configurée."
               }
             },
             {
               "texte": "Calcule la moyenne par catégorie",
-              "clics": "Choisis « Sample Database », puis « Orders ». Clique sur « Résumer », sur « Moyenne de », puis sur « Total ». Dans la case de regroupement, section « Product », clique sur « Category ».",
-              "voir": "le bloc de résumé : « Moyenne de Total » par Category.",
+              "clics": "Choisis « Sample Database », puis « Orders ». Dans la section « Résumer », clique sur « Choisissez une fonction ou une métrique », sur « Moyenne de ... », puis sur « Total ». Clique sur « Choisissez une colonne pour regrouper par », ouvre la section « Product » et clique sur « Category ».",
+              "voir": "dans la section « Résumer » : « Moyenne de Total » par « Product → Category ».",
               "t": 108,
               "phase": 6,
               "doc": {
@@ -11007,7 +11013,7 @@
           "titre": "Naviguer au clavier",
           "objectif": "Sur « Enquête sur les ventes », change d'onglet avec les touches 1 et 2, masque puis affiche la barre latérale, puis ouvre la liste des raccourcis avec « ? » et trouve celui qui crée un nouveau tableau de bord.",
           "pourquoi": "Tu reviens chaque jour sur ton enquête : quelques touches font gagner beaucoup de clics.",
-          "depart": "Ton tableau de bord « Enquête sur les ventes » avec deux onglets (leçon 16, mission 3). S'il n'a qu'un onglet : en édition, clique sur l'icône « + » à droite de « Onglet 1 » (infobulle « Créer un nouvel onglet »), ajoute « Clients par source » et sauvegarde.",
+          "depart": "Ton tableau de bord « Enquête sur les ventes » avec deux onglets (leçon 16, mission 3). S'il n'a qu'un onglet : en édition, clique sur l'icône « + » à droite de « Onglet 1 », ajoute « Clients par source » et sauvegarde.",
           "video_t": "0:05",
           "etapes": [
             {
@@ -13621,7 +13627,7 @@
               "texte": "Pars du modèle dans une question",
               "clics": "En haut à droite, clique sur « + Nouveau », puis sur « Question ». Dans la petite liste, clique sur « Parcourir tout », puis sur « Collection personnelle de … » (ton nom) et sur « Commandes enrichies ».",
               "voir": "l'éditeur avec un seul bloc de données, « Commandes enrichies » : aucune jointure, aucun calcul.",
-              "piege": "Ta collection personnelle n'est pas dans la petite liste du début : passe par « Parcourir tout ». Ou tape Commandes enrichies dans le champ « Rechercher des tables et plus… ».",
+              "piege": "Ta collection personnelle n'est pas dans la petite liste du début : passe par « Parcourir tout ». Ou tape Commandes enrichies dans le champ « Rechercher des tables et plus... ».",
               "t": 256,
               "phase": 4,
               "doc": {
@@ -13946,7 +13952,7 @@
             {
               "texte": "Décris la colonne et choisis Devise",
               "clics": "Dans « Description », remplace le texte anglais (The total billed amount.) par : Montant payé par le client, taxes comprises, remise déduite. Clique sur le champ « Type de colonne » (il affiche « Aucun type sémantique »), puis, dans la partie « Financier », sur « Devise ».",
-              "voir": "la description remplie et « Devise » dans « Type de colonne ».",
+              "voir": "la description remplie, « Devise » dans « Type de colonne » et, juste dessous, la devise « Euro ».",
               "t": 75,
               "phase": 4,
               "doc": {
@@ -13959,7 +13965,7 @@
             {
               "texte": "Enregistre les métadonnées",
               "clics": "En haut à droite, clique sur « Enregistrer les modifications ».",
-              "voir": "le tableau du modèle, revenu en mode normal, avec l'en-tête « Total ($) ».",
+              "voir": "le tableau du modèle, revenu en mode normal, avec l'en-tête « Total (€) ».",
               "piege": "Tu quittes sans enregistrer ? Tes réglages sont perdus. Refais-les et termine bien par « Enregistrer les modifications ».",
               "t": 95,
               "phase": 4,
@@ -13979,10 +13985,10 @@
               "Total (€)",
               "Total, sans changement"
             ],
-            "attendu": 0
+            "attendu": 1
           },
           "erreurs": {
-            "1": "La base d'exemple est en dollars : Metabase affiche la devise réglée par défaut. Relis bien l'en-tête.",
+            "0": "Relis bien l'en-tête : Metabase n'affiche pas le symbole de la devise des données d'origine, mais celui de la devise réglée par défaut sur l'instance, comme pour la colonne Discount voisine.",
             "2": "Le type « Devise » n'a pas été pris en compte : rouvre « Modifier les métadonnées », vérifie le type de Total et clique sur « Enregistrer les modifications »."
           },
           "verifie": true,
@@ -14027,8 +14033,9 @@
             },
             {
               "texte": "Ajoute une description et enregistre",
-              "clics": "Dans « Description », remplace le texte anglais par : Note moyenne du produit dans le catalogue, de 1 à 5. Clique sur « Enregistrer les modifications », en haut à droite.",
+              "clics": "Dans « Description », remplace le texte anglais par : Note moyenne du produit dans le catalogue, de 1 à 5. Appuie sur Tab pour valider ton texte, puis clique sur « Enregistrer les modifications », en haut à droite.",
               "voir": "le tableau du modèle avec la colonne « Note du produit ».",
+              "piege": "Ta description a disparu après l'enregistrement ? Après avoir changé le nom, le texte tapé dans « Description » n'est retenu que si tu quittes le champ. Rouvre « Modifier les métadonnées », retape-la, appuie sur Tab, puis enregistre.",
               "t": 70,
               "phase": 4,
               "doc": {
@@ -14534,7 +14541,7 @@
             },
             {
               "texte": "Écris le taux en expression",
-              "clics": "Dans « Formule », clique sur « Nombre », puis sur « Expression personnalisée ». La zone contient Count() : remplace-le par Share([Discount] > 0). Dans le champ du nom, en bas, tape Taux de commandes remisées, puis clique sur « Mettre à jour ».",
+              "clics": "Dans « Formule », clique sur « Nombre », puis sur « Expression personnalisée ». La zone contient Count() : remplace-le par Share([Discount] > 0). Dans le champ du nom, en bas, remplace « Nombre » par Taux de commandes remisées, puis clique sur « Mettre à jour ».",
               "voir": "« Taux de commandes remisées » dans la zone « Formule », sans filtre.",
               "t": 94,
               "phase": 4,
@@ -14887,7 +14894,9 @@
           "erreurs": {
             "5061": "C'est le nombre de commandes de Widget. Lis la ligne de la moyenne de Total, dans la même infobulle.",
             "83": "Presque : arrondis à l'unité la plus proche, au lieu de couper les décimales.",
-            "75": "C'est le panier moyen d'une autre catégorie. Place la souris sur la barre Widget."
+            "75": "C'est le panier moyen d'une autre catégorie. Place la souris sur la barre Widget.",
+            "83.71": "Arrondis à l'unité : la réponse attend un nombre entier. Ici le point sépare les décimales (format anglais).",
+            "83,71": "Arrondis à l'unité : la réponse attend un nombre entier, sans décimales."
           },
           "verifie": true,
           "video_url": "https://videos.grandlyon.com/w/eGEkYqgB14XbtHhd4ZPogK?start=49",
@@ -15552,7 +15561,7 @@
             },
             {
               "texte": "Affiche des barres",
-              "clics": "Clique sur « Visualiser ». Puis clique sur « Visualisation », en bas à gauche, ouvre « Autres graphiques » et choisis « Barres ».",
+              "clics": "Clique sur « Visualiser ». Puis clique sur « Visualisation », en bas à gauche, et choisis « Barres » dans la liste « Autres graphiques » (déjà dépliée, puisque la question est en courbe).",
               "voir": "deux barres côte à côte pour chaque mois de l'année en cours (les premiers mois de la base n'ont pas de barre « Il y a 1 an »).",
               "t": 200,
               "phase": 7,
@@ -15856,7 +15865,7 @@
             },
             {
               "texte": "Filtre en dessinant un rectangle",
-              "clics": "En haut à droite de la carte, clique sur « Dessiner un rectangle pour filtrer ». Maintiens le clic et trace un rectangle autour d'un État, par exemple le Kansas, au centre du pays.",
+              "clics": "Passe la souris sur la carte : deux boutons apparaissent en haut à droite. Clique sur « Dessiner un rectangle pour filtrer ». Maintiens le clic et trace un rectangle autour d'un État, par exemple le Kansas, au centre du pays.",
               "voir": "une pastille « Latitude est compris entre … et Longitude est compris entre … » au-dessus du graphique, et beaucoup moins d'épingles.",
               "t": 59,
               "phase": 3,
@@ -17237,7 +17246,7 @@
             },
             {
               "texte": "Enregistre-la dans le tableau de bord",
-              "clics": "En haut à droite, clique sur « Sauvegarder ». Dans « Nom », tape Note moyenne par catégorie. Clique sur le champ « Où souhaitez-vous enregistrer ceci ? », ouvre « Collection personnelle de … » (ta collection personnelle), clique sur le tableau de bord « Enquête sur les ventes », puis sur « Sélectionner ce tableau de bord ». Clique sur « Sauvegarder » ; à « Dans quel onglet l'enregistrer ? », garde « Onglet 1 ». Le tableau de bord s'ouvre en mode édition : clique encore sur « Sauvegarder », en haut à droite.",
+              "clics": "En haut à droite, clique sur « Sauvegarder ». Dans « Nom », tape Note moyenne par catégorie. Clique sur le champ « Où souhaitez-vous enregistrer ceci ? », ouvre « Collection personnelle de … » (ta collection personnelle), clique sur le tableau de bord « Enquête sur les ventes », puis sur « Sélectionner ce tableau de bord ». Clique sur « Sauvegarder » ; à « Dans quel onglet l’enregistrer ? », garde « Onglet 1 ». Le tableau de bord s'ouvre en mode édition : clique encore sur « Sauvegarder », en haut à droite.",
               "voir": "« Enquête sur les ventes » avec la nouvelle carte « Note moyenne par catégorie », placée d'office.",
               "t": 85,
               "phase": 4,
@@ -17641,7 +17650,7 @@
             {
               "texte": "Ouvre le comportement au clic de la carte",
               "clics": "En haut à droite, clique sur le crayon « Modifier le tableau de bord ». Dans « Onglet 1 », survole la carte « Commandes par État » et clique sur l'icône « Comportement au clic », en haut à droite de la carte.",
-              "voir": "un panneau à droite, avec « Ouvrir le menu d'exploration détaillée Metabase » choisi par défaut.",
+              "voir": "un panneau à droite, avec « Ouvrir le menu d’exploration détaillée Metabase » choisi par défaut.",
               "t": 50,
               "phase": 3,
               "doc": {
@@ -17759,8 +17768,8 @@
           "etapes": [
             {
               "texte": "Ajoute un filtre sur la ville",
-              "clics": "En mode édition (crayon « Modifier le tableau de bord », en haut à droite), clique sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre ») et choisis « Emplacement ». Dans le panneau de droite, dans « Libellé », tape Ville. Sur une carte qui affiche « Sélectionner... », clique dessus et choisis « City », section « User » : Metabase relie aussi les autres cartes (message « Connexion automatique »).",
-              "voir": "un nouveau filtre « Ville » en haut, et « User.City » sur chaque carte reliée.",
+              "clics": "En mode édition (crayon « Modifier le tableau de bord », en haut à droite), clique sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre ») et choisis « Emplacement ». Dans le panneau de droite, dans « Libellé », tape Ville. Sur une carte qui affiche « Sélectionner... », clique dessus et choisis « City », section « User ». En bas à gauche, un message propose de relier les autres cartes de l'onglet : clique sur « Connexion automatique ».",
+              "voir": "un nouveau filtre « Ville » en haut, et « User.City » sur les cartes reliées, avec la mention « Connecté automatiquement ».",
               "piege": "Ne crée pas de second filtre « État » : celui de la leçon 19 est déjà là, relié à State.",
               "t": 136,
               "phase": 5,
@@ -17768,7 +17777,7 @@
                 "chemin": "doc_fr/dashboards/filters.html",
                 "ancre": "auto-connecting-filters-to-cards",
                 "titre": "Connexion automatique des filtres aux cartes",
-                "extrait": "Metabase propose de connecter le filtre aux autres cartes qui contiennent le même champ, y compris sur d'autres onglets ; un clic sur la notification annule cette connexion automatique."
+                "extrait": "Metabase propose de connecter le filtre aux autres cartes de l'onglet qui contiennent le même champ : clique sur « Connexion automatique », dans la notification, pour accepter."
               }
             },
             {
@@ -18196,7 +18205,7 @@
             },
             {
               "texte": "Vise le tableau de bord de la fiche",
-              "clics": "Clique sur « Aller vers une destination personnalisée », puis, à « Lier à », sur « Tableau de bord ». Dans « Choisir un tableau de bord vers lequel créer un lien », prends « Fiche catégorie », dans ta collection personnelle.",
+              "clics": "Clique sur « Aller vers une destination personnalisée », puis, à « Lier à », sur « Tableau de bord ». Dans « Choisir un tableau de bord vers lequel créer un lien », clique sur « Collection personnelle de … » (ta collection personnelle), puis sur « Fiche catégorie ».",
               "voir": "sous la destination, la liste des filtres de la fiche, dont « Catégorie ».",
               "t": 50,
               "phase": 3,
@@ -18622,7 +18631,7 @@
             },
             {
               "texte": "Garde l'événement sur la question",
-              "clics": "Survole l'icône pour voir son nom et sa date. Si le bouton « Sauvegarder » est de nouveau actif en haut à droite, clique dessus et choisis « Remplacer la question d’origine ».",
+              "clics": "Survole l'icône pour voir son nom et sa date. Le bouton « Sauvegarder » est réapparu en haut à droite : clique dessus, garde « Remplacer la question d’origine » et clique sur « Sauvegarder ». Sans cela, l'événement est masqué à la prochaine ouverture de la question.",
               "voir": "la question enregistrée, l'événement toujours sous l'axe.",
               "t": 127,
               "phase": 5,
@@ -20021,7 +20030,7 @@
             },
             {
               "texte": "Affiche le résultat en barres",
-              "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Barres ». Les réglages ne s'ouvrent pas tout seuls : clique sur la roue dentée à côté de « Barres » (ou à droite de « Visualisation », en bas à gauche). Dans l'onglet « Données », sous « Axe X », ouvre la liste « Sélectionnez un champ » et choisis « QUANTITY ». Sous « Axe Y », retire QUANTITY (croix à droite de son nom), puis clique sur « Terminé ».",
+              "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus du mot « Barres » (clique bien sur l'icône : le mot seul ne réagit pas). Les réglages ne s'ouvrent pas tout seuls : clique sur la roue dentée à côté de « Barres » (ou à droite de « Visualisation », en bas à gauche). Dans l'onglet « Données », sous « Axe X », ouvre la liste « Sélectionnez un champ » et choisis « QUANTITY ». Sous « Axe Y », retire QUANTITY (croix à droite de son nom), puis clique sur « Terminé ».",
               "voir": "dix barres, une par quantité, la plus haute nettement au-dessus des autres. Avant les réglages, Metabase affiche seulement un graphique gris et « Cliquez sur ⚙ en bas à gauche ».",
               "piege": "Deux séries de barres, orange et vertes ? QUANTITY est restée sous « Axe Y » : retire-la, seule COMMANDES doit y rester.",
               "t": 37,
@@ -20100,7 +20109,7 @@
             },
             {
               "texte": "Passe le résultat en barres",
-              "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Barres », puis sur « Terminé ». Avec une colonne de texte et une colonne de nombres, Metabase règle les axes tout seul : CATEGORY en bas, COMMANDES en hauteur.",
+              "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus du mot « Barres » (clique bien sur l'icône : le mot seul ne réagit pas), puis sur « Terminé ». Avec une colonne de texte et une colonne de nombres, Metabase règle les axes tout seul : CATEGORY en bas, COMMANDES en hauteur.",
               "voir": "quatre barres, de la plus haute (Widget) à la plus basse (Doohickey), CATEGORY écrit sous l'axe du bas.",
               "t": 37,
               "phase": 5,
@@ -20469,7 +20478,7 @@
             {
               "texte": "Joins les personnes à leurs commandes",
               "clics": "Recopie puis exécute (Ctrl + Entrée). À chaque fin de ligne, si une liste de suggestions est ouverte, appuie sur Échap avant Entrée. Requête : \nSELECT PEOPLE.ID, PEOPLE.NAME, ORDERS.ID\nFROM PEOPLE\nLEFT JOIN ORDERS ON ORDERS.USER_ID = PEOPLE.ID",
-              "voir": "beaucoup de lignes, et en bas à droite un message qui dit que seules les 2 000 premières lignes sont affichées (dans Metabase 64 : « Affichage des 2,000 lignes premiers »). En descendant, certaines personnes ont une case vide dans la dernière colonne (l'ID de la commande) : elles n'ont aucune commande.",
+              "voir": "beaucoup de lignes, et en bas à droite un message qui dit que seules les 2 000 premières lignes sont affichées (« Affichage des 2,000 lignes premiers »). En descendant, certaines personnes ont une case vide dans la dernière colonne (l'ID de la commande) : elles n'ont aucune commande.",
               "piege": "Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
               "t": 140,
               "phase": 6,
@@ -21408,7 +21417,7 @@
               "texte": "Associe la date de commande",
               "clics": "Sous « Champ à associer », dans la liste « Sélectionner... » (elle s'ouvre souvent toute seule), clique sur « Orders », puis sur « Created At » (seules les colonnes de date sont proposées).",
               "voir": "ORDERS et Created At sous « Champ à associer ».",
-              "piege": "Prends bien Orders → Created At (date de la commande), pas celle de Products ou de People.",
+              "piege": "Prends bien Orders → Created At (date de la commande), pas celle de Products ou de People. La liste affiche « Aucune table trouvée dans cette base de données. » ? Elle n'a pas fini de charger : clique ailleurs, puis rouvre « Sélectionner... ».",
               "t": 456,
               "phase": 9,
               "doc": {
@@ -21916,7 +21925,7 @@
             {
               "texte": "Choisis Facebook et Google",
               "clics": "Au-dessus de l'éditeur, clique sur le champ « Source », coche « Facebook » et « Google », clique sur « Ajouter un filtre » (ou « Mettre à jour le filtre »), puis exécute.",
-              "voir": "la pastille du filtre avec tes deux sources, et un seul nombre en résultat.",
+              "voir": "la pastille « Source: 2 sélections » au-dessus de l'éditeur, et un seul nombre en résultat.",
               "piege": "Une erreur avec plusieurs valeurs ? Tu as gardé « = » : avec plusieurs valeurs, il faut IN et des parenthèses.",
               "t": 404,
               "phase": 9,
@@ -23526,17 +23535,37 @@
     {
       "lecon": "06-21-exporter",
       "mission": 1,
-      "quoi": "Faisabilité : en 64, un compte non administrateur peut télécharger (réglage par défaut d'un Metabase neuf, vérifié). À la Métropole, cela dépend du droit de téléchargement accordé au groupe des agents ; le piège de l'étape 4 couvre le cas où « Télécharger les résultats » manque."
+      "quoi": "Faisabilité : en 65.10, un compte non administrateur peut télécharger (réglage par défaut d'un Metabase neuf, vérifié ; case « Conserver les données formatées » cochée d'office). À la Métropole, cela dépend du droit de téléchargement du groupe des agents ; le piège de l'étape 4 couvre le cas où « Télécharger les résultats » manque."
+    },
+    {
+      "lecon": "06-22-abonnement",
+      "mission": 1,
+      "quoi": "Faisabilité : suppose l'e-mail configuré sur l'instance (vérifié en 65.10 avec un serveur factice : PDF de 2 pages reçu). Les champs « To » et « Subject » restent en anglais dans la 65.10."
+    },
+    {
+      "lecon": "06-23-alerte",
+      "mission": 1,
+      "quoi": "Faisabilité : suppose l'e-mail configuré sur l'instance (vérifié en 65.10 : e-mail « Alerte : Commandes par mois a atteint son objectif » avec CSV joint). Le fuseau horaire affiché dépend du réglage de l'instance."
     },
     {
       "lecon": "07-26-metabot",
       "mission": 1,
-      "quoi": "Faisabilité : sans modèle d'IA connecté, l'icône Metabot (infobulle « Discuter avec Metabot (Ctrl+E) ») et Ctrl + E ouvrent seulement le panneau « Demandez à votre administrateur de connecter un modèle pour utiliser Metabot. » (vérifié en 64, compte non administrateur). Quiz maintenu ; mission pratique possible si la Métropole connecte un modèle."
+      "quoi": "Faisabilité : sans modèle d'IA connecté, Metabot affiche seulement « Demandez à votre administrateur de connecter un modèle… » (vérifié en 65.10, compte non administrateur). Quiz maintenu ; mission pratique possible si la Métropole connecte un modèle."
     },
     {
       "lecon": "07-28-raccourcis",
       "mission": 1,
-      "quoi": "Faisabilité : AZERTY physique non testé. Tests de touches simulés en 64 : les onglets réagissent à la touche « 1 »/« 2 » sans Maj (pavé numérique OK, chiffres du haut KO, même avec Maj) ; « [ » est ignoré avec Ctrl ou Alt, donc AltGr + 5 ne marche pas ; Ctrl + « . » marche (y compris Ctrl + Maj + « ; » et le point du pavé) ; « ? » marche. À confirmer sur un poste de la Métropole."
+      "quoi": "Faisabilité : clavier AZERTY physique non testé (touches simulées en 65.10, comportement identique à la 64). À confirmer sur un poste de la Métropole."
+    },
+    {
+      "lecon": "09-35-metadonnees",
+      "mission": 1,
+      "quoi": "La réponse « Total (€) » suppose la devise EUR réglée au niveau de l'instance (c'est le cas sur metabase.projets.erasme.org)."
+    },
+    {
+      "lecon": "14-51-editeur-sql",
+      "mission": 1,
+      "quoi": "Faisabilité des leçons 50 à 57 : suppose le droit « Créer des requêtes » en « Constructeur de requêtes et natif » sur la Sample Database pour le groupe des agents (droit par défaut d'un Metabase neuf, vérifié en 65.10)."
     }
   ]
 }
