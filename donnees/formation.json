@@ -19931,7 +19931,7 @@
      "etapes": [
       {
        "texte": "Ouvre ta question de chiffre d'affaires",
-       "clics": "Dans la barre latérale gauche, clique sur « Votre collection personnelle », puis sur « Chiffre d'affaires par catégorie ».",
+       "clics": "Si la barre latérale gauche est fermée, clique sur l'icône à trois traits, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur « Chiffre d'affaires par catégorie ».",
        "voir": "le graphique en barres du chiffre d'affaires, une barre par catégorie.",
        "t": 89,
        "phase": 3,
@@ -19940,7 +19940,12 @@
         "ancre": "query-builder",
         "titre": "Constructeur de requêtes",
         "extrait": "Ta question vient de l'éditeur graphique : Metabase sait quelles tables, colonnes et opérations elle utilise. C'est ce qui lui permet de proposer exploration détaillée, filtre calendrier ou graphique en barres automatique."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale gauche est fermée, clique sur l'icône à trois traits, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur « Chiffre d'affaires par catégorie »."
+       ]
       },
       {
        "texte": "Passe dans l'éditeur graphique",
@@ -19953,11 +19958,14 @@
         "ancre": "create-a-new-question-with-the-query-builder",
         "titre": "Créer une nouvelle question avec le constructeur de requêtes",
         "extrait": "L'éditeur graphique construit la requête étape par étape : choisir les données, joindre des tables, filtrer, résumer et regrouper, limiter les résultats, puis visualiser."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton « Éditeur »."
+       ]
       },
       {
        "texte": "Affiche le SQL de la question",
-       "clics": "En haut à droite, à droite du bouton « Visualisation », clique sur l'icône >_ (infobulle « Afficher le SQL »).",
+       "clics": "En haut à droite, juste à droite du bouton « Visualisation », clique sur l'icône >_ (infobulle « Afficher le SQL »).",
        "voir": "un panneau « SQL pour cette question » qui s'ouvre à droite, avec une requête écrite en majuscules.",
        "piege": "Le bouton n'apparaît pas ? Tu es encore sur le graphique : reviens à l'étape 2 et ouvre bien l'« Éditeur ».",
        "t": 148,
@@ -19967,11 +19975,14 @@
         "ancre": "viewing-the-native-query-that-powers-your-question",
         "titre": "Afficher la requête native derrière votre question",
         "extrait": "Toute question est convertie en SQL avant d'être envoyée à la base. Le panneau n'est qu'un aperçu ; « Convertir cette question en SQL » l'ouvre dans l'éditeur SQL, sans retour possible."
-       }
+       },
+       "gestes": [
+        "En haut à droite, juste à droite du bouton « Visualisation », clique sur l'icône >_ (infobulle « Afficher le SQL »)."
+       ]
       },
       {
        "texte": "Repère la jointure dans le SQL",
-       "clics": "Dans le panneau de droite, lis la requête de haut en bas. Cherche la ligne « LEFT JOIN ». Juste après, Metabase ouvre une parenthèse et relit une table entière (un petit SELECT) : le nom de cette table suit le mot FROM, à l'intérieur de la parenthèse.",
+       "clics": "Dans le panneau « SQL pour cette question », à droite, lis la requête de haut en bas. Repère la ligne qui commence par « LEFT JOIN ( ». Juste en dessous, dans la parenthèse, lis le nom de la table écrit après le mot FROM. Juste après la parenthèse fermante, repère « ) AS » suivi d'un alias qui contient « __via__PRODUCT_ID », puis la condition « ON ».",
        "voir": "« LEFT JOIN ( », un petit SELECT qui se termine par FROM et un nom de table, puis « ) AS » suivi d'un alias qui contient « __via__PRODUCT_ID », et la condition « ON » qui dit quelles colonnes se correspondent.",
        "t": 152,
        "phase": 4,
@@ -19980,7 +19991,13 @@
         "ancre": null,
         "titre": "Joindre des données",
         "extrait": "Une jointure assemble les lignes où une colonne de la première table égale une colonne de la seconde, souvent un identifiant. Par défaut, Metabase fait une jointure externe gauche : d'où le LEFT JOIN."
-       }
+       },
+       "gestes": [
+        "Dans le panneau « SQL pour cette question », à droite, lis la requête de haut en bas.",
+        "Repère la ligne qui commence par « LEFT JOIN ( ».",
+        "Juste en dessous, dans la parenthèse, lis le nom de la table écrit après le mot FROM.",
+        "Juste après la parenthèse fermante, repère « ) AS » suivi d'un alias qui contient « __via__PRODUCT_ID », puis la condition « ON »."
+       ]
       }
      ],
      "reponse": {
@@ -20025,7 +20042,7 @@
      "etapes": [
       {
        "texte": "Ouvre l'éditeur SQL",
-       "clics": "En haut à droite, clique sur « + Nouveau », puis sur « Requête SQL ». Si on te demande une base, choisis « Sample Database ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Requête SQL ». Si une liste de bases de données s'affiche, clique sur « Sample Database ».",
        "voir": "un éditeur vide, avec « Sample Database » écrit en haut à gauche.",
        "piege": "« Requête SQL » n'apparaît pas dans le menu ? Il te manque le droit « Créer des requêtes » sur « Constructeur de requêtes et natif ». Demande-le à l'administrateur de ton Metabase.",
        "t": 53,
@@ -20035,11 +20052,16 @@
         "ancre": "starting-a-new-sql-query",
         "titre": "Commencer une nouvelle requête SQL",
         "extrait": "« Requête SQL » n'apparaît dans « + Nouveau » que si tu as les droits sur l'éditeur SQL. Vérifie que la base d'exemple est bien sélectionnée avant d'écrire."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Requête SQL ».",
+        "Si une liste de bases de données s'affiche, clique sur « Sample Database »."
+       ]
       },
       {
        "texte": "Recopie la requête de comptage",
-       "clics": "Clique dans la grande zone blanche de l'éditeur et recopie : \nSELECT CATEGORY, COUNT(*) AS PRODUITS\nFROM PRODUCTS\nGROUP BY CATEGORY\nÀ chaque fin de ligne, si une liste de suggestions est ouverte, appuie sur Échap avant Entrée.",
+       "clics": "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT CATEGORY, COUNT(*) AS PRODUITS\nFROM PRODUCTS\nGROUP BY CATEGORY",
        "voir": "la requête en couleurs dans l'éditeur.",
        "piege": "Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
        "t": 57,
@@ -20049,11 +20071,14 @@
         "ancre": "native-queries",
         "titre": "Requêtes natives",
         "extrait": "Metabase n'analyse pas ton SQL : il ne sait pas quelles tables tu joins, quelles colonnes tu sélectionnes ni comment tu agrèges. Donc pas de ventilation, d'exploration détaillée ni de graphique automatique."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT CATEGORY, COUNT(*) AS PRODUITS\nFROM PRODUCTS\nGROUP BY CATEGORY"
+       ]
       },
       {
        "texte": "Exécute la requête",
-       "clics": "Clique sur le bouton bleu avec un triangle, en bas à droite de l'éditeur (ou appuie sur Ctrl + Entrée). Après une première exécution, ce bouton devient une flèche en rond : il sert à relancer.",
+       "clics": "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »). Regarde sous l'éditeur la forme du résultat que Metabase a choisie : tableau ou graphique. En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de ».",
        "voir": "le résultat sous l'éditeur, et « Affichage de 4 lignes » en bas à droite.",
        "t": 62,
        "phase": 2,
@@ -20062,7 +20087,12 @@
         "ancre": "how-metabase-executes-sql-queries",
         "titre": "Comment Metabase exécute les requêtes SQL",
         "extrait": "Metabase envoie la requête à ta base exactement telle qu'elle est écrite : résultats et erreurs sont ceux que donnerait la base elle-même. Une syntaxe hors du dialecte de ta base échoue."
-       }
+       },
+       "gestes": [
+        "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »).",
+        "Regarde sous l'éditeur la forme du résultat que Metabase a choisie : tableau ou graphique.",
+        "En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de »."
+       ]
       }
      ],
      "reponse": {
@@ -20301,7 +20331,7 @@
      "etapes": [
       {
        "texte": "Ouvre l'éditeur SQL",
-       "clics": "En haut à droite, clique sur « + Nouveau », puis sur « Requête SQL ». Si on te demande une base, choisis « Sample Database ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Requête SQL ». Si une liste de bases de données s'affiche, clique sur « Sample Database ».",
        "voir": "un éditeur vide, avec « Sample Database » écrit en haut à gauche. À droite, un panneau liste les 8 tables.",
        "piege": "« Requête SQL » n'apparaît pas dans le menu ? Il te manque le droit « Créer des requêtes » sur « Constructeur de requêtes et natif ». Demande-le à l'administrateur de ton Metabase.",
        "t": 7,
@@ -20311,11 +20341,16 @@
         "ancre": "starting-a-new-sql-query",
         "titre": "Commencer une nouvelle requête SQL",
         "extrait": "Avec les droits sur l'éditeur SQL, « + Nouveau » propose « Requête SQL ». Tu écris alors dans le langage de requête de ta base, ici sur la base d'exemple."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Requête SQL ».",
+        "Si une liste de bases de données s'affiche, clique sur « Sample Database »."
+       ]
       },
       {
        "texte": "Regarde les colonnes d'ORDERS",
-       "clics": "Dans le panneau de droite, clique sur « ORDERS ».",
+       "clics": "Dans le panneau de droite, sous « 8 tables », clique sur « ORDERS ». Dans la liste des colonnes qui s'affiche, repère QUANTITY.",
        "voir": "la liste des 9 colonnes de la table, dont QUANTITY.",
        "piege": "Le panneau est fermé ? Clique sur l'icône en forme de livre ouvert, au-dessus de l'éditeur à droite (infobulle « En savoir plus sur vos données »).",
        "t": 15,
@@ -20325,11 +20360,15 @@
         "ancre": "data-reference-in-the-native-editor",
         "titre": "Référence des données dans l’éditeur natif",
         "extrait": "Le panneau de référence des données sert quand tu oublies le nom exact d'une table ou d'une colonne. Une colonne cliquée montre sa description et, si elle a peu de valeurs distinctes, des exemples."
-       }
+       },
+       "gestes": [
+        "Dans le panneau de droite, sous « 8 tables », clique sur « ORDERS ».",
+        "Dans la liste des colonnes qui s'affiche, repère QUANTITY."
+       ]
       },
       {
        "texte": "Écris la requête de comptage",
-       "clics": "Clique dans l'éditeur et recopie : \nSELECT QUANTITY, COUNT(*) AS COMMANDES\nFROM ORDERS\nWHERE QUANTITY > 0\nGROUP BY QUANTITY\nORDER BY QUANTITY\nLIMIT 10\nPendant que tu tapes, l'autocomplétion propose des noms de tables et de colonnes. À chaque fin de ligne, si une liste de suggestions est ouverte, appuie sur Échap avant Entrée.",
+       "clics": "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT QUANTITY, COUNT(*) AS COMMANDES\nFROM ORDERS\nWHERE QUANTITY > 0\nGROUP BY QUANTITY\nORDER BY QUANTITY\nLIMIT 10",
        "voir": "la requête de 6 lignes dans l'éditeur.",
        "piege": "Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
        "t": 20,
@@ -20339,11 +20378,14 @@
         "ancre": "sql-to-only-get-some-rows-from-the-table",
         "titre": "SQL pour n’obtenir que certaines lignes de la table",
         "extrait": "LIMIT ne réduit que les lignes renvoyées : la base compte et regroupe quand même toutes les lignes. Sans LIMIT, Metabase s'arrête de toute façon aux 2 000 premières lignes."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT QUANTITY, COUNT(*) AS COMMANDES\nFROM ORDERS\nWHERE QUANTITY > 0\nGROUP BY QUANTITY\nORDER BY QUANTITY\nLIMIT 10"
+       ]
       },
       {
        "texte": "Exécute la requête",
-       "clics": "Clique sur le bouton bleu avec un triangle, en bas à droite de l'éditeur (ou appuie sur Ctrl + Entrée). Après une première exécution, ce bouton devient une flèche en rond : il sert à relancer.",
+       "clics": "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »). En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de ».",
        "voir": "un tableau de 10 lignes, une par quantité, et « Affichage de 10 lignes » en bas à droite.",
        "t": 33,
        "phase": 4,
@@ -20352,11 +20394,15 @@
         "ancre": "running-query-selections",
         "titre": "Exécuter une sélection de la requête",
         "extrait": "Ctrl + Entrée exécute la requête (⌘ + Retour sur Mac). Si tu surlignes une partie du code avant, seule cette partie est exécutée : pratique pour tester un morceau."
-       }
+       },
+       "gestes": [
+        "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »).",
+        "En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de »."
+       ]
       },
       {
        "texte": "Affiche le résultat en barres",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus du mot « Barres » (clique bien sur l'icône : le mot seul ne réagit pas). Les réglages ne s'ouvrent pas tout seuls : clique sur la roue dentée à côté de « Barres » (ou à droite de « Visualisation », en bas à gauche). Dans l'onglet « Données », sous « Axe X », ouvre la liste « Sélectionnez un champ » et choisis « QUANTITY ». Sous « Axe Y », retire QUANTITY (croix à droite de son nom), puis clique sur « Terminé ».",
+       "clics": "En bas à gauche, clique sur « Visualisation ». Dans la liste des graphiques, à gauche, clique sur l'icône ronde au-dessus du mot « Barres » (le mot seul ne réagit pas). Clique sur la petite roue dentée en haut à droite de l'icône « Barres » (ou sur celle à droite de « Visualisation », en bas à gauche). Dans l'onglet « Données », sous « Axe X », clique sur la liste « Sélectionnez un champ ». Dans la liste, clique sur « QUANTITY ». Sous « Axe Y », sur la ligne « QUANTITY », clique sur la croix à droite. En bas à gauche, clique sur « Terminé ». Passe la souris sur la barre la plus haute et lis la valeur de QUANTITY dans l'infobulle.",
        "voir": "dix barres, une par quantité, la plus haute nettement au-dessus des autres. Avant les réglages, Metabase affiche seulement un graphique gris et « Cliquez sur ⚙ en bas à gauche ».",
        "piege": "Deux séries de barres, orange et vertes ? QUANTITY est restée sous « Axe Y » : retire-la, seule COMMANDES doit y rester.",
        "t": 37,
@@ -20366,7 +20412,17 @@
         "ancre": "histograms",
         "titre": "Histogrammes",
         "extrait": "Des barres regroupées par un nombre, comme ici la quantité, forment un histogramme : il montre la répartition des valeurs sur une plage continue plutôt qu'il ne compare des catégories."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans la liste des graphiques, à gauche, clique sur l'icône ronde au-dessus du mot « Barres » (le mot seul ne réagit pas).",
+        "Clique sur la petite roue dentée en haut à droite de l'icône « Barres » (ou sur celle à droite de « Visualisation », en bas à gauche).",
+        "Dans l'onglet « Données », sous « Axe X », clique sur la liste « Sélectionnez un champ ».",
+        "Dans la liste, clique sur « QUANTITY ».",
+        "Sous « Axe Y », sur la ligne « QUANTITY », clique sur la croix à droite.",
+        "En bas à gauche, clique sur « Terminé ».",
+        "Passe la souris sur la barre la plus haute et lis la valeur de QUANTITY dans l'infobulle."
+       ]
       }
      ],
      "reponse": {
@@ -20408,7 +20464,7 @@
      "etapes": [
       {
        "texte": "Ouvre une nouvelle requête SQL",
-       "clics": "En haut à droite, clique sur « + Nouveau », puis sur « Requête SQL ». Si on te demande une base, choisis « Sample Database ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Requête SQL ». Si une liste de bases de données s'affiche, clique sur « Sample Database ».",
        "voir": "un éditeur vide, avec « Sample Database » écrit en haut à gauche.",
        "t": 7,
        "phase": 2,
@@ -20417,11 +20473,16 @@
         "ancre": "create-queries-permissions",
         "titre": "Permissions Créer des requêtes",
         "extrait": "Pour écrire du SQL, ton groupe doit avoir « Constructeur de requêtes et natif » dans « Créer des requêtes ». Sans la permission native, pas de SQL ni de bouton « Afficher le SQL »."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Requête SQL ».",
+        "Si une liste de bases de données s'affiche, clique sur « Sample Database »."
+       ]
       },
       {
        "texte": "Recopie la requête par catégorie",
-       "clics": "Clique dans l'éditeur et recopie : \nSELECT PRODUCTS.CATEGORY, COUNT(*) AS COMMANDES\nFROM ORDERS\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nGROUP BY PRODUCTS.CATEGORY\nORDER BY COMMANDES DESC\nÀ chaque fin de ligne, si une liste de suggestions est ouverte, appuie sur Échap avant Entrée. La ligne JOIN relie chaque commande à son produit, pour connaître sa catégorie : la leçon suivante l'explique. Puis exécute (Ctrl + Entrée).",
+       "clics": "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PRODUCTS.CATEGORY, COUNT(*) AS COMMANDES\nFROM ORDERS\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nGROUP BY PRODUCTS.CATEGORY\nORDER BY COMMANDES DESC Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur).",
        "voir": "la requête dans l'éditeur, puis, après Ctrl + Entrée, un tableau de 4 lignes.",
        "piege": "Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
        "t": 20,
@@ -20431,11 +20492,15 @@
         "ancre": "the-query",
         "titre": "La requête",
         "extrait": "La jointure aligne la clé étrangère d'ORDERS, PRODUCT_ID, sur la clé d'entité de PRODUCTS, ID : chaque commande récupère ainsi les colonnes de son produit, dont la catégorie."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PRODUCTS.CATEGORY, COUNT(*) AS COMMANDES\nFROM ORDERS\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nGROUP BY PRODUCTS.CATEGORY\nORDER BY COMMANDES DESC",
+        "Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur)."
+       ]
       },
       {
        "texte": "Passe le résultat en barres",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur l'icône ronde au-dessus du mot « Barres » (clique bien sur l'icône : le mot seul ne réagit pas), puis sur « Terminé ». Avec une colonne de texte et une colonne de nombres, Metabase règle les axes tout seul : CATEGORY en bas, COMMANDES en hauteur.",
+       "clics": "En bas à gauche, clique sur « Visualisation ». Dans la liste des graphiques, à gauche, clique sur l'icône ronde au-dessus du mot « Barres » (le mot seul ne réagit pas). En bas à gauche, clique sur « Terminé ». Passe la souris sur la barre « Doohickey » et lis son nombre de commandes.",
        "voir": "quatre barres, de la plus haute (Widget) à la plus basse (Doohickey), CATEGORY écrit sous l'axe du bas.",
        "t": 37,
        "phase": 5,
@@ -20444,11 +20509,17 @@
         "ancre": "bar-charts",
         "titre": "Graphiques en barres",
         "extrait": "Les barres comparent des catégories. Si la colonne de regroupement a beaucoup de valeurs, essaie les barres horizontales : Metabase les range par taille décroissante."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans la liste des graphiques, à gauche, clique sur l'icône ronde au-dessus du mot « Barres » (le mot seul ne réagit pas).",
+        "En bas à gauche, clique sur « Terminé ».",
+        "Passe la souris sur la barre « Doohickey » et lis son nombre de commandes."
+       ]
       },
       {
        "texte": "Enregistre dans ta collection",
-       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans « Nom », tape « Commandes par catégorie (SQL) ». Sous « Où souhaitez-vous enregistrer ceci ? », regarde la collection proposée. Si ce n'est pas déjà « Collection personnelle de » suivi de ton nom (Metabase propose souvent « Nos analyses »), clique dessus, choisis « Collection personnelle de » suivi de ton nom, puis clique sur « Sélectionner cette collection ». Clique enfin sur « Sauvegarder » en bas de la fenêtre.",
+       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ». Tape « Commandes par catégorie (SQL) ». Sous « Où souhaitez-vous enregistrer ceci ? », clique sur la collection proposée (souvent « Nos analyses »). Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de » suivi de ton nom. En bas à droite, clique sur « Sélectionner cette collection ». En bas de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder ».",
        "voir": "le titre « Commandes par catégorie (SQL) » en haut à gauche, à la place de « Nouvelle question ».",
        "t": 50,
        "phase": 6,
@@ -20457,7 +20528,16 @@
         "ancre": "saving-questions-to-collections",
         "titre": "Sauvegarder des questions dans des collections",
         "extrait": "Une question sauvegardée dans une collection peut être ajoutée à plusieurs tableaux de bord. La déplacer ensuite d'une collection à l'autre ne change rien à ces tableaux de bord."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ».",
+        "Tape « Commandes par catégorie (SQL) ».",
+        "Sous « Où souhaitez-vous enregistrer ceci ? », clique sur la collection proposée (souvent « Nos analyses »).",
+        "Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de » suivi de ton nom.",
+        "En bas à droite, clique sur « Sélectionner cette collection ».",
+        "En bas de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -20714,7 +20794,7 @@
      "etapes": [
       {
        "texte": "Ouvre une nouvelle requête SQL",
-       "clics": "En haut à droite, clique sur « + Nouveau », puis sur « Requête SQL ». Si on te demande une base, choisis « Sample Database ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Requête SQL ». Si une liste de bases de données s'affiche, clique sur « Sample Database ».",
        "voir": "un éditeur vide, avec « Sample Database » écrit en haut à gauche.",
        "t": 21,
        "phase": 2,
@@ -20723,11 +20803,16 @@
         "ancre": "starting-a-new-sql-query",
         "titre": "Commencer une nouvelle requête SQL",
         "extrait": "« + Nouveau », puis « Requête SQL » ouvre l'éditeur. Les questions SQL s'enregistrent, se téléchargent et s'ajoutent aux tableaux de bord comme les autres."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Requête SQL ».",
+        "Si une liste de bases de données s'affiche, clique sur « Sample Database »."
+       ]
       },
       {
        "texte": "Filtre catégories et prix",
-       "clics": "Recopie dans l'éditeur : \nSELECT *\nFROM PRODUCTS\nWHERE CATEGORY IN ('Doohickey', 'Gadget') AND PRICE < 30\nÀ chaque fin de ligne, si une liste de suggestions est ouverte, appuie sur Échap avant Entrée.",
+       "clics": "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT *\nFROM PRODUCTS\nWHERE CATEGORY IN ('Doohickey', 'Gadget') AND PRICE < 30",
        "voir": "la requête dans l'éditeur.",
        "piege": "Tu as écrit CATEGORY = 'Doohickey' OR CATEGORY = 'Gadget' AND PRICE < 30 ? AND passe avant OR : les Doohickey chers reviennent. Mets des parenthèses autour du OR, ou utilise IN. Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
        "t": 55,
@@ -20737,11 +20822,14 @@
         "ancre": "sql-to-filter-rows-by-multiple-search-terms-with-in",
         "titre": "SQL pour filtrer des lignes sur plusieurs termes de recherche avec IN",
         "extrait": "IN remplace une suite de OR et se lit mieux : il garde les lignes dont la valeur figure dans la liste, entre parenthèses, termes séparés par des virgules, sans virgule après le dernier."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT *\nFROM PRODUCTS\nWHERE CATEGORY IN ('Doohickey', 'Gadget') AND PRICE < 30"
+       ]
       },
       {
        "texte": "Exécute et compte les lignes",
-       "clics": "Clique sur le bouton bleu avec un triangle, en bas à droite de l'éditeur (ou appuie sur Ctrl + Entrée). Après une première exécution, ce bouton devient une flèche en rond : il sert à relancer.",
+       "clics": "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »). En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de ».",
        "voir": "la liste des produits, et le nombre de lignes en bas à droite (« Affichage de … lignes »).",
        "piege": "Aucune ligne ? Les valeurs entre apostrophes respectent les majuscules : 'Gadget', pas 'gadget'.",
        "t": 60,
@@ -20751,7 +20839,11 @@
         "ancre": "sql-and",
         "titre": "SQL AND",
         "extrait": "Avec AND, une ligne n'est gardée que si toutes les conditions sont vraies : sa catégorie doit être dans la liste et son prix sous la limite."
-       }
+       },
+       "gestes": [
+        "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »).",
+        "En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de »."
+       ]
       }
      ],
      "reponse": {
@@ -20790,7 +20882,7 @@
      "etapes": [
       {
        "texte": "Ouvre une nouvelle requête SQL",
-       "clics": "En haut à droite, clique sur « + Nouveau », puis sur « Requête SQL ». Si on te demande une base, choisis « Sample Database ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Requête SQL ». Si une liste de bases de données s'affiche, clique sur « Sample Database ».",
        "voir": "un éditeur vide, avec « Sample Database » écrit en haut à gauche.",
        "t": 119,
        "phase": 5,
@@ -20799,11 +20891,16 @@
         "ancre": "starting-a-new-sql-query",
         "titre": "Commencer une nouvelle requête SQL",
         "extrait": "Ouvre un éditeur vide pour chaque requête : « + Nouveau », puis « Requête SQL », sur la base d'exemple."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Requête SQL ».",
+        "Si une liste de bases de données s'affiche, clique sur « Sample Database »."
+       ]
       },
       {
        "texte": "Joins les personnes à leurs commandes",
-       "clics": "Recopie puis exécute (Ctrl + Entrée). À chaque fin de ligne, si une liste de suggestions est ouverte, appuie sur Échap avant Entrée. Requête : \nSELECT PEOPLE.ID, PEOPLE.NAME, ORDERS.ID\nFROM PEOPLE\nLEFT JOIN ORDERS ON ORDERS.USER_ID = PEOPLE.ID",
+       "clics": "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PEOPLE.ID, PEOPLE.NAME, ORDERS.ID\nFROM PEOPLE\nLEFT JOIN ORDERS ON ORDERS.USER_ID = PEOPLE.ID Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur). Fais défiler le tableau des résultats vers le bas et repère des lignes dont la dernière colonne (ID de la commande) est vide.",
        "voir": "beaucoup de lignes, et en bas à droite un message qui dit que seules les 2 000 premières lignes sont affichées (« Affichage des 2,000 lignes premiers »). En descendant, certaines personnes ont une case vide dans la dernière colonne (l'ID de la commande) : elles n'ont aucune commande.",
        "piege": "Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
        "t": 140,
@@ -20813,11 +20910,16 @@
         "ancre": "sql-left-join",
         "titre": "SQL LEFT JOIN",
         "extrait": "LEFT JOIN renvoie toutes les lignes de la table de gauche et seulement les lignes correspondantes de celle de droite : chaque personne apparaît, même sans commande."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PEOPLE.ID, PEOPLE.NAME, ORDERS.ID\nFROM PEOPLE\nLEFT JOIN ORDERS ON ORDERS.USER_ID = PEOPLE.ID",
+        "Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur).",
+        "Fais défiler le tableau des résultats vers le bas et repère des lignes dont la dernière colonne (ID de la commande) est vide."
+       ]
       },
       {
        "texte": "Garde les commandes vides seulement",
-       "clics": "Ajoute une dernière ligne à la requête : \nWHERE ORDERS.ID IS NULL\nRemplace aussi ORDERS.ID par PEOPLE.SOURCE dans la première ligne, pour voir d'où viennent ces personnes. La requête complète : \nSELECT PEOPLE.ID, PEOPLE.NAME, PEOPLE.SOURCE\nFROM PEOPLE\nLEFT JOIN ORDERS ON ORDERS.USER_ID = PEOPLE.ID\nWHERE ORDERS.ID IS NULL",
+       "clics": "Clique dans l'éditeur. Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite. Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PEOPLE.ID, PEOPLE.NAME, PEOPLE.SOURCE\nFROM PEOPLE\nLEFT JOIN ORDERS ON ORDERS.USER_ID = PEOPLE.ID\nWHERE ORDERS.ID IS NULL",
        "voir": "la requête complète dans l'éditeur.",
        "piege": "Tu as écrit = NULL ? Ça ne renvoie rien : une valeur vide n'est égale à rien. Il faut IS NULL. Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
        "t": 147,
@@ -20827,11 +20929,16 @@
         "ancre": "outer-sql-join-types-to-the-rescue",
         "titre": "Les jointures externes à la rescousse",
         "extrait": "Sans correspondance, la base remplit les colonnes de la table de droite avec NULL. Ne garder que ces lignes-là donne la liste des éléments sans correspondance, comme les produits sans avis."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur.",
+        "Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite.",
+        "Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PEOPLE.ID, PEOPLE.NAME, PEOPLE.SOURCE\nFROM PEOPLE\nLEFT JOIN ORDERS ON ORDERS.USER_ID = PEOPLE.ID\nWHERE ORDERS.ID IS NULL"
+       ]
       },
       {
        "texte": "Exécute et compte les lignes",
-       "clics": "Clique sur le bouton bleu avec un triangle, en bas à droite de l'éditeur (ou appuie sur Ctrl + Entrée). Après une première exécution, ce bouton devient une flèche en rond : il sert à relancer.",
+       "clics": "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »). En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de ».",
        "voir": "la liste des personnes sans commande, avec leur nom et leur source, et « Affichage de … lignes » en bas à droite.",
        "t": 152,
        "phase": 6,
@@ -20840,7 +20947,11 @@
         "ancre": "confusing-nulls-in-data-with-nulls-from-mis-matches",
         "titre": "Confondre les NULL des données avec les NULL dus à l’absence de correspondance",
         "extrait": "Attention : si la table de droite contient déjà des NULL, une case vide peut venir des données elles-mêmes ou d'une absence de correspondance. Selon ta question, la différence compte."
-       }
+       },
+       "gestes": [
+        "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »).",
+        "En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de »."
+       ]
       }
      ],
      "reponse": {
@@ -20881,7 +20992,7 @@
      "etapes": [
       {
        "texte": "Ouvre une nouvelle requête SQL",
-       "clics": "En haut à droite, clique sur « + Nouveau », puis sur « Requête SQL ». Si on te demande une base, choisis « Sample Database ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Requête SQL ». Si une liste de bases de données s'affiche, clique sur « Sample Database ».",
        "voir": "un éditeur vide, avec « Sample Database » écrit en haut à gauche.",
        "t": 155,
        "phase": 7,
@@ -20890,11 +21001,16 @@
         "ancre": "starting-a-new-sql-query",
         "titre": "Commencer une nouvelle requête SQL",
         "extrait": "Repars d'une requête SQL vide : « + Nouveau », puis « Requête SQL ». Tu peux aussi n'exécuter qu'une partie du code en la surlignant."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Requête SQL ».",
+        "Si une liste de bases de données s'affiche, clique sur « Sample Database »."
+       ]
       },
       {
        "texte": "Écris le CASE WHEN regroupé",
-       "clics": "Recopie dans l'éditeur (l'éditeur décale tout seul les lignes vers la droite : ce n'est pas grave). À chaque fin de ligne, si une liste de suggestions est ouverte, appuie sur Échap avant Entrée. Requête : \nSELECT CASE\n    WHEN TOTAL >= 100 THEN 'Grande'\n    WHEN TOTAL >= 50 THEN 'Moyenne'\n    ELSE 'Petite'\n  END AS TAILLE,\n  COUNT(*) AS COMMANDES\nFROM ORDERS\nGROUP BY TAILLE\nORDER BY COMMANDES DESC",
+       "clics": "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT CASE\n    WHEN TOTAL >= 100 THEN 'Grande'\n    WHEN TOTAL >= 50 THEN 'Moyenne'\n    ELSE 'Petite'\n  END AS TAILLE,\n  COUNT(*) AS COMMANDES\nFROM ORDERS\nGROUP BY TAILLE\nORDER BY COMMANDES DESC",
        "voir": "la requête dans l'éditeur. Chaque colonne du SELECT est soit dans le GROUP BY (TAILLE), soit dans un calcul (COUNT).",
        "piege": "Garde l'ordre des conditions : la première condition vraie l'emporte. Si tu testes TOTAL >= 50 avant TOTAL >= 100, aucune commande ne sera « Grande ». Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
        "t": 166,
@@ -20904,11 +21020,14 @@
         "ancre": "sql-case",
         "titre": "SQL CASE",
         "extrait": "CASE renvoie une valeur selon des conditions, comme un si-sinon : WHEN … THEN pour chaque cas, ELSE pour le reste, END pour fermer, puis AS pour nommer la nouvelle colonne."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT CASE\n    WHEN TOTAL >= 100 THEN 'Grande'\n    WHEN TOTAL >= 50 THEN 'Moyenne'\n    ELSE 'Petite'\n  END AS TAILLE,\n  COUNT(*) AS COMMANDES\nFROM ORDERS\nGROUP BY TAILLE\nORDER BY COMMANDES DESC"
+       ]
       },
       {
        "texte": "Exécute et lis les tailles",
-       "clics": "Clique sur le bouton bleu avec un triangle, en bas à droite de l'éditeur (ou appuie sur Ctrl + Entrée). Après une première exécution, ce bouton devient une flèche en rond : il sert à relancer.",
+       "clics": "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »). Sous l'éditeur, lis le nombre de commandes de la ligne « Grande ».",
        "voir": "3 lignes : Grande, Moyenne et Petite, chacune avec son nombre de commandes.",
        "t": 176,
        "phase": 8,
@@ -20917,7 +21036,11 @@
         "ancre": "sql-group-by",
         "titre": "SQL GROUP BY",
         "extrait": "GROUP BY regroupe les lignes qui ont la même valeur dans la colonne indiquée ; COUNT(*) compte alors les lignes de chaque groupe."
-       }
+       },
+       "gestes": [
+        "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »).",
+        "Sous l'éditeur, lis le nombre de commandes de la ligne « Grande »."
+       ]
       }
      ],
      "reponse": {
@@ -21183,7 +21306,7 @@
      "etapes": [
       {
        "texte": "Ouvre une nouvelle requête SQL",
-       "clics": "En haut à droite, clique sur « + Nouveau », puis sur « Requête SQL ». Si on te demande une base, choisis « Sample Database ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Requête SQL ». Si une liste de bases de données s'affiche, clique sur « Sample Database ».",
        "voir": "un éditeur vide, avec « Sample Database » écrit en haut à gauche.",
        "t": 118,
        "phase": 5,
@@ -21192,11 +21315,16 @@
         "ancre": "starting-a-new-sql-query",
         "titre": "Commencer une nouvelle requête SQL",
         "extrait": "Ouvre l'éditeur avec « + Nouveau », puis « Requête SQL ». Ctrl + Entrée exécute la requête à chaque étape de ton essai."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Requête SQL ».",
+        "Si une liste de bases de données s'affiche, clique sur « Sample Database »."
+       ]
       },
       {
        "texte": "Calcule le chiffre d'affaires par catégorie",
-       "clics": "Recopie puis exécute (Ctrl + Entrée). À chaque fin de ligne, si une liste de suggestions est ouverte, appuie sur Échap avant Entrée. Requête : \nSELECT PRODUCTS.CATEGORY, SUM(ORDERS.TOTAL) AS CHIFFRE_AFFAIRES\nFROM ORDERS\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nGROUP BY PRODUCTS.CATEGORY",
+       "clics": "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PRODUCTS.CATEGORY, SUM(ORDERS.TOTAL) AS CHIFFRE_AFFAIRES\nFROM ORDERS\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nGROUP BY PRODUCTS.CATEGORY Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur).",
        "voir": "4 lignes, une par catégorie, avec leur chiffre d'affaires.",
        "piege": "Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
        "t": 136,
@@ -21206,11 +21334,15 @@
         "ancre": "group-rows-and-calculate-sums",
         "titre": "Regrouper les lignes et calculer des sommes",
         "extrait": "Pour une somme par groupe, mets la colonne de regroupement dans le SELECT et dans le GROUP BY, et le calcul SUM() à côté."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PRODUCTS.CATEGORY, SUM(ORDERS.TOTAL) AS CHIFFRE_AFFAIRES\nFROM ORDERS\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nGROUP BY PRODUCTS.CATEGORY",
+        "Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur)."
+       ]
       },
       {
        "texte": "Essaie de filtrer avec WHERE",
-       "clics": "Ajoute la ligne WHERE juste avant GROUP BY, puis exécute : \nSELECT PRODUCTS.CATEGORY, SUM(ORDERS.TOTAL) AS CHIFFRE_AFFAIRES\nFROM ORDERS\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nWHERE CHIFFRE_AFFAIRES > 400000\nGROUP BY PRODUCTS.CATEGORY",
+       "clics": "Clique dans l'éditeur. Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite. Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PRODUCTS.CATEGORY, SUM(ORDERS.TOTAL) AS CHIFFRE_AFFAIRES\nFROM ORDERS\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nWHERE CHIFFRE_AFFAIRES > 400000\nGROUP BY PRODUCTS.CATEGORY Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur). Sous l'éditeur, lis le message « Une erreur s’est produite dans votre requête » et le détail écrit dessous.",
        "voir": "le message « Une erreur s’est produite dans votre requête » au lieu du résultat, avec dessous le détail de la base et deux liens (« Apprendre à déboguer les erreurs SQL », « Laissez Metabot le corriger »). C'est voulu : WHERE s'exécute avant les groupes, la somme n'existe pas encore.",
        "piege": "Le détail dépend de la base. Ici (SQLite) : « [SQLITE_ERROR] SQL error or missing database (misuse of aggregate: SUM()) », la somme est utilisée trop tôt. Dans la vidéo, sur une autre base : la colonne « n'existe pas ». C'est la même cause. N'utilise pas « Laissez Metabot le corriger » : l'erreur est ici voulue.",
        "t": 150,
@@ -21220,11 +21352,18 @@
         "ancre": "the-general-order-of-query-execution",
         "titre": "L’ordre général d’exécution d’une requête",
         "extrait": "La base n'exécute pas la requête dans l'ordre d'écriture : FROM et JOIN, puis WHERE, GROUP BY, HAVING, et seulement ensuite SELECT, puis ORDER BY. WHERE passe donc avant le calcul des colonnes."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur.",
+        "Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite.",
+        "Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PRODUCTS.CATEGORY, SUM(ORDERS.TOTAL) AS CHIFFRE_AFFAIRES\nFROM ORDERS\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nWHERE CHIFFRE_AFFAIRES > 400000\nGROUP BY PRODUCTS.CATEGORY",
+        "Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur).",
+        "Sous l'éditeur, lis le message « Une erreur s’est produite dans votre requête » et le détail écrit dessous."
+       ]
       },
       {
        "texte": "Filtre les groupes avec HAVING",
-       "clics": "Retire la ligne WHERE. Après GROUP BY, ajoute HAVING avec la somme elle-même, puis le tri, et exécute : \nSELECT PRODUCTS.CATEGORY, SUM(ORDERS.TOTAL) AS CHIFFRE_AFFAIRES\nFROM ORDERS\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nGROUP BY PRODUCTS.CATEGORY\nHAVING SUM(ORDERS.TOTAL) > 400000\nORDER BY CHIFFRE_AFFAIRES DESC",
+       "clics": "Clique dans l'éditeur. Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite. Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PRODUCTS.CATEGORY, SUM(ORDERS.TOTAL) AS CHIFFRE_AFFAIRES\nFROM ORDERS\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nGROUP BY PRODUCTS.CATEGORY\nHAVING SUM(ORDERS.TOTAL) > 400000\nORDER BY CHIFFRE_AFFAIRES DESC Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur). En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de ».",
        "voir": "2 lignes, la plus forte en haut, et « Affichage de 2 lignes » en bas à droite. Dans ORDER BY, l'alias CHIFFRE_AFFAIRES marche : le tri vient après SELECT.",
        "piege": "Tu as écrit HAVING CHIFFRE_AFFAIRES > 400000 ? SQLite l'accepte, mais d'autres bases refusent : prends l'habitude de répéter la somme, SUM(ORDERS.TOTAL).",
        "t": 162,
@@ -21234,7 +21373,14 @@
         "ancre": "sql-best-practices-for-having",
         "titre": "Bonnes pratiques SQL pour HAVING",
         "extrait": "HAVING sert seulement à filtrer des agrégats, comme une somme par catégorie. Les lignes à écarter d'avance le sont avec WHERE, avant d'agréger et de regrouper."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur.",
+        "Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite.",
+        "Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PRODUCTS.CATEGORY, SUM(ORDERS.TOTAL) AS CHIFFRE_AFFAIRES\nFROM ORDERS\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nGROUP BY PRODUCTS.CATEGORY\nHAVING SUM(ORDERS.TOTAL) > 400000\nORDER BY CHIFFRE_AFFAIRES DESC",
+        "Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur).",
+        "En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de »."
+       ]
       }
      ],
      "reponse": {
@@ -21274,7 +21420,7 @@
      "etapes": [
       {
        "texte": "Écris la question métier en commentaire",
-       "clics": "Ouvre une nouvelle requête SQL (« + Nouveau », puis « Requête SQL »). Sur la première ligne, tape : \n-- Quels produits rapportent plus que la moyenne des produits ?\nLes deux tirets font un commentaire : la base l'ignore.",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Requête SQL ». Si une liste de bases de données s'affiche, clique sur « Sample Database ». Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\n-- Quels produits rapportent plus que la moyenne des produits ?",
        "voir": "la ligne de commentaire en gris dans l'éditeur.",
        "t": 252,
        "phase": 8,
@@ -21283,11 +21429,17 @@
         "ancre": "comment-your-code-especially-the-why",
         "titre": "Commentez votre code, surtout le pourquoi",
         "extrait": "Commente surtout le pourquoi : la personne qui relira, toi dans trois mois peut-être, comprendra la raison du code. Pense à mettre le commentaire à jour quand la requête change."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Requête SQL ».",
+        "Si une liste de bases de données s'affiche, clique sur « Sample Database ».",
+        "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\n-- Quels produits rapportent plus que la moyenne des produits ?"
+       ]
       },
       {
        "texte": "Écris et teste l'étape 1",
-       "clics": "Sous le commentaire, recopie l'étape 1, puis une ligne de test, et exécute. À chaque fin de ligne, si une liste de suggestions est ouverte, appuie sur Échap avant Entrée. Requête : \n-- Quels produits rapportent plus que la moyenne des produits ?\nWITH ca_produit AS (\n  SELECT PRODUCT_ID, SUM(TOTAL) AS CA\n  FROM ORDERS\n  GROUP BY PRODUCT_ID\n)\nSELECT * FROM ca_produit",
+       "clics": "Clique dans l'éditeur. Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite. Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\n-- Quels produits rapportent plus que la moyenne des produits ?\nWITH ca_produit AS (\n  SELECT PRODUCT_ID, SUM(TOTAL) AS CA\n  FROM ORDERS\n  GROUP BY PRODUCT_ID\n)\nSELECT * FROM ca_produit Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur). En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de ».",
        "voir": "200 lignes : une par produit, avec son chiffre d'affaires (CA). L'étape est bonne.",
        "piege": "L'éditeur ferme tout seul chaque parenthèse « ( » que tu ouvres. Après ta saisie, une « ) » en trop reste tout en bas de la requête, et l'exécution affiche « syntax error » près de « ) » : efface cette dernière parenthèse. Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
        "t": 258,
@@ -21297,11 +21449,18 @@
         "ancre": "cte-syntax",
         "titre": "Syntaxe des CTE",
         "extrait": "Une CTE s'écrit WITH, son nom, AS, puis sa requête entre parenthèses. Elle crée une sorte de table temporaire que la suite de la requête peut lire."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur.",
+        "Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite.",
+        "Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\n-- Quels produits rapportent plus que la moyenne des produits ?\nWITH ca_produit AS (\n  SELECT PRODUCT_ID, SUM(TOTAL) AS CA\n  FROM ORDERS\n  GROUP BY PRODUCT_ID\n)\nSELECT * FROM ca_produit",
+        "Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur).",
+        "En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de »."
+       ]
       },
       {
        "texte": "Ajoute et teste l'étape 2",
-       "clics": "Remplace la ligne de test par l'étape 2 (elle commence par une virgule), puis un nouveau test, et exécute : \n,\nmoyenne AS (\n  SELECT AVG(CA) AS CA_MOYEN\n  FROM ca_produit\n)\nSELECT * FROM moyenne",
+       "clics": "Clique dans l'éditeur. Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite. Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\n-- Quels produits rapportent plus que la moyenne des produits ?\nWITH ca_produit AS (\n  SELECT PRODUCT_ID, SUM(TOTAL) AS CA\n  FROM ORDERS\n  GROUP BY PRODUCT_ID\n)\n,\nmoyenne AS (\n  SELECT AVG(CA) AS CA_MOYEN\n  FROM ca_produit\n)\nSELECT * FROM moyenne Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur). Sous l'éditeur, lis la seule valeur affichée, sous CA_MOYEN.",
        "voir": "une seule ligne : la moyenne par produit, environ 7 553 $ (« 7,553.11 » sur notre Metabase).",
        "piege": "L'éditeur ferme tout seul chaque parenthèse « ( » que tu ouvres. Après ta saisie, une « ) » en trop reste tout en bas de la requête, et l'exécution affiche « syntax error » près de « ) » : efface cette dernière parenthèse.",
        "t": 275,
@@ -21311,11 +21470,18 @@
         "ancre": "using-multiple-ctes-in-a-single-query",
         "titre": "Utiliser plusieurs CTE dans une même requête",
         "extrait": "Plusieurs CTE se suivent dans une même requête, séparées par une virgule : c'est pour cela que l'étape 2 commence par une virgule."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur.",
+        "Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite.",
+        "Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\n-- Quels produits rapportent plus que la moyenne des produits ?\nWITH ca_produit AS (\n  SELECT PRODUCT_ID, SUM(TOTAL) AS CA\n  FROM ORDERS\n  GROUP BY PRODUCT_ID\n)\n,\nmoyenne AS (\n  SELECT AVG(CA) AS CA_MOYEN\n  FROM ca_produit\n)\nSELECT * FROM moyenne",
+        "Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur).",
+        "Sous l'éditeur, lis la seule valeur affichée, sous CA_MOYEN."
+       ]
       },
       {
        "texte": "Écris la requête finale",
-       "clics": "Remplace la ligne de test par la requête finale, puis exécute : \nSELECT PRODUCTS.TITLE, PRODUCTS.CATEGORY, ca_produit.CA\nFROM ca_produit\nJOIN moyenne ON ca_produit.CA > moyenne.CA_MOYEN\nJOIN PRODUCTS ON ca_produit.PRODUCT_ID = PRODUCTS.ID\nORDER BY ca_produit.CA DESC",
+       "clics": "Clique dans l'éditeur. Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite. Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\n-- Quels produits rapportent plus que la moyenne des produits ?\nWITH ca_produit AS (\n  SELECT PRODUCT_ID, SUM(TOTAL) AS CA\n  FROM ORDERS\n  GROUP BY PRODUCT_ID\n)\n,\nmoyenne AS (\n  SELECT AVG(CA) AS CA_MOYEN\n  FROM ca_produit\n)\nSELECT PRODUCTS.TITLE, PRODUCTS.CATEGORY, ca_produit.CA\nFROM ca_produit\nJOIN moyenne ON ca_produit.CA > moyenne.CA_MOYEN\nJOIN PRODUCTS ON ca_produit.PRODUCT_ID = PRODUCTS.ID\nORDER BY ca_produit.CA DESC Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur). En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de ».",
        "voir": "la liste des produits au-dessus de la moyenne, Rustic Paper Bench en tête, et « Affichage de … lignes » en bas à droite.",
        "piege": "Un résultat te surprend ? Remplace la requête finale par SELECT * FROM l'étape à vérifier, comme aux étapes 2 et 3.",
        "t": 285,
@@ -21325,7 +21491,14 @@
         "ancre": "cte-benefits",
         "titre": "Avantages des CTE",
         "extrait": "Une CTE se réutilise plusieurs fois dans la requête : ici, ca_produit sert à la moyenne puis à la requête finale. Le code reste lisible, donc plus facile à déboguer."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur.",
+        "Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite.",
+        "Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\n-- Quels produits rapportent plus que la moyenne des produits ?\nWITH ca_produit AS (\n  SELECT PRODUCT_ID, SUM(TOTAL) AS CA\n  FROM ORDERS\n  GROUP BY PRODUCT_ID\n)\n,\nmoyenne AS (\n  SELECT AVG(CA) AS CA_MOYEN\n  FROM ca_produit\n)\nSELECT PRODUCTS.TITLE, PRODUCTS.CATEGORY, ca_produit.CA\nFROM ca_produit\nJOIN moyenne ON ca_produit.CA > moyenne.CA_MOYEN\nJOIN PRODUCTS ON ca_produit.PRODUCT_ID = PRODUCTS.ID\nORDER BY ca_produit.CA DESC",
+        "Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur).",
+        "En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de »."
+       ]
       }
      ],
      "reponse": {
@@ -21592,7 +21765,7 @@
      "etapes": [
       {
        "texte": "Ouvre une nouvelle requête SQL",
-       "clics": "En haut à droite, clique sur « + Nouveau », puis sur « Requête SQL ». Si on te demande une base, choisis « Sample Database ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Requête SQL ». Si une liste de bases de données s'affiche, clique sur « Sample Database ».",
        "voir": "un éditeur vide, avec « Sample Database » écrit en haut à gauche.",
        "t": 48,
        "phase": 2,
@@ -21601,11 +21774,16 @@
         "ancre": "using-sql-filters",
         "titre": "Utiliser les filtres SQL",
         "extrait": "Une requête SQL qui contient des variables affiche des widgets de filtre au-dessus de l'éditeur. Ils modifient la requête avant son exécution, donc les résultats."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Requête SQL ».",
+        "Si une liste de bases de données s'affiche, clique sur « Sample Database »."
+       ]
       },
       {
        "texte": "Écris la requête avec la variable",
-       "clics": "Recopie dans l'éditeur. À chaque fin de ligne, si une liste de suggestions est ouverte, appuie sur Échap avant Entrée. Requête : \nSELECT PEOPLE.SOURCE, COUNT(*) AS COMMANDES\nFROM ORDERS\nJOIN PEOPLE ON ORDERS.USER_ID = PEOPLE.ID\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nWHERE {{categorie}}\nGROUP BY PEOPLE.SOURCE\nORDER BY COMMANDES DESC\nAprès WHERE, il n'y a que le bloc entre doubles accolades.",
+       "clics": "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PEOPLE.SOURCE, COUNT(*) AS COMMANDES\nFROM ORDERS\nJOIN PEOPLE ON ORDERS.USER_ID = PEOPLE.ID\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nWHERE {{categorie}}\nGROUP BY PEOPLE.SOURCE\nORDER BY COMMANDES DESC",
        "voir": "un champ « Categorie » dans la barre grise au-dessus de l'éditeur, à droite de « Sample Database », et à droite de l'écran le panneau « Variables et paramètres ».",
        "piege": "Avec un filtre de champ, n'écris pas « PRODUCTS.CATEGORY = » devant les accolades : Metabase écrit lui-même la condition complète, et tu obtiendrais une erreur de syntaxe. L'éditeur ajoute parfois tout seul les accolades fermantes quand tu tapes « {{ ». Si tu vois « }}}} », efface celles en trop : il en faut exactement deux de chaque côté. Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
        "t": 96,
@@ -21615,11 +21793,14 @@
         "ancre": "field-filter-syntax",
         "titre": "Syntaxe des filtres de champ",
         "extrait": "Avec un filtre de champ, écris seulement WHERE suivi de la variable, sans colonne ni opérateur : Metabase y insère lui-même le code SQL, par exemple pour plusieurs valeurs ou une plage de dates."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PEOPLE.SOURCE, COUNT(*) AS COMMANDES\nFROM ORDERS\nJOIN PEOPLE ON ORDERS.USER_ID = PEOPLE.ID\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nWHERE {{categorie}}\nGROUP BY PEOPLE.SOURCE\nORDER BY COMMANDES DESC"
+       ]
       },
       {
        "texte": "Fais-en un filtre de champ",
-       "clics": "Dans le panneau « Variables et paramètres », à droite, clique sous « Type de variable » et choisis « Filtre de champ ».",
+       "clics": "Dans le panneau « Variables et paramètres », à droite, clique sur la liste sous « Type de variable » (elle affiche « Texte »). Dans la liste, clique sur « Filtre de champ ».",
        "voir": "une nouvelle rubrique « Champ à associer (obligatoire) » dans le panneau, avec une liste des tables déjà ouverte. Le champ « Categorie » disparaît en haut le temps de choisir la colonne : c'est normal.",
        "piege": "Si tu écris un jour FROM PRODUCTS AS p, la requête échoue : indique alors p.CATEGORY dans « Alias de table et de champ », plus bas dans le panneau.",
        "t": 140,
@@ -21629,11 +21810,15 @@
         "ancre": "connect-the-field-filter-to-a-database-field",
         "titre": "Relier le filtre de champ à un champ de la base de données",
         "extrait": "Un filtre de champ ne fonctionne qu'une fois associé à un champ de la base : après le type, choisis le « Champ à associer ». Sans champ possible, rabats-toi sur une variable de base."
-       }
+       },
+       "gestes": [
+        "Dans le panneau « Variables et paramètres », à droite, clique sur la liste sous « Type de variable » (elle affiche « Texte »).",
+        "Dans la liste, clique sur « Filtre de champ »."
+       ]
       },
       {
        "texte": "Relie-le à la colonne Category",
-       "clics": "Sous « Champ à associer », dans la liste « Sélectionner... » (elle s'ouvre souvent toute seule), clique sur « Products », puis sur « Category ».",
+       "clics": "Sous « Champ à associer (obligatoire) », si la liste des tables n'est pas ouverte, clique sur « Sélectionner... ». Si la liste affiche « Aucune table trouvée dans cette base de données. », clique sur le titre « Variables et paramètres » pour la fermer. Dans ce cas, attends deux secondes et clique de nouveau sur « Sélectionner... » : la liste des tables apparaît. Dans la liste des tables, clique sur « Products ». Dans la liste des colonnes, clique sur « Category ».",
        "voir": "PRODUCTS et Category sous « Champ à associer », « Liste déroulante » cochée plus bas, et le champ « Categorie » revenu au-dessus de l'éditeur.",
        "t": 145,
        "phase": 4,
@@ -21642,11 +21827,18 @@
         "ancre": "field-filters-must-be-connected-to-database-fields-included-in-the-query",
         "titre": "Les filtres de champ doivent être reliés à des champs de la base de données inclus dans la requête",
         "extrait": "La requête doit connaître la table du champ associé, sinon erreur de syntaxe SQL : c'est pourquoi elle joint PRODUCTS, même si elle compte des sources."
-       }
+       },
+       "gestes": [
+        "Sous « Champ à associer (obligatoire) », si la liste des tables n'est pas ouverte, clique sur « Sélectionner... ».",
+        "Si la liste affiche « Aucune table trouvée dans cette base de données. », clique sur le titre « Variables et paramètres » pour la fermer.",
+        "Dans ce cas, attends deux secondes et clique de nouveau sur « Sélectionner... » : la liste des tables apparaît.",
+        "Dans la liste des tables, clique sur « Products ».",
+        "Dans la liste des colonnes, clique sur « Category »."
+       ]
       },
       {
        "texte": "Choisis Doohickey puis exécute",
-       "clics": "Au-dessus de l'éditeur, clique sur le champ « Categorie », coche « Doohickey », clique sur « Ajouter un filtre », puis exécute (Ctrl + Entrée).",
+       "clics": "Au-dessus de l'éditeur, juste à droite de « Sample Database », clique sur le champ « Categorie ». Dans la liste, coche « Doohickey ». Clique sur le bouton « Ajouter un filtre ». En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »). Sous l'éditeur, lis la source de la première ligne du tableau.",
        "voir": "la pastille « Categorie: Doohickey » au-dessus de l'éditeur, et 5 lignes, une par source (« Affichage de 5 lignes »).",
        "t": 157,
        "phase": 4,
@@ -21655,11 +21847,18 @@
         "ancre": "dropdown-menu-and-search",
         "titre": "Menu déroulant et recherche",
         "extrait": "Avec « Liste déroulante », le widget propose les valeurs de la colonne ; s'il y en a trop, Metabase affiche une zone de recherche à la place. La liste convient quand les valeurs sont peu nombreuses."
-       }
+       },
+       "gestes": [
+        "Au-dessus de l'éditeur, juste à droite de « Sample Database », clique sur le champ « Categorie ».",
+        "Dans la liste, coche « Doohickey ».",
+        "Clique sur le bouton « Ajouter un filtre ».",
+        "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »).",
+        "Sous l'éditeur, lis la source de la première ligne du tableau."
+       ]
       },
       {
        "texte": "Enregistre la requête filtrable",
-       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans « Nom », tape « Commandes par source (SQL) ». Sous « Où souhaitez-vous enregistrer ceci ? », regarde la collection proposée. Si ce n'est pas déjà « Collection personnelle de » suivi de ton nom (Metabase propose souvent « Nos analyses »), clique dessus, choisis « Collection personnelle de » suivi de ton nom, puis clique sur « Sélectionner cette collection ». Clique enfin sur « Sauvegarder » en bas de la fenêtre.",
+       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ». Tape « Commandes par source (SQL) ». Sous « Où souhaitez-vous enregistrer ceci ? », clique sur la collection proposée (souvent « Nos analyses »). Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de » suivi de ton nom. En bas à droite, clique sur « Sélectionner cette collection ». En bas de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder ».",
        "voir": "le titre « Commandes par source (SQL) » en haut à gauche, à la place de « Nouvelle question ».",
        "t": 352,
        "phase": 7,
@@ -21668,7 +21867,16 @@
         "ancre": "connecting-a-sql-question-to-a-dashboard-filter",
         "titre": "Relier une question SQL à un filtre de tableau de bord",
         "extrait": "Une question SQL ne se relie à un filtre de tableau de bord que si elle contient au moins une variable : ton filtre de champ servira de point d'accroche."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ».",
+        "Tape « Commandes par source (SQL) ».",
+        "Sous « Où souhaitez-vous enregistrer ceci ? », clique sur la collection proposée (souvent « Nos analyses »).",
+        "Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de » suivi de ton nom.",
+        "En bas à droite, clique sur « Sélectionner cette collection ».",
+        "En bas de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -21714,7 +21922,7 @@
      "etapes": [
       {
        "texte": "Recopie la requête par période",
-       "clics": "Ouvre une nouvelle requête SQL (« + Nouveau », puis « Requête SQL ») et recopie. À chaque fin de ligne, si une liste de suggestions est ouverte, appuie sur Échap avant Entrée. Requête : \nSELECT {{periode}}, COUNT(*) AS COMMANDES\nFROM ORDERS\nGROUP BY {{periode}}\nLa variable est écrite deux fois : le SELECT affiche la période, le GROUP BY fait un groupe par période.",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Requête SQL ». Si une liste de bases de données s'affiche, clique sur « Sample Database ». Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT {{periode}}, COUNT(*) AS COMMANDES\nFROM ORDERS\nGROUP BY {{periode}}",
        "voir": "un champ « Periode » dans la barre grise au-dessus de l'éditeur, et le panneau « Variables et paramètres » à droite.",
        "piege": "L'éditeur ajoute parfois tout seul les accolades fermantes quand tu tapes « {{ ». Si tu vois « }}}} », efface celles en trop : il en faut exactement deux de chaque côté. Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
        "t": 422,
@@ -21724,11 +21932,17 @@
         "ancre": "time-grouping-parameter-example",
         "titre": "Exemple de paramètre de regroupement temporel",
         "extrait": "Comme pour tout regroupement SQL, la variable doit figurer à la fois dans le SELECT et dans le GROUP BY. Tu peux même regrouper selon plusieurs colonnes de date."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Requête SQL ».",
+        "Si une liste de bases de données s'affiche, clique sur « Sample Database ».",
+        "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT {{periode}}, COUNT(*) AS COMMANDES\nFROM ORDERS\nGROUP BY {{periode}}"
+       ]
       },
       {
        "texte": "Choisis le type regroupement temporel",
-       "clics": "Dans le panneau de droite, clique sous « Type de variable » et choisis « Regroupement temporel ».",
+       "clics": "Dans le panneau « Variables et paramètres », à droite, clique sur la liste sous « Type de variable » (elle affiche « Texte »). Dans la liste, clique sur « Regroupement temporel ».",
        "voir": "la rubrique « Champ à associer (obligatoire) » dans le panneau, avec la liste des tables déjà ouverte.",
        "t": 451,
        "phase": 9,
@@ -21737,11 +21951,15 @@
         "ancre": "sql-variable-types",
         "titre": "Types de variables SQL",
         "extrait": "Le type de variable fixe le widget proposé. Le regroupement temporel permet de changer la façon dont les résultats sont regroupés selon une colonne de date : par mois, par semaine, par jour, etc."
-       }
+       },
+       "gestes": [
+        "Dans le panneau « Variables et paramètres », à droite, clique sur la liste sous « Type de variable » (elle affiche « Texte »).",
+        "Dans la liste, clique sur « Regroupement temporel »."
+       ]
       },
       {
        "texte": "Associe la date de commande",
-       "clics": "Sous « Champ à associer », dans la liste « Sélectionner... » (elle s'ouvre souvent toute seule), clique sur « Orders », puis sur « Created At » (seules les colonnes de date sont proposées).",
+       "clics": "Sous « Champ à associer (obligatoire) », si la liste des tables n'est pas ouverte, clique sur « Sélectionner... ». Si la liste affiche « Aucune table trouvée dans cette base de données. », clique sur le titre « Variables et paramètres » pour la fermer. Dans ce cas, attends deux secondes et clique de nouveau sur « Sélectionner... » : la liste des tables apparaît. Dans la liste des tables, clique sur « Orders ». Dans la liste des colonnes, clique sur « Created At ».",
        "voir": "ORDERS et Created At sous « Champ à associer ».",
        "piege": "Prends bien Orders → Created At (date de la commande), pas celle de Products ou de People. La liste affiche « Aucune table trouvée dans cette base de données. » ? Elle n'a pas fini de charger : clique ailleurs, puis rouvre « Sélectionner... ».",
        "t": 456,
@@ -21751,11 +21969,18 @@
         "ancre": "handling-aliases",
         "titre": "Gérer les alias",
         "extrait": "Associe la variable à une colonne de date. Si la table porte un alias dans ta requête, il faut aussi indiquer à Metabase l'alias de table et de champ, comme pour un filtre de champ."
-       }
+       },
+       "gestes": [
+        "Sous « Champ à associer (obligatoire) », si la liste des tables n'est pas ouverte, clique sur « Sélectionner... ».",
+        "Si la liste affiche « Aucune table trouvée dans cette base de données. », clique sur le titre « Variables et paramètres » pour la fermer.",
+        "Dans ce cas, attends deux secondes et clique de nouveau sur « Sélectionner... » : la liste des tables apparaît.",
+        "Dans la liste des tables, clique sur « Orders ».",
+        "Dans la liste des colonnes, clique sur « Created At »."
+       ]
       },
       {
        "texte": "Regroupe par mois puis par année",
-       "clics": "Au-dessus de l'éditeur, clique sur le champ « Periode » et choisis « Mois » (le choix s'applique tout de suite), puis exécute (Ctrl + Entrée). Note le nombre de lignes en bas à droite. Recommence avec « Année ».",
+       "clics": "Au-dessus de l'éditeur, juste à droite de « Sample Database », clique sur le champ « Periode ». Dans la liste, clique sur « Mois ». En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »). En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de ». Au-dessus de l'éditeur, clique sur la pastille « Periode: Mois ». Dans la liste, clique sur « Année ». En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »). En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de ».",
        "voir": "la pastille « Periode: Mois » et une ligne par mois, puis « Periode: Année » et une ligne par année, avec beaucoup plus de commandes sur chaque ligne.",
        "t": 462,
        "phase": 9,
@@ -21764,11 +21989,21 @@
         "ancre": "time-grouping-parameter-example",
         "titre": "Exemple de paramètre de regroupement temporel",
         "extrait": "Sans valeur choisie, Metabase ne regroupe pas selon une partie de la date : il garde les dates non tronquées. Tu peux définir une valeur par défaut, le mois par exemple."
-       }
+       },
+       "gestes": [
+        "Au-dessus de l'éditeur, juste à droite de « Sample Database », clique sur le champ « Periode ».",
+        "Dans la liste, clique sur « Mois ».",
+        "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »).",
+        "En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de ».",
+        "Au-dessus de l'éditeur, clique sur la pastille « Periode: Mois ».",
+        "Dans la liste, clique sur « Année ».",
+        "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »).",
+        "En bas à droite de l'écran, lis le nombre de lignes, après « Affichage de »."
+       ]
       },
       {
        "texte": "Enregistre la requête par période",
-       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans « Nom », tape « Commandes par période (SQL) ». Sous « Où souhaitez-vous enregistrer ceci ? », regarde la collection proposée. Si ce n'est pas déjà « Collection personnelle de » suivi de ton nom (Metabase propose souvent « Nos analyses »), clique dessus, choisis « Collection personnelle de » suivi de ton nom, puis clique sur « Sélectionner cette collection ». Clique enfin sur « Sauvegarder » en bas de la fenêtre.",
+       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ». Tape « Commandes par période (SQL) ». Sous « Où souhaitez-vous enregistrer ceci ? », clique sur la collection proposée (souvent « Nos analyses »). Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de » suivi de ton nom. En bas à droite, clique sur « Sélectionner cette collection ». En bas de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder ».",
        "voir": "le titre « Commandes par période (SQL) » en haut à gauche, à la place de « Nouvelle question ».",
        "t": 352,
        "phase": 7,
@@ -21777,7 +22012,16 @@
         "ancre": "saving-questions-to-collections",
         "titre": "Sauvegarder des questions dans des collections",
         "extrait": "Rangée dans une collection, ta question pourra être ajoutée à plusieurs tableaux de bord ; la déplacer ensuite ne change rien aux tableaux de bord qui l'utilisent."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ».",
+        "Tape « Commandes par période (SQL) ».",
+        "Sous « Où souhaitez-vous enregistrer ceci ? », clique sur la collection proposée (souvent « Nos analyses »).",
+        "Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de » suivi de ton nom.",
+        "En bas à droite, clique sur « Sélectionner cette collection ».",
+        "En bas de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -22041,7 +22285,7 @@
      "etapes": [
       {
        "texte": "Ouvre une nouvelle requête SQL",
-       "clics": "En haut à droite, clique sur « + Nouveau », puis sur « Requête SQL ». Si on te demande une base, choisis « Sample Database ».",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Requête SQL ». Si une liste de bases de données s'affiche, clique sur « Sample Database ».",
        "voir": "un éditeur vide, avec « Sample Database » écrit en haut à gauche.",
        "t": 63,
        "phase": 3,
@@ -22050,11 +22294,16 @@
         "ancre": "sql-questions-versus-query-builder-questions",
         "titre": "Questions SQL ou questions du constructeur de requêtes",
         "extrait": "Si l'éditeur graphique suffit, préfère-le : ses lecteurs filtrent, joignent et explorent eux-mêmes. Les widgets de filtre servent aux questions SQL, qui n'offrent pas ces outils."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Requête SQL ».",
+        "Si une liste de bases de données s'affiche, clique sur « Sample Database »."
+       ]
       },
       {
        "texte": "Écris la requête avec la variable",
-       "clics": "Recopie dans l'éditeur. À chaque fin de ligne, si une liste de suggestions est ouverte, appuie sur Échap avant Entrée. Requête : \nSELECT COUNT(*) AS PERSONNES\nFROM PEOPLE\nWHERE SOURCE = {{source}}\nAvec un paramètre simple, tu écris toi-même « SOURCE = » devant la variable.",
+       "clics": "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT COUNT(*) AS PERSONNES\nFROM PEOPLE\nWHERE SOURCE = {{source}}",
        "voir": "un champ « Source » dans la barre grise au-dessus de l'éditeur, et le panneau « Variables et paramètres » à droite.",
        "piege": "L'éditeur ajoute parfois tout seul les accolades fermantes quand tu tapes « {{ ». Si tu vois « }}}} », efface celles en trop : il en faut exactement deux de chaque côté. Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
        "t": 67,
@@ -22064,11 +22313,14 @@
         "ancre": null,
         "titre": "Paramètres SQL de base",
         "extrait": "Une variable de base place simplement la valeur du widget dans le code : si quelqu'un saisit « Gizmo », la base reçoit WHERE category = 'Gizmo'. D'où le « SOURCE = » écrit devant la variable."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT COUNT(*) AS PERSONNES\nFROM PEOPLE\nWHERE SOURCE = {{source}}"
+       ]
       },
       {
        "texte": "Garde le type texte",
-       "clics": "Dans le panneau de droite, vérifie que « Type de variable » vaut « Texte » ; sinon, choisis-le. Sous « Les gens peuvent choisir », vérifie que « Une seule valeur » est cochée (c'est le réglage par défaut).",
+       "clics": "Dans le panneau « Variables et paramètres », à droite, regarde la liste sous « Type de variable » : elle doit afficher « Texte ». Si elle affiche autre chose, clique dessus et choisis « Texte ». Sous « Les gens peuvent choisir », vérifie que « Une seule valeur » est cochée.",
        "voir": "« Texte » sous « Type de variable » et « Une seule valeur » cochée.",
        "t": 106,
        "phase": 4,
@@ -22077,11 +22329,16 @@
         "ancre": "basic-sql-variables-offer-limited-options-for-filter-types",
         "titre": "Les variables SQL de base offrent peu de types de filtres",
         "extrait": "Le type fixe le widget : zone de saisie pour Texte ou Nombre, sélecteur de date simple pour Date. Pour un widget plus élaboré, comme un sélecteur de date dynamique, il faut un filtre de champ."
-       }
+       },
+       "gestes": [
+        "Dans le panneau « Variables et paramètres », à droite, regarde la liste sous « Type de variable » : elle doit afficher « Texte ».",
+        "Si elle affiche autre chose, clique dessus et choisis « Texte ».",
+        "Sous « Les gens peuvent choisir », vérifie que « Une seule valeur » est cochée."
+       ]
       },
       {
        "texte": "Propose une liste personnalisée",
-       "clics": "Sous « Comment les utilisateurs doivent-ils filtrer sur cette variable ? », coche « Liste déroulante », puis clique sur « Modifier » à droite. Dans la fenêtre « Valeurs sélectionnables pour Source », choisis « Liste personnalisée », tape une valeur par ligne : Affiliate, Facebook, Google, Organic, Twitter, puis clique sur « Terminé ».",
+       "clics": "Sous « Comment les utilisateurs doivent-ils filtrer sur cette variable ? », clique sur « Liste déroulante ». Sur la même ligne, à droite, clique sur « Modifier ». Dans la fenêtre « Valeurs sélectionnables pour Source », clique sur « Liste personnalisée ». Clique dans la grande zone de texte, à droite. Tape « Affiliate », appuie sur Entrée, puis fais de même pour « Facebook », « Google », « Organic » et « Twitter » : une valeur par ligne. En bas à droite de la fenêtre, clique sur « Terminé ».",
        "voir": "« Liste déroulante » cochée dans le panneau.",
        "piege": "Une faute de frappe ou une minuscule (google au lieu de Google) et la requête renvoie 0 : la base compare le texte exactement.",
        "t": 133,
@@ -22091,11 +22348,19 @@
         "ancre": "customizing-values-for-dropdown-lists-and-search-boxes",
         "titre": "Personnaliser les valeurs des listes déroulantes et des zones de recherche",
         "extrait": "« Liste personnalisée » prend une valeur par ligne, celles que tu veux. Les valeurs peuvent aussi venir d'un modèle ou d'une question, ou du champ connecté pour un filtre de champ."
-       }
+       },
+       "gestes": [
+        "Sous « Comment les utilisateurs doivent-ils filtrer sur cette variable ? », clique sur « Liste déroulante ».",
+        "Sur la même ligne, à droite, clique sur « Modifier ».",
+        "Dans la fenêtre « Valeurs sélectionnables pour Source », clique sur « Liste personnalisée ».",
+        "Clique dans la grande zone de texte, à droite.",
+        "Tape « Affiliate », appuie sur Entrée, puis fais de même pour « Facebook », « Google », « Organic » et « Twitter » : une valeur par ligne.",
+        "En bas à droite de la fenêtre, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Choisis Google puis exécute",
-       "clics": "Au-dessus de l'éditeur, clique sur le champ « Source », clique sur « Google », puis sur « Ajouter un filtre », et exécute (Ctrl + Entrée).",
+       "clics": "Au-dessus de l'éditeur, juste à droite de « Sample Database », clique sur le champ « Source ». Dans la liste, clique sur « Google ». Clique sur le bouton « Ajouter un filtre ». En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »). Sous l'éditeur, lis le grand nombre affiché.",
        "voir": "la pastille « Source: Google » au-dessus de l'éditeur, et un seul grand nombre au milieu de l'écran.",
        "t": 154,
        "phase": 5,
@@ -22104,7 +22369,14 @@
         "ancre": "setting-values-for-sql-variables",
         "titre": "Définir des valeurs pour les variables SQL",
         "extrait": "Pour donner une valeur à la variable, choisis-la dans le widget, puis réexécute la question. Tu peux aussi la passer dans l'URL, sous la forme ?nom_de_variable=valeur."
-       }
+       },
+       "gestes": [
+        "Au-dessus de l'éditeur, juste à droite de « Sample Database », clique sur le champ « Source ».",
+        "Dans la liste, clique sur « Google ».",
+        "Clique sur le bouton « Ajouter un filtre ».",
+        "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »).",
+        "Sous l'éditeur, lis le grand nombre affiché."
+       ]
       }
      ],
      "reponse": {
@@ -22145,7 +22417,7 @@
      "etapes": [
       {
        "texte": "Vide le filtre et constate l'erreur",
-       "clics": "Au-dessus de l'éditeur, retire la valeur du champ « Source » (petite croix à droite de la pastille), puis exécute.",
+       "clics": "Au-dessus de l'éditeur, sur la pastille « Source: Google », clique sur la petite croix, à droite (infobulle « Effacer »). En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »). Sous l'éditeur, lis le message d'erreur qui remplace le résultat.",
        "voir": "le message « Une erreur s’est produite dans votre requête », avec le détail « Impossible d’exécuter la requête : paramètres requis manquants » : sans valeur, la requête deviendrait WHERE SOURCE = … rien.",
        "piege": "Pas d'erreur ? « Toujours exiger une valeur » est peut-être activé dans le panneau : désactive-le, il impose une valeur par défaut.",
        "t": 159,
@@ -22155,11 +22427,16 @@
         "ancre": "requiring-a-value-for-a-filter-widget",
         "titre": "Exiger une valeur pour un widget de filtre",
         "extrait": "Autre parade que les crochets : « Toujours exiger une valeur ». Il faut alors une valeur par défaut, utilisée quand le widget est vide ; elle l'emporte même sur une clause facultative."
-       }
+       },
+       "gestes": [
+        "Au-dessus de l'éditeur, sur la pastille « Source: Google », clique sur la petite croix, à droite (infobulle « Effacer »).",
+        "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »).",
+        "Sous l'éditeur, lis le message d'erreur qui remplace le résultat."
+       ]
       },
       {
        "texte": "Entoure la clause de crochets",
-       "clics": "Dans l'éditeur, clique au tout début de la ligne WHERE et tape [[ ; puis clique à la fin de cette ligne et tape ]]. Ne retape pas {{source}} : tu perdrais les réglages de la variable. La requête devient : \nSELECT COUNT(*) AS PERSONNES\nFROM PEOPLE\n[[WHERE SOURCE = {{source}}]]",
+       "clics": "Clique dans l'éditeur. Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite. Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT COUNT(*) AS PERSONNES\nFROM PEOPLE\n[[WHERE SOURCE = {{source}}]] Dans le panneau de droite, vérifie que « Liste déroulante » est toujours cochée.",
        "voir": "la ligne [[WHERE SOURCE = {{source}}]] dans l'éditeur.",
        "piege": "Les crochets autour de la variable seule (WHERE SOURCE = [[{{source}}]]) ne marchent pas : Metabase ne retirerait que la variable, et le reste ne serait pas du SQL valide.",
        "t": 233,
@@ -22169,11 +22446,17 @@
         "ancre": null,
         "titre": "Variables facultatives",
         "extrait": "Entoure de [[ ]] toute la clause qui contient la variable : sans valeur, Metabase ignore la clause et exécute la requête comme si elle n'existait pas."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur.",
+        "Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite.",
+        "Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT COUNT(*) AS PERSONNES\nFROM PEOPLE\n[[WHERE SOURCE = {{source}}]]",
+        "Dans le panneau de droite, vérifie que « Liste déroulante » est toujours cochée."
+       ]
       },
       {
        "texte": "Exécute avec le filtre vide",
-       "clics": "Clique sur le bouton bleu avec un triangle, en bas à droite de l'éditeur (ou appuie sur Ctrl + Entrée). Après une première exécution, ce bouton devient une flèche en rond : il sert à relancer.",
+       "clics": "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »). Sous l'éditeur, lis le grand nombre affiché.",
        "voir": "un grand nombre au lieu de l'erreur : Metabase a retiré toute la clause entre crochets.",
        "t": 239,
        "phase": 7,
@@ -22182,7 +22465,11 @@
         "ancre": "your-sql-must-also-be-able-to-run-without-the-optional-clause-in--",
         "titre": "Votre SQL doit aussi pouvoir s’exécuter sans la clause facultative entre [[ ]]",
         "extrait": "Sans valeur, ce qui reste doit être du SQL valide : un WHERE laissé hors des crochets fait échouer la requête, car Metabase l'exécuterait seul, sans condition."
-       }
+       },
+       "gestes": [
+        "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »).",
+        "Sous l'éditeur, lis le grand nombre affiché."
+       ]
       }
      ],
      "reponse": {
@@ -22222,7 +22509,7 @@
      "etapes": [
       {
        "texte": "Remplace l'égalité par IN",
-       "clics": "Dans la ligne [[WHERE SOURCE = {{source}}]], sélectionne seulement le signe « = » et tape IN à sa place. Clique juste devant {{source}} et tape « ( », puis juste après {{source}} et tape « ) ». La ligne devient : \n[[WHERE SOURCE IN ({{source}})]]\nLes parenthèses autour de la variable sont obligatoires avec IN. Ne retape pas {{source}} : si la variable disparaît un instant de l'éditeur, Metabase oublie ses réglages.",
+       "clics": "Clique dans l'éditeur. Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite. Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT COUNT(*) AS PERSONNES\nFROM PEOPLE\n[[WHERE SOURCE IN ({{source}})]] Dans le panneau de droite, vérifie que « Liste déroulante » est toujours cochée.",
        "voir": "la ligne [[WHERE SOURCE IN ({{source}})]] dans l'éditeur, et toujours « Liste déroulante » cochée dans le panneau.",
        "piege": "Tu vois « IN () {{source}} » ? Si tu tapes « ( » devant un espace, l'éditeur ajoute tout seul la « ) » : efface-la. Le champ Source est devenu une simple zone de saisie ? Tu as retapé la variable : refais la liste personnalisée (mission 1, étape 4).",
        "t": 396,
@@ -22232,11 +22519,17 @@
         "ancre": "basic-variable-that-allows-people-to-select-multiple-values",
         "titre": "Variable de base permettant de sélectionner plusieurs valeurs",
         "extrait": "Pour plusieurs valeurs, écris le code de sorte qu'elles aient un sens une fois insérées : le plus courant est WHERE … IN ({{variable}}). Un filtre de champ ferait souvent mieux l'affaire."
-       }
+       },
+       "gestes": [
+        "Clique dans l'éditeur.",
+        "Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite.",
+        "Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT COUNT(*) AS PERSONNES\nFROM PEOPLE\n[[WHERE SOURCE IN ({{source}})]]",
+        "Dans le panneau de droite, vérifie que « Liste déroulante » est toujours cochée."
+       ]
       },
       {
        "texte": "Autorise plusieurs valeurs",
-       "clics": "Dans le panneau « Variables et paramètres », sous « Les gens peuvent choisir », coche « Plusieurs valeurs ».",
+       "clics": "Dans le panneau « Variables et paramètres », sous « Les gens peuvent choisir », clique sur « Plusieurs valeurs ».",
        "voir": "« Plusieurs valeurs » cochée.",
        "piege": "Le panneau est fermé ? Clique sur l'icône {x} (infobulle « Variables »), au-dessus de l'éditeur à droite.",
        "t": 398,
@@ -22246,11 +22539,14 @@
         "ancre": "basic-variable-that-allows-people-to-select-multiple-values",
         "titre": "Variable de base permettant de sélectionner plusieurs valeurs",
         "extrait": "Une fois le IN en place, règle « Les gens peuvent choisir » sur « Plusieurs valeurs » : le widget accepte alors une liste de valeurs."
-       }
+       },
+       "gestes": [
+        "Dans le panneau « Variables et paramètres », sous « Les gens peuvent choisir », clique sur « Plusieurs valeurs »."
+       ]
       },
       {
        "texte": "Choisis Facebook et Google",
-       "clics": "Au-dessus de l'éditeur, clique sur le champ « Source », coche « Facebook » et « Google », clique sur « Ajouter un filtre » (ou « Mettre à jour le filtre »), puis exécute.",
+       "clics": "Au-dessus de l'éditeur, juste à droite de « Sample Database », clique sur le champ « Source ». Dans la liste, coche « Facebook ». Coche aussi « Google ». Clique sur le bouton « Ajouter un filtre » (ou « Mettre à jour le filtre » s'il y avait déjà une valeur). En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »). Sous l'éditeur, lis le nombre affiché.",
        "voir": "la pastille « Source: 2 sélections » au-dessus de l'éditeur, et un seul nombre en résultat.",
        "piege": "Une erreur avec plusieurs valeurs ? Tu as gardé « = » : avec plusieurs valeurs, il faut IN et des parenthèses.",
        "t": 404,
@@ -22260,7 +22556,15 @@
         "ancre": "sql-in",
         "titre": "SQL IN",
         "extrait": "IN garde une ligne si sa valeur correspond à l'une des valeurs de la liste, ou d'une sous-requête : cocher deux sources revient à écrire la liste de ces deux valeurs."
-       }
+       },
+       "gestes": [
+        "Au-dessus de l'éditeur, juste à droite de « Sample Database », clique sur le champ « Source ».",
+        "Dans la liste, coche « Facebook ».",
+        "Coche aussi « Google ».",
+        "Clique sur le bouton « Ajouter un filtre » (ou « Mettre à jour le filtre » s'il y avait déjà une valeur).",
+        "En bas à droite de l'éditeur, clique sur le bouton d'exécution, avec un triangle ou une flèche en rond (infobulle « Exécuter la requête (Ctrl + entrée) »).",
+        "Sous l'éditeur, lis le nombre affiché."
+       ]
       }
      ],
      "reponse": {
@@ -22522,7 +22826,7 @@
      "etapes": [
       {
        "texte": "Ouvre le tableau de bord",
-       "clics": "Dans la barre latérale gauche, clique sur « Votre collection personnelle », puis sur le tableau de bord « Enquête sur les ventes ».",
+       "clics": "Si la barre latérale gauche est fermée, clique sur l'icône à trois traits, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ».",
        "voir": "tes cartes et, en haut, le filtre « Catégorie ».",
        "t": 24,
        "phase": 2,
@@ -22531,11 +22835,16 @@
         "ancre": "from-a-question",
         "titre": "Depuis une question",
         "extrait": "Dans la vidéo, la question SQL est enregistrée directement dans le tableau de bord : elle ne peut alors être utilisée que par ce tableau de bord. Toi, tu pars d'une question rangée dans ta collection."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale gauche est fermée, clique sur l'icône à trois traits, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes »."
+       ]
       },
       {
        "texte": "Passe en mode édition",
-       "clics": "En haut à droite, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »).",
+       "clics": "En haut à droite, clique sur l'icône en forme de crayon (infobulle « Modifier le tableau de bord »).",
        "voir": "une barre d'édition en haut de l'écran, avec « Sauvegarder » à droite.",
        "t": 28,
        "phase": 2,
@@ -22544,11 +22853,14 @@
         "ancre": "add-a-filter-or-parameter-to-a-dashboard",
         "titre": "Ajouter un filtre ou un paramètre à un tableau de bord",
         "extrait": "L'icône crayon ouvre le mode édition, où l'on ajoute et règle les filtres. Un filtre du tableau de bord doit être connecté à une carte de l'onglet actif, sinon Metabase ne l'affiche pas."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur l'icône en forme de crayon (infobulle « Modifier le tableau de bord »)."
+       ]
       },
       {
        "texte": "Ajoute la carte SQL",
-       "clics": "Dans la barre d'outils, en haut à droite, clique sur l'icône « + » (infobulle « Ajouter des questions »). Dans la barre latérale qui s'ouvre à droite, tape « Commandes par source » dans la zone de recherche en haut, puis clique sur « Commandes par source (SQL) ».",
+       "clics": "Dans la barre d'outils, en haut à droite, clique sur l'icône « + » (infobulle « Ajouter des questions »). Dans la barre latérale qui s'ouvre à droite, clique dans la zone de recherche, en haut. Tape « Commandes par source ». Dans les résultats, clique sur « Commandes par source (SQL) ».",
        "voir": "une nouvelle carte « Commandes par source (SQL) » sur le tableau de bord, dans l'onglet ouvert.",
        "t": 28,
        "phase": 2,
@@ -22557,11 +22869,17 @@
         "ancre": "adding-a-question-saved-to-a-collection",
         "titre": "Ajouter une question enregistrée dans une collection",
         "extrait": "Ajouter une question au tableau de bord ne l'y enregistre pas : elle reste dans ta collection. Une question de ta collection personnelle ne va que dans un tableau de bord de ta collection personnelle."
-       }
+       },
+       "gestes": [
+        "Dans la barre d'outils, en haut à droite, clique sur l'icône « + » (infobulle « Ajouter des questions »).",
+        "Dans la barre latérale qui s'ouvre à droite, clique dans la zone de recherche, en haut.",
+        "Tape « Commandes par source ».",
+        "Dans les résultats, clique sur « Commandes par source (SQL) »."
+       ]
       },
       {
        "texte": "Relie le filtre à la variable",
-       "clics": "En haut, clique sur le filtre « Catégorie ». Sur la nouvelle carte, sous « Colonne à filtrer », clique sur « Sélectionner... » et choisis « Categorie ».",
+       "clics": "En haut du tableau de bord, clique sur le filtre « Catégorie ». Si la carte « Commandes par source (SQL) » n'est pas visible, fais défiler le tableau de bord vers le bas. Sur cette carte, sous « Colonne à filtrer », clique sur « Sélectionner... ». Dans la liste, clique sur « Categorie ».",
        "voir": "le nom « Categorie » sur la carte SQL, comme « Product.Category » sur les autres cartes reliées.",
        "piege": "Metabase ne relie pas tout seul une carte SQL : la carte affiche d'abord « Sélectionner... ». La variable n'est pas proposée ? Vérifie dans la question que categorie est bien un « Filtre de champ » associé à Products → Category.",
        "t": 36,
@@ -22571,11 +22889,17 @@
         "ancre": "connecting-a-filter-or-parameter-widget-to-dashboard-cards",
         "titre": "Connecter un widget de filtre ou de paramètre aux cartes du tableau de bord",
         "extrait": "Pour chaque carte, indique dans sa liste déroulante ce que le filtre doit mettre à jour. Seules les cartes qui contiennent un champ pertinent peuvent être connectées."
-       }
+       },
+       "gestes": [
+        "En haut du tableau de bord, clique sur le filtre « Catégorie ».",
+        "Si la carte « Commandes par source (SQL) » n'est pas visible, fais défiler le tableau de bord vers le bas.",
+        "Sur cette carte, sous « Colonne à filtrer », clique sur « Sélectionner... ».",
+        "Dans la liste, clique sur « Categorie »."
+       ]
       },
       {
        "texte": "Sauvegarde le tableau de bord",
-       "clics": "Dans le panneau de droite, en bas, clique sur « Terminé ». Puis, en haut à droite, clique sur « Sauvegarder ».",
+       "clics": "Dans le panneau de droite, en bas, clique sur « Terminé ». En haut à droite, clique sur « Sauvegarder ».",
        "voir": "le tableau de bord en mode lecture, avec ta nouvelle carte.",
        "t": 53,
        "phase": 3,
@@ -22584,11 +22908,15 @@
         "ancre": "filtering-dashboards-with-nativesql-questions",
         "titre": "Filtrer des tableaux de bord contenant des questions natives/SQL",
         "extrait": "Ta carte SQL se relie grâce à son filtre de champ. Avec une variable simple, seuls les filtres qui sélectionnent une seule valeur seraient possibles : pas de plage de dates, par exemple."
-       }
+       },
+       "gestes": [
+        "Dans le panneau de droite, en bas, clique sur « Terminé ».",
+        "En haut à droite, clique sur « Sauvegarder »."
+       ]
       },
       {
        "texte": "Filtre sur Doohickey",
-       "clics": "Clique sur le filtre « Catégorie ». Si une catégorie est déjà cochée (le filtre garde ta dernière valeur, même après une déconnexion), décoche-la. Coche seulement « Doohickey », puis clique sur « Mettre à jour le filtre » (ou « Ajouter un filtre » si rien n'était coché).",
+       "clics": "En haut du tableau de bord, clique sur le filtre « Catégorie ». Si une catégorie est déjà cochée, clique sur sa case pour la décocher. Coche « Doohickey ». Clique sur « Mettre à jour le filtre » (ou « Ajouter un filtre » si rien n'était coché). Sur la carte « Commandes par source (SQL) », lis le nombre de commandes de la ligne « Google ».",
        "voir": "la pastille « Catégorie: Doohickey », et la carte SQL : 5 sources, Google en tête. Les autres filtres (« Total minimum », « État », « Ville ») ne touchent pas cette carte : elle n'est reliée qu'à « Catégorie ».",
        "t": 58,
        "phase": 3,
@@ -22597,7 +22925,14 @@
         "ancre": "metabase-remembers-your-last-filter-values",
         "titre": "Metabase mémorise vos dernières valeurs de filtre",
         "extrait": "Metabase garde tes dernières valeurs de filtre et les réapplique à ta prochaine visite, sans effet sur l'affichage des autres. Une icône du widget remet le filtre à son état par défaut."
-       }
+       },
+       "gestes": [
+        "En haut du tableau de bord, clique sur le filtre « Catégorie ».",
+        "Si une catégorie est déjà cochée, clique sur sa case pour la décocher.",
+        "Coche « Doohickey ».",
+        "Clique sur « Mettre à jour le filtre » (ou « Ajouter un filtre » si rien n'était coché).",
+        "Sur la carte « Commandes par source (SQL) », lis le nombre de commandes de la ligne « Google »."
+       ]
       }
      ],
      "reponse": {
@@ -22638,7 +22973,7 @@
      "etapes": [
       {
        "texte": "Ouvre le tableau de bord en édition",
-       "clics": "Dans la barre latérale gauche, clique sur « Votre collection personnelle », puis sur le tableau de bord « Enquête sur les ventes ». Puis, en haut à droite, clique sur l'icône crayon (infobulle « Modifier le tableau de bord »).",
+       "clics": "Si la barre latérale gauche est fermée, clique sur l'icône à trois traits, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ». En haut à droite, clique sur l'icône en forme de crayon (infobulle « Modifier le tableau de bord »).",
        "voir": "une barre d'édition en haut de l'écran, avec « Sauvegarder » à droite.",
        "t": 225,
        "phase": 9,
@@ -22647,11 +22982,17 @@
         "ancre": "add-a-filter-or-parameter-to-a-dashboard",
         "titre": "Ajouter un filtre ou un paramètre à un tableau de bord",
         "extrait": "En mode édition, l'icône filtre de l'en-tête ajoute un widget à tout le tableau de bord. Tu le connectes ensuite aux cartes, tu le configures, puis tu sauvegardes."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale gauche est fermée, clique sur l'icône à trois traits, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ».",
+        "En haut à droite, clique sur l'icône en forme de crayon (infobulle « Modifier le tableau de bord »)."
+       ]
       },
       {
        "texte": "Ajoute la carte par période",
-       "clics": "Dans la barre d'outils, en haut à droite, clique sur l'icône « + » (infobulle « Ajouter des questions »), tape « Commandes par période » dans la zone de recherche de la barre latérale, puis clique sur « Commandes par période (SQL) ».",
+       "clics": "Dans la barre d'outils, en haut à droite, clique sur l'icône « + » (infobulle « Ajouter des questions »). Dans la barre latérale qui s'ouvre à droite, clique dans la zone de recherche, en haut. Tape « Commandes par période ». Dans les résultats, clique sur « Commandes par période (SQL) ».",
        "voir": "la carte « Commandes par période (SQL) » sur le tableau de bord (descends si besoin : elle se place sous les autres).",
        "t": 230,
        "phase": 9,
@@ -22660,11 +23001,17 @@
         "ancre": "from-a-dashboard",
         "titre": "Depuis un tableau de bord",
         "extrait": "En mode édition, l'icône + ajoute une question existante, une nouvelle question ou une requête SQL. Une question enregistrée dans un autre tableau de bord ne peut pas être ajoutée."
-       }
+       },
+       "gestes": [
+        "Dans la barre d'outils, en haut à droite, clique sur l'icône « + » (infobulle « Ajouter des questions »).",
+        "Dans la barre latérale qui s'ouvre à droite, clique dans la zone de recherche, en haut.",
+        "Tape « Commandes par période ».",
+        "Dans les résultats, clique sur « Commandes par période (SQL) »."
+       ]
       },
       {
        "texte": "Ajoute un filtre regroupement temporel",
-       "clics": "Dans la barre d'outils en haut à droite, clique sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre »), puis, dans la liste des types, sur « Regroupement temporel ».",
+       "clics": "Dans la barre d'outils, en haut à droite, clique sur l'icône en forme d'entonnoir (infobulle « Ajouter un filtre ou un paramètre »). Dans la liste des types, clique sur « Regroupement temporel ».",
        "voir": "un nouveau filtre « Regroupement temporel » en haut, et le panneau de ses réglages à droite. Sur les autres cartes : « Aucun champ valide » ou « Ajoutez une variable à cette question… » : c'est normal.",
        "t": 235,
        "phase": 9,
@@ -22673,11 +23020,15 @@
         "ancre": "time-grouping-parameter",
         "titre": "Paramètre de regroupement temporel",
         "extrait": "Ce widget ne filtre pas les données : il change la granularité temporelle des cartes connectées, de la minute à l'année. Pour une question SQL, il faut une variable de regroupement temporel dans le code."
-       }
+       },
+       "gestes": [
+        "Dans la barre d'outils, en haut à droite, clique sur l'icône en forme d'entonnoir (infobulle « Ajouter un filtre ou un paramètre »).",
+        "Dans la liste des types, clique sur « Regroupement temporel »."
+       ]
       },
       {
        "texte": "Connecte-le à la variable periode",
-       "clics": "Sur la carte « Commandes par période (SQL) », sous « Connecter à », clique sur « Sélectionner... » et choisis « Periode ».",
+       "clics": "Si la carte « Commandes par période (SQL) » n'est pas visible, fais défiler le tableau de bord vers le bas. Sur cette carte, sous « Connecter à », clique sur « Sélectionner... ». Dans la liste, clique sur « Periode ».",
        "voir": "« Periode » affiché sur la carte.",
        "t": 239,
        "phase": 9,
@@ -22686,11 +23037,16 @@
         "ancre": "connecting-a-filter-or-parameter-widget-to-dashboard-cards",
         "titre": "Connecter un widget de filtre ou de paramètre aux cartes du tableau de bord",
         "extrait": "Seules les cartes qui contiennent un champ pertinent peuvent être connectées au widget. Pour chaque carte reliée, choisis dans sa liste ce que le widget doit mettre à jour."
-       }
+       },
+       "gestes": [
+        "Si la carte « Commandes par période (SQL) » n'est pas visible, fais défiler le tableau de bord vers le bas.",
+        "Sur cette carte, sous « Connecter à », clique sur « Sélectionner... ».",
+        "Dans la liste, clique sur « Periode »."
+       ]
       },
       {
        "texte": "Règle Mois par défaut, sauvegarde",
-       "clics": "Dans le panneau de droite, sous « Valeur par défaut », ouvre la liste « Aucune valeur par défaut » et choisis « Mois ». Clique sur « Terminé », en bas du panneau, puis sur « Sauvegarder », en haut à droite.",
+       "clics": "Dans le panneau de droite, sous « Valeur par défaut », clique sur « Aucune valeur par défaut ». Dans la liste, clique sur « Mois ». En bas du panneau de droite, clique sur « Terminé ». En haut à droite, clique sur « Sauvegarder ».",
        "voir": "le tableau de bord en lecture, la carte SQL avec une ligne par mois.",
        "piege": "Sans valeur par défaut, la carte ne serait plus regroupée du tout à l'ouverture.",
        "t": 244,
@@ -22700,11 +23056,17 @@
         "ancre": "set-a-default-filter-value",
         "titre": "Définir une valeur de filtre par défaut",
         "extrait": "La valeur par défaut est celle que voient les personnes qui chargent le tableau de bord. Elle se choisit en bas du panneau latéral du filtre, sous « Valeur par défaut »."
-       }
+       },
+       "gestes": [
+        "Dans le panneau de droite, sous « Valeur par défaut », clique sur « Aucune valeur par défaut ».",
+        "Dans la liste, clique sur « Mois ».",
+        "En bas du panneau de droite, clique sur « Terminé ».",
+        "En haut à droite, clique sur « Sauvegarder »."
+       ]
       },
       {
        "texte": "Passe au trimestre",
-       "clics": "En haut, clique sur le filtre « Regroupement temporel » et choisis « Trimestre ».",
+       "clics": "En haut du tableau de bord, clique sur le filtre « Regroupement temporel » (il affiche « Mois »). Dans la liste, clique sur « Trimestre ». En bas à droite de la carte « Commandes par période (SQL) », lis le nombre de lignes (« … lignes ») : une par trimestre.",
        "voir": "la carte SQL mise à jour, avec moins de lignes : une par trimestre (17 au lieu de 49).",
        "t": 253,
        "phase": 9,
@@ -22713,7 +23075,12 @@
         "ancre": "using-filter-widgets",
         "titre": "Utiliser les widgets de filtre",
         "extrait": "Clique sur le widget pour choisir une valeur. Ton choix ne s'applique qu'à ton propre affichage : une autre personne qui consulte le même tableau de bord ne le voit pas."
-       }
+       },
+       "gestes": [
+        "En haut du tableau de bord, clique sur le filtre « Regroupement temporel » (il affiche « Mois »).",
+        "Dans la liste, clique sur « Trimestre ».",
+        "En bas à droite de la carte « Commandes par période (SQL) », lis le nombre de lignes (« … lignes ») : une par trimestre."
+       ]
       }
      ],
      "reponse": {
@@ -22972,7 +23339,7 @@
      "etapes": [
       {
        "texte": "Écris la requête des grosses commandes",
-       "clics": "Ouvre une nouvelle requête SQL (« + Nouveau », puis « Requête SQL »), recopie puis exécute (Ctrl + Entrée). À chaque fin de ligne, si une liste de suggestions est ouverte, appuie sur Échap avant Entrée. Requête : \nSELECT PRODUCTS.CATEGORY, COUNT(*) AS COMMANDES\nFROM ORDERS\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nWHERE ORDERS.TOTAL > 100\nGROUP BY PRODUCTS.CATEGORY\nORDER BY COMMANDES DESC",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Requête SQL ». Si une liste de bases de données s'affiche, clique sur « Sample Database ». Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PRODUCTS.CATEGORY, COUNT(*) AS COMMANDES\nFROM ORDERS\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nWHERE ORDERS.TOTAL > 100\nGROUP BY PRODUCTS.CATEGORY\nORDER BY COMMANDES DESC Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur).",
        "voir": "4 lignes, une par catégorie, Widget en tête.",
        "piege": "Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
        "t": 39,
@@ -22982,11 +23349,18 @@
         "ancre": "create-a-snippet",
         "titre": "Créer un extrait",
         "extrait": "Un extrait n'a pas besoin d'être une requête complète : une jointure ou une condition WHERE suffit. Il peut même contenir des paramètres SQL ou des références à d'autres extraits."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Requête SQL ».",
+        "Si une liste de bases de données s'affiche, clique sur « Sample Database ».",
+        "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT PRODUCTS.CATEGORY, COUNT(*) AS COMMANDES\nFROM ORDERS\nJOIN PRODUCTS ON ORDERS.PRODUCT_ID = PRODUCTS.ID\nWHERE ORDERS.TOTAL > 100\nGROUP BY PRODUCTS.CATEGORY\nORDER BY COMMANDES DESC",
+        "Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur)."
+       ]
       },
       {
        "texte": "Sélectionne la condition sur le total",
-       "clics": "Dans l'éditeur, sélectionne à la souris le texte ORDERS.TOTAL > 100 (sans le mot WHERE).",
+       "clics": "Dans l'éditeur, sur la ligne « WHERE ORDERS.TOTAL > 100 », place le pointeur juste avant « ORDERS ». Maintiens le clic gauche enfoncé et glisse jusqu'après « 100 », puis relâche. Vérifie que seul « ORDERS.TOTAL > 100 » est surligné, sans le mot WHERE.",
        "voir": "ORDERS.TOTAL > 100 surligné.",
        "t": 42,
        "phase": 3,
@@ -22995,11 +23369,16 @@
         "ancre": null,
         "titre": "Extraits SQL",
         "extrait": "Les extraits servent à définir en SQL des filtres standardisés, comme les segments dans l'éditeur graphique : ta condition de « grosse commande » en est un bon exemple."
-       }
+       },
+       "gestes": [
+        "Dans l'éditeur, sur la ligne « WHERE ORDERS.TOTAL > 100 », place le pointeur juste avant « ORDERS ».",
+        "Maintiens le clic gauche enfoncé et glisse jusqu'après « 100 », puis relâche.",
+        "Vérifie que seul « ORDERS.TOTAL > 100 » est surligné, sans le mot WHERE."
+       ]
       },
       {
        "texte": "Enregistre la sélection comme extrait",
-       "clics": "Fais un clic droit sur la sélection. Dans le petit menu (« Exécuter la sélection », « Enregistrer comme extrait de code »), choisis « Enregistrer comme extrait de code ».",
+       "clics": "Fais un clic droit en plein sur le texte surligné. Dans le petit menu, clique sur « Enregistrer comme extrait de code ».",
        "voir": "une fenêtre « Créez votre nouvel extrait de code », avec ta condition déjà dedans.",
        "piege": "Le menu n'apparaît pas, ou la sélection a disparu ? Ton clic droit est tombé hors du texte surligné : resélectionne ORDERS.TOTAL > 100 et fais le clic droit en plein dessus.",
        "t": 44,
@@ -23009,11 +23388,15 @@
         "ancre": "create-a-snippet",
         "titre": "Créer un extrait",
         "extrait": "Clic droit sur la portion surlignée, puis « Enregistrer comme extrait de code ». Tu peux aussi créer un extrait en saisissant le code dans la barre latérale des extraits."
-       }
+       },
+       "gestes": [
+        "Fais un clic droit en plein sur le texte surligné.",
+        "Dans le petit menu, clique sur « Enregistrer comme extrait de code »."
+       ]
       },
       {
        "texte": "Nomme et sauvegarde l'extrait",
-       "clics": "Dans la fenêtre, sous « Donnez un nom à votre extrait de code », tape « grosses commandes », une espace, puis tes initiales en majuscules (par exemple « grosses commandes AM »). Sous « Ajouter une description », tape par exemple « Commandes de plus de 100 $ » (c'est facultatif). Clique sur « Sauvegarder ». Dans la suite, « ton extrait » désigne ce nom, avec tes initiales.",
+       "clics": "Dans la fenêtre « Créez votre nouvel extrait de code », clique dans le champ sous « Donnez un nom à votre extrait de code » (exemple grisé « Clients actuels »). Tape « grosses commandes », une espace, puis tes initiales en majuscules (par exemple « grosses commandes AM »). Clique dans le champ sous « Ajouter une description ». Tape « Commandes de plus de 100 $ » (c'est facultatif). En bas à droite de la fenêtre, clique sur « Sauvegarder ».",
        "voir": "dans l'éditeur, la balise {{snippet: grosses commandes AM}} (avec tes initiales) à la place de la condition. Le panneau de droite ne change pas.",
        "piege": "« Un extrait de code portant ce nom existe déjà » ? Les extraits sont communs à tout ton Metabase et un collègue a les mêmes initiales que toi : ajoute une lettre de plus (par exemple « grosses commandes AMA ») et garde ce nom pour la suite.",
        "t": 49,
@@ -23023,11 +23406,18 @@
         "ancre": "create-a-snippet",
         "titre": "Créer un extrait",
         "extrait": "Les noms d'extraits doivent être uniques, même par rapport aux extraits archivés : tes initiales évitent le doublon avec ceux de tes collègues."
-       }
+       },
+       "gestes": [
+        "Dans la fenêtre « Créez votre nouvel extrait de code », clique dans le champ sous « Donnez un nom à votre extrait de code » (exemple grisé « Clients actuels »).",
+        "Tape « grosses commandes », une espace, puis tes initiales en majuscules (par exemple « grosses commandes AM »).",
+        "Clique dans le champ sous « Ajouter une description ».",
+        "Tape « Commandes de plus de 100 $ » (c'est facultatif).",
+        "En bas à droite de la fenêtre, clique sur « Sauvegarder »."
+       ]
       },
       {
        "texte": "Regarde la requête complète",
-       "clics": "Au-dessus de l'éditeur, à droite, clique sur l'icône en forme d'œil (« Prévisualiser la requête »).",
+       "clics": "Au-dessus de l'éditeur, à droite, clique sur l'icône en forme d'œil (infobulle « Prévisualiser la requête »). Dans la fenêtre « Aperçu de la requête », repère ORDERS.TOTAL > 100 écrit en clair après WHERE. En haut à droite de la fenêtre « Aperçu de la requête », clique sur la croix pour la fermer.",
        "voir": "une fenêtre « Aperçu de la requête » : la requête complète envoyée à la base, avec ORDERS.TOTAL > 100 en clair à la place de la balise. Ferme-la avec la croix, en haut à droite de la fenêtre.",
        "t": 60,
        "phase": 4,
@@ -23036,11 +23426,16 @@
         "ancre": "preview-a-query-with-snippets",
         "titre": "Prévisualiser une requête contenant des extraits",
         "extrait": "Dans l'éditeur, l'extrait reste une simple balise. Seul l'œil au-dessus de l'éditeur montre la requête complète que Metabase enverra à la base, extrait substitué."
-       }
+       },
+       "gestes": [
+        "Au-dessus de l'éditeur, à droite, clique sur l'icône en forme d'œil (infobulle « Prévisualiser la requête »).",
+        "Dans la fenêtre « Aperçu de la requête », repère ORDERS.TOTAL > 100 écrit en clair après WHERE.",
+        "En haut à droite de la fenêtre « Aperçu de la requête », clique sur la croix pour la fermer."
+       ]
       },
       {
        "texte": "Exécute puis enregistre la question",
-       "clics": "Exécute (Ctrl + Entrée), puis en haut à droite, clique sur « Sauvegarder ». Dans « Nom », tape « Grosses commandes par catégorie ». Sous « Où souhaitez-vous enregistrer ceci ? », regarde la collection proposée. Si ce n'est pas déjà « Collection personnelle de » suivi de ton nom (Metabase propose souvent « Nos analyses »), clique dessus, choisis « Collection personnelle de » suivi de ton nom, puis clique sur « Sélectionner cette collection ». Clique enfin sur « Sauvegarder » en bas de la fenêtre.",
+       "clics": "Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur). En haut à droite, clique sur « Sauvegarder ». Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ». Tape « Grosses commandes par catégorie ». Sous « Où souhaitez-vous enregistrer ceci ? », clique sur la collection proposée (souvent « Nos analyses »). Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de » suivi de ton nom. En bas à droite, clique sur « Sélectionner cette collection ». En bas de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder ».",
        "voir": "le même résultat qu'à l'étape 1, puis le titre « Grosses commandes par catégorie » en haut à gauche.",
        "t": 64,
        "phase": 4,
@@ -23049,7 +23444,17 @@
         "ancre": "use-a-snippet",
         "titre": "Utiliser un extrait",
         "extrait": "À l'exécution, Metabase remplace en coulisses la balise par le SQL de l'extrait. Si tu la tapes à la main : pas d'espace entre {{ et snippet, une espace après les deux-points."
-       }
+       },
+       "gestes": [
+        "Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur).",
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ».",
+        "Tape « Grosses commandes par catégorie ».",
+        "Sous « Où souhaitez-vous enregistrer ceci ? », clique sur la collection proposée (souvent « Nos analyses »).",
+        "Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de » suivi de ton nom.",
+        "En bas à droite, clique sur « Sélectionner cette collection ».",
+        "En bas de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -23089,7 +23494,7 @@
      "etapes": [
       {
        "texte": "Écris le début de la requête",
-       "clics": "Ouvre une nouvelle requête SQL (« + Nouveau », puis « Requête SQL ») et recopie, en finissant par une espace après WHERE. À chaque fin de ligne, si une liste de suggestions est ouverte, appuie sur Échap avant Entrée. Requête : \nSELECT COUNT(*) AS GROSSES_COMMANDES\nFROM ORDERS\nWHERE ",
+       "clics": "En haut à droite, clique sur le bouton bleu « + Nouveau ». Dans le menu qui s'ouvre, clique sur « Requête SQL ». Si une liste de bases de données s'affiche, clique sur « Sample Database ». Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT COUNT(*) AS GROSSES_COMMANDES\nFROM ORDERS\nWHERE Appuie sur la barre d'espace pour laisser une espace après WHERE, le curseur au bout de la ligne.",
        "voir": "la requête inachevée, le curseur après WHERE.",
        "piege": "Deux lignes collées (par exemple « FROM ORDERSWHERE ») et une erreur « syntax error » ? L'Entrée a validé une suggestion de l'autocomplétion au lieu d'aller à la ligne : remets le retour à la ligne et relance.",
        "t": 72,
@@ -23099,7 +23504,14 @@
         "ancre": "snippets",
         "titre": "Extraits SQL",
         "extrait": "Les extraits conviennent aux jointures, filtres ou calculs qui reviennent dans de nombreuses requêtes. Un long extrait qui renvoie un résultat complet gagnerait plutôt à devenir une question enregistrée."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur le bouton bleu « + Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Requête SQL ».",
+        "Si une liste de bases de données s'affiche, clique sur « Sample Database ».",
+        "Clique dans l'éditeur, puis colle la requête (bouton « Copier » ci-dessous, puis Ctrl + V) :\nSELECT COUNT(*) AS GROSSES_COMMANDES\nFROM ORDERS\nWHERE",
+        "Appuie sur la barre d'espace pour laisser une espace après WHERE, le curseur au bout de la ligne."
+       ]
       },
       {
        "texte": "Ouvre le panneau des extraits",
@@ -23112,11 +23524,14 @@
         "ancre": "use-a-snippet",
         "titre": "Utiliser un extrait",
         "extrait": "La barre latérale des extraits permet de rechercher un extrait ; elle ne montre que ceux que tu as l'autorisation de voir."
-       }
+       },
+       "gestes": [
+        "Au-dessus de l'éditeur, à droite, clique sur l'icône {=} (infobulle « Extraits SQL »)."
+       ]
       },
       {
        "texte": "Insère l'extrait dans la requête",
-       "clics": "Dans le panneau, clique sur le nom de TON extrait : « grosses commandes » suivi de tes initiales.",
+       "clics": "Dans le panneau « Extraits de code », clique sur le nom de TON extrait : « grosses commandes » suivi de tes initiales.",
        "voir": "la balise {{snippet: grosses commandes AM}} (avec tes initiales) ajoutée après WHERE.",
        "piege": "Tu as inséré l'extrait d'un collègue (d'autres initiales) ? Efface la balise et clique sur le tien. Sinon, à la mission 3, ta question ne suivrait pas ta règle.",
        "t": 75,
@@ -23126,11 +23541,14 @@
         "ancre": "use-a-snippet",
         "titre": "Utiliser un extrait",
         "extrait": "Tu peux aussi taper {{snippet: et laisser l'autocomplétion proposer les extraits disponibles. Si l'extrait définit des alias, reprends-les dans le reste de la requête."
-       }
+       },
+       "gestes": [
+        "Dans le panneau « Extraits de code », clique sur le nom de TON extrait : « grosses commandes » suivi de tes initiales."
+       ]
       },
       {
        "texte": "Exécute puis enregistre la question",
-       "clics": "Exécute (Ctrl + Entrée), puis en haut à droite, clique sur « Sauvegarder ». Dans « Nom », tape « Nombre de grosses commandes ». Sous « Où souhaitez-vous enregistrer ceci ? », regarde la collection proposée. Si ce n'est pas déjà « Collection personnelle de » suivi de ton nom (Metabase propose souvent « Nos analyses »), clique dessus, choisis « Collection personnelle de » suivi de ton nom, puis clique sur « Sélectionner cette collection ». Clique enfin sur « Sauvegarder » en bas de la fenêtre.",
+       "clics": "Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur). En haut à droite, clique sur « Sauvegarder ». Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ». Tape « Nombre de grosses commandes ». Sous « Où souhaitez-vous enregistrer ceci ? », clique sur la collection proposée (souvent « Nos analyses »). Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de » suivi de ton nom. En bas à droite, clique sur « Sélectionner cette collection ». En bas de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder ».",
        "voir": "un seul nombre, puis le titre « Nombre de grosses commandes » en haut à gauche.",
        "t": 79,
        "phase": 5,
@@ -23139,7 +23557,17 @@
         "ancre": "why-use-snippets",
         "titre": "Pourquoi utiliser des extraits ?",
         "extrait": "Plus besoin de copier-coller la même condition : tu l'écris une fois, tu la sauvegardes en extrait et tu l'appelles selon tes besoins."
-       }
+       },
+       "gestes": [
+        "Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur).",
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "Dans la fenêtre « Enregistrer une nouvelle question », clique dans le champ « Nom ».",
+        "Tape « Nombre de grosses commandes ».",
+        "Sous « Où souhaitez-vous enregistrer ceci ? », clique sur la collection proposée (souvent « Nos analyses »).",
+        "Dans la fenêtre « Sélectionner une collection ou un tableau de bord », clique sur « Collection personnelle de » suivi de ton nom.",
+        "En bas à droite, clique sur « Sélectionner cette collection ».",
+        "En bas de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -23173,7 +23601,7 @@
      "etapes": [
       {
        "texte": "Ouvre l'extrait pour le modifier",
-       "clics": "Dans ta collection personnelle, ouvre « Nombre de grosses commandes ». L'éditeur est replié : en haut à droite, clique sur « Ouvrir l'éditeur » (écrit « OUVRIR L’ÉDITEUR »). Ouvre le panneau des extraits (icône {=}, infobulle « Extraits SQL », au-dessus de l'éditeur à droite). Passe la souris sur la ligne de TON extrait (« grosses commandes » suivi de tes initiales, pas celui d'un collègue), clique sur la petite flèche qui apparaît à droite pour la déplier, puis sur « Modifier ».",
+       "clics": "Si la barre latérale gauche est fermée, clique sur l'icône à trois traits, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur « Nombre de grosses commandes ». En haut à droite, clique sur « OUVRIR L’ÉDITEUR ». Au-dessus de l'éditeur, à droite, clique sur l'icône {=} (infobulle « Extraits SQL »). Dans le panneau « Extraits de code », passe la souris sur la ligne de TON extrait (« grosses commandes » suivi de tes initiales). Clique sur la petite flèche qui apparaît à droite de cette ligne. Sous la ligne dépliée, clique sur « Modifier ».",
        "voir": "la fenêtre « Modification de grosses commandes AM » (avec tes initiales), avec ORDERS.TOTAL > 100.",
        "t": 85,
        "phase": 6,
@@ -23182,11 +23610,21 @@
         "ancre": "edit-snippets",
         "titre": "Modifier des extraits",
         "extrait": "Dans la barre latérale des extraits, la flèche vers le bas à droite du nom, puis « Modifier », ouvrent l'extrait : tu peux changer son code, son nom et sa description."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale gauche est fermée, clique sur l'icône à trois traits, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur « Nombre de grosses commandes ».",
+        "En haut à droite, clique sur « OUVRIR L’ÉDITEUR ».",
+        "Au-dessus de l'éditeur, à droite, clique sur l'icône {=} (infobulle « Extraits SQL »).",
+        "Dans le panneau « Extraits de code », passe la souris sur la ligne de TON extrait (« grosses commandes » suivi de tes initiales).",
+        "Clique sur la petite flèche qui apparaît à droite de cette ligne.",
+        "Sous la ligne dépliée, clique sur « Modifier »."
+       ]
       },
       {
        "texte": "Passe le seuil à 120",
-       "clics": "Remplace 100 par 120, puis clique sur « Sauvegarder ».",
+       "clics": "Dans la fenêtre « Modification de grosses commandes … » (avec tes initiales), clique dans la zone du code, juste après « 100 ». Appuie trois fois sur Retour arrière pour effacer « 100 ». Tape « 120 ». En bas à droite de la fenêtre, clique sur « Sauvegarder ».",
        "voir": "la fenêtre fermée ; la balise de ta requête n'a pas changé. En haut, le titre devient « Nouvelle question » (« Démarré depuis Nombre de grosses commandes ») : inutile de sauvegarder, l'extrait est déjà enregistré.",
        "piege": "Ne modifie jamais l'extrait d'un collègue : toutes ses requêtes changeraient. Vérifie tes initiales dans le titre de la fenêtre. Teste aussi l'extrait avant de sauvegarder : une faute dedans casse toutes les requêtes qui l'utilisent.",
        "t": 92,
@@ -23196,11 +23634,17 @@
         "ancre": "edit-snippets",
         "titre": "Modifier des extraits",
         "extrait": "Un code erroné dans un extrait casse toutes les questions qui l'utilisent : teste ton code avant de le sauvegarder. Renommer un extrait, en revanche, ne casse aucune question."
-       }
+       },
+       "gestes": [
+        "Dans la fenêtre « Modification de grosses commandes … » (avec tes initiales), clique dans la zone du code, juste après « 100 ».",
+        "Appuie trois fois sur Retour arrière pour effacer « 100 ».",
+        "Tape « 120 ».",
+        "En bas à droite de la fenêtre, clique sur « Sauvegarder »."
+       ]
       },
       {
        "texte": "Relance la deuxième question",
-       "clics": "Exécute « Nombre de grosses commandes » (Ctrl + Entrée).",
+       "clics": "Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur). Sous l'éditeur, lis le nombre affiché : il doit être plus petit que 5,755.",
        "voir": "un nombre plus petit qu'avant.",
        "t": 96,
        "phase": 6,
@@ -23209,11 +23653,15 @@
         "ancre": "edit-snippets",
         "titre": "Modifier des extraits",
         "extrait": "Modifier un extrait change de nombreuses questions à la fois : toutes celles qui l'utilisent profitent du code mis à jour."
-       }
+       },
+       "gestes": [
+        "Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur).",
+        "Sous l'éditeur, lis le nombre affiché : il doit être plus petit que 5,755."
+       ]
       },
       {
        "texte": "Vérifie la première question",
-       "clics": "Dans la barre latérale gauche, clique sur « Votre collection personnelle », ouvre « Grosses commandes par catégorie » et regarde le tableau.",
+       "clics": "Si la barre latérale gauche est fermée, clique sur l'icône à trois traits, tout en haut à gauche, pour l'ouvrir. Dans la barre latérale gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur « Grosses commandes par catégorie ». Lis le tableau : 4 catégories, avec leur nombre de commandes.",
        "voir": "4 catégories, chacune avec moins de commandes qu'à la mission 1, sans que tu aies touché à cette question.",
        "t": 102,
        "phase": 6,
@@ -23222,7 +23670,13 @@
         "ancre": "why-use-snippets",
         "titre": "Pourquoi utiliser des extraits ?",
         "extrait": "Comme les segments et les métriques, les extraits garantissent un SQL exact et cohérent : une définition mise à jour dans l'extrait se répercute dans toutes les questions qui l'utilisent."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale gauche est fermée, clique sur l'icône à trois traits, tout en haut à gauche, pour l'ouvrir.",
+        "Dans la barre latérale gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur « Grosses commandes par catégorie ».",
+        "Lis le tableau : 4 catégories, avec leur nombre de commandes."
+       ]
       }
      ],
      "reponse": {
