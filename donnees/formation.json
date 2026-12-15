@@ -13626,7 +13626,7 @@
        "texte": "Pars du modèle dans une question",
        "clics": "En haut à droite, clique sur « + Nouveau », puis sur « Question ». Dans la petite liste, clique sur « Parcourir tout », puis sur « Collection personnelle de … » (ton nom) et sur « Commandes enrichies ».",
        "voir": "l'éditeur avec un seul bloc de données, « Commandes enrichies » : aucune jointure, aucun calcul.",
-       "piege": "Ta collection personnelle n'est pas dans la petite liste du début : passe par « Parcourir tout ». Ou tape Commandes enrichies dans le champ « Rechercher des tables et plus… ».",
+       "piege": "Ta collection personnelle n'est pas dans la petite liste du début : passe par « Parcourir tout ». Ou tape Commandes enrichies dans le champ « Rechercher des tables et plus... ».",
        "t": 256,
        "phase": 4,
        "doc": {
@@ -13951,7 +13951,7 @@
       {
        "texte": "Décris la colonne et choisis Devise",
        "clics": "Dans « Description », remplace le texte anglais (The total billed amount.) par : Montant payé par le client, taxes comprises, remise déduite. Clique sur le champ « Type de colonne » (il affiche « Aucun type sémantique »), puis, dans la partie « Financier », sur « Devise ».",
-       "voir": "la description remplie et « Devise » dans « Type de colonne ».",
+       "voir": "la description remplie, « Devise » dans « Type de colonne » et, juste dessous, la devise « Euro ».",
        "t": 75,
        "phase": 4,
        "doc": {
@@ -13964,7 +13964,7 @@
       {
        "texte": "Enregistre les métadonnées",
        "clics": "En haut à droite, clique sur « Enregistrer les modifications ».",
-       "voir": "le tableau du modèle, revenu en mode normal, avec l'en-tête « Total ($) ».",
+       "voir": "le tableau du modèle, revenu en mode normal, avec l'en-tête « Total (€) ».",
        "piege": "Tu quittes sans enregistrer ? Tes réglages sont perdus. Refais-les et termine bien par « Enregistrer les modifications ».",
        "t": 95,
        "phase": 4,
@@ -13984,10 +13984,10 @@
        "Total (€)",
        "Total, sans changement"
       ],
-      "attendu": 0
+      "attendu": 1
      },
      "erreurs": {
-      "1": "La base d'exemple est en dollars : Metabase affiche la devise réglée par défaut. Relis bien l'en-tête.",
+      "0": "Relis bien l'en-tête : Metabase n'affiche pas le symbole de la devise des données d'origine, mais celui de la devise réglée par défaut sur l'instance, comme pour la colonne Discount voisine.",
       "2": "Le type « Devise » n'a pas été pris en compte : rouvre « Modifier les métadonnées », vérifie le type de Total et clique sur « Enregistrer les modifications »."
      },
      "verifie": true,
@@ -14032,8 +14032,9 @@
       },
       {
        "texte": "Ajoute une description et enregistre",
-       "clics": "Dans « Description », remplace le texte anglais par : Note moyenne du produit dans le catalogue, de 1 à 5. Clique sur « Enregistrer les modifications », en haut à droite.",
+       "clics": "Dans « Description », remplace le texte anglais par : Note moyenne du produit dans le catalogue, de 1 à 5. Appuie sur Tab pour valider ton texte, puis clique sur « Enregistrer les modifications », en haut à droite.",
        "voir": "le tableau du modèle avec la colonne « Note du produit ».",
+       "piege": "Ta description a disparu après l'enregistrement ? Après avoir changé le nom, le texte tapé dans « Description » n'est retenu que si tu quittes le champ. Rouvre « Modifier les métadonnées », retape-la, appuie sur Tab, puis enregistre.",
        "t": 70,
        "phase": 4,
        "doc": {
@@ -14539,7 +14540,7 @@
       },
       {
        "texte": "Écris le taux en expression",
-       "clics": "Dans « Formule », clique sur « Nombre », puis sur « Expression personnalisée ». La zone contient Count() : remplace-le par Share([Discount] > 0). Dans le champ du nom, en bas, tape Taux de commandes remisées, puis clique sur « Mettre à jour ».",
+       "clics": "Dans « Formule », clique sur « Nombre », puis sur « Expression personnalisée ». La zone contient Count() : remplace-le par Share([Discount] > 0). Dans le champ du nom, en bas, remplace « Nombre » par Taux de commandes remisées, puis clique sur « Mettre à jour ».",
        "voir": "« Taux de commandes remisées » dans la zone « Formule », sans filtre.",
        "t": 94,
        "phase": 4,
