@@ -83,12 +83,10 @@ if APPLY:
         def lecture(cid, qui):
             if qui == "tous":
                 setp(cid, g["All Users"], "read")
-            else:                                  # lecture restreinte : groupes listés + tous les comités (contrôle croisé)
-                for gn in qui:
-                    setp(cid, g[gn], "read")
-                for c2 in g:
-                    if c2.startswith("Comité data – "):
-                        setp(cid, g[c2], "read")
+            else:                                  # lecture restreinte : groupes listés + comité du domaine + Transverse
+                for gn in qui:                     # (pas les autres comités : un modèle s'exécute pour qui lit sa collection,
+                    setp(cid, g[gn], "read")       #  quelle que soit sa connexion – constaté au tour E)
+                setp(cid, comite, "read"); setp(cid, TRANSV, "read")
         # le domaine homologué se lit d'un bloc : une métrique n'est utilisable que par qui lit son modèle
         none_all(ids[f"ref-dom-{k}"]); lecture(ids[f"ref-dom-{k}"], d.get("lecture", "tous"))
         for t, _, _ in TYPES:

@@ -33,7 +33,7 @@
     - « Métriques homologuées » (68) : les indicateurs (CA HT, nombre de ventes…), **toujours construits sur un modèle homologué** ;
     - « Questions de référence » (69) et « Tableaux de bord de référence » (70).
     En tête, épinglé : « ✅ Catalogue des indicateurs homologués » (question 171) : chaque élément, son auteur, son homologateur et son statut de contrôle.
-11. **Seul le Comité data** (Lucas Fournier, Marie Garcia) peut écrire dans le référentiel. Les autres ne peuvent ni y enregistrer ni y déplacer.
+11. **Seuls les comités data** écrivent dans le référentiel : chaque comité de domaine dans son domaine, le Comité Transverse partout (voir règle 18). Les autres ne peuvent ni y enregistrer ni y déplacer.
 12. **Circuit d'homologation** :
     a. l'auteur (un référent data) crée le modèle ou la métrique dans la Bibliothèque de son domaine (32 Commercial, 33 Finance, 34 Opérations),
        avec dans la description la **fiche** : `DÉFINITION : … | CALCUL : … | SOURCE : modèle #id | PÉRIMÈTRE : … | PROPRIÉTAIRE : … | HOMOLOGUÉ PAR : … | VERSION : 1`
@@ -71,4 +71,6 @@
     que par la Paie et les comités. Une métrique n'est utilisable que par ceux qui peuvent lire son modèle.
 23. **Croiser deux domaines** se fait dans un modèle Transverse, sur une même connexion (vues agrégées de la vitrine, ex.
     `vitrine.effectifs_par_direction`) : Metabase ne joint pas deux connexions différentes.
-24. Nouveaux responsables ou départs : l'annuaire fait foi ; la synchronisation de nuit ajoute ou retire les droits sans attendre une reconnexion.
+24. **File d'attente** : tout candidat « À HOMOLOGUER » déposé dans la Bibliothèque de son domaine apparaît la nuit suivante dans le catalogue,
+    statut « EN ATTENTE D'HOMOLOGATION », avec le nom des personnes qui peuvent l'homologuer (comité du domaine hors auteur, sinon Transverse).
+25. Nouveaux responsables ou départs : l'annuaire fait foi ; la synchronisation de nuit ajoute ou retire les droits sans attendre une reconnexion.

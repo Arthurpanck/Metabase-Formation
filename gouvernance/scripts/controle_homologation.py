@@ -120,6 +120,7 @@ cx.autocommit = True
 cur = cx.cursor()
 cur.execute("alter table vitrine.catalogue_homologation add column if not exists revision_reference int, "
             "add column if not exists domaine text, add column if not exists responsables text")
+cur.execute("delete from vitrine.catalogue_homologation where statut_controle = 'EN ATTENTE D''HOMOLOGATION'")
 cur.execute("select element_id, empreinte, revision_reference, statut_controle, type, homologue_par from vitrine.catalogue_homologation")
 registre = {r[0]: {"empreinte": r[1], "rev": r[2], "statut": r[3], "type": r[4], "homo": r[5]} for r in cur.fetchall()}
 
@@ -225,14 +226,41 @@ for t in trompeurs:
     else:
         mentions.append(f"{t[0]} {t[1]} « {t[2]} » dans « {t[3]} » ({t[4]}) : mention « homologué » hors référentiel, à vérifier")
 
+# --- file d'attente : candidats « À HOMOLOGUER » des Bibliothèques de domaine (lisible dans le catalogue) -------------
+attente = []
+for k, d in DOM.items():
+    lid = C.get("lib-" + (d.get("bibliotheque") or ""))
+    if not lid:
+        continue
+    s, items = req("GET", f"/api/collection/{lid}/items")
+    for it in (items or {}).get("data", []):
+        if it["model"] not in ("card", "dataset", "metric", "dashboard") or "HOMOLOGUER" not in (it.get("description") or "").upper():
+            continue
+        kind = "dashboard" if it["model"] == "dashboard" else "card"
+        key = it["id"] if kind == "card" else -it["id"]
+        if key in vus:
+            continue
+        typ = {"dataset": "modèle", "metric": "métrique", "dashboard": "tableau de bord"}.get(it["model"], "question")
+        obj = req("GET", f"/api/{kind}/{it['id']}")[1]
+        auteur = U.get(obj.get("creator_id"), "?")
+        resp = sorted(COMITE.get(k, set()) - {auteur}) or sorted(COMITE.get("transverse", set()) - {auteur})
+        attente.append((key, typ, it["name"], d["libelle"], auteur, ", ".join(resp)))
+        cur.execute("""insert into vitrine.catalogue_homologation (element_id,type,nom,collection,definition,auteur,statut_controle,
+            detail_controle,controle_le,domaine,responsables) values (%s,%s,%s,%s,%s,%s,'EN ATTENTE D''HOMOLOGATION',%s,now(),%s,%s)
+            on conflict (element_id) do nothing""",
+            (key, typ, it["name"], "Bibliothèque > " + d["bibliotheque"], (it.get("description") or "")[:500], auteur,
+             "à homologuer par : " + ", ".join(resp), d["libelle"], ", ".join(sorted(COMITE.get(k, set())))))
+
 ts = time.strftime("%Y-%m-%d %H:%M")
 md = [f"# Contrôle du référentiel homologué – {ts}", f"- éléments homologués : {len(lignes)}", f"- alertes : {len(alertes)}", "",
       "| Élément | Domaine | Type | Nom | Auteur | Homologué par | Statut |", "|---|---|---|---|---|---|---|"]
 md += [f"| {abs(l[0])} | {l[13] or '–'} | {l[1]} | {l[2]} | {l[5]} | {l[6]} | {l[10]} |" for l in lignes]
 md += ["", "## Alertes"] + [f"- {a}" for a in alertes]
 md += ["", "## À vérifier (information)"] + [f"- {m}" for m in mentions]
+md += ["", "## File d'attente (candidats « À HOMOLOGUER »)"] + \
+      [f"- {a[1]} {abs(a[0])} « {a[2]} » ({a[3]}, auteur {a[4]}) : à homologuer par {a[5]}" for a in attente]
 open(OUT + "controle_homologation.md", "w").write("\n".join(md))
-json.dump({"horodatage": ts, "elements": [list(map(str, l)) for l in lignes], "alertes": alertes, "a_verifier": mentions},
+json.dump({"horodatage": ts, "elements": [list(map(str, l)) for l in lignes], "alertes": alertes, "a_verifier": mentions, "attente": [list(map(str, a)) for a in attente]},
           open(OUT + "controle_homologation.json", "w"), ensure_ascii=False, indent=1)
 print("\n".join(md))
 sys.exit(1 if alertes else 0)

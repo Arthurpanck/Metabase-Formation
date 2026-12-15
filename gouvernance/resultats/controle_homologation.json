@@ -1,5 +1,5 @@
 {
- "horodatage": "2026-12-15 09:06",
+ "horodatage": "2026-12-15 09:09",
  "elements": [
   [
    "171",
@@ -17,6 +17,23 @@
    "350",
    "",
    ""
+  ],
+  [
+   "306",
+   "modèle",
+   "✅ [Modèle] Transverse – CA HT par ETP",
+   "Modèles – Transverse",
+   "DÉFINITION : CA HT par ETP par direction (CA HT des ventes de la direction divisé par son effectif). | CALCUL : somme de commercial.ventes.montant_ht / somme de vitrine.effectifs_par_direction.effectif, par direction (direction = préfixe de la délégation, ex. COM-SUD -> COM). | SOURCE : commercial.ventes et vitrine.effectifs_par_direction (même connexion) | PÉRIMÈTRE : directions présentes dans les deux sources (aujourd'hui COM uniquement) | PROPRIÉTAIRE : Lucas Fournier (référent COM-SUD) | HOM",
+   "lfournier",
+   "mgarcia",
+   "2026-12-15T09:07:27.848178Z",
+   "7e94800964fbd07b",
+   "",
+   "OK",
+   "",
+   "811",
+   "Transverse",
+   "lfournier, mgarcia"
   ],
   [
    "82",
@@ -100,23 +117,6 @@
    "OK",
    "",
    "414",
-   "Commercial",
-   "cmartin, lfournier"
-  ],
-  [
-   "316",
-   "métrique",
-   "CA par m2 d'agence",
-   "Métriques – Commercial",
-   "CA par m² d'agence (tentative, à valider)",
-   "lfournier",
-   "lfournier",
-   "2026-12-15T09:05:58.850459Z",
-   "3009a2c74f302a87",
-   "282",
-   "FICHE INCOMPLÈTE ; NOM NON PRÉFIXÉ ; AUTO-HOMOLOGATION ; DÉPENDANCE NON HOMOLOGUÉE 282",
-   "",
-   "778",
    "Commercial",
    "cmartin, lfournier"
   ],
@@ -295,13 +295,13 @@
    "métrique",
    "✅ Finance – Écart budget",
    "Métriques – Finance",
-   "DÉFINITION : écart entre réalisé et budget | CALCUL : somme de ecart | SOURCE : modèle #139 | PÉRIMÈTRE : groupe, ventilable par direction | PROPRIÉTAIRE : Julien Petit (FIN-CG) | HOMOLOGUÉ PAR : Marie Garcia (Comité Transverse, quatre yeux), contrôle 2 933 650 = 12 639 250 - 9 705 600 | VERSION : 1 | NOTE : cette métrique a été déposée et renommée dans le référentiel avant homologation (rév. 711-712) ; homologuée a posteriori après contrôle des chiffres",
+   "DÉFINITION : écart entre réalisé et budget | CALCUL : somme de ecart | SOURCE : modèle #139 | PÉRIMÈTRE : groupe, ventilable par direction | PROPRIÉTAIRE : Julien Petit (FIN-CG) | HOMOLOGUÉ PAR : Marie Garcia (Comité Transverse, quatre yeux), contrôle 2 933 650 = 12 639 250 - 9 705 600 | VERSION : 1 | NOTE : re-homologation après retrait du référentiel (rév. 711-712, nommée ✅ avant homologation)",
    "jpetit",
-   "jpetit",
-   "2026-12-15T09:05:04.414296Z",
+   "mgarcia",
+   "2026-12-15T09:07:05.907251Z",
    "a398088320cffb59",
    "139",
-   "AUTO-HOMOLOGATION",
+   "OK",
    "",
    "711",
    "Finance",
@@ -343,10 +343,7 @@
   ]
  ],
  "alertes": [
-  "métrique 316 « CA par m2 d'agence » : FICHE INCOMPLÈTE ; NOM NON PRÉFIXÉ ; AUTO-HOMOLOGATION ; DÉPENDANCE NON HOMOLOGUÉE 282",
-  "métrique 283 « ✅ Finance – Écart budget » : AUTO-HOMOLOGATION",
-  "élément 38 : SORTI DU RÉFÉRENTIEL (archivé, supprimé ou déplacé)",
-  "élément 308 : SORTI DU RÉFÉRENTIEL (archivé, supprimé ou déplacé)"
+  "élément 282 : SORTI DU RÉFÉRENTIEL (archivé, supprimé ou déplacé)"
  ],
  "a_verifier": [
   "card 225 « À CERTIFIER – réhomologation ✅ CA HT Sud (#198) » dans « Propositions – à certifier / à archiver » (mgarcia) : mention « homologué » hors référentiel, à vérifier",
@@ -356,5 +353,119 @@
   "card 199 « Essai CA homologué vs maison » dans « Atelier – COM-NORD-VENTES » (kbenali) : mention « homologué » hors référentiel, à vérifier",
   "card 206 « Nombre de ventes par délégation (homologué 176) » dans « Brouillons Sophie » (sleroy) : mention « homologué » hors référentiel, à vérifier",
   "dashboard 27 « Comité – CA homologué (brouillon Sophie) » dans « Restreint – Comité de direction » (sleroy) : mention « homologué » hors référentiel, à vérifier"
+ ],
+ "attente": [
+  [
+   "320",
+   "métrique",
+   "Loyer par ETP (Transverse, à homologuer)",
+   "Transverse",
+   "mgarcia",
+   "lfournier"
+  ],
+  [
+   "319",
+   "modèle",
+   "[Modèle] Transverse – Surface et loyer par direction et ETP",
+   "Transverse",
+   "mgarcia",
+   "lfournier"
+  ],
+  [
+   "321",
+   "métrique",
+   "Surface par ETP (Transverse, à homologuer)",
+   "Transverse",
+   "mgarcia",
+   "lfournier"
+  ],
+  [
+   "-28",
+   "tableau de bord",
+   "À HOMOLOGUER – Pilotage commercial",
+   "Commercial",
+   "cmartin",
+   "lfournier"
+  ],
+  [
+   "292",
+   "question",
+   "Finance – Budget vs réalisé par direction",
+   "Finance",
+   "jpetit",
+   "lfournier, mgarcia"
+  ],
+  [
+   "303",
+   "métrique",
+   "Finance – Masse salariale (RH)",
+   "Finance",
+   "jpetit",
+   "lfournier, mgarcia"
+  ],
+  [
+   "287",
+   "métrique",
+   "Effectif RH (proposition)",
+   "RH",
+   "mgarcia",
+   "lfournier"
+  ],
+  [
+   "288",
+   "métrique",
+   "Masse salariale RH (proposition)",
+   "RH",
+   "mgarcia",
+   "lfournier"
+  ],
+  [
+   "144",
+   "modèle",
+   "[Modèle] RH – Masse salariale par direction",
+   "RH",
+   "mgarcia",
+   "lfournier"
+  ],
+  [
+   "289",
+   "métrique",
+   "Salaire moyen RH (proposition)",
+   "RH",
+   "mgarcia",
+   "lfournier"
+  ],
+  [
+   "301",
+   "métrique",
+   "Loyer annuel HT - Immobilier",
+   "Immobilier",
+   "tnguyen",
+   "lfournier, mgarcia"
+  ],
+  [
+   "302",
+   "métrique",
+   "Loyer au m2 - Immobilier",
+   "Immobilier",
+   "tnguyen",
+   "lfournier, mgarcia"
+  ],
+  [
+   "308",
+   "question",
+   "Loyer par direction – Immobilier",
+   "Immobilier",
+   "tnguyen",
+   "lfournier, mgarcia"
+  ],
+  [
+   "294",
+   "métrique",
+   "Surface totale - Immobilier",
+   "Immobilier",
+   "tnguyen",
+   "lfournier, mgarcia"
+  ]
  ]
 }

@@ -341,8 +341,11 @@ def main():
         if s_ != 200:
             status, out = s_, card
         else:
-            body = {k: card.get(k) for k in ["dataset_query", "display", "visualization_settings", "type", "description"]}
-            body.update({"name": " ".join(args[2:]) if len(args) > 2 else card["name"] + " (copie)", "collection_id": int(args[1])})
+            body = {k: card.get(k) for k in ["dataset_query", "display", "visualization_settings", "type"]}
+            nom = " ".join(args[2:]) if len(args) > 2 else card["name"].lstrip("✅ ").strip() + " (copie)"
+            # une copie n'est jamais homologuée : pas de « ✅ », pas de fiche « HOMOLOGUÉ PAR » recopiée
+            body.update({"name": nom, "collection_id": int(args[1]),
+                         "description": f"COPIE NON HOMOLOGUÉE de #{args[0]} « {card['name']} ». Pour le chiffre officiel, utiliser #{args[0]}."})
             status, r = c.call("POST", "/api/card", body)
             out = {"card_id": r["id"], "collection_id": r.get("collection_id")} if status == 200 else r
     elif cmd == "pin":
