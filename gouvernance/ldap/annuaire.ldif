@@ -301,3 +301,9 @@ objectClass: groupOfNames
 cn: comite-data-operations
 description: Comité data – Opérations : responsables de l'homologation du domaine
 member: uid=nlambert,ou=people,dc=altair,dc=local
+
+dn: cn=comite-data-immobilier,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: comite-data-immobilier
+description: Comité data – Immobilier : responsables de l'homologation du domaine
+member: uid=tnguyen,ou=people,dc=altair,dc=local

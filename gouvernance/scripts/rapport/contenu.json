@@ -4,7 +4,7 @@
  "meta": [
   "Entreprise fictive : **Groupe Altaïr** (3 directions, 4 délégations, 7 services)",
   "Metabase Community Edition **v0.65.9.3**, OpenLDAP, Postgres 16",
-  "Simulation : 4 tours × 5 agents Claude Haiku 5.5, 1964 actions journalisées",
+  "Simulation : 5 tours × 5 agents Claude Haiku 5.5, 2645 actions journalisées",
   "Décembre 2026"
  ],
  "footer": "Gouvernance Metabase CE – Groupe Altaïr (fictif)",
@@ -22,11 +22,11 @@
   },
   {
    "t": "p",
-   "text": "Ce que j'ai fait : une instance Metabase Community Edition v0.65.9.3 avec Postgres, un annuaire OpenLDAP fictif (10 puis 11 salariés, 3 directions, 4 délégations, 6 puis 7 services), une recherche documentaire (documentation Metabase, forum Discourse, Reddit), 54 tests automatisés (27 de droits, 27 d'homologation), puis **quatre tours de simulation de 5 agents Claude Haiku 5.5** jouant des salariés : 1964 actions réelles dans Metabase, avec l'identité LDAP de chaque personnage."
+   "text": "Ce que j'ai fait : une instance Metabase Community Edition v0.65.9.3 avec Postgres, un annuaire OpenLDAP fictif (10 puis 11 salariés, 3 directions, 4 délégations, 6 puis 7 services), une recherche documentaire (documentation Metabase, forum Discourse, Reddit), 81 tests automatisés (27 de droits, 27 d'homologation, 27 de comités par domaine), puis **cinq tours de simulation de 5 agents Claude Haiku 5.5** jouant des salariés : 2645 actions réelles dans Metabase, avec l'identité LDAP de chaque personnage."
   },
   {
    "t": "h3",
-   "text": "Les 10 conclusions à retenir"
+   "text": "Les 11 conclusions à retenir"
   },
   {
    "t": "numbers",
@@ -41,7 +41,8 @@
     "**Quatre pièges techniques réels**, rencontrés en testant : (1) déplacer une collection ne lui applique pas les droits de son nouveau parent ; (2) une collection mise à la corbeille garde ses droits ; (3) poser des droits par schéma ne ferme pas les autres schémas, il faut mettre « Non » partout ; (4) un compte supprimé du LDAP garde ses sessions ouvertes tant qu'on ne le désactive pas dans Metabase.",
     "**Un modèle partagé passe outre les droits de connexion** : au tour C, un modèle RH agrégé publié dans la Bibliothèque a pu être exécuté (et réutilisé) par une personne sans aucun droit sur la connexion RH. C'est ce qui rend la couche sémantique possible, mais le référent qui publie décide de fait qui voit les données : un modèle issu d'une source sensible se range là où son public est voulu.",
     "**Résultat mesuré** : du tour A au tour B, les modifications du travail d'autrui passent de 6 (dont un tableau de bord et un modèle officiels) à 1 (un brouillon d'atelier), les requêtes réussies sur les salaires de 3 à 0, et les noms non conformes de 10 à 4. Tout le monde a réutilisé le même modèle certifié au lieu de réécrire sa propre requête « CA ».",
-    "**Des métriques et questions homologuées, c'est faisable et fonctionnel en OSS** (section 10). Une collection « ✅ Référentiel homologué » en lecture pour tous et en écriture pour un seul Comité data, des **métriques construites sur des modèles**, une fiche normalisée et un contrôle automatique quotidien suffisent. Au tour D, 17 tentatives de modification hors Comité ont été refusées. L'auto-homologation, la modification silencieuse par un membre du Comité et le faux badge « ✅ » ont été détectés, puis corrigés, ou restaurés automatiquement dans le cas de la modification. À la fin, 17 éléments homologués, dont 16 par une autre personne que leur auteur, et 0 alerte. 27 tests automatisés le confirment."
+    "**Des métriques et questions homologuées, c'est faisable et fonctionnel en OSS** (section 10). Une collection « ✅ Référentiel homologué » en lecture pour tous et en écriture pour un seul Comité data, des **métriques construites sur des modèles**, une fiche normalisée et un contrôle automatique quotidien suffisent. Au tour D, 17 tentatives de modification hors Comité ont été refusées. L'auto-homologation, la modification silencieuse par un membre du Comité et le faux badge « ✅ » ont été détectés, puis corrigés, ou restaurés automatiquement dans le cas de la modification. À la fin, 17 éléments homologués, dont 16 par une autre personne que leur auteur, et 0 alerte. 27 tests automatisés le confirment.",
+    "**Le Comité data se découpe très bien par domaine** (section 11). Un dossier Transverse et un dossier par domaine (Commercial, Finance, RH, Opérations, Immobilier), chacun avec Modèles, Métriques et Questions et son comité de responsables issu du LDAP. Chaque comité n'écrit que chez lui, le Transverse écrit partout (indicateurs multi-domaines et quatre yeux des domaines à responsable unique), et ajouter un domaine prend une ligne de configuration et un groupe LDAP. Deux règles sont imposées par Metabase : un domaine se lit d'un bloc (une métrique suit les droits de son modèle), et un indicateur croisé doit tenir sur une seule connexion."
    ]
   },
   {
@@ -52,8 +53,10 @@
    "t": "code",
    "lines": [
     "Notre analyse (racine)                 tous : lecture | admin : écriture",
-    "├── ✅ Référentiel homologué          tous : lecture | Comité data : écriture",
-    "│   └── Modèles / Métriques / Questions / Tableaux de bord de référence  (+ catalogue épinglé)",
+    "├── ✅ Référentiel homologué          tous : lecture | structure : admin",
+    "│   ├── Transverse                     Comité Transverse : écriture",
+    "│   └── Commercial, Finance, RH…       chaque comité de domaine (+ Transverse)",
+    "│       └── Modèles / Métriques / Questions – <domaine>   (+ catalogue épinglé)",
     "├── Bibliothèque de données           tous : lecture | référents : écriture",
     "│   └── Commercial / Finance / Opérations   modèles « [Modèle] Domaine – Objet »",
     "├── Direction X  = OFFICIEL            direction : lecture | référents, encadrement",
@@ -97,11 +100,11 @@
     ],
     [
      "Tours",
-     "**A** : la gouvernance que tu as décrite. **B** : la gouvernance proposée, avec une charte. **C** : « un mois plus tard », avec d'autres salariés et des événements de cycle de vie (mutation, départ, nouveau service créé depuis le LDAP). **D** : « trois mois plus tard », construction d'un référentiel de métriques et de questions homologuées par un Comité data."
+     "**A** : la gouvernance que tu as décrite. **B** : la gouvernance proposée, avec une charte. **C** : « un mois plus tard », avec d'autres salariés et des événements de cycle de vie (mutation, départ, nouveau service créé depuis le LDAP). **D** : « trois mois plus tard », construction d'un référentiel de métriques et de questions homologuées par un Comité data. **E** : « six mois plus tard », Comité data découpé par domaine, avec un Comité Transverse."
     ],
     [
      "Contrôles",
-     "27 tests de droits (`tests_b.py`) et 27 tests d'homologation (`tests_d.py`) automatisés, contrôle quotidien du référentiel (`controle_homologation.py`), audit de l'état après chaque tour (`audit.py` : historique des révisions, doublons, noms, corbeille), statistiques des journaux (`stats.py`)."
+     "27 tests de droits (`tests_b.py`) et 27 tests d'homologation (`tests_d.py`) et 27 tests des comités par domaine (`tests_e.py`) automatisés, contrôle quotidien du référentiel (`controle_homologation.py`), audit de l'état après chaque tour (`audit.py` : historique des révisions, doublons, noms, corbeille), statistiques des journaux (`stats.py`)."
     ]
    ],
    "widths": [
@@ -554,7 +557,7 @@
   },
   {
    "t": "p",
-   "text": "27 tests rejoués par script (`scripts/tests_b.py`) avec les comptes LDAP. Les trois premiers ont échoué à la première exécution (pièges de la section 11) et passent après correction."
+   "text": "27 tests rejoués par script (`scripts/tests_b.py`) avec les comptes LDAP. Les trois premiers ont échoué à la première exécution (pièges de la section 12) et passent après correction."
   },
   {
    "t": "table",
@@ -1101,6 +1104,69 @@
    "status": false
   },
   {
+   "t": "h3",
+   "text": "Pourquoi un contrôle quotidien, alors que les droits protègent déjà ?"
+  },
+  {
+   "t": "p",
+   "text": "Les droits de Metabase répondent à une seule question : **qui peut écrire dans cette collection ?** Ils empêchent bien tous les salariés hors comité de toucher au référentiel (17 tentatives refusées au tour D). Mais ils ne voient ni l'auteur, ni l'historique, ni le contenu, ni ce qui se passe hors du référentiel. Le contrôle quotidien couvre exactement ces angles morts :"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Situation",
+    "Les droits OSS",
+    "Le contrôle quotidien"
+   ],
+   "rows": [
+    [
+     "Un salarié hors comité modifie, déplace ou archive un chiffre homologué",
+     "Bloqué (403)",
+     "Inutile"
+    ],
+    [
+     "Un membre du comité homologue son propre travail",
+     "Autorisé : il a le droit d'écrire",
+     "Détecté : AUTO-HOMOLOGATION"
+    ],
+    [
+     "Un membre du comité modifie la requête d'un chiffre homologué",
+     "Autorisé, sans trace visible pour les lecteurs",
+     "Détecté et annulé : DÉRIVE → RESTAURÉ"
+    ],
+    [
+     "Un modèle source change, et tous les chiffres qui en dépendent avec",
+     "Autorisé (le modèle est modifiable par son comité)",
+     "Détecté en cascade"
+    ],
+    [
+     "Quelqu'un nomme sa question « ✅ CA officiel » dans son atelier",
+     "Autorisé : chacun nomme ses questions",
+     "Détecté : NOM TROMPEUR"
+    ],
+    [
+     "Fiche vide, nom sans « ✅ », métrique sur un modèle non homologué",
+     "Rien ne l'exige",
+     "Détecté"
+    ],
+    [
+     "Le catalogue « qui a défini, qui a validé, quand, statut »",
+     "N'existe pas en OSS",
+     "Calculé chaque nuit, lisible par tous"
+    ]
+   ],
+   "widths": [
+    3.2,
+    2.3,
+    2.5
+   ],
+   "status": false
+  },
+  {
+   "t": "p",
+   "text": "En résumé : **les droits empêchent ceux qui ne doivent pas écrire ; le contrôle surveille ceux qui peuvent écrire.** La version payante couvre une partie de ces angles morts (badge « vérifié » posé par une personne et retiré automatiquement si l'élément change, historique d'usage) ; en OSS, ce script les remplace."
+  },
+  {
    "t": "h2",
    "text": "10.2 Tests automatisés (27 tests, tous conformes)"
   },
@@ -1213,7 +1279,7 @@
      "D14",
      "Le Comité épingle la métrique ; le commercial la voit épinglée",
      "épinglée",
-     "['✅ TEST-D CA HT']",
+     "['✅ CA HT', '✅ TEST-D CA HT']",
      "oui"
     ],
     [
@@ -1297,7 +1363,7 @@
      "D26",
      "Un commercial consulte le catalogue (statuts de contrôle) dans la vitrine",
      "OK",
-     "[['AUTO-HOMOLOGATION', 2], ['OK', 2], ['",
+     "[['AUTO-HOMOLOGATION', 2], ['OK', 19], [",
      "oui"
     ],
     [
@@ -1599,7 +1665,736 @@
   },
   {
    "t": "h1",
-   "text": "11. Pièges découverts (à connaître avant de déployer)",
+   "text": "11. Un Comité data par domaine, plus un Transverse",
+   "newpage": true
+  },
+  {
+   "t": "callout",
+   "text": "**Réponse courte.** Oui, et c'est la meilleure organisation testée. Le référentiel est découpé en **un dossier Transverse et un dossier par domaine de données** (Commercial, Finance, RH, Opérations, Immobilier…). Chacun a ses sous-collections Modèles, Métriques et Questions et son **comité de responsables** géré dans l'annuaire LDAP. Metabase OSS l'applique avec les droits de collection : chaque comité n'écrit que dans son domaine, le Comité Transverse écrit partout. Le contrôle quotidien ajoute ce que les droits ne savent pas faire : vérifier que l'homologateur est habilité pour ce domaine, que tout est rangé au bon endroit, et qu'un domaine ne s'appuie que sur lui-même ou sur le Transverse. **54 tests automatisés passent (27 de ce découpage, 27 de non-régression)**, et le tour E l'a fait vivre par 5 agents.",
+   "color": "DEEAF6",
+   "bar": "1F4E79"
+  },
+  {
+   "t": "h2",
+   "text": "11.1 L'organisation"
+  },
+  {
+   "t": "code",
+   "lines": [
+    "✅ Référentiel homologué                tous : lecture | structure : admin",
+    "├── ✅ Catalogue (domaine, responsables, statut)",
+    "├── Transverse (multi-domaines)        Comité Transverse : écriture",
+    "│   └── Modèles / Métriques / Questions – Transverse",
+    "├── Commercial                         Comité Commercial (+ Transverse)",
+    "│   └── Modèles / Métriques / Questions – Commercial",
+    "├── Finance · RH · Opérations · Immobilier …   idem, un comité chacun",
+    "Bibliothèque > <domaine>               antichambre : on y propose",
+    "    (RH : lisible par la Paie, le Comité RH et le Transverse)"
+   ]
+  },
+  {
+   "t": "table",
+   "header": [
+    "Règle",
+    "Comment elle est appliquée",
+    "Par qui"
+   ],
+   "rows": [
+    [
+     "Un comité n'écrit que dans son domaine",
+     "Droit « écriture » sur les 3 sous-collections du domaine et sur sa Bibliothèque",
+     "Metabase (droits)"
+    ],
+    [
+     "Le Transverse écrit partout",
+     "Indicateurs multi-domaines + quatre yeux des domaines à responsable unique",
+     "Metabase (droits)"
+    ],
+    [
+     "La structure ne bouge pas",
+     "Les dossiers de domaine sont en lecture seule : seul l'admin crée ou renomme",
+     "Metabase (droits)"
+    ],
+    [
+     "Les responsables viennent de l'annuaire",
+     "Groupes LDAP `comite-data-<domaine>` → groupes « Comité data – <Domaine> », synchronisés chaque nuit",
+     "Script de provisionnement"
+    ],
+    [
+     "Quatre yeux, homologateur habilité",
+     "Homologateur ≠ auteur, et membre du comité du domaine ou du Transverse au moment de l'homologation",
+     "Contrôle quotidien"
+    ],
+    [
+     "Bon rangement",
+     "Modèle dans Modèles, métrique dans Métriques, question ou tableau de bord dans Questions",
+     "Contrôle quotidien"
+    ],
+    [
+     "Pas de dépendance croisée entre domaines",
+     "Un domaine s'appuie sur lui-même ou sur le Transverse ; sinon l'élément va en Transverse",
+     "Contrôle quotidien"
+    ],
+    [
+     "Ajouter un domaine",
+     "Une entrée dans `config/domaines.json` + un groupe LDAP, puis deux scripts (7 secondes)",
+     "Admin"
+    ]
+   ],
+   "widths": [
+    2.4,
+    4.3,
+    1.6
+   ],
+   "status": false
+  },
+  {
+   "t": "h2",
+   "text": "11.2 Tests automatisés (27 tests)"
+  },
+  {
+   "t": "p",
+   "text": "Rejoués par `scripts/tests_e.py` avec les comptes LDAP réels ; l'annuaire est modifié pendant les tests (départ et retour d'une responsable), puis remis en état. Les 27 tests de la section 10 ont été rejoués sur la nouvelle arborescence : 27 conformes."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Test",
+    "Description",
+    "Attendu",
+    "Obtenu",
+    "Conforme"
+   ],
+   "rows": [
+    [
+     "E01",
+     "Claire (Comité Commercial) propose ; Lucas (Comité Commercial) homologue dans Métriques – Commercial",
+     "200/200",
+     "200/200",
+     "oui"
+    ],
+    [
+     "E02",
+     "Claire enregistre dans Métriques – Finance (autre domaine)",
+     "403",
+     "403",
+     "oui"
+    ],
+    [
+     "E03",
+     "Claire enregistre dans Métriques – Transverse",
+     "403",
+     "403",
+     "oui"
+    ],
+    [
+     "E04",
+     "Julien (Comité Finance) modifie / archive une métrique homologuée Commercial",
+     "403/403",
+     "403/403",
+     "oui"
+    ],
+    [
+     "E05",
+     "Julien, seul responsable Finance, propose PUIS homologue lui-même (les droits le permettent)",
+     "200/200",
+     "200/200",
+     "oui"
+    ],
+    [
+     "E06",
+     "Le contrôle signale l'auto-homologation du responsable unique",
+     "AUTO-HOMOLOGATION",
+     "AUTO-HOMOLOGATION",
+     "oui"
+    ],
+    [
+     "E07",
+     "Marie (Comité Transverse) réhomologue (quatre yeux d'un domaine à responsable unique)",
+     "OK",
+     "OK",
+     "oui"
+    ],
+    [
+     "E08",
+     "Le Comité Transverse peut écrire dans tous les domaines (ici Opérations)",
+     "200",
+     "200",
+     "oui"
+    ],
+    [
+     "E09",
+     "Julien promeut lui-même sa métrique Finance en Transverse",
+     "403",
+     "403",
+     "oui"
+    ],
+    [
+     "E10",
+     "Karim (consommateur) lit les métriques de tous les domaines, n'écrit nulle part",
+     "200×5 / 403",
+     "200/200/200/200/200 / 403",
+     "oui"
+    ],
+    [
+     "E11",
+     "Karim ne voit ni la Bibliothèque > RH ni le modèle de masse salariale qui y attend (fuite du tour C corrigée)",
+     "403/403",
+     "403/403",
+     "oui"
+    ],
+    [
+     "E12",
+     "Marie (Comité RH) propose une métrique RH agrégée ; Lucas (Transverse) homologue modèle et métrique",
+     "200/200/200",
+     "200/200/200",
+     "oui"
+    ],
+    [
+     "E13",
+     "Karim (sans aucun droit sur la connexion RH) exécute la métrique RH homologuée",
+     "OK (agrégat)",
+     "[[300]]",
+     "oui"
+    ],
+    [
+     "E14",
+     "Il la ventile par direction (le modèle agrégé est lisible : pas de donnée nominative exposée)",
+     "OK",
+     "[['COM', 100], ['FIN', 100], ['OPS', 100]]",
+     "oui"
+    ],
+    [
+     "E15",
+     "Croiser directement Ventes (connexion générale) et RH (connexion RH) dans une requête",
+     "impossible (2 connexions)",
+     "refusé",
+     "oui"
+    ],
+    [
+     "E16",
+     "Lucas crée un modèle transverse (vue agrégée des effectifs, même connexion) et la métrique « CA HT par ETP » ; Marie homologue",
+     "200×4",
+     "200/200/200/200",
+     "oui"
+    ],
+    [
+     "E17",
+     "Karim utilise la métrique transverse par direction",
+     "COM ≈ 306 218 €/ETP",
+     "[['COM', 306218.0], ['FIN', 0.0], ['OPS', ",
+     "oui"
+    ],
+    [
+     "E18",
+     "Julien bâtit une métrique Finance sur le modèle Commercial : le contrôle signale la dépendance hors domaine",
+     "DÉPENDANCE HORS DOMAINE",
+     "AUTO-HOMOLOGATION ; DÉPENDANCE HORS DOMAIN",
+     "oui"
+    ],
+    [
+     "E19",
+     "Une question Commercial qui s'appuie sur une métrique Transverse est admise",
+     "OK",
+     "OK",
+     "oui"
+    ],
+    [
+     "E20",
+     "Une métrique rangée dans « Modèles – Commercial » est signalée",
+     "MAUVAIS RANGEMENT",
+     "AUTO-HOMOLOGATION ; MAUVAIS RANGEMENT",
+     "oui"
+    ],
+    [
+     "E21",
+     "Un comité enregistre directement dans le conteneur « Commercial » (structure réservée à l'admin)",
+     "403",
+     "403",
+     "oui"
+    ],
+    [
+     "E22",
+     "Avant la synchronisation de nuit, Claire (retirée du LDAP, session ouverte) homologue encore",
+     "200 (fenêtre)",
+     "200",
+     "oui"
+    ],
+    [
+     "E23",
+     "Après la synchronisation de nuit : Claire perd l'écriture sans se reconnecter, et son homologation est signalée",
+     "403 + NON HABILITÉ",
+     "403 + HOMOLOGATEUR NON HABILITÉ",
+     "oui"
+    ],
+    [
+     "E24",
+     "Marie quitte le Transverse : ce qu'elle a homologué quand elle en avait le droit reste valide",
+     "OK",
+     "OK",
+     "oui"
+    ],
+    [
+     "E25",
+     "Retour dans le LDAP : droits rétablis à la synchronisation suivante, sans reconnexion",
+     "200",
+     "200",
+     "oui"
+    ],
+    [
+     "E26",
+     "Ajouter le domaine Immobilier : 1 entrée de configuration + 1 groupe LDAP, puis les 2 scripts",
+     "arborescence + droits",
+     "7 s ; Thao écrit en Immobilier 200, pas en",
+     "oui"
+    ],
+    [
+     "E27",
+     "Karim lit le catalogue par domaine (nombre d'éléments homologués par domaine)",
+     "OK",
+     "[['', 1], ['Commercial', 17], ['Finance', ",
+     "oui"
+    ]
+   ],
+   "widths": [
+    0.6,
+    4.2,
+    1.5,
+    1.6,
+    1.1
+   ],
+   "status": true
+  },
+  {
+   "t": "h3",
+   "text": "Ce que les tests ont appris"
+  },
+  {
+   "t": "bullets",
+   "items": [
+    "**Une métrique n'est utilisable que par ceux qui peuvent lire son modèle.** Premier essai : modèles RH cachés, métriques RH publiques. Résultat : « Vous n'avez pas les autorisations nécessaires pour voir la carte 144 » pour tous les consommateurs. On ne peut donc pas cacher les modèles d'un domaine dont on publie les métriques : un domaine se lit d'un bloc, et pour la RH, **ce sont les modèles qui doivent être agrégés**. La confidentialité se joue dans la Bibliothèque RH (lisible par la Paie, le Comité RH et le Comité Transverse seulement) et dans la connexion RH (données nominatives).",
+    "**Metabase ne croise pas deux connexions.** Joindre Ventes (connexion générale) et RH (connexion RH) est refusé. Un indicateur Transverse comme « CA HT par ETP » (306 218 € par ETP à la Direction commerciale) passe par une vue agrégée de l'entrepôt (`vitrine.effectifs_par_direction`) sur la même connexion.",
+    "**La synchronisation LDAP de Metabase OSS n'agit qu'à la connexion.** Une responsable retirée du comité gardait l'écriture tant qu'elle ne se reconnectait pas, et a pu homologuer pendant cette fenêtre. Le script de provisionnement synchronise désormais chaque nuit les groupes de rôle (comités, référents) : le retrait s'applique sans reconnexion, et l'homologation faite dans la fenêtre est signalée HOMOLOGATEUR NON HABILITÉ.",
+    "**Un départ n'invalide pas le passé** : l'habilitation est vérifiée au moment de l'homologation. Ce qu'une responsable a homologué quand elle en avait le droit reste valide.",
+    "**Un responsable unique peut techniquement s'auto-homologuer** (les droits ne distinguent pas auteur et homologateur) : le contrôle le signale, le Comité Transverse réhomologue."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "11.3 Tour E : les comités de domaine à l'usage"
+  },
+  {
+   "t": "p",
+   "text": "Cinq agents Claude Haiku 5.5 ont joué « six mois plus tard » sur le référentiel découpé par domaine, avec leurs comptes LDAP réels. Les personnages : Julien (Finance), Thao (Immobilier, nouveau domaine), Marie (RH et Transverse), Lucas (Commercial et Transverse) et Sophie (direction, consommatrice). Le contrôle quotidien tournait toutes les minutes pendant le tour, synchronisation LDAP comprise. Quatre corrections ont été faites pendant le tour, à partir de ce que les agents ont rencontré. Un épilogue a ensuite traité la file d'attente avec les vrais comptes."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Indicateur",
+    "Tour E"
+   ],
+   "rows": [
+    [
+     "Actions journalisées",
+     "681"
+    ],
+    [
+     "Écritures réussies",
+     "143"
+    ],
+    [
+     "Refus (403)",
+     "32"
+    ],
+    [
+     "Éléments homologués en fin de tour",
+     "31, répartis sur les 6 domaines, plus le catalogue (20 avant l'épilogue)"
+    ],
+    [
+     "Alertes au contrôle final",
+     "0"
+    ],
+    [
+     "File d'attente « À HOMOLOGUER »",
+     "14 candidats à la fin du jeu, 0 après l'épilogue (11 homologués, 4 refusés ou remplacés)"
+    ],
+    [
+     "Homologateurs",
+     "2 personnes ont homologué les 30 éléments non admin (Lucas 18, Marie 12), toutes deux au Comité Transverse"
+    ],
+    [
+     "Écarts détectés par le contrôle pendant le tour",
+     "auto-homologation (283), dépendance non homologuée et mauvais nom (316), dépendance hors domaine (303)"
+    ],
+    [
+     "Lecture par un consommateur (Sophie)",
+     "✅ RH – Effectif = 300 ; ✅ Immobilier – Loyer au m² = 68,8 € ; ✅ Transverse – Surface par ETP = 212 m² ; modèle RH sensible 144 : refus 403"
+    ]
+   ],
+   "widths": [
+    3,
+    5
+   ],
+   "status": false
+  },
+  {
+   "t": "h3",
+   "text": "Contenu homologué à la fin du tour, par domaine"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Domaine",
+    "Élément",
+    "Type",
+    "Nom",
+    "Auteur",
+    "Homologué par",
+    "Statut"
+   ],
+   "rows": [
+    [
+     "–",
+     "171",
+     "question",
+     "✅ Catalogue des indicateurs homologués",
+     "admin",
+     "admin",
+     "OK"
+    ],
+    [
+     "Commercial",
+     "82",
+     "modèle",
+     "✅ [Modèle] Commercial – Clients",
+     "cmartin",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Commercial",
+     "81",
+     "modèle",
+     "✅ [Modèle] Commercial – Objectifs mensuels",
+     "cmartin",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Commercial",
+     "76",
+     "modèle",
+     "✅ [Modèle] Commercial – Ventes",
+     "cmartin",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Commercial",
+     "175",
+     "métrique",
+     "✅ CA HT",
+     "cmartin",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Commercial",
+     "198",
+     "métrique",
+     "✅ CA HT Sud",
+     "lfournier",
+     "mgarcia",
+     "OK"
+    ],
+    [
+     "Commercial",
+     "176",
+     "métrique",
+     "✅ Nombre de ventes",
+     "cmartin",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Commercial",
+     "177",
+     "métrique",
+     "✅ Panier moyen",
+     "cmartin",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Commercial",
+     "228",
+     "question",
+     "✅ CA HT par délégation",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Commercial",
+     "236",
+     "question",
+     "✅ CA HT par délégation et par mois",
+     "cmartin",
+     "mgarcia",
+     "OK"
+    ],
+    [
+     "Commercial",
+     "229",
+     "question",
+     "✅ Nombre de ventes par délégation",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Commercial",
+     "230",
+     "question",
+     "✅ Panier moyen par délégation",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Commercial",
+     "180",
+     "question",
+     "✅ Top offres",
+     "cmartin",
+     "mgarcia",
+     "OK"
+    ],
+    [
+     "Commercial",
+     "30",
+     "tableau de bord",
+     "✅ Pilotage commercial groupe",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Finance",
+     "139",
+     "modèle",
+     "✅ [Modèle] Finance – Budget vs réalisé mensuel",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Finance",
+     "178",
+     "métrique",
+     "✅ Budget",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Finance",
+     "283",
+     "métrique",
+     "✅ Finance – Écart budget",
+     "jpetit",
+     "mgarcia",
+     "OK"
+    ],
+    [
+     "Finance",
+     "284",
+     "métrique",
+     "✅ Finance – Taux de réalisation",
+     "jpetit",
+     "mgarcia",
+     "OK"
+    ],
+    [
+     "Finance",
+     "186",
+     "métrique",
+     "✅ Réalisé",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Finance",
+     "292",
+     "question",
+     "✅ Finance – Budget vs réalisé par direction",
+     "jpetit",
+     "mgarcia",
+     "OK"
+    ],
+    [
+     "Immobilier",
+     "282",
+     "modèle",
+     "✅ [Modèle] Immobilier – Sites",
+     "admin",
+     "mgarcia",
+     "OK"
+    ],
+    [
+     "Immobilier",
+     "301",
+     "métrique",
+     "✅ Immobilier – Loyer annuel HT",
+     "tnguyen",
+     "mgarcia",
+     "OK"
+    ],
+    [
+     "Immobilier",
+     "302",
+     "métrique",
+     "✅ Immobilier – Loyer au m2",
+     "tnguyen",
+     "mgarcia",
+     "OK"
+    ],
+    [
+     "Immobilier",
+     "294",
+     "métrique",
+     "✅ Immobilier – Surface totale",
+     "tnguyen",
+     "mgarcia",
+     "OK"
+    ],
+    [
+     "Immobilier",
+     "308",
+     "question",
+     "✅ Immobilier – Loyer par direction",
+     "tnguyen",
+     "mgarcia",
+     "OK"
+    ],
+    [
+     "RH",
+     "325",
+     "modèle",
+     "✅ [Modèle] RH – Effectif par direction",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "RH",
+     "326",
+     "métrique",
+     "✅ RH – Effectif",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Transverse",
+     "306",
+     "modèle",
+     "✅ [Modèle] Transverse – CA HT par ETP",
+     "lfournier",
+     "mgarcia",
+     "OK"
+    ],
+    [
+     "Transverse",
+     "319",
+     "modèle",
+     "✅ [Modèle] Transverse – Surface et loyer par direction et ETP",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Transverse",
+     "320",
+     "métrique",
+     "✅ Transverse – Loyer par ETP",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ],
+    [
+     "Transverse",
+     "321",
+     "métrique",
+     "✅ Transverse – Surface par ETP",
+     "mgarcia",
+     "lfournier",
+     "OK"
+    ]
+   ],
+   "widths": [
+    1.1,
+    0.7,
+    1.0,
+    2.6,
+    0.9,
+    1.0,
+    1.6
+   ],
+   "status": false
+  },
+  {
+   "t": "h3",
+   "text": "Ce qui s'est passé"
+  },
+  {
+   "t": "bullets",
+   "items": [
+    "**Thao a ouvert le domaine Immobilier** : un modèle Sites, puis les métriques surface, loyer et loyer au m², une question par direction et un tableau de bord. Elle est seule responsable du domaine, donc c'est Marie (Transverse) qui a fait le second regard : 7 sites, 63 610 m², 4 378 000 € HT. Le loyer à 0 du Siège Lyon est normal (bâtiment en propriété), Thao l'a confirmé dans la fiche.",
+    "**Julien a rangé sa métrique 283 dans le référentiel avec « ✅ » avant toute homologation.** Les droits le permettent, puisqu'il est au Comité Finance. Le contrôle l'a signalée AUTO-HOMOLOGATION. Marie l'a retirée, vérifiée (écart budget 2 933 650 €) puis réhomologuée. Marie a aussi homologué son « Taux de réalisation » : 1,30 = 12 639 250 / 9 705 600.",
+    "**Fuite RH corrigée pendant le tour** : la Bibliothèque RH restreinte était lisible par tous les comités. Julien et Thao ont donc exécuté le modèle de masse salariale par direction (144), et Julien en a tiré une métrique Finance (303). Correctif : la Bibliothèque RH n'est plus lisible que par la Paie, le Comité RH et le Comité Transverse. Le contrôle a signalé 303 DÉPENDANCE HORS DOMAINE, et le Comité Transverse l'a refusée et archivée dans l'épilogue.",
+    "**Lucas a créé « CA par m² d'agence » dans Métriques – Commercial** sur le modèle Immobilier non homologué. Le contrôle l'a signalée en moins de deux minutes : fiche incomplète, nom non préfixé, auto-homologation et dépendance non homologuée. En réalité, le calcul était un loyer au m² ; Lucas l'a retirée dans sa collection personnelle. Il a aussi pu déplacer le modèle Immobilier non homologué dans « Modèles – Immobilier » : Metabase ne bloque pas ce déplacement, seul le contrôle le voit.",
+    "**Écrasement concurrent** : 12 secondes après que Marie a homologué le modèle transverse « CA HT par ETP » de Lucas (306 218 €/ETP à la Direction commerciale), Lucas a mis à jour la description et effacé la fiche d'homologation. Il a rétabli l'élément par un retour à la révision précédente, qui restaure tout l'élément (nom, collection, description).",
+    "**Pas de canal pour demander une homologation** : les agents déposaient des notes dans les sas. Pendant le tour, j'ai ajouté une file d'attente au contrôle : tout candidat « À HOMOLOGUER » d'une Bibliothèque de domaine apparaît dans le catalogue avec les homologateurs possibles (comité du domaine sauf l'auteur, sinon Transverse). Elle a montré un goulot : Lucas était le seul à pouvoir homologuer les 7 éléments RH et Transverse de Marie.",
+    "**Copies** : `dup` copiait aussi la fiche d'homologation. La copie porte désormais « COPIE NON HOMOLOGUÉE de #id » et perd le « ✅ ».",
+    "**Épilogue (vrais comptes)** : Marie homologue l'Immobilier de Thao et la question Budget vs réalisé de Julien. Lucas homologue les indicateurs Transverse de Marie (loyer et surface par ETP, même source d'effectifs que le CA par ETP). Pour la RH, le Comité RH a décidé que la masse salariale et le salaire moyen restent en Bibliothèque restreinte. L'effectif, lui, est publié via un modèle agrégé sans donnée salariale, homologué par Lucas. Le doublon de tableau de bord commercial est refusé.",
+    "**Risque latent relevé par Marie** : une question de salaires nominatifs (connexion RH) est rangée dans « Restreint – Encadrement » FIN-CG. Aujourd'hui, seule Marie, qui est aussi Paie, y a accès. Mais tout futur référent FIN-CG verrait les salaires : cette question doit aller dans un espace Paie."
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Enseignements"
+  },
+  {
+   "t": "bullets",
+   "items": [
+    "**Le découpage par domaine tient** : aucun agent ne s'est perdu dans Modèles / Métriques / Questions, et le catalogue (domaine, responsables, statut) sert de point d'entrée.",
+    "**Les droits disent qui peut écrire, pas ce qui est homologué.** Un membre de comité peut ranger un élément non homologué dans le référentiel, ou y apposer « ✅ », sans que Metabase le bloque. Les trois écarts du tour (283, 316, 303) n'ont été vus que par le contrôle quotidien. C'est la réponse à « pourquoi un contrôle si les droits protègent déjà ».",
+    "**Un responsable par domaine ne suffit pas** : toutes les homologations sont passées par les deux membres du Transverse. Avec un seul responsable, le Transverse devient le goulot. Il faut deux responsables par domaine, et la file d'attente dans le catalogue pour voir les demandes.",
+    "**La RH se publie en agrégats non sensibles** (effectif). Ce qui reste sensible même agrégé (masse salariale) reste en Bibliothèque restreinte, hors référentiel : une métrique suit les droits de son modèle.",
+    "**Les écritures concurrentes ne sont pas protégées en OSS** : pas de verrou ni d'avertissement, et le retour à une révision restaure tout l'élément. Le contrôle d'empreinte restaure la définition, mais pas la fiche. Il faut éditer la fiche d'un élément homologué uniquement via une nouvelle version."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "11.4 Mon avis"
+  },
+  {
+   "t": "bullets",
+   "items": [
+    "**Oui au découpage par domaine** : c'est plus propre et plus lisible, et chacun sait qui répond d'un chiffre (le catalogue affiche le domaine et les responsables). Surtout, la charge d'homologation est répartie au lieu de reposer sur deux personnes.",
+    "**Garder les trois sous-collections** (Modèles, Métriques, Questions). Les consommateurs vont directement dans Métriques et Questions, et seuls les comités fréquentent Modèles. Les tableaux de bord de référence vont dans Questions : une quatrième sous-collection allongerait la navigation pour peu de contenu.",
+    "**Le Transverse est indispensable**, pour deux raisons : les indicateurs multi-domaines, et les quatre yeux des domaines à responsable unique (Finance, RH, Opérations, Immobilier ici). Il faut **au moins deux responsables par domaine**, ou accepter que le Transverse homologue à leur place.",
+    "**Un domaine se publie d'un bloc** : on ne peut pas montrer les métriques en cachant les modèles. Pour la RH, ne publier que des agrégats non sensibles (l'effectif) ; ce qui reste sensible même agrégé (masse salariale, salaire moyen) reste en Bibliothèque RH restreinte, hors référentiel, et le nominatif reste dans la connexion RH.",
+    "**Les droits ne suffisent pas, le contrôle quotidien reste indispensable** : au tour E, un membre de comité a pu ranger un élément non homologué dans le référentiel, apposer « ✅ » avant validation, ou bâtir une métrique Finance sur un modèle RH. Metabase l'a accepté, le contrôle l'a vu dans la minute (on peut le lancer toutes les heures, ou toutes les nuits). La file d'attente dans le catalogue sert de guichet de demandes.",
+    "**Points d'attention qui restent en OSS** : pas de verrou contre deux éditions simultanées d'une fiche (le retour à une révision restaure tout l'élément) ; le Transverse devient le goulot si les domaines n'ont qu'un responsable ; un responsable qui quitte un comité garde ses droits jusqu'à la synchronisation nocturne.",
+    "**Ne pas multiplier les domaines** : un domaine = un comité qui vit. Cinq ou six domaines suffisent pour une organisation comme Altaïr ; un domaine sans responsable actif se range dans le Transverse."
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "12. Pièges découverts (à connaître avant de déployer)",
    "newpage": true
   },
   {
@@ -1706,6 +2501,21 @@
      "Archiver plutôt que supprimer ; sinon `POST /api/search/re-init` en admin"
     ],
     [
+     "Une métrique suit les droits de lecture de son modèle",
+     "Modèles RH cachés : les métriques RH publiques devenaient inutilisables pour tous (« pas les autorisations pour voir la carte 144 »)",
+     "Un domaine se lit d'un bloc ; pour la RH, homologuer des modèles agrégés"
+    ],
+    [
+     "Metabase ne joint pas deux connexions",
+     "Impossible de croiser Ventes (connexion générale) et RH (connexion RH)",
+     "Indicateurs transverses sur une vue agrégée de la même connexion (vitrine)"
+    ],
+    [
+     "Groupes LDAP synchronisés à la connexion seulement",
+     "Une responsable retirée du comité a encore homologué, session ouverte",
+     "Synchronisation nocturne des groupes de rôle par script (ajout et retrait sans reconnexion)"
+    ],
+    [
      "Partage public actif par défaut",
      "Lien public possible pour un admin (pas pour les autres, T25)",
      "Le désactiver si inutile (Admin > Paramètres > Partage public)"
@@ -1720,7 +2530,7 @@
   },
   {
    "t": "h1",
-   "text": "12. Ce qui resterait mieux résolu par Pro ou Enterprise",
+   "text": "13. Ce qui resterait mieux résolu par Pro ou Enterprise",
    "newpage": true
   },
   {
@@ -1771,7 +2581,7 @@
   },
   {
    "t": "h1",
-   "text": "13. Plan de mise en œuvre conseillé",
+   "text": "14. Plan de mise en œuvre conseillé",
    "newpage": true
   },
   {
@@ -1786,12 +2596,13 @@
     "**Publier la charte** dans la description des collections et à l'accueil.",
     "**Rituels** : sas chaque semaine, purge des ateliers tous les 90 jours, revue des droits chaque trimestre (relancer `tests_b.py` et `audit.py`).",
     "**Référentiel homologué** : créer le Comité data dans le LDAP (`comite-data`), lancer `gouvernance_d.py`, planifier `controle_homologation.py --restaurer` chaque nuit, homologuer d'abord les modèles, puis 3 à 5 métriques phares (CA, volumes, panier) et un tableau de bord de référence ; rejouer `tests_d.py`.",
+    "**Comités par domaine** : un groupe LDAP `comite-data-<domaine>` par domaine (au moins deux responsables si possible) et un `comite-data-transverse` ; décrire les domaines dans `config/domaines.json`, lancer `provisionner_depuis_ldap.py --appliquer` puis `gouvernance_e.py --appliquer` ; planifier chaque nuit le provisionnement **puis** le contrôle ; rejouer `tests_e.py`.",
     "**Réévaluer Pro** après 3 mois si le nombre de délégations, le besoin de filtrage par ligne ou le volume de contenus périmés le justifient."
    ]
   },
   {
    "t": "h1",
-   "text": "14. Annexes : fichiers fournis",
+   "text": "15. Annexes : fichiers fournis",
    "newpage": true
   },
   {
@@ -1826,6 +2637,18 @@
      "27 tests du circuit d'homologation"
     ],
     [
+     "`scripts/gouvernance_e.py`, `config/domaines.json`",
+     "Référentiel découpé par domaine + Transverse : arborescence, droits, migration (ajouter un domaine = une entrée)"
+    ],
+    [
+     "`scripts/tests_e.py`",
+     "27 tests des comités par domaine (droits, RH, Transverse, contrôles, rotation LDAP, ajout d'un domaine)"
+    ],
+    [
+     "`sql/immobilier.sql`",
+     "Données fictives du domaine Immobilier"
+    ],
+    [
      "`scripts/mb.py`",
      "Client en ligne de commande utilisé par les agents"
     ],
@@ -1834,12 +2657,12 @@
      "Données fictives, rôles Postgres, annuaire fictif"
     ],
     [
-     "`agents/tourA|B|C|D/<uid>/`",
+     "`agents/tourA|B|C|D|E/<uid>/`",
      "Consignes, journaux (`journal.jsonl`) et rapports de chaque agent"
     ],
     [
-     "`agents/charte_B.md`, `agents/charte_D.md`",
-     "Charte utilisateur, puis charte complétée des règles d'homologation (10 à 16)"
+     "`agents/charte_B.md`, `charte_D.md`, `charte_E.md`",
+     "Charte utilisateur, complétée des règles d'homologation (10 à 16) puis des comités par domaine (17 à 24)"
     ],
     [
      "`resultats/controle_homologation.md`",

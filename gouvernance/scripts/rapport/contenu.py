@@ -423,7 +423,7 @@ code("✅ Référentiel homologué                tous : lecture | structure : a
      "│   └── Modèles / Métriques / Questions – Commercial",
      "├── Finance · RH · Opérations · Immobilier …   idem, un comité chacun",
      "Bibliothèque > <domaine>               antichambre : on y propose",
-     "    (RH : lisible par la Paie et les comités seulement)")
+     "    (RH : lisible par la Paie, le Comité RH et le Transverse)")
 tab(["Règle", "Comment elle est appliquée", "Par qui"], [
     ["Un comité n'écrit que dans son domaine", "Droit « écriture » sur les 3 sous-collections du domaine et sur sa Bibliothèque", "Metabase (droits)"],
     ["Le Transverse écrit partout", "Indicateurs multi-domaines + quatre yeux des domaines à responsable unique", "Metabase (droits)"],
@@ -444,7 +444,7 @@ h3("Ce que les tests ont appris")
 ul("**Une métrique n'est utilisable que par ceux qui peuvent lire son modèle.** Premier essai : modèles RH cachés, métriques RH publiques. "
    "Résultat : « Vous n'avez pas les autorisations nécessaires pour voir la carte 144 » pour tous les consommateurs. On ne peut donc pas cacher les "
    "modèles d'un domaine dont on publie les métriques : un domaine se lit d'un bloc, et pour la RH, **ce sont les modèles qui doivent être agrégés**. "
-   "La confidentialité se joue dans la Bibliothèque RH (candidats lisibles par la Paie seulement) et dans la connexion RH (données nominatives).",
+   "La confidentialité se joue dans la Bibliothèque RH (lisible par la Paie, le Comité RH et le Comité Transverse seulement) et dans la connexion RH (données nominatives).",
    "**Metabase ne croise pas deux connexions.** Joindre Ventes (connexion générale) et RH (connexion RH) est refusé. Un indicateur Transverse comme "
    "« CA HT par ETP » (306 218 € par ETP à la Direction commerciale) passe par une vue agrégée de l'entrepôt (`vitrine.effectifs_par_direction`) sur la même connexion.",
    "**La synchronisation LDAP de Metabase OSS n'agit qu'à la connexion.** Une responsable retirée du comité gardait l'écriture tant qu'elle ne se "
@@ -479,8 +479,15 @@ ul("**Oui au découpage par domaine** : c'est plus propre et plus lisible, et ch
    "les comités fréquentent Modèles. Les tableaux de bord de référence vont dans Questions : une quatrième sous-collection allongerait la navigation pour peu de contenu.",
    "**Le Transverse est indispensable**, pour deux raisons : les indicateurs multi-domaines, et les quatre yeux des domaines à responsable unique "
    "(Finance, RH, Opérations, Immobilier ici). Il faut **au moins deux responsables par domaine**, ou accepter que le Transverse homologue à leur place.",
-   "**Un domaine se publie d'un bloc** : on ne peut pas montrer les métriques en cachant les modèles. Pour la RH, homologuer uniquement des "
-   "modèles agrégés, et garder le nominatif dans la connexion RH.",
+   "**Un domaine se publie d'un bloc** : on ne peut pas montrer les métriques en cachant les modèles. Pour la RH, ne publier que des agrégats "
+   "non sensibles (l'effectif) ; ce qui reste sensible même agrégé (masse salariale, salaire moyen) reste en Bibliothèque RH restreinte, hors "
+   "référentiel, et le nominatif reste dans la connexion RH.",
+   "**Les droits ne suffisent pas, le contrôle quotidien reste indispensable** : au tour E, un membre de comité a pu ranger un élément non homologué "
+   "dans le référentiel, apposer « ✅ » avant validation, ou bâtir une métrique Finance sur un modèle RH. Metabase l'a accepté, le contrôle l'a vu "
+   "dans la minute (on peut le lancer toutes les heures, ou toutes les nuits). La file d'attente dans le catalogue sert de guichet de demandes.",
+   "**Points d'attention qui restent en OSS** : pas de verrou contre deux éditions simultanées d'une fiche (le retour à une révision restaure "
+   "tout l'élément) ; le Transverse devient le goulot si les domaines n'ont qu'un responsable ; un responsable qui quitte un comité garde ses "
+   "droits jusqu'à la synchronisation nocturne.",
    "**Ne pas multiplier les domaines** : un domaine = un comité qui vit. Cinq ou six domaines suffisent pour une organisation comme Altaïr ; "
    "un domaine sans responsable actif se range dans le Transverse.")
 

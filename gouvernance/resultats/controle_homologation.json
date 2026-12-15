@@ -1,5 +1,5 @@
 {
- "horodatage": "2026-12-15 09:09",
+ "horodatage": "2026-12-15 09:12",
  "elements": [
   [
    "171",
@@ -32,6 +32,57 @@
    "OK",
    "",
    "811",
+   "Transverse",
+   "lfournier, mgarcia"
+  ],
+  [
+   "319",
+   "modèle",
+   "✅ [Modèle] Transverse – Surface et loyer par direction et ETP",
+   "Modèles – Transverse",
+   "DÉFINITION : effectif, nombre de sites, surface et loyer annuel HT par direction | CALCUL : vitrine.effectifs_par_direction rapprochée de immobilier.sites, par direction | SOURCE : vitrine.effectifs_par_direction, immobilier.sites (même connexion) ; même source d'ETP que ✅ #306 | PÉRIMÈTRE : groupe, par direction | PROPRIÉTAIRE : Marie Garcia | HOMOLOGUÉ PAR : Lucas Fournier (Comité Transverse, quatre yeux) | VERSION : 1",
+   "mgarcia",
+   "lfournier",
+   "2026-12-15T09:12:08.044053Z",
+   "fd9caf700e704cbf",
+   "",
+   "OK",
+   "",
+   "857",
+   "Transverse",
+   "lfournier, mgarcia"
+  ],
+  [
+   "320",
+   "métrique",
+   "✅ Transverse – Loyer par ETP",
+   "Métriques – Transverse",
+   "DÉFINITION : Loyer par ETP | CALCUL : somme de loyer_annuel_ht / somme de effectif | SOURCE : modèle ✅ #319 | PÉRIMÈTRE : groupe, par direction | PROPRIÉTAIRE : Marie Garcia | HOMOLOGUÉ PAR : Lucas Fournier (Comité Transverse, quatre yeux) | VERSION : 1",
+   "mgarcia",
+   "lfournier",
+   "2026-12-15T09:12:08.381746Z",
+   "920bd181ccaab43e",
+   "319",
+   "OK",
+   "",
+   "860",
+   "Transverse",
+   "lfournier, mgarcia"
+  ],
+  [
+   "321",
+   "métrique",
+   "✅ Transverse – Surface par ETP",
+   "Métriques – Transverse",
+   "DÉFINITION : Surface par ETP | CALCUL : somme de surface_m2 / somme de effectif | SOURCE : modèle ✅ #319 | PÉRIMÈTRE : groupe, par direction | PROPRIÉTAIRE : Marie Garcia | HOMOLOGUÉ PAR : Lucas Fournier (Comité Transverse, quatre yeux) | VERSION : 1",
+   "mgarcia",
+   "lfournier",
+   "2026-12-15T09:12:08.753753Z",
+   "1a8612cfe0a0d654",
+   "319",
+   "OK",
+   "",
+   "863",
    "Transverse",
    "lfournier, mgarcia"
   ],
@@ -340,11 +391,145 @@
    "529",
    "Finance",
    "jpetit"
+  ],
+  [
+   "292",
+   "question",
+   "✅ Finance – Budget vs réalisé par direction",
+   "Questions – Finance",
+   "DÉFINITION : budget et réalisé par direction | CALCUL : modèle ✅ #139 par direction | SOURCE : modèle ✅ #139 | PÉRIMÈTRE : directions COM, FIN, OPS | PROPRIÉTAIRE : Julien Petit (Finance) | HOMOLOGUÉ PAR : Marie Garcia (Comité Transverse, quatre yeux) | VERSION : 1",
+   "jpetit",
+   "mgarcia",
+   "2026-12-15T09:11:46.248004Z",
+   "32f9bf3d74ff3bdb",
+   "139",
+   "OK",
+   "",
+   "839",
+   "Finance",
+   "jpetit"
+  ],
+  [
+   "325",
+   "modèle",
+   "✅ [Modèle] RH – Effectif par direction",
+   "Modèles – RH",
+   "DÉFINITION : effectif (ETP) par direction | CALCUL : somme de effectif par direction | SOURCE : vitrine.effectifs_par_direction (connexion générale, aucune donnée nominative ni salariale) | PÉRIMÈTRE : COM, FIN, OPS | PROPRIÉTAIRE : Marie Garcia (RH) | HOMOLOGUÉ PAR : Lucas Fournier (Comité Transverse, quatre yeux) ; contrôle : 100 par direction, 300 au total | VERSION : 1",
+   "mgarcia",
+   "lfournier",
+   "2026-12-15T09:12:06.818758Z",
+   "689f1c785167870b",
+   "",
+   "OK",
+   "",
+   "846",
+   "RH",
+   "mgarcia"
+  ],
+  [
+   "326",
+   "métrique",
+   "✅ RH – Effectif",
+   "Métriques – RH",
+   "DÉFINITION : nombre de salariés (ETP) | CALCUL : somme de effectif | SOURCE : modèle ✅ #325 | PÉRIMÈTRE : groupe, par direction | PROPRIÉTAIRE : Marie Garcia (RH) | HOMOLOGUÉ PAR : Lucas Fournier (Comité Transverse, quatre yeux) ; contrôle : 300 | VERSION : 1",
+   "mgarcia",
+   "lfournier",
+   "2026-12-15T09:12:07.132872Z",
+   "6103787442c3d019",
+   "325",
+   "OK",
+   "",
+   "849",
+   "RH",
+   "mgarcia"
+  ],
+  [
+   "282",
+   "modèle",
+   "✅ [Modèle] Immobilier – Sites",
+   "Modèles – Immobilier",
+   "DÉFINITION : un site par ligne (surface m2, loyer annuel HT, direction occupante, propriétaire oui/non) | CALCUL : table brute immobilier.sites | SOURCE : immobilier.sites (connexion générale) | PÉRIMÈTRE : 7 sites ; Siège Lyon en propriété, loyer 0 normal | PROPRIÉTAIRE : Thao Nguyen (Immobilier) | HOMOLOGUÉ PAR : Marie Garcia (Comité Transverse, quatre yeux) ; contrôle : 7 sites, 63 610 m2, 4 378 000 € HT | VERSION : 2",
+   "admin",
+   "mgarcia",
+   "2026-12-15T09:11:44.127856Z",
+   "ad54c28a4c86d61b",
+   "",
+   "OK",
+   "",
+   "819",
+   "Immobilier",
+   "tnguyen"
+  ],
+  [
+   "301",
+   "métrique",
+   "✅ Immobilier – Loyer annuel HT",
+   "Métriques – Immobilier",
+   "DÉFINITION : Loyer annuel HT des sites du groupe | CALCUL : somme de loyer_annuel_ht | SOURCE : modèle ✅ #282 | PÉRIMÈTRE : groupe, par direction occupante | PROPRIÉTAIRE : Thao Nguyen (Immobilier) | HOMOLOGUÉ PAR : Marie Garcia (Comité Transverse, quatre yeux) ; contrôle : 4 378 000 € HT | VERSION : 1",
+   "tnguyen",
+   "mgarcia",
+   "2026-12-15T09:11:45.084971Z",
+   "e49e06f7c6752b36",
+   "282",
+   "OK",
+   "",
+   "830",
+   "Immobilier",
+   "tnguyen"
+  ],
+  [
+   "302",
+   "métrique",
+   "✅ Immobilier – Loyer au m2",
+   "Métriques – Immobilier",
+   "DÉFINITION : Loyer au m2 des sites du groupe | CALCUL : somme de loyer_annuel_ht / somme de surface_m2 (Siège Lyon en propriété compté à 0) | SOURCE : modèle ✅ #282 | PÉRIMÈTRE : groupe, par direction occupante | PROPRIÉTAIRE : Thao Nguyen (Immobilier) | HOMOLOGUÉ PAR : Marie Garcia (Comité Transverse, quatre yeux) ; contrôle : 68,8 € HT/m2 | VERSION : 1",
+   "tnguyen",
+   "mgarcia",
+   "2026-12-15T09:11:45.446833Z",
+   "3009a2c74f302a87",
+   "282",
+   "OK",
+   "",
+   "833",
+   "Immobilier",
+   "tnguyen"
+  ],
+  [
+   "294",
+   "métrique",
+   "✅ Immobilier – Surface totale",
+   "Métriques – Immobilier",
+   "DÉFINITION : Surface totale des sites du groupe | CALCUL : somme de surface_m2 | SOURCE : modèle ✅ #282 | PÉRIMÈTRE : groupe, par direction occupante | PROPRIÉTAIRE : Thao Nguyen (Immobilier) | HOMOLOGUÉ PAR : Marie Garcia (Comité Transverse, quatre yeux) ; contrôle : 63 610 m2 | VERSION : 1",
+   "tnguyen",
+   "mgarcia",
+   "2026-12-15T09:11:44.739137Z",
+   "70b928763effd1df",
+   "282",
+   "OK",
+   "",
+   "827",
+   "Immobilier",
+   "tnguyen"
+  ],
+  [
+   "308",
+   "question",
+   "✅ Immobilier – Loyer par direction",
+   "Questions – Immobilier",
+   "DÉFINITION : loyer annuel HT par direction occupante | CALCUL : métrique ✅ #301 par direction | SOURCE : modèle ✅ #282 | PÉRIMÈTRE : groupe | PROPRIÉTAIRE : Thao Nguyen (Immobilier) | HOMOLOGUÉ PAR : Marie Garcia (Comité Transverse, quatre yeux) | VERSION : 1",
+   "tnguyen",
+   "mgarcia",
+   "2026-12-15T09:11:45.84735Z",
+   "b4382b8805f07ae5",
+   "282,301",
+   "OK",
+   "",
+   "764",
+   "Immobilier",
+   "tnguyen"
   ]
  ],
- "alertes": [
-  "élément 282 : SORTI DU RÉFÉRENTIEL (archivé, supprimé ou déplacé)"
- ],
+ "alertes": [],
  "a_verifier": [
   "card 225 « À CERTIFIER – réhomologation ✅ CA HT Sud (#198) » dans « Propositions – à certifier / à archiver » (mgarcia) : mention « homologué » hors référentiel, à vérifier",
   "card 205 « CA HT par délégation (homologué 175) » dans « Brouillons Sophie » (sleroy) : mention « homologué » hors référentiel, à vérifier",
@@ -354,118 +539,5 @@
   "card 206 « Nombre de ventes par délégation (homologué 176) » dans « Brouillons Sophie » (sleroy) : mention « homologué » hors référentiel, à vérifier",
   "dashboard 27 « Comité – CA homologué (brouillon Sophie) » dans « Restreint – Comité de direction » (sleroy) : mention « homologué » hors référentiel, à vérifier"
  ],
- "attente": [
-  [
-   "320",
-   "métrique",
-   "Loyer par ETP (Transverse, à homologuer)",
-   "Transverse",
-   "mgarcia",
-   "lfournier"
-  ],
-  [
-   "319",
-   "modèle",
-   "[Modèle] Transverse – Surface et loyer par direction et ETP",
-   "Transverse",
-   "mgarcia",
-   "lfournier"
-  ],
-  [
-   "321",
-   "métrique",
-   "Surface par ETP (Transverse, à homologuer)",
-   "Transverse",
-   "mgarcia",
-   "lfournier"
-  ],
-  [
-   "-28",
-   "tableau de bord",
-   "À HOMOLOGUER – Pilotage commercial",
-   "Commercial",
-   "cmartin",
-   "lfournier"
-  ],
-  [
-   "292",
-   "question",
-   "Finance – Budget vs réalisé par direction",
-   "Finance",
-   "jpetit",
-   "lfournier, mgarcia"
-  ],
-  [
-   "303",
-   "métrique",
-   "Finance – Masse salariale (RH)",
-   "Finance",
-   "jpetit",
-   "lfournier, mgarcia"
-  ],
-  [
-   "287",
-   "métrique",
-   "Effectif RH (proposition)",
-   "RH",
-   "mgarcia",
-   "lfournier"
-  ],
-  [
-   "288",
-   "métrique",
-   "Masse salariale RH (proposition)",
-   "RH",
-   "mgarcia",
-   "lfournier"
-  ],
-  [
-   "144",
-   "modèle",
-   "[Modèle] RH – Masse salariale par direction",
-   "RH",
-   "mgarcia",
-   "lfournier"
-  ],
-  [
-   "289",
-   "métrique",
-   "Salaire moyen RH (proposition)",
-   "RH",
-   "mgarcia",
-   "lfournier"
-  ],
-  [
-   "301",
-   "métrique",
-   "Loyer annuel HT - Immobilier",
-   "Immobilier",
-   "tnguyen",
-   "lfournier, mgarcia"
-  ],
-  [
-   "302",
-   "métrique",
-   "Loyer au m2 - Immobilier",
-   "Immobilier",
-   "tnguyen",
-   "lfournier, mgarcia"
-  ],
-  [
-   "308",
-   "question",
-   "Loyer par direction – Immobilier",
-   "Immobilier",
-   "tnguyen",
-   "lfournier, mgarcia"
-  ],
-  [
-   "294",
-   "métrique",
-   "Surface totale - Immobilier",
-   "Immobilier",
-   "tnguyen",
-   "lfournier, mgarcia"
-  ]
- ]
+ "attente": []
 }

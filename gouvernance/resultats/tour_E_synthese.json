@@ -1,0 +1,47 @@
+{
+ "intro": "Cinq agents Claude Haiku 5.5 ont joué « six mois plus tard » sur le référentiel découpé par domaine, avec leurs comptes LDAP réels. Les personnages : Julien (Finance), Thao (Immobilier, nouveau domaine), Marie (RH et Transverse), Lucas (Commercial et Transverse) et Sophie (direction, consommatrice). Le contrôle quotidien tournait toutes les minutes pendant le tour, synchronisation LDAP comprise. Quatre corrections ont été faites pendant le tour, à partir de ce que les agents ont rencontré. Un épilogue a ensuite traité la file d'attente avec les vrais comptes.",
+ "indicateurs": [
+  [
+   "Éléments homologués en fin de tour",
+   "31, répartis sur les 6 domaines, plus le catalogue (20 avant l'épilogue)"
+  ],
+  [
+   "Alertes au contrôle final",
+   "0"
+  ],
+  [
+   "File d'attente « À HOMOLOGUER »",
+   "14 candidats à la fin du jeu, 0 après l'épilogue (11 homologués, 4 refusés ou remplacés)"
+  ],
+  [
+   "Homologateurs",
+   "2 personnes ont homologué les 30 éléments non admin (Lucas 18, Marie 12), toutes deux au Comité Transverse"
+  ],
+  [
+   "Écarts détectés par le contrôle pendant le tour",
+   "auto-homologation (283), dépendance non homologuée et mauvais nom (316), dépendance hors domaine (303)"
+  ],
+  [
+   "Lecture par un consommateur (Sophie)",
+   "✅ RH – Effectif = 300 ; ✅ Immobilier – Loyer au m² = 68,8 € ; ✅ Transverse – Surface par ETP = 212 m² ; modèle RH sensible 144 : refus 403"
+  ]
+ ],
+ "faits": [
+  "**Thao a ouvert le domaine Immobilier** : un modèle Sites, puis les métriques surface, loyer et loyer au m², une question par direction et un tableau de bord. Elle est seule responsable du domaine, donc c'est Marie (Transverse) qui a fait le second regard : 7 sites, 63 610 m², 4 378 000 € HT. Le loyer à 0 du Siège Lyon est normal (bâtiment en propriété), Thao l'a confirmé dans la fiche.",
+  "**Julien a rangé sa métrique 283 dans le référentiel avec « ✅ » avant toute homologation.** Les droits le permettent, puisqu'il est au Comité Finance. Le contrôle l'a signalée AUTO-HOMOLOGATION. Marie l'a retirée, vérifiée (écart budget 2 933 650 €) puis réhomologuée. Marie a aussi homologué son « Taux de réalisation » : 1,30 = 12 639 250 / 9 705 600.",
+  "**Fuite RH corrigée pendant le tour** : la Bibliothèque RH restreinte était lisible par tous les comités. Julien et Thao ont donc exécuté le modèle de masse salariale par direction (144), et Julien en a tiré une métrique Finance (303). Correctif : la Bibliothèque RH n'est plus lisible que par la Paie, le Comité RH et le Comité Transverse. Le contrôle a signalé 303 DÉPENDANCE HORS DOMAINE, et le Comité Transverse l'a refusée et archivée dans l'épilogue.",
+  "**Lucas a créé « CA par m² d'agence » dans Métriques – Commercial** sur le modèle Immobilier non homologué. Le contrôle l'a signalée en moins de deux minutes : fiche incomplète, nom non préfixé, auto-homologation et dépendance non homologuée. En réalité, le calcul était un loyer au m² ; Lucas l'a retirée dans sa collection personnelle. Il a aussi pu déplacer le modèle Immobilier non homologué dans « Modèles – Immobilier » : Metabase ne bloque pas ce déplacement, seul le contrôle le voit.",
+  "**Écrasement concurrent** : 12 secondes après que Marie a homologué le modèle transverse « CA HT par ETP » de Lucas (306 218 €/ETP à la Direction commerciale), Lucas a mis à jour la description et effacé la fiche d'homologation. Il a rétabli l'élément par un retour à la révision précédente, qui restaure tout l'élément (nom, collection, description).",
+  "**Pas de canal pour demander une homologation** : les agents déposaient des notes dans les sas. Pendant le tour, j'ai ajouté une file d'attente au contrôle : tout candidat « À HOMOLOGUER » d'une Bibliothèque de domaine apparaît dans le catalogue avec les homologateurs possibles (comité du domaine sauf l'auteur, sinon Transverse). Elle a montré un goulot : Lucas était le seul à pouvoir homologuer les 7 éléments RH et Transverse de Marie.",
+  "**Copies** : `dup` copiait aussi la fiche d'homologation. La copie porte désormais « COPIE NON HOMOLOGUÉE de #id » et perd le « ✅ ».",
+  "**Épilogue (vrais comptes)** : Marie homologue l'Immobilier de Thao et la question Budget vs réalisé de Julien. Lucas homologue les indicateurs Transverse de Marie (loyer et surface par ETP, même source d'effectifs que le CA par ETP). Pour la RH, le Comité RH a décidé que la masse salariale et le salaire moyen restent en Bibliothèque restreinte. L'effectif, lui, est publié via un modèle agrégé sans donnée salariale, homologué par Lucas. Le doublon de tableau de bord commercial est refusé.",
+  "**Risque latent relevé par Marie** : une question de salaires nominatifs (connexion RH) est rangée dans « Restreint – Encadrement » FIN-CG. Aujourd'hui, seule Marie, qui est aussi Paie, y a accès. Mais tout futur référent FIN-CG verrait les salaires : cette question doit aller dans un espace Paie."
+ ],
+ "enseignements": [
+  "**Le découpage par domaine tient** : aucun agent ne s'est perdu dans Modèles / Métriques / Questions, et le catalogue (domaine, responsables, statut) sert de point d'entrée.",
+  "**Les droits disent qui peut écrire, pas ce qui est homologué.** Un membre de comité peut ranger un élément non homologué dans le référentiel, ou y apposer « ✅ », sans que Metabase le bloque. Les trois écarts du tour (283, 316, 303) n'ont été vus que par le contrôle quotidien. C'est la réponse à « pourquoi un contrôle si les droits protègent déjà ».",
+  "**Un responsable par domaine ne suffit pas** : toutes les homologations sont passées par les deux membres du Transverse. Avec un seul responsable, le Transverse devient le goulot. Il faut deux responsables par domaine, et la file d'attente dans le catalogue pour voir les demandes.",
+  "**La RH se publie en agrégats non sensibles** (effectif). Ce qui reste sensible même agrégé (masse salariale) reste en Bibliothèque restreinte, hors référentiel : une métrique suit les droits de son modèle.",
+  "**Les écritures concurrentes ne sont pas protégées en OSS** : pas de verrou ni d'avertissement, et le retour à une révision restaure tout l'élément. Le contrôle d'empreinte restaure la définition, mais pas la fiche. Il faut éditer la fiche d'un élément homologué uniquement via une nouvelle version."
+ ]
+}
