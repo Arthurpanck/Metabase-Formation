@@ -19,8 +19,8 @@ Le site ne demande ni serveur applicatif, ni base de données, ni étape de cons
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Accueil. On y choisit le parcours (Débutant, Intermédiaire, Avancé) et le niveau d'aide, puis on commence ou on reprend la formation. |
-| `lecon.html?id=<leçon>` | Une leçon : la vidéo PeerTube, la frise du déroulé (chaque phase envoie au bon moment, avec son résumé et la mission qui s'y rattache), la doc de la leçon et un bouton vers la pratique. |
+| `index.html` | Accueil. On y choisit le parcours et le niveau d'aide, puis on commence ou on reprend la formation. Les parcours sont cumulatifs et partent toujours de la première vidéo : Débutant (28 vidéos), Intermédiaire (les 49 premières), Avancé (les 59). |
+| `lecon.html?id=<leçon>` | Une leçon, qui tient dans l'écran : la vidéo PeerTube aussi grande que possible, à côté l'idée clé, le passage en cours et le bouton vers la pratique, dessous la frise du déroulé (chaque phase envoie au bon moment). |
 | `exercice.html?id=<leçon>&m=<n>` | Une mission. L'étape courante donne le geste à faire, ce qu'on doit voir et le piège à éviter. Le panneau de droite affiche la doc de l'étape, le passage de la vidéo qui la montre et une recherche dans la doc. Le bouton « Fenêtre flottante » garde la mission au-dessus de Metabase. |
 | `doc/` | La documentation française : 669 pages, dont les tutoriels Learn. |
 

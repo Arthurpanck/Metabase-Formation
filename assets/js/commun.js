@@ -27,7 +27,12 @@
   /* ---------- données ---------- */
   const lecons = F.lecons;
   const parId = Object.fromEntries(lecons.map((l) => [l.id, l]));
-  const duParcours = (p) => lecons.filter((l) => l.niveau_parcours === p);
+  // Parcours cumulatifs : débutant ⊂ intermédiaire ⊂ avancé, toujours dans l'ordre de la formation.
+  const RANG = { debutant: 1, intermediaire: 2, avance: 3 };
+  const duParcours = (p) => lecons.filter((l) => RANG[l.niveau_parcours] <= (RANG[p] || 1));
+  // le parcours choisi s'il contient la leçon, sinon le plus petit parcours qui la contient
+  const parcoursPour = (l) => { const p = Etat.get().parcours; return RANG[l.niveau_parcours] <= (RANG[p] || 0) ? p : l.niveau_parcours; };
+  const ajusterParcours = (l) => { const p = parcoursPour(l); if (Etat.get().parcours !== p) Etat.set({ parcours: p }); return p; };
   const parcoursDe = (id) => C.parcours.find((p) => p.id === id) || C.parcours[0];
   const aideDe = (id) => C.aides.find((a) => a.id === id) || C.aides[0];
   const dureeParcours = (p) => duParcours(p).reduce((a, l) => a + sec(l.video.duree), 0);
@@ -60,8 +65,8 @@
     if (debut) q.set('start', String(Math.floor(debut)));
     return p.embed + '?' + q.toString();
   }
-  function suivante(l) { const ls = duParcours(l.niveau_parcours); const i = ls.indexOf(l); return ls[i + 1] || null; }
-  function precedente(l) { const ls = duParcours(l.niveau_parcours); const i = ls.indexOf(l); return i > 0 ? ls[i - 1] : null; }
+  function suivante(l) { const ls = duParcours(parcoursPour(l)); const i = ls.indexOf(l); return ls[i + 1] || null; }
+  function precedente(l) { const ls = duParcours(parcoursPour(l)); const i = ls.indexOf(l); return i > 0 ? ls[i - 1] : null; }
 
   /* ---------- Metabase : toujours le même onglet nommé ---------- */
   function adresseMetabase(demander) {
@@ -195,7 +200,7 @@
   }
 
   window.FMB = {
-    F, C, Etat, esc, sec, mmss, duree, dureeMin, param, lecons, parId, duParcours, parcoursDe, aideDe, dureeParcours, modules,
+    F, C, Etat, esc, sec, mmss, duree, dureeMin, param, lecons, parId, duParcours, parcoursPour, ajusterParcours, parcoursDe, aideDe, dureeParcours, modules,
     titreCourt, cleMission, missionReussie, leconFaite, leconCommencee, exercicesActifs, urlLecon, urlExercice, urlDoc, urlEmbed,
     suivante, precedente, ouvrirMetabase, brancherMetabase, adresseMetabase, ICO, marque, boutonMetabase, lienDoc,
     chercher, brancherRecherche, groupeRadio, majRadios, texteAvecCode

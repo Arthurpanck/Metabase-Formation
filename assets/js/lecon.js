@@ -7,7 +7,7 @@
   const $ = (id) => document.getElementById(id);
 
   const l = parId[param('id')] || duParcours(Etat.get().parcours)[0] || M.lecons[0];
-  if (Etat.get().parcours !== l.niveau_parcours) Etat.set({ parcours: l.niveau_parcours });
+  const P = M.ajusterParcours(l);
   document.title = l.video.titre + ' · Formation Metabase';
 
   const TYPES = { miniature: 'Miniature', introduction: 'Introduction', concept: 'Concept', demonstration: 'Démo', recapitulatif: 'Récap', fin: 'Fin' };
@@ -24,9 +24,9 @@
 
   function nav() {
     const s = Etat.get();
-    const p = parcoursDe(l.niveau_parcours), ls = duParcours(l.niveau_parcours);
+    const p = parcoursDe(P), ls = duParcours(P);
     const faites = ls.filter((x) => leconFaite(s, x)).length;
-    const mods = modules(l.niveau_parcours);
+    const mods = modules(P);
     $('nav').innerHTML =
       '<div class="avancee"><div class="t">' + esc(p.libelle) + ' · ' + faites + ' / ' + ls.length + ' leçons</div>' +
       '<div class="jauge" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="' + ls.length + '" aria-valuenow="' + faites + '"><i style="width:' + Math.round(faites / ls.length * 100) + '%"></i></div></div>' +
@@ -45,7 +45,6 @@
     }));
   }
 
-  const docL = l.doc || (l.documentation && l.documentation[0]);
   const marquerVue = () => Etat.modifier((st) => { st.vues[l.id] = true; });
   function action() {
     const s = Etat.get();
@@ -59,34 +58,31 @@
         (quiz ? 'J’ai compris, je passe au quiz' : 'J’ai compris, je passe à la pratique') + '</span><span class="s">Mission ' + (i0 + 1) + ' sur ' + nm + ' · ' + esc(mis.titre) +
         (missionReussie(s, l, i0) ? ' · déjà réussie' : '') + '</span></span><span class="rond">' + ICO.fleche + '</span></a>';
     } else {
-      html = '<div class="actions-sans"><a class="grand-bouton" id="lire-doc" href="' + esc(urlDoc(docL)) + '" target="doc"><span class="txt"><span class="t">Lire la documentation de la leçon</span><span class="s">' + esc(docL ? docL.titre : '') + '</span></span><span class="rond">' + ICO.fleche + '</span></a>' +
-        (suiv ? '<a class="btn btn-contour" id="suivante" href="' + esc(urlLecon(suiv)) + '">Leçon suivante ' + ICO.fleche + '</a>' : '<a class="btn btn-contour" id="suivante" href="index.html">Fin du parcours : retour à l’accueil ' + ICO.fleche + '</a>') + '</div>';
+      html = suiv ? '<a class="grand-bouton" id="suivante" href="' + esc(urlLecon(suiv)) + '"><span class="txt"><span class="t">Leçon suivante</span><span class="s">' + esc(M.titreCourt(suiv)) + '</span></span><span class="rond">' + ICO.fleche + '</span></a>'
+        : '<a class="grand-bouton" id="suivante" href="index.html"><span class="txt"><span class="t">Fin du parcours</span><span class="s">Retour à l’accueil</span></span><span class="rond">' + ICO.fleche + '</span></a>';
     }
     $('action').innerHTML = html;
     $('sw').setAttribute('aria-checked', String(exos()));
-    ['pratique', 'lire-doc', 'suivante'].forEach((id) => { const e = $(id); if (e) e.addEventListener('click', marquerVue); });
+    ['pratique', 'suivante'].forEach((id) => { const e = $(id); if (e) e.addEventListener('click', marquerVue); });
   }
 
   function principal() {
-    const mods = modules(l.niveau_parcours), m = mods.find((x) => x.lecons.includes(l));
+    const mods = modules(P), m = mods.find((x) => x.lecons.includes(l));
     const k = m.lecons.indexOf(l) + 1;
     const acquis = (l.acquis_requis || []).map((id) => parId[id]).filter(Boolean);
     $('lecon').innerHTML =
-      '<div class="lecon-tete"><div class="titres"><p class="surtitre">' + esc(m.titre) + ' · leçon ' + k + ' sur ' + m.lecons.length + '</p>' +
-      '<h1>' + esc(l.video.titre) + '</h1></div>' +
-      '<div class="outils"><span>' + esc(dureeMin(l.video.duree)) + '</span>' +
-      '<a href="' + esc(urlDoc(docL)) + '" target="doc">' + ICO.livre + 'Doc de la leçon ' + ICO.ext + '</a>' +
-      '<button type="button" class="interrupteur" role="switch" id="sw" aria-checked="' + exos() + '"><span>Exercices</span><span class="rail" aria-hidden="true"></span></button></div></div>' +
-      '<p class="concept">' + esc(l.concept) + '</p>' +
-      '<div class="video"><iframe id="lecteur" title="Vidéo : ' + esc(l.video.titre) + '" src="' + esc(urlEmbed(l, sec(param('t') || 0))) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>' +
-      frise() +
-      '<div id="action"></div>' +
-      '<div class="plus">' +
-      '<section aria-labelledby="t-doc"><h2 id="t-doc">La documentation de la leçon</h2><ul class="liste-doc">' + (l.documentation || []).map((d) =>
-        '<li><a href="' + esc(urlDoc(d)) + '" target="doc"><span class="k">' + (d.role === 'principale' ? 'Page principale' : 'Pour aller plus loin') + '</span><span class="ti">' + esc(d.titre) + ' ' + ICO.ext + '</span></a></li>').join('') + '</ul>' +
+      '<div class="lecon-tete"><div class="titres"><p class="surtitre">' + esc(m.titre) + ' · leçon ' + k + ' sur ' + m.lecons.length + ' · ' + esc(dureeMin(l.video.duree)) + '</p>' +
+      '<h1 title="' + esc(l.video.titre) + '">' + esc(l.video.titre) + '</h1></div>' +
+      '<div class="outils"><button type="button" class="interrupteur" role="switch" id="sw" aria-checked="' + exos() + '"><span>Exercices</span><span class="rail" aria-hidden="true"></span></button></div></div>' +
+      '<div class="scene">' +
+      '<div class="cadre-video"><div class="video"><iframe id="lecteur" title="Vidéo : ' + esc(l.video.titre) + '" src="' + esc(urlEmbed(l, sec(param('t') || 0))) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>' +
+      '<aside class="cote" aria-label="À propos de la vidéo"><div class="cote-infos">' +
+      '<p class="k">L’idée clé</p><p class="concept">' + esc(l.concept) + '</p>' +
+      '<p class="k">En ce moment dans la vidéo</p><p class="resume-phase" id="resume-phase" aria-live="off"></p>' +
       (acquis.length ? '<p class="acquis">À voir avant : ' + acquis.map((a) => '<a href="' + esc(urlLecon(a)) + '">' + esc(M.titreCourt(a)) + '</a>').join(', ') + '.</p>' : '') +
-      '<p class="acquis"><a href="' + esc(l.video.peertube.url) + '" target="_blank" rel="noopener">Voir la vidéo sur PeerTube ' + ICO.ext + '</a></p>' +
-      '</section></div>';
+      '</div><div id="action"></div>' +
+      '</aside></div>' +
+      frise();
 
     $('sw').addEventListener('click', () => {
       const s2 = Etat.get();
@@ -108,7 +104,7 @@
       const ms = missionsDe[p.i] ? '<span class="ms"' + (exos() ? '' : ' hidden') + '>Mission ' + missionsDe[p.i].join(', ') + '</span>' : '';
       return '<button type="button" data-t="' + p.debut + '" data-resume="' + esc(p.resume) + '"><span class="t">' + mmss(p.debut) + '</span>' +
         '<span class="ti">' + esc(p.titre) + '</span><span class="ty">' + esc(TYPES[p.type] || p.type) + ms + '</span></button>';
-    }).join('') + '</div><p class="resume-phase" id="resume-phase"></p>';
+    }).join('') + '</div>';
   }
   /* ---------- lecteur PeerTube ---------- */
   let lecteur = null, pret = false;
@@ -119,7 +115,7 @@
     bs.forEach((b) => { if (+b.dataset.t <= pos + 0.5) cur = b; });
     bs.forEach((b) => { const on = b === cur; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     const r = document.getElementById('resume-phase');
-    if (r) r.innerHTML = '<strong>' + esc(cur.querySelector('.t').textContent + ' · ' + cur.querySelector('.ti').textContent) + '</strong> — ' + esc(cur.dataset.resume || '');
+    if (r) r.innerHTML = '<strong>' + esc(cur.querySelector('.t').textContent + ' · ' + cur.querySelector('.ti').textContent) + '</strong>' + esc(cur.dataset.resume || '');
     // la phase en cours reste visible dans la frise, sans faire défiler la page
     const f = cur.parentNode;
     if (f.scrollWidth > f.clientWidth) {

@@ -10,7 +10,6 @@
   $('presentation').textContent = C.accueil.presentation;
   $('deux-ecrans-titre').textContent = C.accueil.deux_ecrans_titre;
   $('deux-ecrans-texte').textContent = C.accueil.deux_ecrans_texte;
-  $('pied').textContent = C.messages.pied;
   $('fl').outerHTML = ICO.fleche;
 
   const MINI = {
@@ -22,7 +21,7 @@
 
   $('parcours').innerHTML = C.parcours.map((p) =>
     '<button type="button" class="carte-radio" role="radio" data-val="' + esc(p.id) + '">' +
-    '<span class="t">' + esc(p.titre) + ' <span class="d">· ' + esc(duree(dureeParcours(p.id))) + ' de vidéo</span></span>' +
+    '<span class="t">' + esc(p.titre) + ' <span class="d">· ' + duParcours(p.id).length + ' vidéos · ' + esc(duree(dureeParcours(p.id))) + '</span></span>' +
     '<span class="s">' + esc(p.description) + '</span></button>').join('');
   $('aides').innerHTML = C.aides.map((a) =>
     '<button type="button" class="carte-radio" role="radio" data-val="' + esc(a.id) + '">' +
@@ -35,8 +34,8 @@
     C.parcours.forEach((x) => {
       const b = $('parcours').querySelector('[data-val="' + x.id + '"]'); if (!b) return;
       const ls = duParcours(x.id), n = ls.filter((l) => leconFaite(s, l)).length;
-      let el = b.querySelector('.avance'); if (!el) { el = document.createElement('span'); el.className = 'avance'; b.appendChild(el); }
-      el.hidden = !n; el.textContent = n === ls.length ? 'Parcours terminé ✓' : n + ' / ' + ls.length + ' leçons terminées';
+      let el = b.querySelector('.avance'); if (!el) { el = document.createElement('span'); el.className = 'avance'; b.querySelector('.t').appendChild(el); }
+      el.hidden = !n; el.textContent = n === ls.length ? 'Terminé ✓' : n + ' / ' + ls.length + ' faites';
       el.classList.toggle('fini', n === ls.length);
     });
     majRadios($('aides'), a.id);
@@ -51,7 +50,7 @@
       const texte = (suiv ? C.messages.accueil_fini : C.messages.accueil_tout_fini).replace('{parcours}', p.libelle.toLowerCase()).replace('{n}', ls.length);
       r.hidden = false; r.textContent = texte;
       if (suiv) {
-        cmd.href = urlLecon(duParcours(suiv.id)[0]);
+        cmd.href = urlLecon(duParcours(suiv.id).find((x) => !leconFaite(s, x)) || duParcours(suiv.id)[0]);
         cmd.firstChild.textContent = 'Passer au ' + suiv.libelle.toLowerCase() + ' ';
         cmd.onclick = () => { Etat.set({ parcours: suiv.id }); };
       } else {

@@ -17,7 +17,7 @@
   const N = m.etapes.length;
   const titreCourt = M.titreCourt(l);
   document.title = m.titre + ' · ' + titreCourt + ' · Formation Metabase';
-  if (Etat.get().parcours !== l.niveau_parcours) Etat.set({ parcours: l.niveau_parcours });
+  const P = M.ajusterParcours(l);
 
   const NIVEAUX = C.aides.filter((a) => a.id !== 'sans');
   const niveau = () => { const a = Etat.get().aide; return NIVEAUX.some((n) => n.id === a) ? a : (Etat.get().aide_avant || 'pas'); };
@@ -137,7 +137,7 @@
     if (z && local.verdict === 'ok') z.focus();
   }
 
-  const parcoursFini = () => { const st = Etat.get(); return duParcours(l.niveau_parcours).every((x) => M.leconFaite(st, x)); };
+  const parcoursFini = () => { const st = Etat.get(); return duParcours(P).every((x) => M.leconFaite(st, x)); };
 
   /* ---------- rendu de la mission ---------- */
   function blocQuestion(q, k, multi) {
@@ -160,11 +160,15 @@
       qs.map((q, k) => blocQuestion(q, k, multi)).join('') +
       (avecBouton ? '<div class="boutons-etape"><button type="button" class="btn btn-rouge" data-verifier>Vérifier</button></div>' : '') +
       (local.verdict === 'ko' && local.msg ? '<p class="ko" tabindex="-1" role="alert" style="margin-top:12px">' + esc(local.msg) + '</p>' : '') +
-      (local.verdict === 'ok' ? '<div class="ok" role="status"><span>' + esc(apres.fin && parcoursFini() ? C.messages.parcours_fini.replace("{parcours}", M.parcoursDe(l.niveau_parcours).libelle.toLowerCase()) : C.messages.bravo) + '</span><span class="espace"></span><a class="btn btn-rouge" data-nav href="' + esc(compacte && iM < nM - 1 ? apres.href + '&vue=compacte' : apres.href) + '"' + (compacte && iM >= nM - 1 ? ' target="formation"' : '') + '>' + esc(apres.t) + ' ' + ICO.fleche + '</a></div>' : '') +
+      (local.verdict === 'ok' ? '<div class="ok" role="status"><span>' + esc(apres.fin && parcoursFini() ? C.messages.parcours_fini.replace("{parcours}", M.parcoursDe(P).libelle.toLowerCase()) : C.messages.bravo) + '</span><span class="espace"></span><a class="btn btn-rouge" data-nav href="' + esc(compacte && iM < nM - 1 ? apres.href + '&vue=compacte' : apres.href) + '"' + (compacte && iM >= nM - 1 ? ' target="formation"' : '') + '>' + esc(apres.t) + ' ' + ICO.fleche + '</a></div>' : '') +
       '</div>';
   }
   function detailEtape(e) {
-    return '<div class="clics">' + M.texteAvecCode(e.clics) + '</div>' +
+    // pas à pas : une action par ligne, numérotée (champ « gestes ») ; repli sur le paragraphe « clics »
+    const clics = Array.isArray(e.gestes) && e.gestes.length
+      ? '<ol class="gestes">' + e.gestes.map((g) => '<li>' + M.texteAvecCode(g) + '</li>').join('') + '</ol>'
+      : '<div class="clics">' + M.texteAvecCode(e.clics) + '</div>';
+    return clics +
       '<p class="voir"><strong>Tu dois voir :</strong> ' + M.texteAvecCode(e.voir) + '</p>' +
       (e.piege ? '<p class="piege"><strong>Piège :</strong> ' + M.texteAvecCode(e.piege) + '</p>' : '');
   }

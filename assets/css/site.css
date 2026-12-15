@@ -327,8 +327,8 @@ body { font-size: 15px; }
 .reprendre { font-size: 14px; }
 
 /* leçon */
-.lecon-grille { grid-template-columns: 232px minmax(0, 1fr); min-height: calc(100vh - 52px); }
-.parcours-nav { top: 52px; height: calc(100vh - 52px); }
+.lecon-grille { grid-template-columns: 232px minmax(0, 1fr); min-height: calc(100vh - 53px); }
+.parcours-nav { top: 53px; height: calc(100vh - 53px); }
 .parcours-nav .avancee .t { font-size: 14px; }
 .mod > a, .mod > button { padding: 9px 16px; font-size: 14px; gap: 10px; }
 .lecons a { font-size: 14px; padding: 5px 8px; }
@@ -340,8 +340,6 @@ body { font-size: 15px; }
 .lecon-tete .outils { gap: 14px; padding-bottom: 2px; }
 .concept { font-size: 15px; margin-top: 4px; }
 /* la vidéo tient dans la hauteur de la fenêtre, sans défilement */
-:root { --largeur-video: max(480px, calc((100vh - 230px) * 16 / 9)); }
-.video { margin-top: 12px; max-width: var(--largeur-video); }
 .grand-bouton { margin-top: 16px; padding: 11px 20px; }
 .grand-bouton .t { font-size: 19px; }
 .grand-bouton .s { font-size: 14px; }
@@ -419,3 +417,85 @@ body { font-size: 15px; }
 .frise button:focus-visible { outline: 2px solid var(--rouge); outline-offset: 2px; }
 .resume-phase { margin: 6px 0 0; font-size: 14px; color: var(--texte-3); min-height: 2.8em; }
 .resume-phase strong { color: var(--texte); font-weight: 600; }
+
+/* ---------- Leçon « Regarder » : tout tient dans l'écran, la vidéo prend toute la place disponible ---------- */
+.lecon-main { padding: 12px 24px 12px; }
+.lecon-col { max-width: none; height: calc(100vh - 53px - 24px); min-height: 440px; display: flex; flex-direction: column; }
+.lecon-tete { flex: none; align-items: flex-end; }
+.lecon-tete .surtitre { margin: 0 0 2px; font-size: 13px; }
+.lecon-tete h1 { font-size: 22px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.scene { flex: 1; min-height: 0; margin-top: 10px; display: flex; gap: 18px; container-type: size; }
+/* la vidéo prend la plus grande taille possible (hauteur dispo ou largeur moins la colonne), la colonne prend le reste */
+.cadre-video { flex: none; width: min(calc(100cqw - 278px), calc(100cqh * 16 / 9)); align-self: flex-start; }
+.cadre-video .video { margin: 0; width: 100%; max-width: none; }
+.cote { flex: 1; min-width: 260px; min-height: 0; max-height: 100%; align-self: stretch; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--filet); border-radius: var(--r-carte); padding: 14px 16px; }
+.cote-infos { flex: 1; min-height: 0; overflow-y: auto; }
+.cote .k { margin: 0 0 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--texte-4); }
+.cote .concept { margin: 0 0 14px; font-size: 14px; line-height: 1.45; color: var(--texte-2); }
+.cote .resume-phase { margin: 0; font-size: 14px; line-height: 1.45; min-height: 0; }
+.cote .resume-phase strong { display: block; margin-bottom: 2px; }
+.cote .acquis { margin: 12px 0 0; font-size: 13px; }
+.cote #action { flex: none; padding-top: 12px; }
+.cote .grand-bouton { margin: 0; padding: 12px 14px; gap: 10px; }
+.cote .grand-bouton .t { font-size: 17px; }
+.cote .grand-bouton .s { font-size: 13px; margin-top: 2px; }
+.cote .grand-bouton .rond { width: 34px; height: 34px; }
+.lecon-col .frise { flex: none; margin-top: 8px; }
+@media (max-width: 1023px) {
+  .lecon-col { height: auto; min-height: 0; }
+  .scene { flex-direction: column; container-type: normal; }
+  .cadre-video { width: 100%; }
+  .cote { min-width: 0; }
+}
+
+/* ---------- Accueil : tient dans un écran de portable à 150 % (≈ 1280 × 555) ---------- */
+.accueil { padding: 14px 28px 14px; }
+.hero { gap: 28px; align-items: center; }
+.hero h1 { font-size: 26px; margin: 0 0 6px; }
+.hero p.pres { font-size: 15px; max-width: 760px; }
+.deux-ecrans { gap: 14px; max-width: 400px; align-items: center; }
+.deux-ecrans svg { width: 48px; height: 42px; margin-bottom: 2px; }
+.deux-ecrans figure { font-size: 11px; }
+.deux-ecrans h2 { font-size: 14px; margin-bottom: 2px; }
+.deux-ecrans p { font-size: 13px; line-height: 1.4; }
+.choix { margin-top: 14px; }
+@media (min-width: 1024px) {
+  .choix > section:first-child { padding-right: 28px; }
+  .choix > section + section { padding-left: 28px; }
+}
+.choix h2 { font-size: 18px; margin: 0; }
+.choix .aide-titre { font-size: 13px; margin: 0 0 8px; }
+.cartes-parcours, .cartes-aide { gap: 8px; }
+.carte-radio { padding: 8px 12px 8px 40px; }
+.carte-radio::before { left: 12px; top: 10px; }
+.carte-radio .t { font-size: 15px; display: flex; align-items: baseline; gap: 6px; }
+.carte-radio .t .d { font-size: 14px; }
+.carte-radio .s { font-size: 13.5px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carte-radio .avance { margin: 0 0 0 auto; font-size: 12px; white-space: nowrap; }
+.cartes-aide .carte-radio { display: grid; grid-template-columns: minmax(0, 1fr) 84px; column-gap: 10px; align-items: center; padding: 8px 10px 8px 12px; }
+.cartes-aide .carte-radio::before { top: 10px; left: 12px; }
+.cartes-aide .carte-radio .t { padding-left: 26px; grid-column: 1; }
+.cartes-aide .carte-radio .s { grid-column: 1; margin: 2px 0 0; white-space: normal; }
+.cartes-aide .carte-radio .mini { grid-column: 2; grid-row: 1 / span 2; height: 34px; padding: 6px 8px; gap: 3px; }
+.recap { margin-top: 14px; padding: 8px 8px 8px 16px; }
+.recap .lbl { font-size: 12px; }
+.recap .val { font-size: 15px; }
+.recap .reprendre { margin: 2px 0 0; font-size: 13px; }
+.recap .btn { padding: 10px 18px; font-size: 15px; }
+@media (max-width: 1023px) {
+  .lecon-grille { grid-template-columns: minmax(0, 1fr); }
+  .choix, .cartes-parcours { grid-template-columns: minmax(0, 1fr); }
+  .cartes-aide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+}
+@media (max-width: 640px) {
+  .carte-radio .s { white-space: normal; }
+  .hero h1 { font-size: 24px; }
+}
+
+/* ---------- Pas à pas : les gestes, une action par ligne ---------- */
+.gestes { list-style: none; counter-reset: geste; margin: 4px 0 12px; padding: 0; display: grid; gap: 6px; }
+.gestes > li { counter-increment: geste; position: relative; padding: 6px 10px 6px 40px; background: var(--fond); border: 1px solid var(--filet); border-radius: 8px; font-size: 15.5px; line-height: 1.45; }
+.gestes > li::before { content: counter(geste); position: absolute; left: 10px; top: 7px; width: 20px; height: 20px; border-radius: 50%; background: var(--texte); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.gestes .bloc-code { margin: 8px 0 2px; }
+.vue-compacte .gestes > li { font-size: 14.5px; padding: 5px 8px 5px 34px; }
+.vue-compacte .gestes > li::before { left: 7px; top: 6px; }
