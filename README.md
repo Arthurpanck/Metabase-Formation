@@ -1,7 +1,7 @@
 # Formation Metabase — Métropole de Lyon
 
 Site statique de formation à Metabase. Il réunit :
-- les **59 vidéos** du parcours, hébergées sur le PeerTube de la Métropole, avec leurs chapitres et le déroulé minuté de chacune ;
+- les **59 vidéos** du parcours, hébergées sur le PeerTube de la Métropole, avec le déroulé minuté de chacune (une frise de phases calées sur l'image) ;
 - les **115 missions pratiques**, en 506 étapes, à faire dans Metabase, avec trois niveaux d'aide (pas à pas, avec indices, en autonomie) et une vérification du résultat ;
 - la **documentation Metabase en français** (traduction non officielle), consultable et interrogeable depuis les exercices.
 
@@ -20,7 +20,7 @@ Le site ne demande ni serveur applicatif, ni base de données, ni étape de cons
 | Fichier | Rôle |
 |---|---|
 | `index.html` | Accueil. On y choisit le parcours (Débutant, Intermédiaire, Avancé) et le niveau d'aide, puis on commence ou on reprend la formation. |
-| `lecon.html?id=<leçon>` | Une leçon : la vidéo PeerTube, des chapitres cliquables qui envoient au bon moment, le déroulé minuté, la doc de la leçon et un bouton vers la pratique. |
+| `lecon.html?id=<leçon>` | Une leçon : la vidéo PeerTube, la frise du déroulé (chaque phase envoie au bon moment, avec son résumé et la mission qui s'y rattache), la doc de la leçon et un bouton vers la pratique. |
 | `exercice.html?id=<leçon>&m=<n>` | Une mission. L'étape courante donne le geste à faire, ce qu'on doit voir et le piège à éviter. Le panneau de droite affiche la doc de l'étape, le passage de la vidéo qui la montre et une recherche dans la doc. Le bouton « Fenêtre flottante » garde la mission au-dessus de Metabase. |
 | `doc/` | La documentation française : 669 pages, dont les tutoriels Learn. |
 

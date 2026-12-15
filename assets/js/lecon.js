@@ -1,4 +1,4 @@
-/* Leçon : vidéo PeerTube, chapitres, déroulé, doc, passage à la pratique. */
+/* Leçon : vidéo PeerTube, déroulé minuté (une frise), doc, passage à la pratique. */
 (function () {
   'use strict';
   const M = window.FMB;
@@ -79,12 +79,9 @@
       '<button type="button" class="interrupteur" role="switch" id="sw" aria-checked="' + exos() + '"><span>Exercices</span><span class="rail" aria-hidden="true"></span></button></div></div>' +
       '<p class="concept">' + esc(l.concept) + '</p>' +
       '<div class="video"><iframe id="lecteur" title="Vidéo : ' + esc(l.video.titre) + '" src="' + esc(urlEmbed(l, sec(param('t') || 0))) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>' +
-      '<div class="chapitres" role="group" aria-label="Chapitres de la vidéo">' + l.chapitres.map((c, i) =>
-        '<button type="button" class="chapitre" data-t="' + sec(c.t) + '" data-i="' + i + '"><span class="t">' + esc(c.t) + '</span><span class="ti">' + esc(c.titre) + '</span><span class="l">' + esc(c.lien) + '</span></button>').join('') + '</div>' +
+      frise() +
       '<div id="action"></div>' +
       '<div class="plus">' +
-      '<section aria-labelledby="t-deroule"><h2 id="t-deroule">Le déroulé de la vidéo</h2><ol class="deroule">' + (l.phases || []).filter((p) => p.type !== 'miniature' && p.type !== 'fin').map((p) =>
-        '<li data-d="' + p.debut + '" data-f="' + p.fin + '"><button type="button" data-t="' + p.debut + '"><span class="t">' + mmss(p.debut) + '</span><span><span class="ti">' + esc(p.titre) + '</span><span class="ty">' + esc(TYPES[p.type] || p.type) + '</span><span class="r">' + esc(p.resume) + '</span></span></button></li>').join('') + '</ol></section>' +
       '<section aria-labelledby="t-doc"><h2 id="t-doc">La documentation de la leçon</h2><ul class="liste-doc">' + (l.documentation || []).map((d) =>
         '<li><a href="' + esc(urlDoc(d)) + '" target="doc"><span class="k">' + (d.role === 'principale' ? 'Page principale' : 'Pour aller plus loin') + '</span><span class="ti">' + esc(d.titre) + ' ' + ICO.ext + '</span></a></li>').join('') + '</ul>' +
       (acquis.length ? '<p class="acquis">À voir avant : ' + acquis.map((a) => '<a href="' + esc(urlLecon(a)) + '">' + esc(M.titreCourt(a)) + '</a>').join(', ') + '.</p>' : '') +
@@ -95,19 +92,46 @@
       const s2 = Etat.get();
       if (s2.aide === 'sans') Etat.set({ aide: s2.aide_avant || 'pas' }); else Etat.set({ aide: 'sans', aide_avant: s2.aide });
       entete(); nav(); action();
+      document.querySelectorAll('.frise .ms').forEach((x) => { x.hidden = !exos(); });
     });
     action();
     aMarquer = marquerVue;
     brancherLecteur();
   }
 
+  /* ---------- déroulé minuté : une frise horizontale, une case par phase de la vidéo ---------- */
+  function frise() {
+    const missionsDe = {};
+    l.missions.forEach((m, k) => (m.phases || []).forEach((i) => { (missionsDe[i] = missionsDe[i] || []).push(k + 1); }));
+    const ph = (l.phases || []).map((p, i) => Object.assign({ i }, p)).filter((p) => p.type !== 'miniature' && p.type !== 'fin');
+    return '<div class="frise" role="group" aria-label="Déroulé de la vidéo : clique pour aller au passage">' + ph.map((p) => {
+      const ms = missionsDe[p.i] ? '<span class="ms"' + (exos() ? '' : ' hidden') + '>Mission ' + missionsDe[p.i].join(', ') + '</span>' : '';
+      return '<button type="button" data-t="' + p.debut + '" data-resume="' + esc(p.resume) + '"><span class="t">' + mmss(p.debut) + '</span>' +
+        '<span class="ti">' + esc(p.titre) + '</span><span class="ty">' + esc(TYPES[p.type] || p.type) + ms + '</span></button>';
+    }).join('') + '</div><p class="resume-phase" id="resume-phase"></p>';
+  }
   /* ---------- lecteur PeerTube ---------- */
   let lecteur = null, pret = false;
   function surligner(pos) {
-    let cur = 0;
-    document.querySelectorAll('.chapitre').forEach((b, i) => { if (+b.dataset.t <= pos + 0.5) cur = i; });
-    document.querySelectorAll('.chapitre').forEach((b, i) => { b.classList.toggle('on', i === cur); b.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
-    document.querySelectorAll('.deroule li').forEach((li) => li.classList.toggle('on', pos >= +li.dataset.d && pos < +li.dataset.f));
+    const bs = [...document.querySelectorAll('.frise button')];
+    if (!bs.length) return;
+    let cur = bs[0];
+    bs.forEach((b) => { if (+b.dataset.t <= pos + 0.5) cur = b; });
+    bs.forEach((b) => { const on = b === cur; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    const r = document.getElementById('resume-phase');
+    if (r) r.innerHTML = '<strong>' + esc(cur.querySelector('.t').textContent + ' · ' + cur.querySelector('.ti').textContent) + '</strong> — ' + esc(cur.dataset.resume || '');
+    // la phase en cours reste visible dans la frise, sans faire défiler la page
+    const f = cur.parentNode;
+    if (f.scrollWidth > f.clientWidth) {
+      const g = cur.offsetLeft - f.offsetLeft, d = g + cur.offsetWidth;
+      if (g < f.scrollLeft || d > f.scrollLeft + f.clientWidth) f.scrollLeft = Math.max(0, g - 24);
+    }
+    majSuite();
+  }
+  // fondu à droite tant que la frise a encore des phases cachées
+  function majSuite() {
+    const f = document.querySelector('.frise'); if (!f) return;
+    f.classList.toggle('suite', f.scrollLeft + f.clientWidth < f.scrollWidth - 4);
   }
   async function aller(t) {
     surligner(t);
@@ -133,9 +157,11 @@
     } catch (e) { lecteur = null; }
   }
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('.chapitre, .deroule button');
+    const b = e.target.closest('.frise button');
     if (b) aller(+b.dataset.t);
   });
 
   entete(); nav(); principal();
+  const fr = document.querySelector('.frise');
+  if (fr) { fr.addEventListener('scroll', majSuite, { passive: true }); window.addEventListener('resize', majSuite); majSuite(); }
 })();
