@@ -16717,7 +16717,7 @@
      "etapes": [
       {
        "texte": "Ajoute la moyenne de Total au résumé",
-       "clics": "Ouvre la question depuis « Votre collection personnelle », dans la barre latérale de gauche. En haut à droite, clique sur « Éditeur ». Dans le bloc « Résumer », clique sur le « + » à droite de la pastille « Nombre », puis sur « Moyenne de ... » et sur « Total ».",
+       "clics": "Si la barre latérale est fermée, clique en haut à gauche sur l'icône à trois traits (« Afficher/masquer la barre latérale »). Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur la question « Commandes par catégorie ». En haut à droite, clique sur « Éditeur ». Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Nombre ». Dans la liste qui s'ouvre, clique sur « Moyenne de ... ». Dans la liste des colonnes, clique sur « Total ».",
        "voir": "deux pastilles dans le bloc « Résumer » : « Nombre » et « Moyenne de Total ».",
        "t": 89,
        "phase": 4,
@@ -16726,11 +16726,20 @@
         "ancre": "summary-metrics",
         "titre": "Métriques de synthèse",
         "extrait": "Un résumé peut réunir plusieurs métriques : « Moyenne de ... » calcule la moyenne de toutes les valeurs d'une seule colonne, ici Total, à côté du nombre de lignes."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale est fermée, clique en haut à gauche sur l'icône à trois traits (« Afficher/masquer la barre latérale »).",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur la question « Commandes par catégorie ».",
+        "En haut à droite, clique sur « Éditeur ».",
+        "Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Nombre ».",
+        "Dans la liste qui s'ouvre, clique sur « Moyenne de ... ».",
+        "Dans la liste des colonnes, clique sur « Total »."
+       ]
       },
       {
        "texte": "Affiche le graphique",
-       "clics": "Clique sur « Visualiser », en bas de l'éditeur. Si Metabase ne montre pas des barres, clique sur « Visualisation » en bas à gauche, puis sur « Barres ».",
+       "clics": "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ». Si le graphique n'est pas en barres : en bas à gauche, clique sur « Visualisation ». Dans ce cas, dans le panneau de gauche, clique sur « Barres ». Dans ce cas toujours, en bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "deux séries par catégorie, de deux couleurs : le nombre de commandes et la moyenne de Total.",
        "t": 95,
        "phase": 4,
@@ -16739,11 +16748,17 @@
         "ancre": "visualizing-questions-in-the-query-builder",
         "titre": "Visualiser les questions du constructeur de requêtes",
         "extrait": "« Visualiser » laisse Metabase choisir le graphique le plus adapté à tes données ; tu peux ensuite changer de type de visualisation, ou basculer entre le graphique et le tableau des résultats."
-       }
+       },
+       "gestes": [
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
+        "Si le graphique n'est pas en barres : en bas à gauche, clique sur « Visualisation ».",
+        "Dans ce cas, dans le panneau de gauche, clique sur « Barres ».",
+        "Dans ce cas toujours, en bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Retire la série du panier moyen",
-       "clics": "En bas à gauche, clique sur la roue dentée, à côté de « Visualisation ». Dans l'onglet « Données », sur la ligne « Moyenne de Total », clique sur la petite croix à droite.",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau de gauche, vérifie que l'onglet « Données » est souligné ; sinon, clique dessus. Sous « Axe Y », sur la ligne « Moyenne de Total », clique sur la croix « × », tout à droite.",
        "voir": "une seule série de barres : le nombre de commandes.",
        "t": 112,
        "phase": 4,
@@ -16752,11 +16767,16 @@
         "ancre": "customizing-tooltips-with-multiple-metrics",
         "titre": "Personnaliser les infobulles avec plusieurs métriques",
         "extrait": "Retirer une métrique du graphique, par sa croix dans l'onglet « Données », est le préalable : c'est ce qui permet ensuite de l'ajouter comme métrique supplémentaire de l'infobulle."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau de gauche, vérifie que l'onglet « Données » est souligné ; sinon, clique dessus.",
+        "Sous « Axe Y », sur la ligne « Moyenne de Total », clique sur la croix « × », tout à droite."
+       ]
       },
       {
        "texte": "Place la moyenne dans l'infobulle",
-       "clics": "Toujours dans les réglages, clique sur l'onglet « Affichage ». Descends jusqu'à « Colonnes d'infobulle supplémentaires », clique dans le champ et choisis « Moyenne de Total ». Clique sur « Terminé », en bas des réglages.",
+       "clics": "En haut du panneau de gauche, clique sur l'onglet « Affichage ». Tout en bas, sous « Colonnes d'infobulle supplémentaires », clique dans le champ « Saisir des noms de colonnes ». Dans la liste qui s'ouvre, clique sur « Moyenne de Total ». En bas du panneau de gauche, clique sur le bouton « Terminé ».",
        "voir": "le graphique avec une seule série ; « Moyenne de Total » n'apparaît plus qu'au survol.",
        "piege": "La section « Colonnes d'infobulle supplémentaires » est absente ? Elle n'apparaît que si une colonne n'est pas tracée. Reviens à l'étape 3 et retire d'abord la série.",
        "t": 152,
@@ -16766,11 +16786,17 @@
         "ancre": "customizing-tooltips-with-multiple-metrics",
         "titre": "Personnaliser les infobulles avec plusieurs métriques",
         "extrait": "Dans l'onglet « Affichage », « Colonnes d'infobulle supplémentaires » n'accepte que les métriques de l'étape de résumé de la question : ta moyenne de Total en fait partie."
-       }
+       },
+       "gestes": [
+        "En haut du panneau de gauche, clique sur l'onglet « Affichage ».",
+        "Tout en bas, sous « Colonnes d'infobulle supplémentaires », clique dans le champ « Saisir des noms de colonnes ».",
+        "Dans la liste qui s'ouvre, clique sur « Moyenne de Total ».",
+        "En bas du panneau de gauche, clique sur le bouton « Terminé »."
+       ]
       },
       {
        "texte": "Survole la barre Widget",
-       "clics": "Passe la souris sur la barre « Widget », sans cliquer.",
+       "clics": "Passe la souris sur la barre « Widget », la dernière à droite du graphique, sans cliquer. Dans l'infobulle, lis la ligne « Moyenne de Total », sous « Nombre ».",
        "voir": "une infobulle avec Category, le nombre de commandes et, en plus, la moyenne de Total.",
        "piege": "Inutile d'enregistrer. Si tu le fais, choisis « Enregistrer en tant que nouvelle question » : les exercices suivants réutilisent « Commandes par catégorie » telle quelle.",
        "t": 164,
@@ -16780,7 +16806,11 @@
         "ancre": null,
         "titre": "Infobulles",
         "extrait": "Au survol d'un point de données, Metabase affiche une infobulle sur cette donnée ; avec ton réglage, elle donne aussi la moyenne correspondant à la barre survolée."
-       }
+       },
+       "gestes": [
+        "Passe la souris sur la barre « Widget », la dernière à droite du graphique, sans cliquer.",
+        "Dans l'infobulle, lis la ligne « Moyenne de Total », sous « Nombre »."
+       ]
       }
      ],
      "reponse": {
@@ -17024,7 +17054,7 @@
      "etapes": [
       {
        "texte": "Compte les commandes Doohickey avec CountIf",
-       "clics": "Ouvre la question, puis clique sur « Éditeur » en haut à droite. Dans le bloc « Résumer », clique sur le « + » à droite de la pastille « Nombre », puis sur « Expression personnalisée ». Écris CountIf([Product → Category] = \"Doohickey\") : tape [Category et choisis « Product → Category » dans l'autocomplétion (les crochets se ferment tout seuls). Dans le champ du nom, écris Doohickey, puis clique sur « Terminé ».",
+       "clics": "Si la barre latérale est fermée, clique en haut à gauche sur l'icône à trois traits (« Afficher/masquer la barre latérale »). Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Si la fenêtre « Ignorer vos modifications ? » s'ouvre, clique sur « Ignorer les modifications ». Dans la liste de ta collection, clique sur la question « Commandes par catégorie ». En haut à droite, clique sur « Éditeur ». Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Nombre ». Dans la liste qui s'ouvre, clique sur « Expression personnalisée ». Clique dans le grand champ de l'expression, puis colle l'expression (bouton « Copier » ci-dessous, puis Ctrl + V) :\nCountIf([Product → Category] = \"Doohickey\") En bas à gauche de la fenêtre, dans le champ « Donnez un nom à votre agrégation… », tape « Doohickey ». En bas à droite de la fenêtre, clique sur « Terminé ».",
        "voir": "une pastille « Doohickey » à côté de « Nombre ».",
        "piege": "Message d'erreur ? Vérifie les crochets autour de la colonne et les guillemets droits autour de \"Doohickey\", avec la majuscule.",
        "t": 93,
@@ -17034,11 +17064,23 @@
         "ancre": null,
         "titre": "CountIf",
         "extrait": "CountIf(condition) compte toutes les lignes qui remplissent la condition, pas seulement les lignes uniques. Il s'ajoute depuis « Résumer », par « Expression personnalisée »."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale est fermée, clique en haut à gauche sur l'icône à trois traits (« Afficher/masquer la barre latérale »).",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Si la fenêtre « Ignorer vos modifications ? » s'ouvre, clique sur « Ignorer les modifications ».",
+        "Dans la liste de ta collection, clique sur la question « Commandes par catégorie ».",
+        "En haut à droite, clique sur « Éditeur ».",
+        "Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Nombre ».",
+        "Dans la liste qui s'ouvre, clique sur « Expression personnalisée ».",
+        "Clique dans le grand champ de l'expression, puis colle l'expression (bouton « Copier » ci-dessous, puis Ctrl + V) :\nCountIf([Product → Category] = \"Doohickey\")",
+        "En bas à gauche de la fenêtre, dans le champ « Donnez un nom à votre agrégation… », tape « Doohickey ».",
+        "En bas à droite de la fenêtre, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Compte toutes les autres catégories",
-       "clics": "Clique de nouveau sur le « + », puis sur « Expression personnalisée ». Écris CountIf([Product → Category] != \"Doohickey\"), nomme-la Hors Doohickey, puis clique sur « Terminé » et sur « Visualiser », en bas de l'éditeur.",
+       "clics": "Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Doohickey ». Dans la liste qui s'ouvre, clique sur « Expression personnalisée ». Clique dans le grand champ de l'expression, puis colle l'expression (bouton « Copier » ci-dessous, puis Ctrl + V) :\nCountIf([Product → Category] != \"Doohickey\") En bas à gauche de la fenêtre, dans le champ « Donnez un nom à votre agrégation… », tape « Hors Doohickey ». En bas à droite de la fenêtre, clique sur « Terminé ». En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
        "voir": "trois séries par catégorie : Nombre, Doohickey et Hors Doohickey.",
        "t": 115,
        "phase": 4,
@@ -17047,11 +17089,19 @@
         "ancre": "conditional-counts-by-group",
         "titre": "Comptages conditionnels par groupe",
         "extrait": "Un comptage conditionnel par groupe, c'est une expression CountIf plus un regroupement. « Différent de » s'écrit != ; un OR explicite dit plus clairement à tes collègues quelles catégories sont comptées."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Doohickey ».",
+        "Dans la liste qui s'ouvre, clique sur « Expression personnalisée ».",
+        "Clique dans le grand champ de l'expression, puis colle l'expression (bouton « Copier » ci-dessous, puis Ctrl + V) :\nCountIf([Product → Category] != \"Doohickey\")",
+        "En bas à gauche de la fenêtre, dans le champ « Donnez un nom à votre agrégation… », tape « Hors Doohickey ».",
+        "En bas à droite de la fenêtre, clique sur « Terminé ».",
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser »."
+       ]
       },
       {
        "texte": "Retire la série du total",
-       "clics": "En bas à gauche, clique sur la roue dentée, à côté de « Visualisation ». Dans l'onglet « Données », sur la ligne « Nombre », clique sur la petite croix à droite.",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau de gauche, vérifie que l'onglet « Données » est souligné ; sinon, clique dessus. Sous « Axe Y », sur la ligne « Nombre », clique sur la croix « × », tout à droite.",
        "voir": "plus que deux séries : Doohickey et Hors Doohickey.",
        "t": 162,
        "phase": 6,
@@ -17060,11 +17110,16 @@
         "ancre": "data-settings",
         "titre": "Paramètres des données",
         "extrait": "L'onglet « Données » sert à afficher ou masquer chaque série, à les réordonner dans la légende et à régler les options de chacune."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau de gauche, vérifie que l'onglet « Données » est souligné ; sinon, clique dessus.",
+        "Sous « Axe Y », sur la ligne « Nombre », clique sur la croix « × », tout à droite."
+       ]
       },
       {
        "texte": "Empile les deux séries",
-       "clics": "Clique sur l'onglet « Affichage ». Dans le réglage d'empilement, remplace « Ne pas empiler » par « Empiler ».",
+       "clics": "En haut du panneau de gauche, clique sur l'onglet « Affichage ». Sous « Empilement », clique sur « Empiler » (au lieu de « Ne pas empiler »).",
        "voir": "une seule barre par catégorie : Doohickey d'une couleur, les trois autres d'une autre.",
        "t": 184,
        "phase": 6,
@@ -17073,11 +17128,15 @@
         "ancre": "stacking",
         "titre": "Empilement",
         "extrait": "« Empiler » affiche le total de toutes les séries : tes deux séries reforment la hauteur du nombre total. « Empiler - 100% » montrerait plutôt la part de chaque série dans le total."
-       }
+       },
+       "gestes": [
+        "En haut du panneau de gauche, clique sur l'onglet « Affichage ».",
+        "Sous « Empilement », clique sur « Empiler » (au lieu de « Ne pas empiler »)."
+       ]
       },
       {
        "texte": "Choisis une couleur discrète et une vive",
-       "clics": "Reviens à l'onglet « Données ». Clique sur la pastille de couleur à gauche de « Hors Doohickey » et choisis un gris ou une couleur claire ; fais de même pour « Doohickey » avec une couleur forte. Clique sur « Terminé ».",
+       "clics": "En haut du panneau de gauche, clique sur l'onglet « Données ». Sur la ligne « Hors Doohickey », clique sur la pastille de couleur ronde, à gauche du nom. Dans la palette qui s'ouvre, clique sur le rond gris, tout en bas à droite. Sur la ligne « Doohickey », clique sur sa pastille de couleur ronde. Dans la palette, clique sur le rond rouge vif, le 4e de la dernière ligne. En bas du panneau de gauche, clique sur le bouton « Terminé ».",
        "voir": "la barre Doohickey ressort nettement des trois autres.",
        "t": 192,
        "phase": 7,
@@ -17086,11 +17145,19 @@
         "ancre": "series-options",
         "titre": "Options des séries",
         "extrait": "Chaque série a sa propre couleur. Le menu « … » de la série, dans l'onglet « Données », règle aussi son type d'affichage, la position de son axe et l'affichage de ses valeurs."
-       }
+       },
+       "gestes": [
+        "En haut du panneau de gauche, clique sur l'onglet « Données ».",
+        "Sur la ligne « Hors Doohickey », clique sur la pastille de couleur ronde, à gauche du nom.",
+        "Dans la palette qui s'ouvre, clique sur le rond gris, tout en bas à droite.",
+        "Sur la ligne « Doohickey », clique sur sa pastille de couleur ronde.",
+        "Dans la palette, clique sur le rond rouge vif, le 4e de la dernière ligne.",
+        "En bas du panneau de gauche, clique sur le bouton « Terminé »."
+       ]
       },
       {
        "texte": "Survole la barre Doohickey",
-       "clics": "Passe la souris sur la barre Doohickey, sans cliquer.",
+       "clics": "Passe la souris sur la barre « Doohickey », la première à gauche, sans cliquer. Dans l'infobulle, lis le nombre de la ligne « Doohickey ».",
        "voir": "l'infobulle de la barre, avec la valeur de la série Doohickey.",
        "piege": "Inutile d'enregistrer. Si tu le fais, choisis « Enregistrer en tant que nouvelle question » : les exercices suivants réutilisent « Commandes par catégorie » telle quelle.",
        "t": 203,
@@ -17100,7 +17167,11 @@
         "ancre": null,
         "titre": "Infobulles",
         "extrait": "Au survol d'une barre, l'infobulle donne les informations de ce point de données ; tu pourrais y ajouter d'autres métriques du résumé avec « Colonnes d'infobulle supplémentaires »."
-       }
+       },
+       "gestes": [
+        "Passe la souris sur la barre « Doohickey », la première à gauche, sans cliquer.",
+        "Dans l'infobulle, lis le nombre de la ligne « Doohickey »."
+       ]
       }
      ],
      "reponse": {
@@ -17353,7 +17424,7 @@
      "etapes": [
       {
        "texte": "Calcule la somme de Total par mois",
-       "clics": "En haut à droite, clique sur « Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », choisis « Somme de ... » puis « Total ». Clique sur « Choisissez une colonne pour regrouper par » et choisis « Created At » : Metabase regroupe par mois d'office.",
+       "clics": "En haut à droite, clique sur « Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste sous « Données », clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste qui s'ouvre, clique sur « Somme de ... ». Dans la liste des colonnes, clique sur « Total ». Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste des colonnes, clique sur « Created At » : Metabase regroupe par mois d'office.",
        "voir": "« Somme de Total » dans « Résumer » et « Created At: Mois » dans le regroupement.",
        "t": 42,
        "phase": 3,
@@ -17362,11 +17433,22 @@
         "ancre": "setup",
         "titre": "Mise en place",
         "extrait": "Le tutoriel part de la même question : le chiffre d'affaires, c'est-à-dire la somme de Total des commandes, regroupé par « Created At: Mois »."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste sous « Données », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste qui s'ouvre, clique sur « Somme de ... ».",
+        "Dans la liste des colonnes, clique sur « Total ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste des colonnes, clique sur « Created At » : Metabase regroupe par mois d'office."
+       ]
       },
       {
        "texte": "Ajoute un décalage d'un mois",
-       "clics": "Clique sur le « + » à droite de « Somme de Total », puis sur « Expression personnalisée ». Écris Offset(Sum([Total]), -1), nomme-la Il y a 1 mois, puis clique sur « Terminé ».",
+       "clics": "Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Somme de Total ». Dans la liste qui s'ouvre, clique sur « Expression personnalisée ». Clique dans le grand champ de l'expression et tape « Offset(Sum([Total]), -1) ». En bas à gauche de la fenêtre, dans le champ « Donnez un nom à votre agrégation… », tape « Il y a 1 mois ». En bas à droite de la fenêtre, clique sur « Terminé ».",
        "voir": "une deuxième pastille, « Il y a 1 mois », dans le bloc « Résumer ».",
        "t": 81,
        "phase": 4,
@@ -17375,11 +17457,18 @@
         "ancre": null,
         "titre": "Offset",
         "extrait": "Offset(expression, décalage) renvoie la valeur d'une autre ligne : -1 pour la précédente, 1 pour la suivante. Il ne s'utilise qu'à l'étape « Résumer »."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Somme de Total ».",
+        "Dans la liste qui s'ouvre, clique sur « Expression personnalisée ».",
+        "Clique dans le grand champ de l'expression et tape « Offset(Sum([Total]), -1) ».",
+        "En bas à gauche de la fenêtre, dans le champ « Donnez un nom à votre agrégation… », tape « Il y a 1 mois ».",
+        "En bas à droite de la fenêtre, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Regarde le résultat en tableau",
-       "clics": "Clique sur « Visualiser », en bas de l'éditeur. Puis, en bas au centre, clique sur l'icône « Basculer vers les données » (un petit tableau).",
+       "clics": "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ». En bas au centre, clique sur l'icône en forme de petit tableau (« Basculer vers les données »), à gauche de l'icône de graphique.",
        "voir": "une ligne par mois ; dans « Il y a 1 mois », la valeur de la ligne précédente, et une case vide sur la première ligne.",
        "t": 98,
        "phase": 4,
@@ -17388,11 +17477,15 @@
         "ancre": "offset-doesnt-account-for-missing-data",
         "titre": "Offset ne tient pas compte des données manquantes",
         "extrait": "Offset prend la ligne précédente, pas forcément le mois précédent : s'il manque un mois dans les données, le décalage le saute. Il faut une ligne pour chaque période à comparer."
-       }
+       },
+       "gestes": [
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
+        "En bas au centre, clique sur l'icône en forme de petit tableau (« Basculer vers les données »), à gauche de l'icône de graphique."
+       ]
       },
       {
        "texte": "Passe le décalage à douze mois",
-       "clics": "Clique sur « Éditeur », en haut à droite. Clique sur la pastille « Il y a 1 mois », remplace -1 par -12 et le nom par Il y a 1 an, puis clique sur « Mettre à jour ». Clique sur « Visualiser » et, si besoin, rebascule vers les données.",
+       "clics": "En haut à droite, clique sur « Éditeur ». Dans le bloc « Résumer », clique sur la pastille « Il y a 1 mois ». Dans le champ de l'expression, clique juste après « -1 », avant la parenthèse fermante. Tape « 2 » : l'expression devient « Offset(Sum([Total]), -12) ». En bas à gauche de la fenêtre, clique sur le nom « Il y a 1 mois » (l'aide de la fonction cache le reste du champ). Appuie sur Ctrl + A pour sélectionner tout le nom. Tape « Il y a 1 an ». En bas à droite de la fenêtre, clique sur « Mettre à jour ». En bas de l'éditeur, clique sur le bouton bleu « Visualiser ». Si un graphique s'affiche au lieu du tableau, clique en bas au centre sur l'icône « Basculer vers les données ».",
        "voir": "une colonne « Il y a 1 an » : chaque ligne reprend la somme du même mois, un an plus tôt.",
        "piege": "Avec 12 au lieu de -12, Metabase va chercher les mois suivants, pas les précédents : garde bien le signe moins.",
        "t": 118,
@@ -17402,7 +17495,19 @@
         "ancre": "visualizing-yoy-data-as-a-bar-chart",
         "titre": "Visualiser les données d’une année sur l’autre sous forme de graphique en barres",
         "extrait": "Un décalage de -12 renvoie, pour chaque mois, la somme du même mois un an plus tôt. Si tu modifies l'expression existante, renomme-la pour refléter la nouvelle période."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Éditeur ».",
+        "Dans le bloc « Résumer », clique sur la pastille « Il y a 1 mois ».",
+        "Dans le champ de l'expression, clique juste après « -1 », avant la parenthèse fermante.",
+        "Tape « 2 » : l'expression devient « Offset(Sum([Total]), -12) ».",
+        "En bas à gauche de la fenêtre, clique sur le nom « Il y a 1 mois » (l'aide de la fonction cache le reste du champ).",
+        "Appuie sur Ctrl + A pour sélectionner tout le nom.",
+        "Tape « Il y a 1 an ».",
+        "En bas à droite de la fenêtre, clique sur « Mettre à jour ».",
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
+        "Si un graphique s'affiche au lieu du tableau, clique en bas au centre sur l'icône « Basculer vers les données »."
+       ]
       }
      ],
      "reponse": {
@@ -17444,7 +17549,7 @@
      "etapes": [
       {
        "texte": "Filtre sur l'année, après le résumé",
-       "clics": "Dans l'« Éditeur », sous le bloc « Résumer », clique sur « Filtre » (le bouton placé après le résumé, pas celui du haut). Choisis « Created At: Mois », puis « Plage de dates relative… », l'onglet « Actuel » et « Année ».",
+       "clics": "En haut à droite, clique sur « Éditeur ». Juste sous le bloc « Résumer », clique sur le bouton « Filtre » (pas la petite icône d'entonnoir sous « Orders »). Dans la liste qui s'ouvre, clique sur « Created At: Mois ». Dans la liste des périodes, clique sur « Plage de dates relative… ». En haut de la fenêtre, clique sur l'onglet « Actuel ». Clique sur « Année » : le filtre s'ajoute sous le bloc « Résumer ».",
        "voir": "un bloc de filtre « Created At: Mois est cette année », sous le bloc « Résumer ».",
        "piege": "Si tu ajoutes le filtre en haut, sous Orders, il agit avant le résumé : l'année précédente disparaît des données et la colonne « Il y a 1 an » reste vide.",
        "t": 170,
@@ -17454,11 +17559,19 @@
         "ancre": "visualizing-yoy-data-as-a-bar-chart",
         "titre": "Visualiser les données d’une année sur l’autre sous forme de graphique en barres",
         "extrait": "Le filtre sur l'année en cours se place après le bloc « Résumer » : placé avant, il retirerait l'année dernière des données, et le décalage n'aurait plus rien à reprendre."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Éditeur ».",
+        "Juste sous le bloc « Résumer », clique sur le bouton « Filtre » (pas la petite icône d'entonnoir sous « Orders »).",
+        "Dans la liste qui s'ouvre, clique sur « Created At: Mois ».",
+        "Dans la liste des périodes, clique sur « Plage de dates relative… ».",
+        "En haut de la fenêtre, clique sur l'onglet « Actuel ».",
+        "Clique sur « Année » : le filtre s'ajoute sous le bloc « Résumer »."
+       ]
       },
       {
        "texte": "Affiche des barres",
-       "clics": "Clique sur « Visualiser ». Puis clique sur « Visualisation », en bas à gauche, et choisis « Barres » dans la liste « Autres graphiques » (déjà dépliée, puisque la question est en courbe).",
+       "clics": "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ». En bas à gauche, clique sur « Visualisation ». Dans la liste « Autres graphiques », déjà dépliée, clique sur « Barres ». En bas du panneau de gauche, clique sur le bouton « Terminé ».",
        "voir": "deux barres côte à côte pour chaque mois de l'année en cours (les premiers mois de la base n'ont pas de barre « Il y a 1 an »).",
        "t": 200,
        "phase": 7,
@@ -17467,11 +17580,17 @@
         "ancre": "change-visualization-type",
         "titre": "Changer le type de visualisation",
         "extrait": "Une visualisation que Metabase juge peu adaptée à ta réponse reste proposée dans « Autres graphiques » ; tu devras peut-être ajuster ensuite les options du graphique."
-       }
+       },
+       "gestes": [
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans la liste « Autres graphiques », déjà dépliée, clique sur « Barres ».",
+        "En bas du panneau de gauche, clique sur le bouton « Terminé »."
+       ]
       },
       {
        "texte": "Garde une échelle commune",
-       "clics": "En bas à gauche, clique sur la roue dentée, à côté de « Visualisation ». Dans l'onglet « Axes », désactive « Séparer l’axe des ordonnées si nécessaire ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau de gauche, clique sur l'onglet « Axes ». Clique sur l'interrupteur à droite de « Séparer l’axe des ordonnées si nécessaire » pour le désactiver.",
        "voir": "les deux séries mesurées sur un seul axe, à gauche.",
        "t": 226,
        "phase": 7,
@@ -17480,11 +17599,16 @@
         "ancre": "y-axis",
         "titre": "Axe Y",
         "extrait": "L'onglet « Axes » règle l'axe Y : libellé, plage automatique ou valeurs Min et Max, échelle Linéaire, Puissance ou Log, graduations, et « Séparer l'axe des ordonnées si nécessaire »."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau de gauche, clique sur l'onglet « Axes ».",
+        "Clique sur l'interrupteur à droite de « Séparer l’axe des ordonnées si nécessaire » pour le désactiver."
+       ]
       },
       {
        "texte": "Renomme et réordonne les séries",
-       "clics": "Dans l'onglet « Données », clique sur les trois points à droite de « Somme de Total » et remplace le nom par Cette année. Puis attrape la ligne « Il y a 1 an » par la poignée, à gauche, et fais-la glisser au-dessus de l'autre série. Clique sur « Terminé ».",
+       "clics": "En haut du panneau de gauche, clique sur l'onglet « Données ». Sous « Axe Y », sur la ligne « Somme de Total », clique sur les trois points « … », à gauche de la croix. Dans la fenêtre qui s'ouvre, clique dans le champ qui affiche « Somme de Total », à droite de la pastille de couleur. Appuie sur Ctrl + A pour sélectionner tout le nom. Tape « Cette année ». Clique sur le titre « Axe Y », dans le panneau de gauche, pour fermer la fenêtre. Sur la ligne « Il y a 1 an », attrape la poignée à six points, tout à gauche, et fais-la glisser au-dessus de la ligne « Cette année ». En bas du panneau de gauche, clique sur le bouton « Terminé ».",
        "voir": "dans la légende, « Il y a 1 an » puis « Cette année » ; dans chaque mois, la barre de l'an passé d'abord.",
        "t": 235,
        "phase": 8,
@@ -17493,7 +17617,17 @@
         "ancre": "visualizing-yoy-data-as-a-bar-chart",
         "titre": "Visualiser les données d’une année sur l’autre sous forme de graphique en barres",
         "extrait": "Metabase ordonne les barres selon l'ordre des expressions du bloc « Résumer » : sans réordonner les séries, l'an passé resterait à droite de l'année en cours."
-       }
+       },
+       "gestes": [
+        "En haut du panneau de gauche, clique sur l'onglet « Données ».",
+        "Sous « Axe Y », sur la ligne « Somme de Total », clique sur les trois points « … », à gauche de la croix.",
+        "Dans la fenêtre qui s'ouvre, clique dans le champ qui affiche « Somme de Total », à droite de la pastille de couleur.",
+        "Appuie sur Ctrl + A pour sélectionner tout le nom.",
+        "Tape « Cette année ».",
+        "Clique sur le titre « Axe Y », dans le panneau de gauche, pour fermer la fenêtre.",
+        "Sur la ligne « Il y a 1 an », attrape la poignée à six points, tout à gauche, et fais-la glisser au-dessus de la ligne « Cette année ».",
+        "En bas du panneau de gauche, clique sur le bouton « Terminé »."
+       ]
       }
      ],
      "reponse": {
@@ -17723,7 +17857,7 @@
      "etapes": [
       {
        "texte": "Ouvre la table People",
-       "clics": "En haut à droite, clique sur « Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « People ». Clique sur « Visualiser », en bas de l'éditeur.",
+       "clics": "En haut à droite, clique sur « Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste sous « Données », clique sur « Sample Database ». Dans la liste des tables, clique sur « People ». En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
        "voir": "le tableau des clients, avec les colonnes City, State, Latitude et Longitude.",
        "t": 9,
        "phase": 2,
@@ -17732,11 +17866,18 @@
         "ancre": "pin-map-data-shape",
         "titre": "Structure des données d’une carte à épingles",
         "extrait": "Une carte à épingles demande des colonnes de latitude et de longitude : Metabase place une épingle par ligne, et les autres données de la ligne s'affichent dans l'infobulle."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste sous « Données », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « People ».",
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser »."
+       ]
       },
       {
        "texte": "Passe en carte",
-       "clics": "En bas à gauche, clique sur « Visualisation », puis sur « Carte ».",
+       "clics": "En bas à gauche, clique sur « Visualisation ». Dans le panneau de gauche, en haut, clique sur « Carte ». En bas du panneau de gauche, clique sur le bouton « Terminé ».",
        "voir": "une carte des États-Unis couverte d'épingles, une par client.",
        "t": 26,
        "phase": 2,
@@ -17745,11 +17886,16 @@
         "ancre": "create-a-pin-map",
         "titre": "Créer une carte à épingles",
         "extrait": "Si Latitude et Longitude sont bien typées dans les métadonnées, Metabase crée seul la carte à épingles ; sinon, la roue dentée permet de choisir le type de carte et les colonnes de coordonnées."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans le panneau de gauche, en haut, clique sur « Carte ».",
+        "En bas du panneau de gauche, clique sur le bouton « Terminé »."
+       ]
       },
       {
        "texte": "Lis l'avertissement du graphique",
-       "clics": "Regarde le petit avertissement en haut à droite du graphique ; survole-le si le texte n'apparaît pas.",
+       "clics": "En haut à droite de la carte, repère le petit triangle d'avertissement. Passe la souris sur ce triangle et lis le message qui s'affiche.",
        "voir": "le message « Données tronquées à 2,000 lignes. »",
        "t": 39,
        "phase": 2,
@@ -17758,11 +17904,15 @@
         "ancre": "choose-pin-type",
         "titre": "Choisir le type d’épingle",
         "extrait": "Les marqueurs s'arrêtent à 2 000 points, comme tout graphique de données non agrégées ; les tuiles, utilisées dès 1 000 lignes, peuvent en afficher plus. Pour beaucoup de points, envisage une carte en grille."
-       }
+       },
+       "gestes": [
+        "En haut à droite de la carte, repère le petit triangle d'avertissement.",
+        "Passe la souris sur ce triangle et lis le message qui s'affiche."
+       ]
       },
       {
        "texte": "Filtre en dessinant un rectangle",
-       "clics": "Passe la souris sur la carte : deux boutons apparaissent en haut à droite. Clique sur « Dessiner un rectangle pour filtrer ». Maintiens le clic et trace un rectangle autour d'un État, par exemple le Kansas, au centre du pays.",
+       "clics": "Passe la souris sur la carte : deux boutons apparaissent en haut à droite. Clique sur « Dessiner un rectangle pour filtrer ». Sur la carte, maintiens le clic gauche à un coin d'un État, par exemple le Kansas, au centre du pays. Fais glisser la souris jusqu'au coin opposé de l'État, puis relâche le clic.",
        "voir": "une pastille « Latitude est compris entre … et Longitude est compris entre … » au-dessus du graphique, et beaucoup moins d'épingles.",
        "t": 59,
        "phase": 3,
@@ -17771,7 +17921,13 @@
         "ancre": "draw-box-to-filter",
         "titre": "Dessiner un rectangle pour filtrer",
         "extrait": "Relâche le bouton et la carte filtre la zone choisie : le rectangle ajoute des filtres à ta requête, et la vue zoome sur la zone, sauf si tu as défini une vue par défaut."
-       }
+       },
+       "gestes": [
+        "Passe la souris sur la carte : deux boutons apparaissent en haut à droite.",
+        "Clique sur « Dessiner un rectangle pour filtrer ».",
+        "Sur la carte, maintiens le clic gauche à un coin d'un État, par exemple le Kansas, au centre du pays.",
+        "Fais glisser la souris jusqu'au coin opposé de l'État, puis relâche le clic."
+       ]
       }
      ],
      "reponse": {
@@ -17816,7 +17972,7 @@
      "etapes": [
       {
        "texte": "Compte les clients par État",
-       "clics": "En haut à droite, clique sur « Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « People ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique » et choisis « Nombre de lignes » ; clique sur « Choisissez une colonne pour regrouper par » et choisis « State ».",
+       "clics": "En haut à droite, clique sur « Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste sous « Données », clique sur « Sample Database ». Dans la liste des tables, clique sur « People ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste qui s'ouvre, clique sur « Nombre de lignes ». Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste des colonnes, clique sur « State ».",
        "voir": "« Nombre » et « State » dans le bloc « Résumer ».",
        "t": 75,
        "phase": 4,
@@ -17825,11 +17981,21 @@
         "ancre": "region-map-data-shape",
         "titre": "Structure des données d’une carte par région",
         "extrait": "Une carte par région demande deux colonnes : le nom de la région et la métrique. Le nom doit correspondre exactement, casse comprise : code à deux lettres ou nom de l'État."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste sous « Données », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « People ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste qui s'ouvre, clique sur « Nombre de lignes ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste des colonnes, clique sur « State »."
+       ]
       },
       {
        "texte": "Visualise la carte par région",
-       "clics": "Clique sur « Visualiser », en bas de l'éditeur. Si tu n'obtiens pas de carte, clique sur « Visualisation », puis sur « Carte ».",
+       "clics": "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ». Si tu n'obtiens pas de carte : en bas à gauche, clique sur « Visualisation ». Dans ce cas, dans le panneau de gauche, clique sur « Carte ». Dans ce cas toujours, en bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "chaque État coloré selon son nombre de clients : plus il est foncé, plus il y en a.",
        "t": 88,
        "phase": 4,
@@ -17838,11 +18004,17 @@
         "ancre": "create-a-region-map",
         "titre": "Créer une carte par région",
         "extrait": "Avec plusieurs métriques, tu choisis dans les réglages celle à colorer. Tu peux changer la couleur de base de la carte, pas encore le dégradé ni le découpage en intervalles."
-       }
+       },
+       "gestes": [
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
+        "Si tu n'obtiens pas de carte : en bas à gauche, clique sur « Visualisation ».",
+        "Dans ce cas, dans le panneau de gauche, clique sur « Carte ».",
+        "Dans ce cas toujours, en bas du panneau de gauche, clique sur « Terminé »."
+       ]
       },
       {
        "texte": "Survole le Texas",
-       "clics": "Passe la souris sur le Texas, le grand État du sud du pays.",
+       "clics": "Passe la souris sur le Texas, le grand État au centre du sud du pays, sans cliquer. Dans l'infobulle, lis la ligne « Nombre », sous « State: Texas ».",
        "voir": "une infobulle « State: Texas » avec son nombre de clients.",
        "t": 97,
        "phase": 4,
@@ -17851,7 +18023,11 @@
         "ancre": "united-states-map",
         "titre": "Carte des États-Unis",
         "extrait": "La carte des États-Unis accepte les noms d'État ou les codes à deux lettres ; sa colonne d'État peut aussi être reliée à un filtre de tableau de bord de type « Emplacement »."
-       }
+       },
+       "gestes": [
+        "Passe la souris sur le Texas, le grand État au centre du sud du pays, sans cliquer.",
+        "Dans l'infobulle, lis la ligne « Nombre », sous « State: Texas »."
+       ]
       }
      ],
      "reponse": {
@@ -17890,7 +18066,7 @@
      "etapes": [
       {
        "texte": "Compte les clients par longitude",
-       "clics": "En haut à droite, clique sur « Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « People ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique » et choisis « Nombre de lignes ». Clique sur « Choisissez une colonne pour regrouper par » et survole « Longitude » : « Regroupement en classes automatique » apparaît à droite. Clique dessus et choisis « Regrouper par classes tous les 1 degré ».",
+       "clics": "En haut à droite, clique sur « Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste sous « Données », clique sur « Sample Database ». Dans la liste des tables, clique sur « People ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste qui s'ouvre, clique sur « Nombre de lignes ». Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste, sur la ligne « Longitude », clique sur « Regroupement en classes automatique », qui apparaît à droite au survol. Dans la liste qui s'ouvre, clique sur « Regrouper par classes tous les 1 degré ».",
        "voir": "une pastille « Longitude: 1° » dans le regroupement.",
        "t": 115,
        "phase": 5,
@@ -17899,11 +18075,22 @@
         "ancre": "grouping-your-metrics",
         "titre": "Regrouper vos métriques",
         "extrait": "Latitude et longitude sont regroupées d'office par tranches de 10 degrés ; clique sur l'option de regroupement pour choisir un autre nombre de degrés, ou ne plus regrouper du tout."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste sous « Données », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « People ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste qui s'ouvre, clique sur « Nombre de lignes ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste, sur la ligne « Longitude », clique sur « Regroupement en classes automatique », qui apparaît à droite au survol.",
+        "Dans la liste qui s'ouvre, clique sur « Regrouper par classes tous les 1 degré »."
+       ]
       },
       {
        "texte": "Ajoute la latitude au même pas",
-       "clics": "Clique sur le « + » à droite de « Longitude: 1° », survole « Latitude », ouvre son réglage de regroupement et choisis aussi « Regrouper par classes tous les 1 degré ».",
+       "clics": "Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Longitude: 1° ». Dans la liste, sur la ligne « Latitude », clique sur « Regroupement en classes automatique », qui apparaît à droite au survol. Dans la liste qui s'ouvre, clique sur « Regrouper par classes tous les 1 degré ».",
        "voir": "deux regroupements : « Longitude: 1° » et « Latitude: 1° ».",
        "piege": "Avec le regroupement automatique, les cases font 10 degrés de haut pour 1 de large : la carte paraît rayée. Règle bien les deux colonnes sur 1 degré.",
        "t": 139,
@@ -17913,11 +18100,16 @@
         "ancre": "grid-map-data-shape",
         "titre": "Structure des données d’une carte en grille",
         "extrait": "Une carte en grille demande une métrique résumée par latitude et longitude regroupées en intervalles ; dans le constructeur de requêtes, tu règles ces intervalles directement dans le regroupement."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Longitude: 1° ».",
+        "Dans la liste, sur la ligne « Latitude », clique sur « Regroupement en classes automatique », qui apparaît à droite au survol.",
+        "Dans la liste qui s'ouvre, clique sur « Regrouper par classes tous les 1 degré »."
+       ]
       },
       {
        "texte": "Affiche la carte de chaleur",
-       "clics": "Clique sur « Visualiser ». Si Metabase propose un autre graphique, clique sur « Visualisation », puis sur « Carte ».",
+       "clics": "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ». Si Metabase affiche un autre graphique : en bas à gauche, clique sur « Visualisation ». Dans ce cas, dans le panneau de gauche, clique sur « Carte ». Dans ce cas toujours, en bas du panneau de gauche, clique sur « Terminé ».",
        "voir": "des carrés d'un degré, colorés selon le nombre de clients, sur la carte des États-Unis.",
        "t": 161,
        "phase": 6,
@@ -17926,7 +18118,13 @@
         "ancre": "create-a-grid-map",
         "titre": "Créer une carte en grille",
         "extrait": "Avec Latitude et Longitude bien typées, Metabase crée seul la carte en grille ; sinon, la roue dentée permet de choisir ce type de carte et les colonnes de coordonnées."
-       }
+       },
+       "gestes": [
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
+        "Si Metabase affiche un autre graphique : en bas à gauche, clique sur « Visualisation ».",
+        "Dans ce cas, dans le panneau de gauche, clique sur « Carte ».",
+        "Dans ce cas toujours, en bas du panneau de gauche, clique sur « Terminé »."
+       ]
       }
      ],
      "reponse": {
@@ -18180,7 +18378,7 @@
      "etapes": [
       {
        "texte": "Compte les commandes",
-       "clics": "En haut à droite, clique sur « Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique » et choisis « Nombre de lignes ».",
+       "clics": "En haut à droite, clique sur « Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste sous « Données », clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste qui s'ouvre, clique sur « Nombre de lignes ».",
        "voir": "« Nombre » dans le bloc « Résumer ».",
        "t": 77,
        "phase": 4,
@@ -18189,11 +18387,19 @@
         "ancre": "sankey-data-shape",
         "titre": "Structure des données d’un diagramme de Sankey",
         "extrait": "Un diagramme de Sankey demande au moins trois colonnes : une source, une cible et un comptage, qui fixe l'épaisseur du nœud cible. Ce « Nombre » sera ton comptage."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste sous « Données », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste qui s'ouvre, clique sur « Nombre de lignes »."
+       ]
       },
       {
        "texte": "Regroupe par source, puis par catégorie",
-       "clics": "Clique sur « Choisissez une colonne pour regrouper par », ouvre la section « User » et choisis « Source ». Clique sur le « + » à droite de la pastille, puis, ouvre la section « Product » et choisis « Category ».",
+       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste des colonnes, clique sur la section « User » pour la déplier. Dans la section « User », clique sur « Source ». Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « User → Source ». Dans la liste des colonnes, clique sur la section « Product » pour la déplier. Dans la section « Product », clique sur « Category ».",
        "voir": "deux regroupements : la source et la catégorie.",
        "piege": "L'ordre des regroupements ne fixe pas les côtés du diagramme : tu choisiras la source et la cible à l'étape 4.",
        "t": 80,
@@ -18203,11 +18409,19 @@
         "ancre": "sankey-data-shape",
         "titre": "Structure des données d’un diagramme de Sankey",
         "extrait": "Comme dans l'exemple des pages vues de la doc, on résume par nombre, puis on regroupe d'abord par la source, ensuite par la cible."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste des colonnes, clique sur la section « User » pour la déplier.",
+        "Dans la section « User », clique sur « Source ».",
+        "Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « User → Source ».",
+        "Dans la liste des colonnes, clique sur la section « Product » pour la déplier.",
+        "Dans la section « Product », clique sur « Category »."
+       ]
       },
       {
        "texte": "Affiche le diagramme de Sankey",
-       "clics": "Clique sur « Visualiser ». Metabase propose d'abord des barres ou un tableau croisé : clique sur « Visualisation », en bas à gauche, puis sur « Sankey ».",
+       "clics": "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ». En bas à gauche, clique sur « Visualisation ». Dans le panneau de gauche, en haut, clique sur « Sankey ». En bas du panneau de gauche, clique sur le bouton « Terminé ».",
        "voir": "Metabase place d'office les 4 catégories à gauche et les 5 sources à droite, reliées par des liens plus ou moins épais.",
        "t": 83,
        "phase": 4,
@@ -18216,11 +18430,17 @@
         "ancre": "circular-dependencies-wont-work",
         "titre": "Les dépendances circulaires ne fonctionnent pas",
         "extrait": "Si des sources pointent vers des cibles qui pointent à leur tour vers ces sources, Metabase ne peut pas créer le diagramme de Sankey."
-       }
+       },
+       "gestes": [
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans le panneau de gauche, en haut, clique sur « Sankey ».",
+        "En bas du panneau de gauche, clique sur le bouton « Terminé »."
+       ]
       },
       {
        "texte": "Mets les sources à gauche",
-       "clics": "En bas à gauche, clique sur la roue dentée, à côté de « Visualisation ». Dans l'onglet « Données », règle « Source » sur « User → Source », puis « Cible » sur « Product → Category ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau de gauche, vérifie que l'onglet « Données » est souligné ; sinon, clique dessus. Clique sur le menu « Source », qui affiche « Product → Category ». Dans la liste qui s'ouvre, clique sur « User → Source ». Clique sur le menu « Cible », qui affiche maintenant aussi « User → Source ». Dans la liste qui s'ouvre, clique sur « Product → Category ».",
        "voir": "les 5 sources à gauche, les 4 catégories à droite, reliées par des liens plus ou moins épais.",
        "piege": "Règle bien les deux menus : si « Source » et « Cible » pointent sur la même colonne, le diagramme se vide.",
        "t": 125,
@@ -18230,11 +18450,19 @@
         "ancre": "sankey-data-options",
         "titre": "Options de données d’un diagramme de Sankey",
         "extrait": "L'onglet « Données » désigne les colonnes source, cible et valeur. Tes données peuvent compter plus de trois colonnes, mais chaque ligne doit porter les trois requises."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau de gauche, vérifie que l'onglet « Données » est souligné ; sinon, clique dessus.",
+        "Clique sur le menu « Source », qui affiche « Product → Category ».",
+        "Dans la liste qui s'ouvre, clique sur « User → Source ».",
+        "Clique sur le menu « Cible », qui affiche maintenant aussi « User → Source ».",
+        "Dans la liste qui s'ouvre, clique sur « Product → Category »."
+       ]
       },
       {
        "texte": "Colore les liens selon la cible",
-       "clics": "Toujours dans les réglages, clique sur l'onglet « Affichage », règle « Couleur des liens » sur « Cible » (choix : Gris, Source, Cible). Clique sur « Terminé ».",
+       "clics": "En haut du panneau de gauche, clique sur l'onglet « Affichage ». Sous « Couleur des liens », clique sur « Cible » (les choix sont « Gris », « Source », « Cible »). En bas du panneau de gauche, clique sur le bouton « Terminé ».",
        "voir": "chaque lien prend la couleur de la catégorie où il arrive.",
        "t": 165,
        "phase": 8,
@@ -18243,11 +18471,16 @@
         "ancre": "edge-color",
         "titre": "Couleur des liens",
         "extrait": "« Gris » rend tous les liens gris, les nœuds gardant leur couleur ; « Source » colore chaque lien comme son nœud de gauche, « Cible » comme son nœud de droite."
-       }
+       },
+       "gestes": [
+        "En haut du panneau de gauche, clique sur l'onglet « Affichage ».",
+        "Sous « Couleur des liens », clique sur « Cible » (les choix sont « Gris », « Source », « Cible »).",
+        "En bas du panneau de gauche, clique sur le bouton « Terminé »."
+       ]
       },
       {
        "texte": "Survole le lien Facebook vers Widget",
-       "clics": "Passe la souris sur le lien qui part de Facebook et arrive sur Widget, sans cliquer.",
+       "clics": "Passe la souris sur le lien qui part de « Facebook », à gauche, et arrive sur « Widget », à droite, sans cliquer. Dans l'infobulle « Facebook → Widget », lis le nombre de la ligne « Widget ».",
        "voir": "une infobulle titrée « Facebook → Widget », qui liste les liens partant de Facebook, avec leur nombre de commandes et le total.",
        "t": 103,
        "phase": 5,
@@ -18256,7 +18489,11 @@
         "ancre": "edge-labels",
         "titre": "Étiquettes des liens",
         "extrait": "Plutôt que de survoler chaque lien, tu peux écrire sa valeur dessus avec les étiquettes des liens, en mise en forme automatique, compacte ou complète."
-       }
+       },
+       "gestes": [
+        "Passe la souris sur le lien qui part de « Facebook », à gauche, et arrive sur « Widget », à droite, sans cliquer.",
+        "Dans l'infobulle « Facebook → Widget », lis le nombre de la ligne « Widget »."
+       ]
       }
      ],
      "reponse": {
@@ -18499,7 +18736,7 @@
      "etapes": [
       {
        "texte": "Calcule la somme de Total",
-       "clics": "En haut à droite, clique sur « Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », choisis « Somme de ... » puis « Total ».",
+       "clics": "En haut à droite, clique sur « Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste sous « Données », clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste qui s'ouvre, clique sur « Somme de ... ». Dans la liste des colonnes, clique sur « Total ».",
        "voir": "« Somme de Total » dans le bloc « Résumer ».",
        "t": 14,
        "phase": 2,
@@ -18508,11 +18745,20 @@
         "ancre": "data-shape-for-a-treemap",
         "titre": "Structure des données d’une carte arborescente",
         "extrait": "Une carte arborescente demande une seule métrique, regroupée selon une ou deux dimensions ; la valeur de la métrique, ici la somme de Total, détermine la taille de chaque feuille."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste sous « Données », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste qui s'ouvre, clique sur « Somme de ... ».",
+        "Dans la liste des colonnes, clique sur « Total »."
+       ]
       },
       {
        "texte": "Regroupe par catégorie, puis par État",
-       "clics": "Clique sur « Choisissez une colonne pour regrouper par », ouvre la section « Product » et choisis « Category ». Clique sur le « + » à droite de la pastille, ouvre la section « User » et choisis « State ».",
+       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste des colonnes, clique sur la section « Product » pour la déplier. Dans la section « Product », clique sur « Category ». Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Product → Category ». Dans la liste des colonnes, clique sur la section « User » pour la déplier. Dans la section « User », clique sur « State ».",
        "voir": "deux regroupements : Category d'abord, State ensuite.",
        "piege": "Avec State en premier, tu obtiens près de cinquante grands blocs impossibles à comparer : le premier regroupement fait les grands blocs.",
        "t": 26,
@@ -18522,11 +18768,19 @@
         "ancre": "build-a-query-for-a-treemap",
         "titre": "Créer une requête pour une carte arborescente",
         "extrait": "L'ordre des regroupements compte : le premier détermine les rectangles extérieurs, le second les feuilles imbriquées dans chacun. C'est pourquoi Category vient avant State."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste des colonnes, clique sur la section « Product » pour la déplier.",
+        "Dans la section « Product », clique sur « Category ».",
+        "Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Product → Category ».",
+        "Dans la liste des colonnes, clique sur la section « User » pour la déplier.",
+        "Dans la section « User », clique sur « State »."
+       ]
       },
       {
        "texte": "Affiche la carte arborescente",
-       "clics": "Clique sur « Visualiser ». Puis clique sur « Visualisation », en bas à gauche, sur « Carte arborescente » et sur « Terminé ».",
+       "clics": "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ». En bas à gauche, clique sur « Visualisation ». Dans le panneau de gauche, en haut, clique sur « Carte arborescente ». En bas du panneau de gauche, clique sur le bouton « Terminé ».",
        "voir": "quatre grands blocs, un par catégorie, découpés en rectangles d'États, et le total en haut.",
        "t": 40,
        "phase": 3,
@@ -18535,11 +18789,17 @@
         "ancre": "when-to-use-a-treemap",
         "titre": "Quand utiliser une carte arborescente",
         "extrait": "La carte arborescente garde lisibles de nombreuses catégories dans un espace compact, là où un camembert se découpe en tranches minces et où des barres s'allongent."
-       }
+       },
+       "gestes": [
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans le panneau de gauche, en haut, clique sur « Carte arborescente ».",
+        "En bas du panneau de gauche, clique sur le bouton « Terminé »."
+       ]
       },
       {
        "texte": "Zoome sur le bloc Widget",
-       "clics": "Clique sur le bandeau du bloc Widget, là où est écrit son nom.",
+       "clics": "Clique sur le bandeau du bloc « Widget », là où sont écrits son nom et son total.",
        "voir": "la flèche « ← Widget » en haut à gauche et seulement les États de Widget, avec leur part du total de Widget, du plus gros au plus petit.",
        "piege": "Tu as cliqué sur un État ? Metabase zoome aussi sur sa catégorie : vérifie que la flèche, en haut à gauche, porte le nom Widget.",
        "t": 101,
@@ -18549,11 +18809,14 @@
         "ancre": "drill-through",
         "titre": "Exploration (drill-through)",
         "extrait": "Un clic sur une catégorie parente zoome dessus ; un clic sur une feuille propose de voir les enregistrements, de ventiler selon une autre dimension ou de filtrer par sa valeur."
-       }
+       },
+       "gestes": [
+        "Clique sur le bandeau du bloc « Widget », là où sont écrits son nom et son total."
+       ]
       },
       {
        "texte": "Reviens à la vue d'ensemble",
-       "clics": "Clique sur la flèche, en haut à gauche de la carte.",
+       "clics": "En haut à gauche de la carte, clique sur la flèche « ← Widget ».",
        "voir": "les quatre catégories de nouveau.",
        "t": 121,
        "phase": 5,
@@ -18562,7 +18825,10 @@
         "ancre": "drill-through",
         "titre": "Exploration (drill-through)",
         "extrait": "Pour revenir à la carte arborescente complète, clique sur la flèche de retour. Les options d'exploration sont plus limitées pour les questions écrites en SQL."
-       }
+       },
+       "gestes": [
+        "En haut à gauche de la carte, clique sur la flèche « ← Widget »."
+       ]
       }
      ],
      "reponse": {
@@ -18778,7 +19044,7 @@
      "etapes": [
       {
        "texte": "Additionne les prix des produits",
-       "clics": "En haut à droite, clique sur « Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Products ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », choisis « Somme de ... » puis « Price ».",
+       "clics": "En haut à droite, clique sur « Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste sous « Données », clique sur « Sample Database ». Dans la liste des tables, clique sur « Products ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste qui s'ouvre, clique sur « Somme de ... ». Dans la liste des colonnes, clique sur « Price ».",
        "voir": "« Somme de Price » dans le bloc « Résumer ».",
        "t": 25,
        "phase": 3,
@@ -18787,11 +19053,20 @@
         "ancre": "when-to-use-box-plots",
         "titre": "Quand utiliser une boîte à moustaches",
         "extrait": "Une boîte à moustaches a besoin de plusieurs points de données par groupe pour calculer médiane et quartiles ; avec une seule valeur agrégée par groupe, préfère un graphique en barres."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste sous « Données », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Products ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste qui s'ouvre, clique sur « Somme de ... ».",
+        "Dans la liste des colonnes, clique sur « Price »."
+       ]
       },
       {
        "texte": "Regroupe par catégorie et par prix",
-       "clics": "Clique sur « Choisissez une colonne pour regrouper par » et choisis « Category ». Clique sur le « + » à droite, survole « Price », ouvre « Regroupement en classes automatique », à droite, et choisis « Ne pas regrouper en classes ».",
+       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste des colonnes, clique sur « Category ». Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Category ». Dans la liste, sur la ligne « Price », clique sur « Regroupement en classes automatique », qui apparaît à droite au survol. Dans la liste qui s'ouvre, clique sur « Ne pas regrouper en classes ».",
        "voir": "deux pastilles de regroupement : « Category » et « Price », sans « : » ni tranche.",
        "piege": "Sans ce réglage, Metabase range les prix par tranches et la boîte ne reflète plus chaque prix. Clique sur la pastille « Price » pour corriger.",
        "t": 33,
@@ -18801,11 +19076,18 @@
         "ancre": "box-plot-data-shape",
         "titre": "Forme des données d’une boîte à moustaches",
         "extrait": "La première dimension, Category, donne les catégories de l'axe X ; la seconde, Price, fournit dans chaque catégorie les points individuels dont Metabase tire les statistiques de la boîte."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste des colonnes, clique sur « Category ».",
+        "Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Category ».",
+        "Dans la liste, sur la ligne « Price », clique sur « Regroupement en classes automatique », qui apparaît à droite au survol.",
+        "Dans la liste qui s'ouvre, clique sur « Ne pas regrouper en classes »."
+       ]
       },
       {
        "texte": "Visualise en boîte à moustaches",
-       "clics": "Clique sur « Visualiser ». Si ce n'est pas une boîte à moustaches, clique sur « Visualisation », en bas à gauche, ouvre « Autres graphiques », puis clique sur « Boîte à moustaches ».",
+       "clics": "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ». En bas à gauche, clique sur « Visualisation ». Dans le panneau de gauche, clique sur « Autres graphiques » pour déplier la liste. Clique sur « Boîte à moustaches ». En bas du panneau de gauche, clique sur le bouton « Terminé ».",
        "voir": "une boîte par catégorie, avec ses moustaches et parfois des points isolés.",
        "t": 42,
        "phase": 4,
@@ -18814,11 +19096,18 @@
         "ancre": null,
         "titre": "Boîtes à moustaches",
         "extrait": "Chaque boîte montre Q1 et Q3 en bas et en haut, la médiane qui la coupe et la moyenne en losange ; au-delà des moustaches, à 1,5 fois l'écart interquartile, les points sont aberrants."
-       }
+       },
+       "gestes": [
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
+        "En bas à gauche, clique sur « Visualisation ».",
+        "Dans le panneau de gauche, clique sur « Autres graphiques » pour déplier la liste.",
+        "Clique sur « Boîte à moustaches ».",
+        "En bas du panneau de gauche, clique sur le bouton « Terminé »."
+       ]
       },
       {
        "texte": "Affiche les médianes",
-       "clics": "En bas à gauche, clique sur la roue dentée, à côté de « Visualisation ». Dans l'onglet « Affichage », active « Afficher les valeurs sur les points de données » ; à « Valeurs à afficher », garde « Médiane uniquement ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau de gauche, clique sur l'onglet « Affichage ». Clique sur l'interrupteur à droite de « Afficher les valeurs sur les points de données » pour l'activer. Juste dessous, à « Valeurs à afficher », vérifie que « Médiane uniquement » est choisi. En bas du panneau de gauche, clique sur le bouton « Terminé ».",
        "voir": "la valeur de la médiane écrite sur chaque boîte.",
        "t": 55,
        "phase": 5,
@@ -18827,11 +19116,18 @@
         "ancre": "show-values",
         "titre": "Afficher les valeurs",
         "extrait": "« Valeurs à afficher » propose « Médiane uniquement », par défaut, ou « Tout » : min, Q1, médiane, Q3 et max. « Masquer les valeurs qui se chevauchent » évite les libellés serrés."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau de gauche, clique sur l'onglet « Affichage ».",
+        "Clique sur l'interrupteur à droite de « Afficher les valeurs sur les points de données » pour l'activer.",
+        "Juste dessous, à « Valeurs à afficher », vérifie que « Médiane uniquement » est choisi.",
+        "En bas du panneau de gauche, clique sur le bouton « Terminé »."
+       ]
       },
       {
        "texte": "Survole une boîte",
-       "clics": "Passe la souris sur la boîte Gizmo, sans cliquer.",
+       "clics": "Passe la souris sur la boîte « Gizmo », la troisième, sans cliquer. Dans l'infobulle, repère « Moustache supérieure », « Q3 (75e percentile) », « Médiane », « Moyenne » et « Q1 (25e percentile) ».",
        "voir": "une infobulle avec les moustaches, Q3, la médiane, la moyenne et Q1.",
        "t": 18,
        "phase": 2,
@@ -18840,7 +19136,11 @@
         "ancre": "show-mean",
         "titre": "Afficher la moyenne",
         "extrait": "Le losange de la moyenne aide à la comparer à la médiane : si elles diffèrent nettement, les données sont asymétriques. Il est activé par défaut."
-       }
+       },
+       "gestes": [
+        "Passe la souris sur la boîte « Gizmo », la troisième, sans cliquer.",
+        "Dans l'infobulle, repère « Moustache supérieure », « Q3 (75e percentile) », « Médiane », « Moyenne » et « Q1 (25e percentile) »."
+       ]
       }
      ],
      "reponse": {
@@ -19117,7 +19417,7 @@
      "etapes": [
       {
        "texte": "Calcule la moyenne de Rating",
-       "clics": "En haut à droite, clique sur « Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Products ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique », choisis « Moyenne de ... » puis « Rating ».",
+       "clics": "En haut à droite, clique sur « Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste sous « Données », clique sur « Sample Database ». Dans la liste des tables, clique sur « Products ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste qui s'ouvre, clique sur « Moyenne de ... ». Dans la liste des colonnes, clique sur « Rating ».",
        "voir": "« Moyenne de Rating » dans le bloc « Résumer ».",
        "t": 59,
        "phase": 3,
@@ -19126,11 +19426,20 @@
         "ancre": "summary-metrics",
         "titre": "Métriques de synthèse",
         "extrait": "« Moyenne de ... » calcule la moyenne de toutes les valeurs d'une seule colonne, ici Rating. Le même menu propose aussi « Somme de ... », « Minimum de ... » ou « Maximum de ... »."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste sous « Données », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Products ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste qui s'ouvre, clique sur « Moyenne de ... ».",
+        "Dans la liste des colonnes, clique sur « Rating »."
+       ]
       },
       {
        "texte": "Regroupe par catégorie",
-       "clics": "Clique sur « Choisissez une colonne pour regrouper par », choisis « Category », puis clique sur « Visualiser », en bas de l'éditeur.",
+       "clics": "Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste des colonnes, clique sur « Category ». En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
        "voir": "quatre barres, une par catégorie, toutes entre 3 et 4.",
        "t": 69,
        "phase": 3,
@@ -19139,11 +19448,16 @@
         "ancre": "grouping-your-metrics",
         "titre": "Regrouper vos métriques",
         "extrait": "Metabase choisit le graphique qu'il juge le plus adapté au regroupement. Un clic sur une autre colonne remplace le regroupement ; le « + » à sa droite en ajoute un second."
-       }
+       },
+       "gestes": [
+        "Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste des colonnes, clique sur « Category ».",
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser »."
+       ]
       },
       {
        "texte": "Enregistre-la dans le tableau de bord",
-       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans « Nom », tape Note moyenne par catégorie. Clique sur le champ « Où souhaitez-vous enregistrer ceci ? », ouvre « Collection personnelle de … » (ta collection personnelle), clique sur le tableau de bord « Enquête sur les ventes », puis sur « Sélectionner ce tableau de bord ». Clique sur « Sauvegarder » ; à « Dans quel onglet l’enregistrer ? », garde « Onglet 1 ». Le tableau de bord s'ouvre en mode édition : clique encore sur « Sauvegarder », en haut à droite.",
+       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans la fenêtre, clique dans le champ « Nom » et appuie sur Ctrl + A pour sélectionner le nom proposé. Tape « Note moyenne par catégorie ». Clique sur le champ sous « Où souhaitez-vous enregistrer ceci ? » (il affiche une collection, par exemple « Nos analyses »). Dans la liste de gauche, clique sur « Collection personnelle de … » (ta collection personnelle). Dans la colonne qui s'ouvre, clique sur le tableau de bord « Enquête sur les ventes ». En bas à droite, clique sur « Sélectionner ce tableau de bord ». Sous « Dans quel onglet l’enregistrer ? », laisse « Onglet 1 ». En bas à droite de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder ». Dans le bandeau bleu du tableau de bord, qui s'ouvre en mode édition, clique sur « Sauvegarder », en haut à droite.",
        "voir": "« Enquête sur les ventes » avec la nouvelle carte « Note moyenne par catégorie », placée d'office.",
        "t": 85,
        "phase": 4,
@@ -19152,7 +19466,19 @@
         "ancre": "from-a-question",
         "titre": "Depuis une question",
         "extrait": "Une question enregistrée directement dans un tableau de bord ne peut être utilisée que par ce tableau de bord."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "Dans la fenêtre, clique dans le champ « Nom » et appuie sur Ctrl + A pour sélectionner le nom proposé.",
+        "Tape « Note moyenne par catégorie ».",
+        "Clique sur le champ sous « Où souhaitez-vous enregistrer ceci ? » (il affiche une collection, par exemple « Nos analyses »).",
+        "Dans la liste de gauche, clique sur « Collection personnelle de … » (ta collection personnelle).",
+        "Dans la colonne qui s'ouvre, clique sur le tableau de bord « Enquête sur les ventes ».",
+        "En bas à droite, clique sur « Sélectionner ce tableau de bord ».",
+        "Sous « Dans quel onglet l’enregistrer ? », laisse « Onglet 1 ».",
+        "En bas à droite de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder ».",
+        "Dans le bandeau bleu du tableau de bord, qui s'ouvre en mode édition, clique sur « Sauvegarder », en haut à droite."
+       ]
       }
      ],
      "reponse": {
@@ -19194,7 +19520,7 @@
      "etapes": [
       {
        "texte": "Passe le tableau de bord en édition",
-       "clics": "Ouvre « Enquête sur les ventes ». Si une pastille de filtre affiche une valeur (en haut, ou « Source » sur le titre « Ventes »), clique sur sa petite croix. Puis, en haut à droite, clique sur le crayon « Modifier le tableau de bord ».",
+       "clics": "Si la barre latérale est fermée, clique en haut à gauche sur l'icône à trois traits (« Afficher/masquer la barre latérale »). Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ». Si une pastille de filtre affiche une valeur (en haut, ou « Source » sur le titre « Ventes »), clique sur la petite croix à sa droite ; recommence pour chacune. En haut à droite du tableau de bord, clique sur l'icône en forme de crayon (« Modifier le tableau de bord »).",
        "voir": "le bandeau « Vous êtes en train d'éditer ce tableau de bord. »",
        "t": 89,
        "phase": 4,
@@ -19203,11 +19529,18 @@
         "ancre": "combining-multiple-questions-on-one-dashboard-card",
         "titre": "Combiner plusieurs questions sur une même carte de tableau de bord",
         "extrait": "Pour superposer des questions sur une même carte, passe d'abord le tableau de bord en mode édition ; elles doivent partager une dimension, comme le temps ou une catégorie."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale est fermée, clique en haut à gauche sur l'icône à trois traits (« Afficher/masquer la barre latérale »).",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ».",
+        "Si une pastille de filtre affiche une valeur (en haut, ou « Source » sur le titre « Ventes »), clique sur la petite croix à sa droite ; recommence pour chacune.",
+        "En haut à droite du tableau de bord, clique sur l'icône en forme de crayon (« Modifier le tableau de bord »)."
+       ]
       },
       {
        "texte": "Visualise la carte autrement",
-       "clics": "Survole la carte « Note moyenne par catégorie » : des icônes apparaissent en haut à droite de la carte. Clique sur celle dont l'infobulle dit « Visualiser autrement ».",
+       "clics": "Passe la souris sur la carte « Note moyenne par catégorie » : des icônes apparaissent en haut à droite de la carte. Clique sur l'icône « Visualiser autrement » : une courbe sur des barres, la 3e en partant de la gauche (son nom s'affiche au survol).",
        "voir": "une grande fenêtre avec le graphique et, en haut à gauche, « Ajouter plus de données ».",
        "t": 93,
        "phase": 4,
@@ -19216,11 +19549,15 @@
         "ancre": "changing-a-cards-visualization-settings",
         "titre": "Modifier les réglages de visualisation d’une carte",
         "extrait": "Ces réglages ne valent que pour la carte du tableau de bord : la question d'origine garde les siens. Le bouton « Paramètres » se trouve en bas à droite."
-       }
+       },
+       "gestes": [
+        "Passe la souris sur la carte « Note moyenne par catégorie » : des icônes apparaissent en haut à droite de la carte.",
+        "Clique sur l'icône « Visualiser autrement » : une courbe sur des barres, la 3e en partant de la gauche (son nom s'affiche au survol)."
+       ]
       },
       {
        "texte": "Ajoute les commandes par catégorie",
-       "clics": "Clique sur « Ajouter plus de données ». Dans le champ « Rechercher quelque chose », tape Commandes, puis clique sur « Commandes par catégorie ».",
+       "clics": "En haut à gauche de la fenêtre, clique sur « Ajouter plus de données ». Dans le champ « Rechercher quelque chose », tape « Commandes ». Dans la liste, clique sur « Commandes par catégorie ».",
        "voir": "deux séries alignées catégorie par catégorie, chacune avec son échelle.",
        "t": 98,
        "phase": 4,
@@ -19229,11 +19566,16 @@
         "ancre": "combining-multiple-questions-on-one-dashboard-card",
         "titre": "Combiner plusieurs questions sur une même carte de tableau de bord",
         "extrait": "Les questions que tu peux tracer sur la carte sont signalées par un + ; la légende reprend le titre de chaque question pour que tu saches quelle série vient d'où."
-       }
+       },
+       "gestes": [
+        "En haut à gauche de la fenêtre, clique sur « Ajouter plus de données ».",
+        "Dans le champ « Rechercher quelque chose », tape « Commandes ».",
+        "Dans la liste, clique sur « Commandes par catégorie »."
+       ]
       },
       {
        "texte": "Passe la note en courbe, à droite",
-       "clics": "En bas à droite de la fenêtre, clique sur « Paramètres ». Dans l'onglet « Affichage », déplie la série « Note moyenne par catégorie » (flèche à droite de son nom). Dans « Type d’affichage », clique sur l'icône de la courbe ; à « Position de l’axe des ordonnées », clique sur « Droite ».",
+       "clics": "En bas à droite de la fenêtre, clique sur « Paramètres ». Dans le panneau de droite, vérifie que l'onglet « Affichage » est souligné ; sinon, clique dessus. Descends tout en bas du panneau, jusqu'à la série « Note moyenne par catégorie ». Clique sur la flèche vers le bas, à droite de « Note moyenne par catégorie », pour déplier ses réglages. Sous « Type d’affichage », clique sur la première icône, la courbe. Sous « Position de l’axe des ordonnées », clique sur « Droite ».",
        "voir": "la courbe de la note, et une échelle de notes à droite.",
        "t": 110,
        "phase": 5,
@@ -19242,11 +19584,19 @@
         "ancre": "series-options",
         "titre": "Options des séries",
         "extrait": "Chaque série a ses options : couleur, « Type d'affichage », position de l'axe des ordonnées (Auto, Gauche ou Droite), courbe de tendance et affichage de ses valeurs."
-       }
+       },
+       "gestes": [
+        "En bas à droite de la fenêtre, clique sur « Paramètres ».",
+        "Dans le panneau de droite, vérifie que l'onglet « Affichage » est souligné ; sinon, clique dessus.",
+        "Descends tout en bas du panneau, jusqu'à la série « Note moyenne par catégorie ».",
+        "Clique sur la flèche vers le bas, à droite de « Note moyenne par catégorie », pour déplier ses réglages.",
+        "Sous « Type d’affichage », clique sur la première icône, la courbe.",
+        "Sous « Position de l’axe des ordonnées », clique sur « Droite »."
+       ]
       },
       {
        "texte": "Garde les commandes à gauche",
-       "clics": "Déplie la série « Commandes par catégorie », juste en dessous. À « Position de l’axe des ordonnées », clique sur « Gauche ».",
+       "clics": "Juste en dessous, clique sur la flèche vers le bas, à droite de « Commandes par catégorie ». Sous « Position de l’axe des ordonnées » de cette série, clique sur « Gauche ».",
        "voir": "des barres pour les commandes, échelle à gauche ; une courbe pour la note, échelle à droite.",
        "piege": "Si la note s'écrase en bas, les deux séries sont sur le même axe : vérifie « Gauche » pour les commandes et « Droite » pour la note.",
        "t": 124,
@@ -19256,11 +19606,15 @@
         "ancre": "combo-charts",
         "titre": "Graphiques combinés",
         "extrait": "Un graphique combiné mêle barres et courbes ; il convient à deux métriques aux plages très différentes, comme le nombre de commandes et le chiffre d'affaires total."
-       }
+       },
+       "gestes": [
+        "Juste en dessous, clique sur la flèche vers le bas, à droite de « Commandes par catégorie ».",
+        "Sous « Position de l’axe des ordonnées » de cette série, clique sur « Gauche »."
+       ]
       },
       {
        "texte": "Enregistre la carte réunie",
-       "clics": "Clique sur « Sauvegarder », en haut à droite de la fenêtre, puis sur « Sauvegarder », en haut à droite du tableau de bord.",
+       "clics": "En haut à droite de la fenêtre, clique sur le bouton bleu « Sauvegarder ». Dans le bandeau bleu, en haut à droite, clique sur « Sauvegarder ».",
        "voir": "la carte réunie sur le tableau de bord, hors mode édition.",
        "piege": "Le filtre « Catégorie » doit viser chacune des deux séries de la carte, sinon le filtre ne fonctionne pas sur cette carte. En mode édition, clique sur le filtre : sur la carte, choisis une colonne pour chaque série.",
        "t": 144,
@@ -19270,7 +19624,11 @@
         "ancre": "combining-multiple-questions-on-one-dashboard-card",
         "titre": "Combiner plusieurs questions sur une même carte de tableau de bord",
         "extrait": "Avant de sauvegarder, tu peux renommer la carte pour refléter les données combinées. Tu pourras aussi remplacer plus tard la question d'origine pour repartir de zéro."
-       }
+       },
+       "gestes": [
+        "En haut à droite de la fenêtre, clique sur le bouton bleu « Sauvegarder ».",
+        "Dans le bandeau bleu, en haut à droite, clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -19546,7 +19904,7 @@
      "etapes": [
       {
        "texte": "Ouvre le comportement au clic de la carte",
-       "clics": "En haut à droite, clique sur le crayon « Modifier le tableau de bord ». Dans « Onglet 1 », survole la carte « Commandes par État » et clique sur l'icône « Comportement au clic », en haut à droite de la carte.",
+       "clics": "En haut à droite du tableau de bord, clique sur l'icône en forme de crayon (« Modifier le tableau de bord »). Passe la souris sur la carte « Commandes par État » : des icônes apparaissent en haut à droite de la carte. Clique sur l'icône « Comportement au clic » : un curseur dans un carré, la 4e en partant de la gauche (son nom s'affiche au survol).",
        "voir": "un panneau à droite, avec « Ouvrir le menu d’exploration détaillée Metabase » choisi par défaut.",
        "t": 50,
        "phase": 3,
@@ -19555,11 +19913,16 @@
         "ancre": "customizing-click-behavior",
         "titre": "Personnaliser le comportement au clic",
         "extrait": "En mode édition, le survol d'une carte affiche ses icônes, dont « Comportement au clic » : une souris qui clique sur une carte. Elle ouvre un panneau latéral avec les actions possibles."
-       }
+       },
+       "gestes": [
+        "En haut à droite du tableau de bord, clique sur l'icône en forme de crayon (« Modifier le tableau de bord »).",
+        "Passe la souris sur la carte « Commandes par État » : des icônes apparaissent en haut à droite de la carte.",
+        "Clique sur l'icône « Comportement au clic » : un curseur dans un carré, la 4e en partant de la gauche (son nom s'affiche au survol)."
+       ]
       },
       {
        "texte": "Choisis de mettre à jour le filtre",
-       "clics": "Dans le panneau, clique sur « Mettre à jour un filtre de tableau de bord ». Sous « Choisissez un ou plusieurs filtres à mettre à jour », clique sur « État » et choisis la colonne « User → State ».",
+       "clics": "Dans le panneau de droite, clique sur « Mettre à jour un filtre de tableau de bord ». Sous « Choisissez un ou plusieurs filtres à mettre à jour », clique sur « État ». Dans la liste « Colonnes » qui s'ouvre, clique sur « User → State ».",
        "voir": "le filtre « État » relié à « User → State », dans le panneau.",
        "t": 65,
        "phase": 3,
@@ -19568,11 +19931,16 @@
         "ancre": "use-a-chart-to-filter-a-dashboard",
         "titre": "Utiliser un graphique pour filtrer un tableau de bord",
         "extrait": "Le filtrage croisé exige un filtre déjà présent sur le tableau de bord. Le graphique qui sert de sélecteur reste déconnecté du filtre ; ce sont les autres cartes qui y sont reliées."
-       }
+       },
+       "gestes": [
+        "Dans le panneau de droite, clique sur « Mettre à jour un filtre de tableau de bord ».",
+        "Sous « Choisissez un ou plusieurs filtres à mettre à jour », clique sur « État ».",
+        "Dans la liste « Colonnes » qui s'ouvre, clique sur « User → State »."
+       ]
       },
       {
        "texte": "Enregistre le réglage",
-       "clics": "Clique sur « Terminé », dans le panneau, puis sur « Sauvegarder », en haut à droite.",
+       "clics": "En bas du panneau de droite, clique sur « Terminé ». Dans le bandeau bleu, en haut à droite, clique sur « Sauvegarder ».",
        "voir": "le tableau de bord hors mode édition.",
        "t": 79,
        "phase": 3,
@@ -19581,11 +19949,15 @@
         "ancre": "setting-up-the-filters",
         "titre": "Configurer les filtres",
         "extrait": "Le tutoriel relie toutes les cartes au filtre d'État, sauf la carte des États : c'est elle qui le met à jour au clic. Le panneau résume ensuite le comportement défini."
-       }
+       },
+       "gestes": [
+        "En bas du panneau de droite, clique sur « Terminé ».",
+        "Dans le bandeau bleu, en haut à droite, clique sur « Sauvegarder »."
+       ]
       },
       {
        "texte": "Clique sur le Texas",
-       "clics": "Sur la carte « Commandes par État », clique sur le Texas, le grand État du sud du pays.",
+       "clics": "Sur la carte « Commandes par État », clique sur le Texas, le grand État du sud du pays (infobulle « State: Texas »).",
        "voir": "le filtre « État », en haut, rempli avec TX ; la carte des États ne montre plus que le Texas.",
        "piege": "Le menu d'exploration s'ouvre ? Le réglage n'a pas été enregistré : refais les étapes 1 à 3, sans oublier « Sauvegarder ».",
        "t": 116,
@@ -19595,11 +19967,14 @@
         "ancre": "use-a-chart-to-filter-a-dashboard",
         "titre": "Utiliser un graphique pour filtrer un tableau de bord",
         "extrait": "Le clic envoie la valeur cliquée au filtre et met à jour les cartes de tout le tableau de bord : le graphique devient une « question de navigation »."
-       }
+       },
+       "gestes": [
+        "Sur la carte « Commandes par État », clique sur le Texas, le grand État du sud du pays (infobulle « State: Texas »)."
+       ]
       },
       {
        "texte": "Lis les commandes Doohickey du Texas",
-       "clics": "Sur la carte « Commandes par catégorie », survole la barre Doohickey.",
+       "clics": "Sur la carte « Commandes par catégorie », passe la souris sur la barre « Doohickey », la première à gauche. Dans l'infobulle, lis le nombre de la ligne « Nombre ».",
        "voir": "une infobulle avec Doohickey et son nombre de commandes, bien plus petit qu'avant.",
        "piege": "Les barres n'ont pas bougé ? La carte n'est pas reliée au filtre « État ». En mode édition, clique sur le filtre « État » et, sur cette carte, choisis « State » dans la section « User ».",
        "t": 117,
@@ -19609,11 +19984,15 @@
         "ancre": "using-filter-widgets",
         "titre": "Utiliser les widgets de filtre",
         "extrait": "Ton filtre actif ne s'applique qu'à ton propre affichage : un collègue qui consulte le même tableau de bord au même moment ne le voit pas. Le X bleu du widget retire aussi le filtre."
-       }
+       },
+       "gestes": [
+        "Sur la carte « Commandes par catégorie », passe la souris sur la barre « Doohickey », la première à gauche.",
+        "Dans l'infobulle, lis le nombre de la ligne « Nombre »."
+       ]
       },
       {
        "texte": "Retire le filtre d'un second clic",
-       "clics": "Clique de nouveau sur le Texas, seul État restant, sur la carte « Commandes par État ».",
+       "clics": "Sur la carte « Commandes par État », clique de nouveau sur le Texas, le seul État encore coloré.",
        "voir": "le filtre « État » vidé et tous les États de retour.",
        "t": 119,
        "phase": 4,
@@ -19622,7 +20001,10 @@
         "ancre": "setting-up-the-filters",
         "titre": "Configurer les filtres",
         "extrait": "Un nouveau clic sur le même État réinitialise le filtre : les autres cartes affichent de nouveau les commandes de tous les États. On peut aussi toujours saisir la valeur dans le widget."
-       }
+       },
+       "gestes": [
+        "Sur la carte « Commandes par État », clique de nouveau sur le Texas, le seul État encore coloré."
+       ]
       }
      ],
      "reponse": {
@@ -19665,7 +20047,7 @@
      "etapes": [
       {
        "texte": "Ajoute un filtre sur la ville",
-       "clics": "En mode édition (crayon « Modifier le tableau de bord », en haut à droite), clique sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre ») et choisis « Emplacement ». Dans le panneau de droite, dans « Libellé », tape Ville. Sur une carte qui affiche « Sélectionner... », clique dessus et choisis « City », section « User ». En bas à gauche, un message propose de relier les autres cartes de l'onglet : clique sur « Connexion automatique ».",
+       "clics": "En haut à droite du tableau de bord, clique sur l'icône en forme de crayon (« Modifier le tableau de bord »). Dans la barre d'outils du haut, clique sur l'icône en forme d'entonnoir (« Ajouter un filtre ou un paramètre »). Dans le menu, clique sur « Emplacement ». Dans le panneau de droite, clique dans le champ « Libellé » (il affiche « Emplacement ») et appuie sur Ctrl + A. Tape « Ville ». Sur la carte « Commandes par catégorie », sous « Colonne à filtrer », clique sur « Sélectionner... ». Dans la liste, sous « User », clique sur « City ». En bas à gauche, dans le message « Connecter automatiquement ce filtre… », clique sur « Connexion automatique ».",
        "voir": "un nouveau filtre « Ville » en haut, et « User.City » sur les cartes reliées, avec la mention « Connecté automatiquement ».",
        "piege": "Ne crée pas de second filtre « État » : celui de la leçon 19 est déjà là, relié à State.",
        "t": 136,
@@ -19675,11 +20057,21 @@
         "ancre": "auto-connecting-filters-to-cards",
         "titre": "Connexion automatique des filtres aux cartes",
         "extrait": "Metabase propose de connecter le filtre aux autres cartes de l'onglet qui contiennent le même champ : clique sur « Connexion automatique », dans la notification, pour accepter."
-       }
+       },
+       "gestes": [
+        "En haut à droite du tableau de bord, clique sur l'icône en forme de crayon (« Modifier le tableau de bord »).",
+        "Dans la barre d'outils du haut, clique sur l'icône en forme d'entonnoir (« Ajouter un filtre ou un paramètre »).",
+        "Dans le menu, clique sur « Emplacement ».",
+        "Dans le panneau de droite, clique dans le champ « Libellé » (il affiche « Emplacement ») et appuie sur Ctrl + A.",
+        "Tape « Ville ».",
+        "Sur la carte « Commandes par catégorie », sous « Colonne à filtrer », clique sur « Sélectionner... ».",
+        "Dans la liste, sous « User », clique sur « City ».",
+        "En bas à gauche, dans le message « Connecter automatiquement ce filtre… », clique sur « Connexion automatique »."
+       ]
       },
       {
        "texte": "Lie la ville à l'État",
-       "clics": "Toujours dans les réglages du filtre « Ville », à droite, clique sur l'onglet « Filtres liés ». Sous « Limiter les choix de ce filtre », coche la case devant « État ».",
+       "clics": "Dans le panneau de droite, clique sur l'onglet « Filtres liés ». Sous « Limiter les choix de ce filtre », coche la case devant « État ».",
        "voir": "la case « État » cochée.",
        "t": 147,
        "phase": 7,
@@ -19688,11 +20080,15 @@
         "ancre": "set-up-linked-filters",
         "titre": "Configurer des filtres liés",
         "extrait": "Le filtre enfant, ici Ville, doit être de type ID, Emplacement ou Texte ou catégorie ; le parent peut être de tout type. Les filtres cochés dans « Filtres liés » restreignent ses valeurs."
-       }
+       },
+       "gestes": [
+        "Dans le panneau de droite, clique sur l'onglet « Filtres liés ».",
+        "Sous « Limiter les choix de ce filtre », coche la case devant « État »."
+       ]
       },
       {
        "texte": "Enregistre le tableau de bord",
-       "clics": "Clique sur « Terminé », puis sur « Sauvegarder », en haut à droite.",
+       "clics": "En bas du panneau de droite, clique sur « Terminé ». Dans le bandeau bleu, en haut à droite, clique sur « Sauvegarder ».",
        "voir": "le tableau de bord hors mode édition.",
        "t": 160,
        "phase": 7,
@@ -19701,11 +20097,15 @@
         "ancre": "set-up-tables-for-linked-filters",
         "titre": "Préparer les tables pour les filtres liés",
         "extrait": "Le lien ne marche qu'entre colonnes reliées dans les métadonnées : même table ou clé étrangère. Sinon, Metabase n'affiche aucune erreur, mais la liste des villes n'est pas restreinte."
-       }
+       },
+       "gestes": [
+        "En bas du panneau de droite, clique sur « Terminé ».",
+        "Dans le bandeau bleu, en haut à droite, clique sur « Sauvegarder »."
+       ]
       },
       {
        "texte": "Choisis le Texas d'un clic",
-       "clics": "Sur la carte « Commandes par État », clique sur le Texas. Si tu as sauté la mission 1, clique plutôt sur le filtre « État », tape TX, coche-le, puis clique sur « Ajouter un filtre ».",
+       "clics": "Sur la carte « Commandes par État », clique sur le Texas, le grand État du sud du pays (infobulle « State: Texas »). Si tu as sauté la mission 1 : clique plutôt sur le filtre « État », en haut du tableau de bord. Dans ce cas, tape « TX » dans le champ de recherche du filtre. Coche la case « TX ». Clique sur « Ajouter un filtre ».",
        "voir": "le filtre « État » rempli avec TX, et les cartes mises à jour.",
        "t": 164,
        "phase": 8,
@@ -19714,11 +20114,18 @@
         "ancre": "linked-filters-dont-work-with-custom-columns-or-summaries",
         "titre": "Les filtres liés ne fonctionnent pas avec les colonnes personnalisées ni avec les résumés",
         "extrait": "Les filtres liés s'appuient sur les métadonnées des colonnes de la base : impossible de les créer sur une colonne personnalisée ou avec des valeurs venant d'une liste personnalisée."
-       }
+       },
+       "gestes": [
+        "Sur la carte « Commandes par État », clique sur le Texas, le grand État du sud du pays (infobulle « State: Texas »).",
+        "Si tu as sauté la mission 1 : clique plutôt sur le filtre « État », en haut du tableau de bord.",
+        "Dans ce cas, tape « TX » dans le champ de recherche du filtre.",
+        "Coche la case « TX ».",
+        "Clique sur « Ajouter un filtre »."
+       ]
       },
       {
        "texte": "Cherche une ville commençant par A",
-       "clics": "Clique sur le filtre « Ville » et tape A.",
+       "clics": "En haut du tableau de bord, clique sur le filtre « Ville ». Tape « A » et regarde la liste qui s'affiche.",
        "voir": "une liste de villes, toutes au Texas.",
        "t": 173,
        "phase": 8,
@@ -19727,7 +20134,11 @@
         "ancre": null,
         "titre": "Filtres liés",
         "extrait": "Un filtre enfant ne propose que des valeurs compatibles avec son filtre parent : une fois l'État choisi, seules les villes de cet État restent proposées."
-       }
+       },
+       "gestes": [
+        "En haut du tableau de bord, clique sur le filtre « Ville ».",
+        "Tape « A » et regarde la liste qui s'affiche."
+       ]
       }
      ],
      "reponse": {
@@ -20002,7 +20413,7 @@
      "etapes": [
       {
        "texte": "Crée le tableau de bord vide",
-       "clics": "En haut à droite, clique sur « Nouveau », puis sur « Tableau de bord ». Nomme-le Fiche catégorie. Sous « Dans quelle collection cela doit-il aller ? », remplace la collection proposée par « Collection personnelle de … » (ta collection personnelle), clique sur « Sélectionner », puis sur « Créer ». Clique ensuite sur « Sauvegarder », en haut à droite.",
+       "clics": "En haut à droite, clique sur « Nouveau ». Dans le menu qui s'ouvre, clique sur « Tableau de bord ». Dans la fenêtre « Nouveau tableau de bord », dans le champ « Nom », tape « Fiche catégorie ». Sous « Dans quelle collection cela doit-il aller ? », clique sur le champ qui affiche « Nos analyses ». Dans la liste de gauche, clique sur « Collection personnelle de … » (ta collection personnelle). En bas à droite, clique sur « Sélectionner ». En bas à droite de la fenêtre, clique sur « Créer ». Dans le bandeau bleu du tableau de bord, qui s'ouvre en mode édition, clique sur « Sauvegarder », en haut à droite.",
        "voir": "un tableau de bord vide, nommé « Fiche catégorie ».",
        "t": 57,
        "phase": 4,
@@ -20011,11 +20422,21 @@
         "ancre": "how-to-create-a-dashboard",
         "titre": "Créer un tableau de bord",
         "extrait": "Depuis « Nouveau », puis « Tableau de bord », tu donnes un nom et une description, puis choisis la collection ; Metabase ouvre le tableau de bord, prêt à recevoir des questions."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Tableau de bord ».",
+        "Dans la fenêtre « Nouveau tableau de bord », dans le champ « Nom », tape « Fiche catégorie ».",
+        "Sous « Dans quelle collection cela doit-il aller ? », clique sur le champ qui affiche « Nos analyses ».",
+        "Dans la liste de gauche, clique sur « Collection personnelle de … » (ta collection personnelle).",
+        "En bas à droite, clique sur « Sélectionner ».",
+        "En bas à droite de la fenêtre, clique sur « Créer ».",
+        "Dans le bandeau bleu du tableau de bord, qui s'ouvre en mode édition, clique sur « Sauvegarder », en haut à droite."
+       ]
       },
       {
        "texte": "Compte les commandes par source",
-       "clics": "En haut à droite, clique sur « Nouveau », puis sur « Question ». Clique sur « Sample Database », puis sur « Orders ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique » et choisis « Nombre de lignes » ; clique sur « Choisissez une colonne pour regrouper par », ouvre la section « User » et choisis « Source ». Clique sur « Visualiser ».",
+       "clics": "En haut à droite, clique sur « Nouveau ». Dans le menu qui s'ouvre, clique sur « Question ». Dans la liste sous « Données », clique sur « Sample Database ». Dans la liste des tables, clique sur « Orders ». Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ». Dans la liste qui s'ouvre, clique sur « Nombre de lignes ». Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ». Dans la liste des colonnes, clique sur la section « User » pour la déplier. Dans la section « User », clique sur « Source ». En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
        "voir": "cinq barres, une par source de client.",
        "t": 57,
        "phase": 4,
@@ -20024,11 +20445,23 @@
         "ancre": "summary-metrics",
         "titre": "Métriques de synthèse",
         "extrait": "« Nombre de lignes » compte les lignes de la table après application des éventuels filtres : sur la fiche, le filtre de catégorie restreindra donc ce comptage."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Nouveau ».",
+        "Dans le menu qui s'ouvre, clique sur « Question ».",
+        "Dans la liste sous « Données », clique sur « Sample Database ».",
+        "Dans la liste des tables, clique sur « Orders ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une fonction ou une métrique ».",
+        "Dans la liste qui s'ouvre, clique sur « Nombre de lignes ».",
+        "Dans le bloc « Résumer », clique sur « Choisissez une colonne pour regrouper par ».",
+        "Dans la liste des colonnes, clique sur la section « User » pour la déplier.",
+        "Dans la section « User », clique sur « Source ».",
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser »."
+       ]
       },
       {
        "texte": "Enregistre-la dans la fiche",
-       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans « Nom », tape Commandes par source. Clique sur le champ « Où souhaitez-vous enregistrer ceci ? », ouvre « Collection personnelle de … » (ta collection personnelle), clique sur le tableau de bord « Fiche catégorie », puis sur « Sélectionner ce tableau de bord ». Clique sur « Sauvegarder ». La fiche s'ouvre en mode édition : clique encore sur « Sauvegarder », en haut à droite.",
+       "clics": "En haut à droite, clique sur « Sauvegarder ». Dans la fenêtre, clique dans le champ « Nom » et appuie sur Ctrl + A pour sélectionner le nom proposé. Tape « Commandes par source ». Clique sur le champ sous « Où souhaitez-vous enregistrer ceci ? » (il affiche une collection, par exemple « Nos analyses »). Dans la liste de gauche, clique sur « Collection personnelle de … » (ta collection personnelle). Dans la colonne qui s'ouvre, clique sur le tableau de bord « Fiche catégorie ». En bas à droite, clique sur « Sélectionner ce tableau de bord ». En bas à droite de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder ». Dans le bandeau bleu du tableau de bord, qui s'ouvre en mode édition, clique sur « Sauvegarder », en haut à droite.",
        "voir": "« Fiche catégorie » avec la carte « Commandes par source ».",
        "t": 93,
        "phase": 6,
@@ -20037,11 +20470,22 @@
         "ancre": "adding-or-saving-questions-to-a-dashboard",
         "titre": "Ajouter ou enregistrer des questions dans un tableau de bord",
         "extrait": "Une question enregistrée dans un tableau de bord ne sert qu'à lui. Pour l'ajouter à plusieurs tableaux de bord, enregistre-la plutôt dans une collection."
-       }
+       },
+       "gestes": [
+        "En haut à droite, clique sur « Sauvegarder ».",
+        "Dans la fenêtre, clique dans le champ « Nom » et appuie sur Ctrl + A pour sélectionner le nom proposé.",
+        "Tape « Commandes par source ».",
+        "Clique sur le champ sous « Où souhaitez-vous enregistrer ceci ? » (il affiche une collection, par exemple « Nos analyses »).",
+        "Dans la liste de gauche, clique sur « Collection personnelle de … » (ta collection personnelle).",
+        "Dans la colonne qui s'ouvre, clique sur le tableau de bord « Fiche catégorie ».",
+        "En bas à droite, clique sur « Sélectionner ce tableau de bord ».",
+        "En bas à droite de la fenêtre « Enregistrer une nouvelle question », clique sur « Sauvegarder ».",
+        "Dans le bandeau bleu du tableau de bord, qui s'ouvre en mode édition, clique sur « Sauvegarder », en haut à droite."
+       ]
       },
       {
        "texte": "Ajoute le filtre de catégorie",
-       "clics": "Clique sur le crayon « Modifier le tableau de bord », en haut à droite, puis sur l'icône entonnoir (infobulle « Ajouter un filtre ou un paramètre ») et choisis « Texte ou catégorie ». Dans « Libellé », tape Catégorie. Sur la carte, clique sur « Sélectionner... » et choisis « Category » dans la section « Product ». Clique sur « Terminé », puis sur « Sauvegarder ».",
+       "clics": "En haut à droite du tableau de bord, clique sur l'icône en forme de crayon (« Modifier le tableau de bord »). Dans la barre d'outils du haut, clique sur l'icône en forme d'entonnoir (« Ajouter un filtre ou un paramètre »). Dans le menu, clique sur « Texte ou catégorie ». Dans le panneau de droite, clique dans le champ « Libellé » (il affiche « Texte ») et appuie sur Ctrl + A. Tape « Catégorie ». Sur la carte « Commandes par source », sous « Colonne à filtrer », clique sur « Sélectionner... ». Dans la liste, sous « Product », clique sur « Category ». En bas du panneau de droite, clique sur « Terminé ». Dans le bandeau bleu, en haut à droite, clique sur « Sauvegarder ».",
        "voir": "le filtre « Catégorie » en haut de la fiche, encore vide (en édition, la carte affichait « Product.Category »).",
        "t": 97,
        "phase": 6,
@@ -20050,7 +20494,18 @@
         "ancre": "add-a-filter-or-parameter-to-a-dashboard",
         "titre": "Ajouter un filtre ou un paramètre à un tableau de bord",
         "extrait": "Un filtre ajouté par l'icône filtre de l'en-tête vaut pour tout le tableau de bord ; il faut le connecter à une carte, sinon Metabase ne l'affiche pas."
-       }
+       },
+       "gestes": [
+        "En haut à droite du tableau de bord, clique sur l'icône en forme de crayon (« Modifier le tableau de bord »).",
+        "Dans la barre d'outils du haut, clique sur l'icône en forme d'entonnoir (« Ajouter un filtre ou un paramètre »).",
+        "Dans le menu, clique sur « Texte ou catégorie ».",
+        "Dans le panneau de droite, clique dans le champ « Libellé » (il affiche « Texte ») et appuie sur Ctrl + A.",
+        "Tape « Catégorie ».",
+        "Sur la carte « Commandes par source », sous « Colonne à filtrer », clique sur « Sélectionner... ».",
+        "Dans la liste, sous « Product », clique sur « Category ».",
+        "En bas du panneau de droite, clique sur « Terminé ».",
+        "Dans le bandeau bleu, en haut à droite, clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -20089,7 +20544,7 @@
      "etapes": [
       {
        "texte": "Ouvre le comportement au clic",
-       "clics": "Ouvre « Enquête sur les ventes » et vide les pastilles de filtre qui affichent une valeur (petite croix), y compris « Source » sur le titre « Ventes ». Clique sur le crayon « Modifier le tableau de bord », en haut à droite. Survole la carte « Commandes par catégorie » et clique sur l'icône « Comportement au clic », en haut à droite de la carte.",
+       "clics": "Si la barre latérale est fermée, clique en haut à gauche sur l'icône à trois traits (« Afficher/masquer la barre latérale »). Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ». Si une pastille de filtre affiche une valeur (en haut, ou « Source » sur le titre « Ventes »), clique sur la petite croix à sa droite ; recommence pour chacune. En haut à droite du tableau de bord, clique sur l'icône en forme de crayon (« Modifier le tableau de bord »). Passe la souris sur la carte « Commandes par catégorie » : des icônes apparaissent en haut à droite de la carte. Clique sur l'icône « Comportement au clic » : un curseur dans un carré, la 4e en partant de la gauche (son nom s'affiche au survol).",
        "voir": "le panneau du comportement au clic, à droite.",
        "t": 35,
        "phase": 2,
@@ -20098,11 +20553,20 @@
         "ancre": "customizing-click-behavior",
         "titre": "Personnaliser le comportement au clic",
         "extrait": "Pour une question du constructeur de requêtes, le panneau propose trois choix : ouvrir le menu d'exploration, aller vers une destination personnalisée ou mettre à jour un filtre de tableau de bord."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale est fermée, clique en haut à gauche sur l'icône à trois traits (« Afficher/masquer la barre latérale »).",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur le tableau de bord « Enquête sur les ventes ».",
+        "Si une pastille de filtre affiche une valeur (en haut, ou « Source » sur le titre « Ventes »), clique sur la petite croix à sa droite ; recommence pour chacune.",
+        "En haut à droite du tableau de bord, clique sur l'icône en forme de crayon (« Modifier le tableau de bord »).",
+        "Passe la souris sur la carte « Commandes par catégorie » : des icônes apparaissent en haut à droite de la carte.",
+        "Clique sur l'icône « Comportement au clic » : un curseur dans un carré, la 4e en partant de la gauche (son nom s'affiche au survol)."
+       ]
       },
       {
        "texte": "Vise le tableau de bord de la fiche",
-       "clics": "Clique sur « Aller vers une destination personnalisée », puis, à « Lier à », sur « Tableau de bord ». Dans « Choisir un tableau de bord vers lequel créer un lien », clique sur « Collection personnelle de … » (ta collection personnelle), puis sur « Fiche catégorie ».",
+       "clics": "Dans le panneau de droite, clique sur « Aller vers une destination personnalisée ». Sous « Lier à », clique sur « Tableau de bord ». Dans la fenêtre « Choisir un tableau de bord vers lequel créer un lien », clique sur « Collection personnelle de … » (ta collection personnelle). Dans la colonne qui s'ouvre, clique sur « Fiche catégorie ».",
        "voir": "sous la destination, la liste des filtres de la fiche, dont « Catégorie ».",
        "t": 50,
        "phase": 3,
@@ -20111,11 +20575,17 @@
         "ancre": "custom-destinations",
         "titre": "Destinations personnalisées",
         "extrait": "Une destination personnalisée peut être un tableau de bord, une question enregistrée ou une URL. Les destinations internes s'ouvrent dans le même onglet, les URL externes dans un nouvel onglet."
-       }
+       },
+       "gestes": [
+        "Dans le panneau de droite, clique sur « Aller vers une destination personnalisée ».",
+        "Sous « Lier à », clique sur « Tableau de bord ».",
+        "Dans la fenêtre « Choisir un tableau de bord vers lequel créer un lien », clique sur « Collection personnelle de … » (ta collection personnelle).",
+        "Dans la colonne qui s'ouvre, clique sur « Fiche catégorie »."
+       ]
       },
       {
        "texte": "Transmets la catégorie cliquée",
-       "clics": "Sous « Transmettre des valeurs aux filtres de ce tableau de bord (optionnel) », clique sur « Catégorie » et choisis la colonne « Product → Category ». Clique sur « Terminé », puis sur « Sauvegarder », en haut à droite.",
+       "clics": "Sous « Transmettre des valeurs aux filtres de ce tableau de bord (optionnel) », clique sur « Catégorie ». Dans la liste des colonnes, clique sur « Product → Category ». En bas du panneau de droite, clique sur « Terminé ». Dans le bandeau bleu, en haut à droite, clique sur « Sauvegarder ».",
        "voir": "le tableau de bord hors mode édition.",
        "t": 68,
        "phase": 5,
@@ -20124,11 +20594,17 @@
         "ancre": "passing-values-to-the-destination",
         "titre": "Transmettre des valeurs à la destination",
         "extrait": "Tu peux transmettre au filtre de la destination la valeur cliquée d'une colonne, ici Product → Category, ou la valeur actuelle d'un filtre du tableau de bord."
-       }
+       },
+       "gestes": [
+        "Sous « Transmettre des valeurs aux filtres de ce tableau de bord (optionnel) », clique sur « Catégorie ».",
+        "Dans la liste des colonnes, clique sur « Product → Category ».",
+        "En bas du panneau de droite, clique sur « Terminé ».",
+        "Dans le bandeau bleu, en haut à droite, clique sur « Sauvegarder »."
+       ]
       },
       {
        "texte": "Clique sur la barre Doohickey",
-       "clics": "Sur la carte « Commandes par catégorie », clique sur la barre Doohickey.",
+       "clics": "Sur la carte « Commandes par catégorie », clique sur la barre « Doohickey », la première à gauche.",
        "voir": "« Fiche catégorie » qui s'ouvre, avec le filtre « Catégorie » réglé sur Doohickey.",
        "t": 89,
        "phase": 6,
@@ -20137,7 +20613,10 @@
         "ancre": "passing-values-to-the-destination",
         "titre": "Transmettre des valeurs à la destination",
         "extrait": "Metabase résume le comportement réglé : destination personnalisée, tableau de bord visé, valeur transmise. Au clic, il t'emmène vers la destination avec la valeur cliquée déjà dans son filtre."
-       }
+       },
+       "gestes": [
+        "Sur la carte « Commandes par catégorie », clique sur la barre « Doohickey », la première à gauche."
+       ]
       }
      ],
      "reponse": {
@@ -20187,7 +20666,7 @@
      "etapes": [
       {
        "texte": "Ajoute une carte de lien",
-       "clics": "Sur « Fiche catégorie », clique sur le crayon « Modifier le tableau de bord ». Dans la barre du haut, clique sur l'icône « Ajouter un lien ou une iframe », puis sur « Lien ».",
+       "clics": "En haut à droite du tableau de bord, clique sur l'icône en forme de crayon (« Modifier le tableau de bord »). Dans la barre d'outils du haut, clique sur l'icône en forme de chaîne (« Ajouter un lien ou une iframe »). Dans le menu, clique sur « Lien ».",
        "voir": "une nouvelle carte avec un champ « https://example.com ».",
        "t": 125,
        "phase": 7,
@@ -20196,11 +20675,16 @@
         "ancre": "link-cards",
         "titre": "Cartes de lien",
         "extrait": "Une carte de lien oriente vers d'autres ressources : elle cherche un élément de ton Metabase, ou accepte un lien externe collé dans son champ."
-       }
+       },
+       "gestes": [
+        "En haut à droite du tableau de bord, clique sur l'icône en forme de crayon (« Modifier le tableau de bord »).",
+        "Dans la barre d'outils du haut, clique sur l'icône en forme de chaîne (« Ajouter un lien ou une iframe »).",
+        "Dans le menu, clique sur « Lien »."
+       ]
       },
       {
        "texte": "Vise l'enquête sur les ventes",
-       "clics": "Dans la carte, tape Enquête et choisis « Enquête sur les ventes ». Clique sur « Sauvegarder », en haut à droite.",
+       "clics": "Dans la nouvelle carte, clique dans le champ « https://example.com ». Tape « Enquête ». Dans la liste des résultats, clique sur « Enquête sur les ventes ». Dans le bandeau bleu, en haut à droite, clique sur « Sauvegarder ».",
        "voir": "une carte qui porte le nom « Enquête sur les ventes ».",
        "t": 132,
        "phase": 8,
@@ -20209,11 +20693,17 @@
         "ancre": "add-navigation-with-text-boxes",
         "titre": "Ajouter de la navigation avec des zones de texte",
         "extrait": "Autre façon de créer un retour : une carte de texte avec un lien Markdown vers le tableau de bord de départ, une simple commodité pour suivre ton parcours de clic."
-       }
+       },
+       "gestes": [
+        "Dans la nouvelle carte, clique dans le champ « https://example.com ».",
+        "Tape « Enquête ».",
+        "Dans la liste des résultats, clique sur « Enquête sur les ventes ».",
+        "Dans le bandeau bleu, en haut à droite, clique sur « Sauvegarder »."
+       ]
       },
       {
        "texte": "Reviens à la vue d'ensemble",
-       "clics": "Clique sur la carte de lien.",
+       "clics": "Clique sur la carte de lien « Enquête sur les ventes ».",
        "voir": "« Enquête sur les ventes » de nouveau à l'écran.",
        "t": 144,
        "phase": 9,
@@ -20222,7 +20712,10 @@
         "ancre": "metabase-remembers-your-last-filter-values",
         "titre": "Metabase mémorise vos dernières valeurs de filtre",
         "extrait": "Quand tu rouvres un tableau de bord, Metabase applique les dernières valeurs de filtre que tu as utilisées, pas ses valeurs par défaut. « Réinitialiser tous les filtres », dans le menu « … », les rétablit."
-       }
+       },
+       "gestes": [
+        "Clique sur la carte de lien « Enquête sur les ventes »."
+       ]
       }
      ],
      "reponse": {
@@ -20489,7 +20982,7 @@
      "etapes": [
       {
        "texte": "Ouvre ta question Commandes par mois",
-       "clics": "Dans la barre latérale à gauche, clique sur « Votre collection personnelle », puis sur « Commandes par mois ».",
+       "clics": "Si la barre latérale est fermée, clique en haut à gauche sur l'icône à trois traits (« Afficher/masquer la barre latérale »). Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Dans la liste de ta collection, clique sur la question « Commandes par mois ». Passe la souris sur le premier point de la courbe, tout à gauche : l'infobulle donne son mois (par exemple « avril 2025 »).",
        "voir": "la courbe du nombre de commandes, mois par mois, avec la ligne d'objectif à 400 si tu as fait la leçon 23.",
        "t": 78,
        "phase": 5,
@@ -20498,11 +20991,17 @@
         "ancre": "events",
         "titre": "Événements",
         "extrait": "Metabase affiche les événements sur les graphiques de séries temporelles d'une question, et sur les tableaux de bord pour les questions enregistrées avec les événements activés."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale est fermée, clique en haut à gauche sur l'icône à trois traits (« Afficher/masquer la barre latérale »).",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Dans la liste de ta collection, clique sur la question « Commandes par mois ».",
+        "Passe la souris sur le premier point de la courbe, tout à gauche : l'infobulle donne son mois (par exemple « avril 2025 »)."
+       ]
       },
       {
        "texte": "Ouvre le panneau des événements",
-       "clics": "En bas à droite, clique sur l'icône en forme de calendrier (infobulle « Événements »).",
+       "clics": "En bas à droite, clique sur l'icône en forme de calendrier (infobulle « Événements »), la dernière de la barre du bas.",
        "voir": "un panneau « Événements entre … » à droite, avec un bouton « Créer un événement ».",
        "t": 84,
        "phase": 5,
@@ -20511,11 +21010,14 @@
         "ancre": "adding-events-when-viewing-a-question",
         "titre": "Ajouter des événements depuis une question",
         "extrait": "Le panneau liste les chronologies dont les événements tombent dans la plage de ta série, même d'autres collections : tu peux les afficher, les masquer, en ajouter ou en modifier."
-       }
+       },
+       "gestes": [
+        "En bas à droite, clique sur l'icône en forme de calendrier (infobulle « Événements »), la dernière de la barre du bas."
+       ]
       },
       {
        "texte": "Crée un événement au premier mois",
-       "clics": "Clique sur « Créer un événement ». Remplis « Nom de l’événement » (par exemple Ouverture de la boutique), « Date » (le 1er jour du premier mois de ta courbe : survole son premier point, l'axe ne l'écrit pas), « Description », choisis une « Icône », puis clique sur « Créer ».",
+       "clics": "Dans le panneau de droite, clique sur « Créer un événement ». Dans le champ « Nom de l’événement », tape « Ouverture de la boutique ». Clique dans le champ « Date », puis appuie sur Ctrl + A. Tape la date du 1er jour du premier mois de la courbe, au format affiché, par exemple « avril 1, 2025 ». Dans le calendrier qui s'ouvre sous le champ, clique sur le jour « 1 », surligné en bleu, pour le fermer. Dans le champ « Description », tape « Premières commandes de la base. ». Clique sur le menu « Icône ». Dans la liste qui s'ouvre, clique sur « Étoile ». En bas à droite de la fenêtre, clique sur « Créer ».",
        "voir": "une petite icône sous l'axe horizontal, à la date choisie.",
        "t": 99,
        "phase": 5,
@@ -20524,11 +21026,22 @@
         "ancre": "timelines",
         "titre": "Chronologies",
         "extrait": "Si tu crées un événement sans avoir créé de chronologie, Metabase en crée une pour toi, qui devient la chronologie par défaut de la collection."
-       }
+       },
+       "gestes": [
+        "Dans le panneau de droite, clique sur « Créer un événement ».",
+        "Dans le champ « Nom de l’événement », tape « Ouverture de la boutique ».",
+        "Clique dans le champ « Date », puis appuie sur Ctrl + A.",
+        "Tape la date du 1er jour du premier mois de la courbe, au format affiché, par exemple « avril 1, 2025 ».",
+        "Dans le calendrier qui s'ouvre sous le champ, clique sur le jour « 1 », surligné en bleu, pour le fermer.",
+        "Dans le champ « Description », tape « Premières commandes de la base. ».",
+        "Clique sur le menu « Icône ».",
+        "Dans la liste qui s'ouvre, clique sur « Étoile ».",
+        "En bas à droite de la fenêtre, clique sur « Créer »."
+       ]
       },
       {
        "texte": "Garde l'événement sur la question",
-       "clics": "Survole l'icône pour voir son nom et sa date. Le bouton « Sauvegarder » est réapparu en haut à droite : clique dessus, garde « Remplacer la question d’origine » et clique sur « Sauvegarder ». Sans cela, l'événement est masqué à la prochaine ouverture de la question.",
+       "clics": "Sous l'axe horizontal, tout à gauche, passe la souris sur l'icône de l'événement : son nom et sa date s'affichent. Si le bouton « Sauvegarder » est affiché en haut à droite, clique dessus. Dans la fenêtre, garde « Remplacer la question d’origine, \"Commandes par mois\" » cochée. En bas à droite de la fenêtre, clique sur « Sauvegarder ».",
        "voir": "la question enregistrée, l'événement toujours sous l'axe.",
        "t": 127,
        "phase": 5,
@@ -20537,7 +21050,13 @@
         "ancre": "adding-events-when-viewing-a-question",
         "titre": "Ajouter des événements depuis une question",
         "extrait": "Afficher ou masquer des événements compte comme une modification : enregistre la question pour garder ta sélection, qui s'affichera alors partout où elle apparaît, tableaux de bord compris."
-       }
+       },
+       "gestes": [
+        "Sous l'axe horizontal, tout à gauche, passe la souris sur l'icône de l'événement : son nom et sa date s'affichent.",
+        "Si le bouton « Sauvegarder » est affiché en haut à droite, clique dessus.",
+        "Dans la fenêtre, garde « Remplacer la question d’origine, \"Commandes par mois\" » cochée.",
+        "En bas à droite de la fenêtre, clique sur « Sauvegarder »."
+       ]
       }
      ],
      "reponse": {
@@ -20577,7 +21096,7 @@
      "etapes": [
       {
        "texte": "Ouvre la chronologie de ta collection",
-       "clics": "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». En haut à droite de la collection, clique sur l'icône calendrier (infobulle « Événements »).",
+       "clics": "Si la barre latérale est fermée, clique en haut à gauche sur l'icône à trois traits (« Afficher/masquer la barre latérale »). Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». En haut à droite de la collection, clique sur l'icône en forme de calendrier (infobulle « Événements »).",
        "voir": "une fenêtre « Événements Collection personnelle de … » avec ton premier événement.",
        "t": 148,
        "phase": 7,
@@ -20586,11 +21105,16 @@
         "ancre": "adding-events-when-viewing-a-collection",
         "titre": "Ajouter des événements depuis une collection",
         "extrait": "L'icône calendrier d'une collection affiche, ajoute ou modifie ses événements. Ils n'apparaissent sur un graphique que si leur date tombe dans sa plage et que la chronologie est visible."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale est fermée, clique en haut à gauche sur l'icône à trois traits (« Afficher/masquer la barre latérale »).",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "En haut à droite de la collection, clique sur l'icône en forme de calendrier (infobulle « Événements »)."
+       ]
       },
       {
        "texte": "Crée un second événement",
-       "clics": "Clique sur « Créer un événement », nomme-le Webinaire clients, choisis une date, puis clique sur « Créer ».",
+       "clics": "Dans la fenêtre « Événements Collection personnelle de … », clique sur « Créer un événement ». Dans le champ « Nom de l’événement », tape « Webinaire clients ». Garde la date du jour proposée dans « Date », ou tapes-en une autre au même format. En bas à droite de la fenêtre, clique sur « Créer ».",
        "voir": "deux événements dans la liste, du plus récent au plus ancien.",
        "t": 159,
        "phase": 7,
@@ -20599,11 +21123,17 @@
         "ancre": "event-and-timeline-permissions",
         "titre": "Autorisations sur les événements et les chronologies",
         "extrait": "Ajouter des événements et des chronologies à une collection demande un accès en gestion ; un accès en lecture suffit pour les voir."
-       }
+       },
+       "gestes": [
+        "Dans la fenêtre « Événements Collection personnelle de … », clique sur « Créer un événement ».",
+        "Dans le champ « Nom de l’événement », tape « Webinaire clients ».",
+        "Garde la date du jour proposée dans « Date », ou tapes-en une autre au même format.",
+        "En bas à droite de la fenêtre, clique sur « Créer »."
+       ]
       },
       {
        "texte": "Archive le webinaire",
-       "clics": "Sur la ligne « Webinaire clients », clique sur le menu « … », à droite, puis sur « Archiver l’événement ».",
+       "clics": "Sur la ligne « Webinaire clients », clique sur les trois points « … », tout à droite. Dans la liste qui s'ouvre, clique sur « Archiver l’événement ».",
        "voir": "le message « Archivé événement » et le webinaire qui disparaît de la liste.",
        "t": 181,
        "phase": 7,
@@ -20612,11 +21142,15 @@
         "ancre": "edit-an-event",
         "titre": "Modifier un événement",
         "extrait": "Le menu « … » d'un événement permet aussi de le modifier (titre, description, icône) ou de le déplacer vers une autre chronologie ; « Archiver l'événement » le masque sur les graphiques."
-       }
+       },
+       "gestes": [
+        "Sur la ligne « Webinaire clients », clique sur les trois points « … », tout à droite.",
+        "Dans la liste qui s'ouvre, clique sur « Archiver l’événement »."
+       ]
       },
       {
        "texte": "Retrouve les événements archivés",
-       "clics": "Clique sur le menu « … » de la chronologie, en haut de la fenêtre, puis sur « Afficher les événements archivés ».",
+       "clics": "En haut à droite de la fenêtre, à côté du titre, clique sur les trois points « … » de la chronologie. Dans la liste qui s'ouvre, clique sur « Afficher les événements archivés ».",
        "voir": "« Webinaire clients » dans la liste des événements archivés.",
        "t": 187,
        "phase": 7,
@@ -20625,7 +21159,11 @@
         "ancre": "view-archived-events-and-timelines",
         "titre": "Afficher les événements et chronologies archivés",
         "extrait": "Les éléments archivés ne se consultent que depuis la collection, pas dans la corbeille ; leur menu « … » permet de les désarchiver ou de les supprimer définitivement."
-       }
+       },
+       "gestes": [
+        "En haut à droite de la fenêtre, à côté du titre, clique sur les trois points « … » de la chronologie.",
+        "Dans la liste qui s'ouvre, clique sur « Afficher les événements archivés »."
+       ]
       }
      ],
      "reponse": {
@@ -21169,7 +21707,7 @@
      "etapes": [
       {
        "texte": "Ajoute la note moyenne au résumé",
-       "clics": "Ouvre « Commandes par catégorie », puis clique sur « Éditeur », en haut à droite. Clique sur le « + » à droite de la pastille « Nombre », sur « Moyenne de ... », puis, dans la section « Product », sur « Rating ». Clique sur « Visualiser ».",
+       "clics": "Si la barre latérale est fermée, clique en haut à gauche sur l'icône à trois traits (« Afficher/masquer la barre latérale »). Dans la barre latérale de gauche, clique sur « Votre collection personnelle ». Si la fenêtre « Ignorer vos modifications ? » s'ouvre, clique sur « Ignorer les modifications ». Dans la liste de ta collection, clique sur la question « Commandes par catégorie ». En haut à droite, clique sur « Éditeur ». Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Nombre ». Dans la liste qui s'ouvre, clique sur « Moyenne de ... ». Dans la liste des colonnes, clique sur la section « Product » pour la déplier. Dans la section « Product », clique sur « Rating ». En bas de l'éditeur, clique sur le bouton bleu « Visualiser ».",
        "voir": "deux séries par catégorie : « Nombre » et « Moyenne de Product → Rating », chacune avec son échelle.",
        "t": 490,
        "phase": 8,
@@ -21178,11 +21716,23 @@
         "ancre": "combo-charts",
         "titre": "Graphiques combinés",
         "extrait": "Avec deux métriques dans « Résumer », Metabase peut tracer un graphique combiné, utile pour deux métriques aux plages très différentes, comme un nombre de commandes et un chiffre d'affaires."
-       }
+       },
+       "gestes": [
+        "Si la barre latérale est fermée, clique en haut à gauche sur l'icône à trois traits (« Afficher/masquer la barre latérale »).",
+        "Dans la barre latérale de gauche, clique sur « Votre collection personnelle ».",
+        "Si la fenêtre « Ignorer vos modifications ? » s'ouvre, clique sur « Ignorer les modifications ».",
+        "Dans la liste de ta collection, clique sur la question « Commandes par catégorie ».",
+        "En haut à droite, clique sur « Éditeur ».",
+        "Dans le bloc « Résumer », clique sur le « + » vert juste à droite de la pastille « Nombre ».",
+        "Dans la liste qui s'ouvre, clique sur « Moyenne de ... ».",
+        "Dans la liste des colonnes, clique sur la section « Product » pour la déplier.",
+        "Dans la section « Product », clique sur « Rating ».",
+        "En bas de l'éditeur, clique sur le bouton bleu « Visualiser »."
+       ]
       },
       {
        "texte": "Supprime la séparation des axes",
-       "clics": "En bas à gauche, clique sur la roue dentée, à côté de « Visualisation ». Dans l'onglet « Axes », désactive « Séparer l’axe des ordonnées si nécessaire ».",
+       "clics": "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ». En haut du panneau de gauche, clique sur l'onglet « Axes ». Clique sur l'interrupteur à droite de « Séparer l’axe des ordonnées si nécessaire » pour le désactiver.",
        "voir": "un seul axe : une des deux séries s'écrase tout en bas du graphique.",
        "t": 500,
        "phase": 8,
@@ -21191,11 +21741,16 @@
         "ancre": "y-axis",
         "titre": "Axe Y",
         "extrait": "« Séparer l'axe des ordonnées si nécessaire » est un réglage de l'axe Y, avec le libellé, la plage automatique ou Min et Max, l'échelle Linéaire, Puissance ou Log et les graduations."
-       }
+       },
+       "gestes": [
+        "En bas à gauche, clique sur l'icône en forme de roue dentée, juste à droite de « Visualisation ».",
+        "En haut du panneau de gauche, clique sur l'onglet « Axes ».",
+        "Clique sur l'interrupteur à droite de « Séparer l’axe des ordonnées si nécessaire » pour le désactiver."
+       ]
       },
       {
        "texte": "Remets le second axe",
-       "clics": "Réactive le même interrupteur.",
+       "clics": "Clique de nouveau sur l'interrupteur à droite de « Séparer l’axe des ordonnées si nécessaire » pour le réactiver.",
        "voir": "de nouveau deux échelles, l'une à gauche, l'autre à droite.",
        "t": 516,
        "phase": 8,
@@ -21204,11 +21759,14 @@
         "ancre": "multiple-measures-over-time",
         "titre": "Plusieurs mesures dans le temps",
         "extrait": "Deux séries peuvent partager un axe ; si leurs échelles ou unités diffèrent vraiment, comme une note moyenne et un nombre de commandes, un graphique combiné à deux axes met cette différence en évidence."
-       }
+       },
+       "gestes": [
+        "Clique de nouveau sur l'interrupteur à droite de « Séparer l’axe des ordonnées si nécessaire » pour le réactiver."
+       ]
       },
       {
        "texte": "Passe la note en courbe",
-       "clics": "Clique sur l'onglet « Données », puis sur les trois points à droite de la série de la note. Dans « Type d’affichage », choisis la courbe.",
+       "clics": "En haut du panneau de gauche, clique sur l'onglet « Données ». Sous « Axe Y », sur la ligne « Moyenne de Product → Rating », clique sur les trois points « … », à gauche de la croix. Dans la fenêtre qui s'ouvre, sous « Type d’affichage », clique sur la première icône, la courbe.",
        "voir": "des barres pour les commandes, une courbe pour la note.",
        "t": 520,
        "phase": 9,
@@ -21217,11 +21775,16 @@
         "ancre": "change-the-display-type-for-a-series",
         "titre": "Changer le type d’affichage d’une série",
         "extrait": "Le type d'affichage d'une série est indépendant du type de graphique : sur un graphique en barres, une série peut passer en courbe, par son menu « … » dans l'onglet « Données »."
-       }
+       },
+       "gestes": [
+        "En haut du panneau de gauche, clique sur l'onglet « Données ».",
+        "Sous « Axe Y », sur la ligne « Moyenne de Product → Rating », clique sur les trois points « … », à gauche de la croix.",
+        "Dans la fenêtre qui s'ouvre, sous « Type d’affichage », clique sur la première icône, la courbe."
+       ]
       },
       {
        "texte": "Place la note à droite",
-       "clics": "Dans les réglages de la même série, à « Position de l’axe des ordonnées », choisis « Droite ». Clique sur « Terminé ».",
+       "clics": "Dans la même fenêtre, sous « Position de l’axe des ordonnées », clique sur « Droite ». Clique sur le titre « Axe Y », dans le panneau de gauche, pour fermer la fenêtre. En bas du panneau de gauche, clique sur le bouton « Terminé ».",
        "voir": "la courbe de la note avec son échelle à droite, les barres avec la leur à gauche.",
        "piege": "Inutile d'enregistrer. Si tu le fais, choisis « Enregistrer en tant que nouvelle question » : les exercices suivants réutilisent « Commandes par catégorie » telle quelle.",
        "t": 531,
@@ -21231,7 +21794,12 @@
         "ancre": "series-options",
         "titre": "Options des séries",
         "extrait": "La position de l'axe des ordonnées de chaque série se règle sur Auto, Gauche ou Droite ; le même menu règle aussi sa couleur, sa courbe de tendance et l'affichage de ses valeurs."
-       }
+       },
+       "gestes": [
+        "Dans la même fenêtre, sous « Position de l’axe des ordonnées », clique sur « Droite ».",
+        "Clique sur le titre « Axe Y », dans le panneau de gauche, pour fermer la fenêtre.",
+        "En bas du panneau de gauche, clique sur le bouton « Terminé »."
+       ]
       }
      ],
      "reponse": {
