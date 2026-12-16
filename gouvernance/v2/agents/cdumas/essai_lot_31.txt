@@ -1,0 +1,313 @@
+[HTTP 202]
+{
+ "data": {
+  "rows": [
+   [
+    "Accueil – session 35",
+    true,
+    11
+   ],
+   [
+    "Accueil – session 41",
+    true,
+    11
+   ],
+   [
+    "Excel – session 32",
+    false,
+    1
+   ],
+   [
+    "Excel – session 32",
+    true,
+    10
+   ],
+   [
+    "Excel – session 38",
+    false,
+    1
+   ],
+   [
+    "Excel – session 38",
+    true,
+    10
+   ],
+   [
+    "Excel – session 44",
+    false,
+    3
+   ],
+   [
+    "Excel – session 44",
+    true,
+    8
+   ],
+   [
+    "Management – session 31",
+    false,
+    1
+   ],
+   [
+    "Management – session 31",
+    true,
+    10
+   ],
+   [
+    "Management – session 37",
+    false,
+    1
+   ],
+   [
+    "Management – session 37",
+    true,
+    10
+   ],
+   [
+    "Management – session 43",
+    true,
+    11
+   ],
+   [
+    "Metabase – session 33",
+    false,
+    1
+   ],
+   [
+    "Metabase – session 33",
+    true,
+    10
+   ],
+   [
+    "Metabase – session 39",
+    false,
+    1
+   ],
+   [
+    "Metabase – session 39",
+    true,
+    10
+   ],
+   [
+    "Metabase – session 45",
+    true,
+    11
+   ],
+   [
+    "RGPD – session 34",
+    true,
+    11
+   ],
+   [
+    "RGPD – session 40",
+    true,
+    11
+   ],
+   [
+    "Sécurité – session 36",
+    false,
+    1
+   ],
+   [
+    "Sécurité – session 36",
+    true,
+    10
+   ],
+   [
+    "Sécurité – session 42",
+    false,
+    2
+   ],
+   [
+    "Sécurité – session 42",
+    true,
+    9
+   ]
+  ],
+  "cols": [
+   {
+    "database_type": "text",
+    "table_id": 13,
+    "lib/deduplicated-name": "intitule",
+    "lib/original-name": "intitule",
+    "lib/breakout?": true,
+    "name": "intitule",
+    "lib/source": "source/joins",
+    "lib/source-column-alias": "intitule",
+    "lib/original-display-name": "Intitule",
+    "source": "breakout",
+    "lib/original-join-alias": "s",
+    "field_ref": [
+     "field",
+     90,
+     {
+      "join-alias": "s"
+     }
+    ],
+    "effective_type": "type/Text",
+    "active": true,
+    "id": 90,
+    "lib/join-alias": "s",
+    "lib/desired-column-alias": "s__intitule",
+    "position": 1,
+    "visibility_type": "normal",
+    "display_name": "s → Intitule",
+    "fingerprint": {
+     "global": {
+      "distinct-count": 140,
+      "nil%": 0.0
+     },
+     "type": {
+      "type/Text": {
+       "percent-json": 0.0,
+       "percent-url": 0.0,
+       "percent-email": 0.0,
+       "percent-state": 0.0,
+       "percent-blank": 0.0,
+       "average-length": 20.235714285714284,
+       "mode-fraction": 0.007142857142857143,
+       "top-3-fraction": 0.02142857142857143
+      }
+     }
+    },
+    "base_type": "type/Text"
+   },
+   {
+    "database_type": "bool",
+    "table_id": 12,
+    "lib/deduplicated-name": "present",
+    "lib/original-name": "present",
+    "lib/breakout?": true,
+    "name": "present",
+    "lib/source": "source/table-defaults",
+    "lib/source-column-alias": "present",
+    "lib/original-display-name": "Present",
+    "source": "breakout",
+    "field_ref": [
+     "field",
+     88,
+     null
+    ],
+    "effective_type": "type/Boolean",
+    "active": true,
+    "id": 88,
+    "lib/desired-column-alias": "present",
+    "position": 3,
+    "visibility_type": "normal",
+    "display_name": "Present",
+    "fingerprint": {
+     "global": {
+      "distinct-count": 2,
+      "nil%": 0.0
+     }
+    },
+    "base_type": "type/Boolean"
+   },
+   {
+    "database_type": "int8",
+    "semantic_type": "type/Quantity",
+    "lib/deduplicated-name": "count",
+    "lib/original-name": "count",
+    "name": "count",
+    "lib/source": "source/aggregations",
+    "lib/source-column-alias": "count",
+    "source": "aggregation",
+    "field_ref": [
+     "aggregation",
+     0
+    ],
+    "effective_type": "type/BigInteger",
+    "lib/desired-column-alias": "count",
+    "display_name": "Nombre",
+    "base_type": "type/BigInteger"
+   }
+  ],
+  "results_timezone": "GMT",
+  "format-rows?": true,
+  "csv-include-bom?": true,
+  "results_metadata": {
+   "columns": [
+    {
+     "database_type": "text",
+     "semantic_type": null,
+     "table_id": 13,
+     "lib/deduplicated-name": "intitule",
+     "lib/original-name": "intitule",
+     "lib/breakout?": true,
+     "name": "intitule",
+     "lib/source": "source/joins",
+     "lib/source-column-alias": "intitule",
+     "lib/original-display-name": "Intitule",
+     "source": "breakout",
+     "lib/original-join-alias": "s",
+     "field_ref": [
+      "field",
+      90,
+      {
+       "join-alias": "s"
+      }
+     ],
+     "effective_type": "type/Text",
+     "active": true,
+     "id": 90,
+     "lib/join-alias": "s",
+     "lib/desired-column-alias": "s__intitule",
+     "position": 1,
+     "visibility_type": "normal",
+     "display_name": "s → Intitule",
+     "fingerprint": {
+      "global": {
+       "distinct-count": 140,
+       "nil%": 0.0
+      },
+      "type": {
+       "type/Text": {
+        "percent-json": 0.0,
+        "percent-url": 0.0,
+        "percent-email": 0.0,
+        "percent-state": 0.0,
+        "percent-blank": 0.0,
+        "average-length": 20.235714285714284,
+        "mode-fraction": 0.007142857142857143,
+        "top-3-fraction": 0.02142857142857143
+       }
+      }
+     },
+     "base_type": "type/Text"
+    },
+    {
+     "database_type": "bool",
+     "semantic_type": null,
+     "table_id": 12,
+     "lib/deduplicated-name": "present",
+     "lib/original-name": "present",
+     "lib/breakout?": true,
+     "name": "present",
+     "lib/source": "source/table-defaults",
+     "lib/source-column-alias": "present",
+     "lib/original-display-name": "Present",
+     "source": "breakout",
+     "field_ref": [
+      "field",
+      88,
+      null
+     ],
+     "effective_type": "type/Boolean",
+     "active": true,
+     "id": 88,
+     "lib/desired-column-alias": "present",
+     "position": 3,
+     "visibility_type": "normal",
+     "display_name": "Present",
+     "fingerprint": {
+      "global": {
+       "distinct-count": 2,
+       "nil%": 0.0
+      }
+     },
+     "base_type": "type/Boolean"
+    },
+    {
+     "database_type": "int8",
+     "semantic_type": "type/Quantity",
+     "lib/deduplicated-name": "count",
+     

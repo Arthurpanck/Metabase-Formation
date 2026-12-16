@@ -93,3 +93,12 @@
 {"t": "15:04:57", "user": "hroux", "cmd": "dup", "args": ["399", "110", "Indicateur clé – copie perso"], "status": 200, "summary": "{\"card_id\": 1861, \"collection_id\": 110}"}
 {"t": "15:04:57", "user": "hroux", "cmd": "dup", "args": ["396", "110", "Synthèse – copie perso"], "status": 403, "summary": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête."}
 {"t": "15:04:57", "user": "hroux", "cmd": "describe", "args": ["card", "1706", "Test perso Hélène : inscriptions par année, copie de la synthèse RH"], "status": 200, "summary": "ok"}
+{"t": "15:05:05", "user": "hroux", "cmd": "add", "args": ["18", "1861"], "status": 200, "summary": "ajouté"}
+{"t": "15:05:05", "user": "hroux", "cmd": "dashrun", "args": ["18"], "status": 200, "summary": "[{\"carte\": \"Indicateur clé – copie perso\", \"http\": 202, \"lignes\": [[2025, 4], [2026, 4]]}]"}
+{"t": "15:05:05", "user": "hroux", "cmd": "catalogue", "args": [], "status": 404, "summary": "catalogue introuvable"}
+{"t": "15:05:06", "user": "hroux", "cmd": "fields", "args": ["card__396"], "status": 200, "summary": "[\"annee\", \"trimestre\", \"inscriptions\", \"presents\"]"}
+{"t": "15:05:12", "user": "hroux", "cmd": "metric", "args": ["110", "Taux de présence (test)", "card__396", "--ratio", "presents/inscriptions", "--desc", "Présents / inscriptions"], "status": 200, "summary": "{\"metric_id\": 2109, \"collection_id\": 110}"}
+{"t": "15:05:12", "user": "hroux", "cmd": "metric", "args": ["12", "Taux de présence", "card__396", "--ratio", "presents/inscriptions"], "status": 403, "summary": "Vous n’avez pas les autorisations pour faire ça."}
+{"t": "15:05:13", "user": "hroux", "cmd": "gui", "args": ["110", "Présence par trimestre (test)", "card__396", "--group", "annee,trimestre", "--metric", "1"], "status": 200, "summary": "{\"card_id\": 2125, \"type\": \"question\", \"collection_id\": 110}"}
+{"t": "15:05:13", "user": "hroux", "cmd": "search", "args": ["Atelier"], "status": 200, "summary": "[\"collection 272 « Atelier du service » dans « Service Relations sociales »\"]"}
+{"t": "15:05:13", "user": "hroux", "cmd": "search", "args": ["Relations sociales"], "status": 200, "summary": "[\"collection 271 « Service Relations sociales » dans « Direction RH »\"]"}
