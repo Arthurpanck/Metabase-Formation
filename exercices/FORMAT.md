@@ -65,13 +65,20 @@ de la phase suivante.
 |---|---|
 | `titre`, `objectif`, `pourquoi`, `depart` | L'énoncé. Le niveau 1 d'aide n'affiche que ces champs. |
 | `video_t` | L'instant (`m:ss`) de la vidéo où le geste est montré. |
-| `etapes[]` | `texte` (niveau 2), `clics` et `voir` (niveau 3), `piege` (facultatif), puis `t`, `phase` et `doc` (voir ci-dessous). |
+| `etapes[]` | `texte` (niveau 2), `gestes` et `voir` (niveau 3), `piege` (facultatif), `clics` (les gestes en un paragraphe), puis `t`, `phase` et `doc` (voir ci-dessous). |
 | `reponse` | Le résultat attendu, en texte. Pour un quiz (`etapes` vide), une liste de questions `{type: "choix", question, options[], attendu}`, où `attendu` est l'indice de la bonne option, à partir de 0. |
 | `erreurs` | Les erreurs fréquentes et comment les corriger. |
 | `verifie` | `true` si la réponse a été vérifiée dans Metabase. |
 | `phases` | Indices, dans `phases[]` de la leçon, des phases qui montrent le geste. |
 | `documentation` | 1 ou 2 liens `doc_fr` au plus près du geste : `chemin`, `ancre` (id HTML, ou `null`) et `titre` (`Page › Section`). |
 | `video_url` | L'URL PeerTube qui démarre à `video_t`. |
+
+### Étape (`etapes[]`) : les gestes
+`gestes` est la liste ordonnée des actions du pas à pas, **une seule action par élément** (un clic, une saisie, un
+survol, une touche), avec le libellé exact entre « » et l'endroit de l'écran. 1 à 10 gestes par étape, 40 mots au plus
+hors code ; un geste de SQL met la requête sur les lignes suivantes (après `\n`), pour l'afficher en bloc à copier.
+Chaque geste a été rejoué sur Metabase 65.10 avec un compte non administrateur. `clics` est recalculé : c'est la même
+chose en un seul paragraphe, gardé pour les outils qui l'attendent.
 
 ### Étape (`etapes[]`) : doc et vidéo
 | Clé | Contenu |
