@@ -11,7 +11,16 @@ for f in sorted(glob.glob(os.path.join(R, "sim_*_journal.json"))):
     J = json.load(open(f))
     if not J: continue
     c = Counter()
+    HORS = {"jroche", "hroux", "glopez", "nperrin", "nouvelarrivant"}   # oracle périmé après les changements d'annuaire de la phase « vie »
     for e in J:
+        if ph == "foule" and e["uid"] in HORS: c["hors_oracle"] += 1; continue
+        if e.get("ecart"):
+            d = e.get("detail", "")
+            cause = ("analyse construite sur un brouillon personnel" if "voir la carte" in d else
+                     "élément supprimé définitivement par un collègue" if "Introuvable" in d else
+                     "élément rangé par un collègue dans sa collection personnelle" if "faire ça" in d and "atelier" in e["cible"] else
+                     "modification d'un élément disparu" if e["action"].startswith("modifier") else "autre")
+            c["cause:" + cause] += 1
         ok = e["obtenu"] in (200, 202, 204)
         c["actions"] += 1
         if e.get("attendu") == "autorisé": c["attendu_autorise"] += 1; c["autorise_ok" if ok else "blocage"] += 1

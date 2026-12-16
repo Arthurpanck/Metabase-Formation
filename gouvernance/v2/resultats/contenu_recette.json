@@ -1,0 +1,785 @@
+{
+ "title": "Recette du référentiel de gouvernance v2",
+ "subtitle": "Ta proposition appliquée telle quelle à une instance Metabase réelle, puis éprouvée par 164 comptes LDAP",
+ "meta": [
+  "Metabase Community Edition **v0.65.9.3**, OpenLDAP, Postgres 16 — instance vierge dédiée",
+  "**164 comptes**, 4 directions, 9 services, 42 groupes, 101 collections",
+  "**191 206 actions** vérifiées, dont 6 personnes jouées par des agents Claude Haiku 5.5",
+  "Décembre 2026"
+ ],
+ "footer": "Recette référentiel v2 – Groupe Altaïr (fictif)",
+ "blocks": [
+  {
+   "t": "h1",
+   "text": "1. Réponse courte",
+   "newpage": false
+  },
+  {
+   "t": "callout",
+   "text": "**Ton référentiel tient sur l'essentiel : le cloisonnement.** Rejoué pour de vrai sur une instance Metabase OSS 0.65.9.3 vierge, avec **164 comptes LDAP** (4 directions, 9 services) qui agissent en même temps : **135 929 refus attendus obtenus sur 135 935**, aucune fuite d'un service ou d'une direction à l'autre, ni par lien direct, ni par la recherche, ni par requête libre. Les 6 écarts viennent d'une directrice restée dans le groupe LDAP de son ancien service : c'est la règle « le droit le plus large l'emporte » que ton document signale déjà.",
+   "color": "DEEAF6",
+   "bar": "1F4E79"
+  },
+  {
+   "t": "callout",
+   "text": "**Mais, tel qu'il est écrit, il ne fonctionne pas au quotidien sur quatre points**, tous reproduits plusieurs fois et retrouvés spontanément par les personnes simulées : (1) les tableaux de bord de direction cassent dès qu'ils reprennent un contenu de service ; (2) le référent de direction ne peut pas « intervenir dans les services » faute d'accès à leurs données ; (3) un Référentiel branché sur l'Atelier change de chiffre sans prévenir ; (4) l'étape 2 (« Non » pour All Users) laisse le SQL natif ouvert aux autres groupes. Chaque point a une correction simple, testée : elles sont portées en suivi de modifications dans la v3 de ton document.",
+   "color": "FFF2CC",
+   "bar": "BF8F00"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Verdict",
+    "Détail"
+   ],
+   "rows": [
+    [
+     "Structure Direction / Service / Atelier / Référentiel",
+     "Conforme : lisible, chaque agent voit son service à la racine même quand la Direction lui est masquée"
+    ],
+    [
+     "Cloisonnement (matrice des droits)",
+     "Conforme : 135 929 refus obtenus sur 135 935 attendus, 0 fuite entre périmètres"
+    ],
+    [
+     "Groupes LDAP (rôle + BDD)",
+     "Conforme : 164 connexions sur 164, 0 écart de groupes après synchronisation"
+    ],
+    [
+     "Tableaux de bord de direction",
+     "NON tel qu'écrit : 9 cartes reprises des services sur 10 refusées aux directeurs ; 11/11 avec la correction"
+    ],
+    [
+     "Rôle du référent de direction",
+     "NON tel qu'écrit : il ne peut rien construire sur les données des services ; corrigé par les groupes BDD des services"
+    ],
+    [
+     "Référentiel « stabilisé »",
+     "NON si branché sur l'Atelier : chiffre modifié sans alerte dans 8 services sur 8"
+    ],
+    [
+     "Paramétrage des données (étape 2)",
+     "NON tel qu'écrit : les groupes créés gardent le SQL natif ; il faut régler chaque groupe"
+    ],
+    [
+     "Retrait LDAP",
+     "Partiel : correct à la reconnexion, mais une session ouverte garde les anciens droits (y compris après un départ)"
+    ]
+   ],
+   "widths": [
+    3,
+    6
+   ],
+   "status": true
+  },
+  {
+   "t": "h1",
+   "text": "2. Le test : une vraie instance, une vraie foule",
+   "newpage": true
+  },
+  {
+   "t": "p",
+   "text": "Ton document a été appliqué tel quel, sans retouche, sur une seconde instance Metabase Community Edition vierge, à côté de celle des tours A à E. Les droits ont été posés par l'API, comme le ferait un administrateur, puis vérifiés en relisant les graphes de droits."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Élément",
+    "Mise en place"
+   ],
+   "rows": [
+    [
+     "Instance",
+     "Metabase OSS v0.65.9.3 vierge (port 3001), base d'application Postgres dédiée"
+    ],
+    [
+     "Annuaire",
+     "OpenLDAP : 164 comptes générés, 31 groupes (svc-*, ref-data-svc-*, directeurs-*, ref-data-dir-*, rattachement-dir-*, equipe-data)"
+    ],
+    [
+     "Organisation",
+     "Direction RH (Formation, Recrutement, Paie), Direction financière (Contrôle de gestion, Comptabilité), Direction commerciale (Ventes Nord, Ventes Sud, 2 directeurs), Direction des opérations (Logistique, Achats ; ni référent de direction ni référent Achats)"
+    ],
+    [
+     "Cas particuliers",
+     "une agente en mutation (deux services), un commercial qui assure l'intérim de référent data Opérations, une directrice restée dans le groupe de son ancien service"
+    ],
+    [
+     "Groupes Metabase",
+     "42 : DIRECTEURS_<D>, REF_DATA_DIR_<D>, BDD_DIR_<D>, SVC_<S>, REF_DATA_SVC_<S>, BDD_SVC_<S>, EQUIPE_DATA (noms du document)"
+    ],
+    [
+     "Correspondances LDAP",
+     "svc-<s> → SVC_<S> + BDD_SVC_<S> (étape 1 du document) ; ref-data-dir-<d> → REF_DATA_DIR + BDD_DIR ; rattachement-dir-* : aucune"
+    ],
+    [
+     "Collections",
+     "101 : Donnée de référence transversale, 4 Directions, 9 Services, chacun avec Atelier et Référentiel, et partout Modèles / Questions / Métriques"
+    ],
+    [
+     "Données",
+     "un schéma par service, un schéma de vues de synthèse par direction ; la Paie (nominative) sur une connexion à part"
+    ]
+   ],
+   "widths": [
+    2.2,
+    7
+   ],
+   "status": false
+  },
+  {
+   "t": "h3",
+   "text": "Les phases"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Phase",
+    "Ce qui se passe",
+    "Actions vérifiées"
+   ],
+   "rows": [
+    [
+     "Jour 1",
+     "Tout le monde se connecte (LDAP) ; l'équipe data, les référents de service, les agents, les référents de direction produisent ; les directeurs consultent leurs tableaux de bord carte par carte",
+     "1 141"
+    ],
+    [
+     "Sonde",
+     "Chaque compte tente des liens directs, des exécutions, des parcours de collection, une écriture dans un Référentiel, une requête libre et quatre recherches",
+     "3 608"
+    ],
+    [
+     "Vie",
+     "Modèle de travail modifié sous un Référentiel, Atelier partagé, mutation, départs, arrivée, changement de référent, nouveau service",
+     "32"
+    ],
+    [
+     "Amendement",
+     "Groupes BDD des services ajoutés aux référents de direction, tableaux de bord reconstruits",
+     "21"
+    ],
+    [
+     "Foule + 6 personnes",
+     "Pendant 25 minutes, des comptes tirés au hasard travaillent pendant que 6 agents Claude jouent des personnes réelles (agente, référente, référent de direction, directrice, nouveau référent, intérimaire)",
+     "185 772 + 632"
+    ]
+   ],
+   "widths": [
+    1.5,
+    6,
+    1.5
+   ],
+   "status": false
+  },
+  {
+   "t": "p",
+   "text": "**Pendant la foule**, aucune fuite sur 133 286 refus attendus ; les 250 blocages s'expliquent tous : analyses construites sur un brouillon personnel (202), éléments rangés par un collègue dans sa collection personnelle (19), supprimés définitivement (15) ou modifiés après disparition (14). Les actions des comptes touchés par les changements d'annuaire sont exclues du calcul."
+  },
+  {
+   "t": "p",
+   "text": "**Oracle** : chaque réponse de Metabase est comparée à ce que ta matrice prévoit pour ce compte et cette collection. Un accès obtenu alors que la matrice l'interdit est une **fuite** ; un refus alors qu'elle l'autorise est un **blocage**. Au total : **190 574 actions** de 164 comptes distincts."
+  },
+  {
+   "t": "h1",
+   "text": "3. Ce que le test confirme",
+   "newpage": true
+  },
+  {
+   "t": "table",
+   "header": [
+    "Affirmation du document",
+    "Résultat",
+    "Conforme"
+   ],
+   "rows": [
+    [
+     "Les agents accèdent directement à leur service, même quand la collection parente leur est masquée",
+     "« Service Formation » apparaît à la racine de l'arbre de l'agente ; la Direction RH n'apparaît pas",
+     "oui"
+    ],
+    [
+     "L'agent ne voit ni les rapports de Direction RH ni le service Recrutement",
+     "Liens directs, exécution, parcours, recherche : refusés (135 929 refus sur 135 935 attendus)",
+     "oui"
+    ],
+    [
+     "Le directeur consulte la synthèse sans entrer dans les ateliers",
+     "Il ouvre les tableaux de Direction ; les cartes construites sur un modèle de Direction fonctionnent (5/5) sans aucun droit sur les données",
+     "oui"
+    ],
+    [
+     "Le rattachement administratif ne donne aucun droit",
+     "Le groupe LDAP rattachement-dir-* n'étant associé à rien, aucun droit n'en découle",
+     "oui"
+    ],
+    [
+     "Associer le groupe LDAP du service aux groupes de collection et de données (étape 1)",
+     "Un groupe LDAP vers deux groupes Metabase : fonctionne ; 164 comptes avec exactement les groupes attendus",
+     "oui"
+    ],
+    [
+     "Le droit le plus large l'emporte (étape 3)",
+     "Confirmé : la directrice restée dans son ancien groupe voit et modifie l'Atelier Formation",
+     "oui"
+    ],
+    [
+     "Les groupes se synchronisent à la reconnexion (recette)",
+     "Confirmé : après reconnexion, mutation, retrait de référente et arrivée sont pris en compte ; un compte supprimé ne peut plus se connecter",
+     "oui"
+    ],
+    [
+     "Tous les membres du service peuvent modifier, déplacer ou supprimer dans l'Atelier",
+     "Confirmé, y compris la suppression définitive (voir les limites en 4.4)",
+     "oui"
+    ],
+    [
+     "Les sources sont limitées par groupe BDD",
+     "Requêtes libres hors du schéma du service : refusées ; SQL natif : refusé ; Paie : connexion à part",
+     "oui"
+    ]
+   ],
+   "widths": [
+    3.6,
+    4.4,
+    1
+   ],
+   "status": true
+  },
+  {
+   "t": "h1",
+   "text": "4. Ce qui ne fonctionne pas tel qu'écrit, et la correction testée",
+   "newpage": true
+  },
+  {
+   "t": "h2",
+   "text": "4.1 Les tableaux de bord de direction cassent"
+  },
+  {
+   "t": "p",
+   "text": "Au jour 1, les référents de direction ont fait ce que le document décrit : un tableau stratégique dans Direction, avec une question de synthèse et le rapport stabilisé de chaque service. Résultat pour les directeurs : **9 cartes reprises des Référentiels de service sur 10 sont refusées** (« Vous n'avez pas les autorisations pour faire ça »), dans les quatre directions. La règle « Avant publication » ne suffit pas :"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Correctif essayé",
+    "Résultat pour le directeur"
+   ],
+   "rows": [
+    [
+     "Copier la question du service dans Direction / Questions (« publier dans un espace lisible »)",
+     "7 copies sur 8 refusées : la copie reste branchée sur le modèle du service (« pas les autorisations nécessaires pour voir la carte 54 »). La seule qui marche le doit aux droits en trop de la directrice."
+    ],
+    [
+     "Reconstruire la question sur la table du service",
+     "Impossible : le référent de direction n'a pas accès aux sources des services (8 refus à l'enregistrement)"
+    ],
+    [
+     "**Groupes BDD des services donnés aux référents de direction**, cartes construites sur les tables",
+     "**11 cartes sur 11 fonctionnent** pour les 5 directeurs"
+    ]
+   ],
+   "widths": [
+    4,
+    5
+   ],
+   "status": false
+  },
+  {
+   "t": "p",
+   "text": "Hélène Roux, la directrice RH jouée par un agent, l'a vécu sans le savoir : trois cartes sur quatre vides, un message qui cite des numéros de cartes de services, et **aucun moyen de prévenir son référent** (la Direction est en lecture seule pour elle)."
+  },
+  {
+   "t": "callout",
+   "text": "**Correction (v3)** : les cartes d'un tableau de Direction s'appuient sur des modèles rangés dans Direction (vues de synthèse ou sources des services), jamais sur une question ou un modèle d'un service ; le groupe LDAP des référents de direction reçoit aussi les groupes BDD de ses services, **sauf les sources nominatives** (sinon le référent RH interrogerait la Paie ligne à ligne). Prévoir un canal de demande pour les directeurs (une sous-collection « Demandes » en écriture pour eux, par exemple).",
+   "color": "DEEAF6",
+   "bar": "1F4E79"
+  },
+  {
+   "t": "h2",
+   "text": "4.2 Le référent de direction ne peut pas intervenir dans les services"
+  },
+  {
+   "t": "p",
+   "text": "La matrice lui donne l'écriture sur l'Atelier et le Référentiel des services, mais l'écriture d'une question exige aussi le droit d'exécuter sa requête. Sans accès aux sources, il ne peut ni créer ni corriger une question des services. Au jour 1, l'intérimaire Opérations n'a rien pu publier pour le service Achats (sans référent) : « Vous ne pouvez pas enregistrer cette Question car vous n'avez pas les autorisations pour exécuter sa requête ». Pendant le tour des agents, il a contourné : **il a bâti le modèle du Référentiel Achats sur une question de l'Atelier**, ce qui ramène au problème suivant. Même correction qu'en 4.1."
+  },
+  {
+   "t": "callout",
+   "text": "**Données sensibles** : à l'inverse, un contenu enregistré s'exécute pour quiconque lit sa collection, quels que soient ses droits sur les données. Par son droit sur le Référentiel Paie, le référent de direction RH lit le modèle nominatif des salaires, sans aucun droit sur la connexion Paie (constaté par l'agent qui le jouait). Pour la Paie, ne ranger dans le Référentiel que des agrégats, ou retirer ce service du périmètre du référent de direction.",
+   "color": "FFF2CC",
+   "bar": "BF8F00"
+  },
+  {
+   "t": "h2",
+   "text": "4.3 Un Référentiel branché sur l'Atelier change de chiffre sans alerte"
+  },
+  {
+   "t": "p",
+   "text": "Le document demande au référent de service de garder « une version de travail modifiable dans l'Atelier ». Dans la pratique (et c'est ce qu'ont fait les agents), une question du Référentiel finit par pointer vers ce modèle de travail. Un agent, qui a le droit d'écrire dans l'Atelier, limite le modèle à 10 lignes pour un essai :"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Service",
+    "Avant",
+    "Après la retouche d'un agent",
+    "Après mise à la corbeille du modèle"
+   ],
+   "rows": [
+    [
+     "rh-formation",
+     "49",
+     "10",
+     "10"
+    ],
+    [
+     "rh-recrutement",
+     "49",
+     "10",
+     "10"
+    ],
+    [
+     "rh-paie",
+     "50",
+     "10",
+     "10"
+    ],
+    [
+     "fin-cg",
+     "48",
+     "10",
+     "10"
+    ],
+    [
+     "fin-compta",
+     "6 000",
+     "10",
+     "10"
+    ],
+    [
+     "com-nord",
+     "5 000",
+     "10",
+     "10"
+    ],
+    [
+     "com-sud",
+     "4 800",
+     "10",
+     "10"
+    ],
+    [
+     "ops-logistique",
+     "7 000",
+     "10",
+     "10"
+    ]
+   ],
+   "widths": [
+    2,
+    1.5,
+    2.5,
+    3
+   ],
+   "status": false
+  },
+  {
+   "t": "p",
+   "text": "Pour rh-formation, rh-recrutement et rh-paie, la colonne « Avant » montre déjà l'effet d'une première retouche du même genre faite pendant la mise au point du test (1 500, 900 et 160 lignes à l'origine) : les retouches s'empilent sans plus de trace."
+  },
+  {
+   "t": "p",
+   "text": "Aucune alerte, et la mise à la corbeille ne casse même pas la question (elle continue de lire un modèle archivé). L'audit final compte **7 contenus de Référentiel branchés sur l'Atelier**. Fanny Moreau, la référente Formation jouée par un agent, a trouvé son tableau de suivi à 10 au lieu de 1 500 et a dû le reconstruire ; Gaël Lopez a trouvé la même chose dans le Recrutement."
+  },
+  {
+   "t": "callout",
+   "text": "**Correction (v3)** : le Référentiel ne s'appuie jamais sur l'Atelier (ni sur une collection personnelle). La version de travail reste une copie, pas une source. Un contrôle quotidien des dépendances (script) peut le vérifier automatiquement.",
+   "color": "DEEAF6",
+   "bar": "1F4E79"
+  },
+  {
+   "t": "h2",
+   "text": "4.4 L'Atelier partagé : brouillons privés et appropriation"
+  },
+  {
+   "t": "p",
+   "text": "**49 analyses partagées dans les Ateliers reposent sur le brouillon personnel de leur auteur** : 1 121 lectures de collègues sont refusées (« pas les autorisations nécessaires pour voir la carte 84 »). Le document le déconseille déjà ; en pratique, environ un agent sur trois l'a fait."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Action d'un collègue sur le travail d'un autre (Atelier)",
+    "Résultat"
+   ],
+   "rows": [
+    [
+     "Renommer",
+     "autorisé"
+    ],
+    [
+     "Ranger dans sa propre collection personnelle",
+     "autorisé : l'auteur n'y a plus accès (403)"
+    ],
+    [
+     "Mettre à la corbeille",
+     "autorisé"
+    ],
+    [
+     "Supprimer définitivement",
+     "autorisé : l'élément a disparu (404)"
+    ]
+   ],
+   "widths": [
+    5,
+    4
+   ],
+   "status": false
+  },
+  {
+   "t": "p",
+   "text": "**Volume** : la foule a enregistré environ 24 000 questions en 25 minutes, presque toutes dans les Ateliers (jusqu'à 3 400 dans l'Atelier Ventes Nord) : c'est bien plus qu'une vraie journée, l'équivalent de plusieurs mois d'activité. Metabase tient la charge (contenu complet d'un Atelier en 1,2 s, recherche en 0,9 s, plafonnée à 1 000 résultats), mais les personnes simulées ne savaient plus « qui fait foi » au milieu des doublons."
+  },
+  {
+   "t": "callout",
+   "text": "**Correction (v3)** : interdire le partage d'une analyse construite sur un brouillon ; pour retirer un contenu, la corbeille (restaurable), jamais la collection personnelle. Le ménage régulier de l'Atelier revient au référent de service.",
+   "color": "DEEAF6",
+   "bar": "1F4E79"
+  },
+  {
+   "t": "h2",
+   "text": "4.5 Étape 2 : « Non » pour All Users ne suffit pas"
+  },
+  {
+   "t": "p",
+   "text": "Juste après l'installation, avec « Créer des requêtes » réglé sur « Non » pour All Users, **tous les groupes créés avaient le SQL natif sur toutes les bases** (droits reçus à leur création), et un groupe BDD ouvert sur un schéma gardait l'éditeur graphique sur tous les autres. La base d'exemple était ouverte en SQL à tous, et la collection « Examples » créée à l'installation en écriture pour All Users. Sans relecture du graphe des droits, l'organisation aurait démarré grande ouverte."
+  },
+  {
+   "t": "callout",
+   "text": "**Correction (v3)** : régler « Non » pour chaque groupe et chaque base, puis n'ouvrir que les schémas prévus ; supprimer la base d'exemple et la collection « Examples » ; relire le graphe des droits après chaque création de groupe.",
+   "color": "DEEAF6",
+   "bar": "1F4E79"
+  },
+  {
+   "t": "h2",
+   "text": "4.6 L'annuaire : la reconnexion ne suffit pas"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Situation",
+    "Session ouverte",
+    "Après reconnexion"
+   ],
+   "rows": [
+    [
+     "Agente mutée (retirée de Formation)",
+     "garde Formation",
+     "perd Formation, garde Recrutement"
+    ],
+    [
+     "Directrice retirée de son ancien service",
+     "garde l'accès",
+     "perd l'accès"
+    ],
+    [
+     "Ancienne référente Recrutement",
+     "écrit encore dans le Référentiel",
+     "ne peut plus écrire"
+    ],
+    [
+     "Nouveau référent Recrutement",
+     "–",
+     "écrit dans le Référentiel"
+    ],
+    [
+     "3 salariés supprimés de l'annuaire",
+     "3 sur 3 exécutent encore des questions",
+     "ne peuvent plus se connecter"
+    ],
+    [
+     "Nouvel arrivant",
+     "–",
+     "accès immédiat à son service"
+    ]
+   ],
+   "widths": [
+    3.5,
+    3,
+    3
+   ],
+   "status": false
+  },
+  {
+   "t": "callout",
+   "text": "**Correction (v3)** : pour un départ ou un retrait sensible, désactiver le compte dans Metabase (la session est coupée) ; sinon, une synchronisation nocturne des groupes par script (comme au tour E) évite d'attendre la reconnexion, qui peut tarder 14 jours.",
+   "color": "DEEAF6",
+   "bar": "1F4E79"
+  },
+  {
+   "t": "h2",
+   "text": "4.7 Un nouveau service hérite de la Direction"
+  },
+  {
+   "t": "p",
+   "text": "« Service Relations sociales » créé sous Direction RH : la directrice le voit et le trouve par la recherche, le référent de direction peut y créer des sous-collections, avant tout réglage. Le document le signale (étape 3) ; la v3 précise de retirer la lecture des directeurs aussitôt."
+  },
+  {
+   "t": "h2",
+   "text": "4.8 La Donnée de référence transversale n'a pas de droits"
+  },
+  {
+   "t": "p",
+   "text": "La matrice ne la mentionne pas. Hypothèse testée : lecture pour tous les rôles, écriture pour l'équipe data. Elle a fonctionné (modèles « Effectifs par direction », « Calendrier », « Directions » lus par tous). À écrire dans la matrice, avec l'équipe data comme rôle."
+  },
+  {
+   "t": "h1",
+   "text": "5. Ce qu'en disent les personnes simulées",
+   "newpage": true
+  },
+  {
+   "t": "p",
+   "text": "Six agents Claude Haiku 5.5 ont joué des personnes réelles, avec leur compte LDAP et la seule charte tirée de ton document, pendant que la foule travaillait. Ils ne connaissaient pas les défauts repérés par la simulation : ils les ont retrouvés seuls."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Personne",
+    "Rôle",
+    "Ce qu'elle a fait",
+    "Ce qui l'a gênée"
+   ],
+   "rows": [
+    [
+     "Camille Dumas",
+     "Agente Formation",
+     "Taux de présence par trimestre (1 500 inscriptions, 86,9 % de présence) et par thème, en brouillon puis copie dans l'Atelier, note pour sa référente",
+     "Le Référentiel n'a ni taux ni jointure sessions ; une question « total » affiche 10 ; une analyse d'un collègue rangée dans sa collection personnelle ; pas de SQL"
+    ],
+    [
+     "Fanny Moreau",
+     "Référente Formation",
+     "Tableau de suivi du Référentiel corrigé (10 au lieu de 1 500, car branché sur le modèle de travail), modèle stabilisé documenté, copie de travail dans l'Atelier",
+     "5 analyses sur brouillon illisibles ; un Atelier encombré de doublons ; pas de voie vers la Direction ; pas de vrai taux en métrique"
+    ],
+    [
+     "Antoine Bertin",
+     "Référent de direction RH",
+     "Tableau stratégique RH complété avec deux questions sur les vues de synthèse (masse salariale, postes pourvus)",
+     "Trois cartes de son tableau pointent vers des Référentiels de service ; aucun compte directeur pour tester ; il lit le modèle nominatif de la Paie"
+    ],
+    [
+     "Hélène Roux",
+     "Directrice RH",
+     "Consultation du tableau stratégique, essais de liens directs, essais d'écriture",
+     "3 cartes sur 4 vides ; aucun moyen de demander quoi que ce soit (Direction en lecture seule) ; voit la structure du nouveau service"
+    ],
+    [
+     "Gaël Lopez",
+     "Nouveau référent Recrutement",
+     "Référentiel repris : modèle des postes, métrique des postes pourvus (60 sur 80), question, tableau du service ; question branchée sur l'Atelier retirée",
+     "Une question « version atelier » à 10 ; taux impossible avec l'éditeur ; Atelier très encombré de doublons"
+    ],
+    [
+     "Arnaud Perrot",
+     "Commercial + intérim référent Opérations",
+     "Premier modèle et première question du Référentiel Achats, tableau stratégique Opérations complété, analyse Ventes Nord",
+     "Accès direct aux données Achats refusé, donc modèle bâti sur une question d'Atelier ; cumul de rôles très large ; Atelier Ventes Nord encombré, sans savoir qui fait foi"
+    ]
+   ],
+   "widths": [
+    1.4,
+    1.8,
+    3.2,
+    3.2
+   ],
+   "status": false
+  },
+  {
+   "t": "h3",
+   "text": "Ce qu'elles demandent"
+  },
+  {
+   "t": "bullets",
+   "items": [
+    "Un circuit Référentiel → Direction qui marche, et un compte « directeur de test » pour vérifier avant publication.",
+    "Un modèle officiel enrichi par service (ex. inscriptions + sessions + trimestre + thème) et de vraies métriques de taux.",
+    "Un canal pour demander (directeur vers référent, agent vers référent).",
+    "Une règle et un outil pour le ménage des Ateliers (doublons, analyses sur brouillon).",
+    "Des droits de l'intérimaire bornés et visibles."
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "6. Ce que je ferais",
+   "newpage": true
+  },
+  {
+   "t": "numbers",
+   "id": 1,
+   "items": [
+    "**Garder l'organisation** Direction / Service / Atelier / Référentiel et la matrice : le cloisonnement est solide à 160 personnes.",
+    "**Appliquer les 9 corrections de la v3** (suivi de modifications dans ton document) : tableaux de Direction sur des modèles de Direction, groupes BDD des services pour les référents de direction (hors nominatif), Référentiel jamais branché sur l'Atelier, pas de partage sur brouillon, étape 2 par groupe et par base, retrait de l'héritage d'un nouveau service, désactivation des comptes partis, droits de la Donnée de référence transversale.",
+    "**Un contrôle quotidien par script** (le même principe qu'au tour E) qui liste : contenus de Référentiel ou de Direction dépendant d'un espace moins ouvert ou plus modifiable, comptes avec des droits supérieurs à leur rôle, groupes LDAP retirés mais encore actifs. C'est ce qui manque à l'OSS pour tenir dans la durée.",
+    "**Un canal de demande** pour les directeurs et les agents (sous-collection « Demandes »), sinon les demandes passent hors Metabase.",
+    "**Un ménage d'Atelier** régulier par le référent de service : sans règle, un Atelier partagé par 15 à 25 personnes se remplit de doublons en quelques semaines."
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "Annexe : chiffres et fichiers",
+   "newpage": true
+  },
+  {
+   "t": "table",
+   "header": [
+    "Phase",
+    "Actions",
+    "Autorisations attendues",
+    "obtenues",
+    "Refus attendus",
+    "obtenus"
+   ],
+   "rows": [
+    [
+     "amendement",
+     "21",
+     "21",
+     "21",
+     "0",
+     "0"
+    ],
+    [
+     "foule",
+     "185 772",
+     "52 486",
+     "52 236",
+     "133 286",
+     "133 286"
+    ],
+    [
+     "jour1",
+     "1 141",
+     "1 137",
+     "1 126",
+     "4",
+     "0"
+    ],
+    [
+     "sonde",
+     "3 608",
+     "307",
+     "275",
+     "2 645",
+     "2 643"
+    ],
+    [
+     "vie",
+     "32",
+     "32",
+     "24",
+     "0",
+     "0"
+    ]
+   ],
+   "widths": [
+    2,
+    1.3,
+    1.8,
+    1.2,
+    1.6,
+    1.2
+   ],
+   "status": false
+  },
+  {
+   "t": "table",
+   "header": [
+    "Action",
+    "Nombre",
+    "Écarts à la matrice"
+   ],
+   "rows": [
+    [
+     "exécuter",
+     "153 907",
+     "272"
+    ],
+    [
+     "créer question",
+     "24 287",
+     "9"
+    ],
+    [
+     "modifier le travail d'un collègue (Atelier)",
+     "7 234",
+     "14"
+    ],
+    [
+     "ouvrir tableau de bord",
+     "2 597",
+     "0"
+    ],
+    [
+     "lien direct (ouvrir)",
+     "984",
+     "1"
+    ],
+    [
+     "recherche",
+     "656",
+     "1"
+    ],
+    [
+     "lien direct tableau de bord",
+     "328",
+     "0"
+    ],
+    [
+     "lien direct brouillon d'un autre",
+     "164",
+     "0"
+    ],
+    [
+     "parcourir collection",
+     "164",
+     "0"
+    ],
+    [
+     "requête libre",
+     "164",
+     "0"
+    ],
+    [
+     "créer model",
+     "26",
+     "2"
+    ],
+    [
+     "carte de tableau de bord",
+     "15",
+     "9"
+    ],
+    [
+     "créer tableau de bord",
+     "12",
+     "0"
+    ],
+    [
+     "carte de tableau de bord (corrigé)",
+     "11",
+     "0"
+    ]
+   ],
+   "widths": [
+    5,
+    1.5,
+    2
+   ],
+   "status": false
+  },
+  {
+   "t": "p",
+   "text": "Scripts et résultats : `gouvernance/v2/` — `config/organisation.json` (organisation), `scripts/generer_annuaire.py` (LDAP), `scripts/installer_v2.py` (référentiel appliqué à une instance vierge), `scripts/simulation.py` (jour1, sonde, vie, amendement, foule, audit), `scripts/stats_v2.py`, `scripts/redline_v3.py` (v3 annotée), `agents/` (consignes, journaux, rapports des 6 personnes), `resultats/` (journaux JSON)."
+  }
+ ]
+}

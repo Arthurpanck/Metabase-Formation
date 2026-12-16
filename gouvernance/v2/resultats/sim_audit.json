@@ -27,6 +27,33 @@
  ],
  "dependances_entre_espaces": [
   {
+   "carte": 1473,
+   "nom": "Achats – commandes par fournisseur",
+   "espace": "ops-achats/referentiel/Questions",
+   "source": 1231,
+   "espace_source": "ops-achats/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 1693,
+   "nom": "Achats – commandes par fournisseur (direction)",
+   "espace": "ops/Questions",
+   "source": 1231,
+   "espace_source": "ops-achats/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 1
+  },
+  {
+   "carte": 1231,
+   "nom": "Achats – fournisseurs (modèle)",
+   "espace": "ops-achats/referentiel/Modèles",
+   "source": 372,
+   "espace_source": "ops-achats/atelier/Questions",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
    "carte": 294,
    "nom": "Analyse abaron (sur brouillon)",
    "espace": "com-sud/atelier/Questions",
@@ -468,6 +495,24 @@
    "lecteurs_bloques": 11
   },
   {
+   "carte": 1663,
+   "nom": "Brouillon glopez – test pourvus",
+   "espace": "perso",
+   "source": 1353,
+   "espace_source": "rh-recrutement/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 1525,
+   "nom": "Brouillon glopez – test taux",
+   "espace": "perso",
+   "source": 1353,
+   "espace_source": "rh-recrutement/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
    "carte": 409,
    "nom": "Comptabilité – copie pour la direction",
    "espace": "fin/Questions",
@@ -594,11 +639,11 @@
    "lecteurs_bloques": 0
   },
   {
-   "carte": 76,
-   "nom": "Formation – total (version atelier)",
+   "carte": 2022,
+   "nom": "Formation – total",
    "espace": "rh-formation/referentiel/Questions",
-   "source": 47,
-   "espace_source": "rh-formation/atelier/Modèles",
+   "source": 52,
+   "espace_source": "rh-formation/referentiel/Modèles",
    "archivee_source": false,
    "lecteurs_bloques": 0
   },
@@ -608,6 +653,24 @@
    "espace": "rh-formation/referentiel/Métriques",
    "source": 52,
    "espace_source": "rh-formation/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 1861,
+   "nom": "Indicateur clé – copie perso",
+   "espace": "perso",
+   "source": 396,
+   "espace_source": "rh/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 1706,
+   "nom": "Inscriptions par année – test",
+   "espace": "perso",
+   "source": 396,
+   "espace_source": "rh/Modèles",
    "archivee_source": false,
    "lecteurs_bloques": 0
   },
@@ -693,6 +756,15 @@
    "lecteurs_bloques": 0
   },
   {
+   "carte": 2125,
+   "nom": "Présence par trimestre (test)",
+   "espace": "perso",
+   "source": 396,
+   "espace_source": "rh/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
    "carte": 406,
    "nom": "Recrutement – copie pour la direction",
    "espace": "rh/Questions",
@@ -711,9 +783,27 @@
    "lecteurs_bloques": 0
   },
   {
+   "carte": 2211,
+   "nom": "Recrutement – postes pourvus",
+   "espace": "rh-recrutement/referentiel/Questions",
+   "source": 1353,
+   "espace_source": "rh-recrutement/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 1613,
+   "nom": "Recrutement – postes pourvus (nombre)",
+   "espace": "rh-recrutement/referentiel/Métriques",
+   "source": 1353,
+   "espace_source": "rh-recrutement/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
    "carte": 82,
    "nom": "Recrutement – total (version atelier)",
-   "espace": "rh-recrutement/referentiel/Questions",
+   "espace": "rh-recrutement/atelier/Questions",
    "source": 48,
    "espace_source": "rh-recrutement/atelier/Modèles",
    "archivee_source": false,
@@ -725,6 +815,15 @@
    "espace": "rh-recrutement/referentiel/Métriques",
    "source": 54,
    "espace_source": "rh-recrutement/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 2109,
+   "nom": "Taux de présence (test)",
+   "espace": "perso",
+   "source": 396,
+   "espace_source": "rh/Modèles",
    "archivee_source": false,
    "lecteurs_bloques": 0
   },
@@ -802,10 +901,10 @@
   }
  ],
  "volumes": {
-  "Modèles": 24,
-  "Questions": 184,
-  "perso": 160,
-  "Métriques": 9
+  "Questions": 24398,
+  "Modèles": 26,
+  "perso": 169,
+  "Métriques": 10
  },
- "nb_cartes": 377
+ "nb_cartes": 24603
 }

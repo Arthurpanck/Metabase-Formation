@@ -1,0 +1,48 @@
+{
+ "intro": "Six agents Claude Haiku 5.5 ont joué des personnes réelles, avec leur compte LDAP et la seule charte tirée de ton document, pendant que la foule travaillait. Ils ne connaissaient pas les défauts repérés par la simulation : ils les ont retrouvés seuls.",
+ "personnes": [
+  {
+   "qui": "Camille Dumas",
+   "role": "Agente Formation",
+   "fait": "Taux de présence par trimestre (1 500 inscriptions, 86,9 % de présence) et par thème, en brouillon puis copie dans l'Atelier, note pour sa référente",
+   "gene": "Le Référentiel n'a ni taux ni jointure sessions ; une question « total » affiche 10 ; une analyse d'un collègue rangée dans sa collection personnelle ; pas de SQL"
+  },
+  {
+   "qui": "Fanny Moreau",
+   "role": "Référente Formation",
+   "fait": "Tableau de suivi du Référentiel corrigé (10 au lieu de 1 500, car branché sur le modèle de travail), modèle stabilisé documenté, copie de travail dans l'Atelier",
+   "gene": "5 analyses sur brouillon illisibles ; un Atelier encombré de doublons ; pas de voie vers la Direction ; pas de vrai taux en métrique"
+  },
+  {
+   "qui": "Antoine Bertin",
+   "role": "Référent de direction RH",
+   "fait": "Tableau stratégique RH complété avec deux questions sur les vues de synthèse (masse salariale, postes pourvus)",
+   "gene": "Trois cartes de son tableau pointent vers des Référentiels de service ; aucun compte directeur pour tester ; il lit le modèle nominatif de la Paie"
+  },
+  {
+   "qui": "Hélène Roux",
+   "role": "Directrice RH",
+   "fait": "Consultation du tableau stratégique, essais de liens directs, essais d'écriture",
+   "gene": "3 cartes sur 4 vides ; aucun moyen de demander quoi que ce soit (Direction en lecture seule) ; voit la structure du nouveau service"
+  },
+  {
+   "qui": "Gaël Lopez",
+   "role": "Nouveau référent Recrutement",
+   "fait": "Référentiel repris : modèle des postes, métrique des postes pourvus (60 sur 80), question, tableau du service ; question branchée sur l'Atelier retirée",
+   "gene": "Une question « version atelier » à 10 ; taux impossible avec l'éditeur ; Atelier très encombré de doublons"
+  },
+  {
+   "qui": "Arnaud Perrot",
+   "role": "Commercial + intérim référent Opérations",
+   "fait": "Premier modèle et première question du Référentiel Achats, tableau stratégique Opérations complété, analyse Ventes Nord",
+   "gene": "Accès direct aux données Achats refusé, donc modèle bâti sur une question d'Atelier ; cumul de rôles très large ; Atelier Ventes Nord encombré, sans savoir qui fait foi"
+  }
+ ],
+ "besoins": [
+  "Un circuit Référentiel → Direction qui marche, et un compte « directeur de test » pour vérifier avant publication.",
+  "Un modèle officiel enrichi par service (ex. inscriptions + sessions + trimestre + thème) et de vraies métriques de taux.",
+  "Un canal pour demander (directeur vers référent, agent vers référent).",
+  "Une règle et un outil pour le ménage des Ateliers (doublons, analyses sur brouillon).",
+  "Des droits de l'intérimaire bornés et visibles."
+ ]
+}

@@ -5,10 +5,24 @@
    "attendu_autorise": 21,
    "autorise_ok": 21
   },
+  "foule": {
+   "actions": 185772,
+   "attendu_refuse": 133286,
+   "refus_ok": 133286,
+   "hors_oracle": 4730,
+   "attendu_autorise": 52486,
+   "autorise_ok": 52236,
+   "cause:analyse construite sur un brouillon personnel": 202,
+   "blocage": 250,
+   "cause:élément supprimé définitivement par un collègue": 15,
+   "cause:élément rangé par un collègue dans sa collection personnelle": 19,
+   "cause:modification d'un élément disparu": 14
+  },
   "jour1": {
    "actions": 1141,
    "attendu_autorise": 1137,
    "autorise_ok": 1126,
+   "cause:autre": 15,
    "blocage": 11,
    "attendu_refuse": 4,
    "fuite": 4
@@ -19,7 +33,9 @@
    "refus_ok": 2643,
    "attendu_autorise": 307,
    "autorise_ok": 275,
+   "cause:analyse construite sur un brouillon personnel": 32,
    "blocage": 32,
+   "cause:autre": 3,
    "fuite": 2,
    "recherches": 656,
    "fuite_recherche": 1
@@ -28,13 +44,25 @@
    "actions": 32,
    "attendu_autorise": 32,
    "autorise_ok": 24,
+   "cause:autre": 8,
    "blocage": 8
   }
  },
  "par_action": {
   "exécuter": {
-   "n": 1729,
-   "ecarts": 36
+   "n": 153907,
+   "ecarts": 272
+  },
+  "créer question": {
+   "n": 24287,
+   "ecarts": 9
+  },
+  "modifier le travail d'un collègue (Atelier)": {
+   "n": 7234,
+   "ecarts": 14
+  },
+  "ouvrir tableau de bord": {
+   "n": 2597
   },
   "lien direct (ouvrir)": {
    "n": 984,
@@ -43,10 +71,6 @@
   "recherche": {
    "n": 656,
    "ecarts": 1
-  },
-  "créer question": {
-   "n": 519,
-   "ecarts": 9
   },
   "lien direct tableau de bord": {
    "n": 328
@@ -82,51 +106,54 @@
   },
   "mettre à la corbeille le modèle de l'Atelier": {
    "n": 8
-  },
-  "ouvrir tableau de bord": {
-   "n": 5
   }
  },
  "agents": {
   "cdumas": {
-   "actions": 45,
-   "refus": 1,
-   "ecritures": 3
+   "actions": 150,
+   "refus": 3,
+   "ecritures": 33
   },
   "abertin": {
-   "actions": 71,
-   "refus": 0,
-   "ecritures": 0
+   "actions": 95,
+   "refus": 1,
+   "ecritures": 7
   },
   "hroux": {
-   "actions": 56,
-   "refus": 24,
-   "ecritures": 0
+   "actions": 104,
+   "refus": 50,
+   "ecritures": 7
   },
   "aperrot": {
-   "actions": 43,
-   "refus": 2,
-   "ecritures": 2
+   "actions": 72,
+   "refus": 4,
+   "ecritures": 11
   },
   "glopez": {
-   "actions": 42,
-   "refus": 1,
-   "ecritures": 4
+   "actions": 115,
+   "refus": 32,
+   "ecritures": 18
   },
   "fmoreau": {
-   "actions": 56,
-   "refus": 0,
-   "ecritures": 0
+   "actions": 96,
+   "refus": 6,
+   "ecritures": 13
   }
  },
  "total": {
-  "actions": 4802,
-  "attendu_autorise": 1497,
-  "autorise_ok": 1446,
-  "blocage": 51,
-  "attendu_refuse": 2649,
+  "actions": 190574,
+  "attendu_autorise": 53983,
+  "autorise_ok": 53682,
+  "attendu_refuse": 135935,
+  "refus_ok": 135929,
+  "hors_oracle": 4730,
+  "cause:analyse construite sur un brouillon personnel": 234,
+  "blocage": 301,
+  "cause:élément supprimé définitivement par un collègue": 15,
+  "cause:élément rangé par un collègue dans sa collection personnelle": 19,
+  "cause:modification d'un élément disparu": 14,
+  "cause:autre": 26,
   "fuite": 6,
-  "refus_ok": 2643,
   "recherches": 656,
   "fuite_recherche": 1
  },
