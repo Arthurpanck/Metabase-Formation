@@ -1,0 +1,15 @@
+# Publication sur GitLab Pages : le site est statique, sans étape de construction.
+# GitLab Pages publie le dossier « public » produit par le job « pages ».
+pages:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - mkdir -p /tmp/public
+    - cp -r ./* /tmp/public/
+    - rm -f /tmp/public/.gitlab-ci.yml
+    - mv /tmp/public ./public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

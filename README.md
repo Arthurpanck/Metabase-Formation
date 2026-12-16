@@ -68,6 +68,16 @@ Le script régénère les deux fichiers `.js`. Il vérifie aussi que chaque lien
 
 GitHub Pages n'est disponible sur un dépôt privé qu'avec une offre payante (Pro, Team ou Enterprise).
 
+## Publier sur GitLab Pages
+
+1. Crée un projet GitLab et pousse-y le contenu du site sur la branche par défaut (`main`).
+2. Le fichier `.gitlab-ci.yml` fourni lance le job `pages` : il copie le site dans `public/`, que GitLab Pages publie.
+3. L'adresse du site s'affiche dans **Deploy → Pages** une fois le pipeline terminé.
+
+Le site pèse environ 210 Mo, presque tout dans `doc/` (captures et animations de la documentation). Une instance GitLab
+installée sur site limite souvent la taille des artefacts à 100 Mo par défaut : l'administrateur la relève dans
+**Admin → Settings → CI/CD → Maximum artifacts size**, ou au niveau du projet.
+
 ## Navigateurs et accessibilité
 
 - Cible : Edge et Chrome récents, qui sont les navigateurs des postes de la Métropole. Firefox fonctionne aussi, avec la vue compacte à la place de la fenêtre flottante.
