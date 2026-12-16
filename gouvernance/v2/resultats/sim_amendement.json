@@ -1,0 +1,40 @@
+{
+ "tableaux_corriges": [
+  {
+   "direction": "rh",
+   "referent": "abertin",
+   "directeur": "hroux",
+   "cartes": 3,
+   "cartes_ok": 3
+  },
+  {
+   "direction": "fin",
+   "referent": "lchevalier",
+   "directeur": "pdurand",
+   "cartes": 2,
+   "cartes_ok": 2
+  },
+  {
+   "direction": "com",
+   "referent": "sgirard",
+   "directeur": "mrobin",
+   "cartes": 2,
+   "cartes_ok": 2
+  },
+  {
+   "direction": "com",
+   "referent": "sgirard",
+   "directeur": "oleclerc",
+   "cartes": 2,
+   "cartes_ok": 2
+  },
+  {
+   "direction": "ops",
+   "referent": "aperrot",
+   "directeur": "vmasson",
+   "cartes": 2,
+   "cartes_ok": 2
+  }
+ ],
+ "service_sans_referent_publie": true
+}

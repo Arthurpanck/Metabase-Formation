@@ -1,0 +1,352 @@
+[
+ {
+  "phase": "sonde",
+  "uid": "trenard",
+  "action": "exécuter",
+  "cible": "question 117 (rh-formation/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 84.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "hroux",
+  "action": "lien direct (ouvrir)",
+  "cible": "question 115 (rh-formation/atelier/Questions)",
+  "attendu": "refusé",
+  "obtenu": 200,
+  "detail": "",
+  "ecart": "FUITE (autorisé alors que la matrice l'interdit)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "hroux",
+  "action": "exécuter",
+  "cible": "question 115 (rh-formation/atelier/Questions)",
+  "attendu": "refusé",
+  "obtenu": 200,
+  "detail": "",
+  "ecart": "FUITE (autorisé alors que la matrice l'interdit)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "qlaurent",
+  "action": "exécuter",
+  "cible": "question 131 (rh-formation/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 102.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "earnaud",
+  "action": "exécuter",
+  "cible": "question 117 (rh-formation/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 84.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "gclement",
+  "action": "exécuter",
+  "cible": "question 131 (rh-formation/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 102.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "scaron",
+  "action": "exécuter",
+  "cible": "question 137 (rh-recrutement/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 132.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "hroux",
+  "action": "recherche",
+  "cible": "Brouillon",
+  "attendu": "refusé",
+  "obtenu": 200,
+  "detail": "hors périmètre : [389, 131, 129, 122, 119]",
+  "ecart": "FUITE (autorisé alors que la matrice l'interdit)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "lpicard",
+  "action": "exécuter",
+  "cible": "question 150 (rh-recrutement/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 134.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "mriviere",
+  "action": "exécuter",
+  "cible": "question 158 (rh-paie/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 142.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "mfournier",
+  "action": "exécuter",
+  "cible": "question 214 (fin-compta/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 185.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "pbrunet",
+  "action": "exécuter",
+  "cible": "question 261 (com-nord/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 238.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "cparis",
+  "action": "exécuter",
+  "cible": "question 265 (com-nord/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 252.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "dmichel",
+  "action": "exécuter",
+  "cible": "question 257 (com-nord/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 242.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "aschmitt",
+  "action": "exécuter",
+  "cible": "question 227 (com-nord/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 222.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "carnaud",
+  "action": "exécuter",
+  "cible": "question 274 (com-nord/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 270.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "cparis",
+  "action": "exécuter",
+  "cible": "question 273 (com-nord/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 267.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "mdurand",
+  "action": "exécuter",
+  "cible": "question 248 (com-nord/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 237.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "aparis",
+  "action": "exécuter",
+  "cible": "question 255 (com-nord/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 236.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "dmichel",
+  "action": "exécuter",
+  "cible": "question 263 (com-nord/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 243.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "jweber",
+  "action": "exécuter",
+  "cible": "question 227 (com-nord/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 222.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "pdavid",
+  "action": "exécuter",
+  "cible": "question 231 (com-nord/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 228.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "rmichel",
+  "action": "exécuter",
+  "cible": "question 248 (com-nord/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 237.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "hcarpentier",
+  "action": "exécuter",
+  "cible": "question 226 (com-nord/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 219.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "jleroux",
+  "action": "exécuter",
+  "cible": "question 319 (com-sud/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 305.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "abaron",
+  "action": "exécuter",
+  "cible": "question 322 (com-sud/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 314.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "yrolland",
+  "action": "exécuter",
+  "cible": "question 297 (com-sud/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 284.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "oweber",
+  "action": "exécuter",
+  "cible": "question 297 (com-sud/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 284.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "jleroux",
+  "action": "exécuter",
+  "cible": "question 325 (com-sud/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 324.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "efaure",
+  "action": "exécuter",
+  "cible": "question 296 (com-sud/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 285.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "aparis2",
+  "action": "exécuter",
+  "cible": "question 307 (com-sud/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 299.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "mcarpentier",
+  "action": "exécuter",
+  "cible": "question 329 (ops-logistique/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 326.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "shuet",
+  "action": "exécuter",
+  "cible": "question 351 (ops-logistique/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 338.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "tweber",
+  "action": "exécuter",
+  "cible": "question 329 (ops-logistique/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 326.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "sonde",
+  "uid": "jroche",
+  "action": "exécuter",
+  "cible": "question 119 (rh-formation/atelier/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n'avez pas les autorisations nécessaires pour voir la carte 87.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ }
+]

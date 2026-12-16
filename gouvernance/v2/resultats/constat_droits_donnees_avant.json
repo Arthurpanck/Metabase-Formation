@@ -1,0 +1,864 @@
+{
+ "REF_DATA_DIR_RH": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "BDD_DIR_FIN": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": {
+    "cg": "query-builder",
+    "ventes_nord": "query-builder",
+    "ventes_sud": "query-builder",
+    "synthese_ops": "query-builder",
+    "compta": "query-builder",
+    "synthese_com": "query-builder",
+    "logistique": "query-builder",
+    "reference": "query-builder",
+    "synthese_fin": "query-builder",
+    "achats": "query-builder",
+    "synthese_rh": "query-builder",
+    "formation": "query-builder",
+    "recrutement": "query-builder"
+   }
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "DIRECTEURS_COM": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "All Users": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted"
+  }
+ },
+ "SVC_COMPTABILITE": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "SVC_LOGISTIQUE": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "4": {
+  "2": {
+   "data-model": {
+    "schemas": "all"
+   }
+  },
+  "3": {
+   "data-model": {
+    "schemas": "all"
+   }
+  }
+ },
+ "SVC_PAIE": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "SVC_CONTROLE_DE_GESTION": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "REF_DATA_SVC_VENTES_NORD": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "BDD_SVC_VENTES_NORD": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": {
+    "cg": "query-builder",
+    "ventes_nord": "query-builder",
+    "ventes_sud": "query-builder",
+    "synthese_ops": "query-builder",
+    "compta": "query-builder",
+    "synthese_com": "query-builder",
+    "logistique": "query-builder",
+    "reference": "query-builder",
+    "synthese_fin": "query-builder",
+    "achats": "query-builder",
+    "synthese_rh": "query-builder",
+    "formation": "query-builder",
+    "recrutement": "query-builder"
+   }
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "REF_DATA_SVC_LOGISTIQUE": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "SVC_VENTES_SUD": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "REF_DATA_SVC_RECRUTEMENT": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "REF_DATA_SVC_CONTROLE_DE_GESTION": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "DIRECTEURS_OPS": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "BDD_SVC_LOGISTIQUE": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": {
+    "cg": "query-builder",
+    "ventes_nord": "query-builder",
+    "ventes_sud": "query-builder",
+    "synthese_ops": "query-builder",
+    "compta": "query-builder",
+    "synthese_com": "query-builder",
+    "logistique": "query-builder",
+    "reference": "query-builder",
+    "synthese_fin": "query-builder",
+    "achats": "query-builder",
+    "synthese_rh": "query-builder",
+    "formation": "query-builder",
+    "recrutement": "query-builder"
+   }
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "REF_DATA_SVC_ACHATS": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "BDD_DIR_COM": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": {
+    "cg": "query-builder",
+    "ventes_nord": "query-builder",
+    "ventes_sud": "query-builder",
+    "synthese_ops": "query-builder",
+    "compta": "query-builder",
+    "synthese_com": "query-builder",
+    "logistique": "query-builder",
+    "reference": "query-builder",
+    "synthese_fin": "query-builder",
+    "achats": "query-builder",
+    "synthese_rh": "query-builder",
+    "formation": "query-builder",
+    "recrutement": "query-builder"
+   }
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "BDD_SVC_ACHATS": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": {
+    "cg": "query-builder",
+    "ventes_nord": "query-builder",
+    "ventes_sud": "query-builder",
+    "synthese_ops": "query-builder",
+    "compta": "query-builder",
+    "synthese_com": "query-builder",
+    "logistique": "query-builder",
+    "reference": "query-builder",
+    "synthese_fin": "query-builder",
+    "achats": "query-builder",
+    "synthese_rh": "query-builder",
+    "formation": "query-builder",
+    "recrutement": "query-builder"
+   }
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "DIRECTEURS_RH": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "REF_DATA_DIR_COM": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "REF_DATA_SVC_COMPTABILITE": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "REF_DATA_SVC_VENTES_SUD": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "BDD_SVC_PAIE": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": {
+    "paie": "query-builder"
+   }
+  }
+ },
+ "SVC_RECRUTEMENT": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "Administrators": {
+  "2": {
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native",
+   "download": {
+    "schemas": "full"
+   },
+   "data-model": {
+    "schemas": "all"
+   },
+   "details": "yes",
+   "transforms": "yes"
+  },
+  "3": {
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native",
+   "download": {
+    "schemas": "full"
+   },
+   "data-model": {
+    "schemas": "all"
+   },
+   "details": "yes",
+   "transforms": "yes"
+  }
+ },
+ "BDD_SVC_CONTROLE_DE_GESTION": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": {
+    "cg": "query-builder",
+    "ventes_nord": "query-builder",
+    "ventes_sud": "query-builder",
+    "synthese_ops": "query-builder",
+    "compta": "query-builder",
+    "synthese_com": "query-builder",
+    "logistique": "query-builder",
+    "reference": "query-builder",
+    "synthese_fin": "query-builder",
+    "achats": "query-builder",
+    "synthese_rh": "query-builder",
+    "formation": "query-builder",
+    "recrutement": "query-builder"
+   }
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "BDD_SVC_VENTES_SUD": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": {
+    "cg": "query-builder",
+    "ventes_nord": "query-builder",
+    "ventes_sud": "query-builder",
+    "synthese_ops": "query-builder",
+    "compta": "query-builder",
+    "synthese_com": "query-builder",
+    "logistique": "query-builder",
+    "reference": "query-builder",
+    "synthese_fin": "query-builder",
+    "achats": "query-builder",
+    "synthese_rh": "query-builder",
+    "formation": "query-builder",
+    "recrutement": "query-builder"
+   }
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "REF_DATA_DIR_FIN": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "BDD_SVC_FORMATION": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": {
+    "cg": "query-builder",
+    "ventes_nord": "query-builder",
+    "ventes_sud": "query-builder",
+    "synthese_ops": "query-builder",
+    "compta": "query-builder",
+    "synthese_com": "query-builder",
+    "logistique": "query-builder",
+    "reference": "query-builder",
+    "synthese_fin": "query-builder",
+    "achats": "query-builder",
+    "synthese_rh": "query-builder",
+    "formation": "query-builder",
+    "recrutement": "query-builder"
+   }
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "SVC_FORMATION": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "EQUIPE_DATA": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "BDD_SVC_RECRUTEMENT": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": {
+    "cg": "query-builder",
+    "ventes_nord": "query-builder",
+    "ventes_sud": "query-builder",
+    "synthese_ops": "query-builder",
+    "compta": "query-builder",
+    "synthese_com": "query-builder",
+    "logistique": "query-builder",
+    "reference": "query-builder",
+    "synthese_fin": "query-builder",
+    "achats": "query-builder",
+    "synthese_rh": "query-builder",
+    "formation": "query-builder",
+    "recrutement": "query-builder"
+   }
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "BDD_SVC_COMPTABILITE": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": {
+    "cg": "query-builder",
+    "ventes_nord": "query-builder",
+    "ventes_sud": "query-builder",
+    "synthese_ops": "query-builder",
+    "compta": "query-builder",
+    "synthese_com": "query-builder",
+    "logistique": "query-builder",
+    "reference": "query-builder",
+    "synthese_fin": "query-builder",
+    "achats": "query-builder",
+    "synthese_rh": "query-builder",
+    "formation": "query-builder",
+    "recrutement": "query-builder"
+   }
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "REF_DATA_SVC_PAIE": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "BDD_DIR_OPS": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": {
+    "cg": "query-builder",
+    "ventes_nord": "query-builder",
+    "ventes_sud": "query-builder",
+    "synthese_ops": "query-builder",
+    "compta": "query-builder",
+    "synthese_com": "query-builder",
+    "logistique": "query-builder",
+    "reference": "query-builder",
+    "synthese_fin": "query-builder",
+    "achats": "query-builder",
+    "synthese_rh": "query-builder",
+    "formation": "query-builder",
+    "recrutement": "query-builder"
+   }
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "SVC_VENTES_NORD": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "REF_DATA_SVC_FORMATION": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "DIRECTEURS_FIN": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "SVC_ACHATS": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "REF_DATA_DIR_OPS": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ },
+ "BDD_DIR_RH": {
+  "2": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": {
+    "cg": "query-builder",
+    "ventes_nord": "query-builder",
+    "ventes_sud": "query-builder",
+    "synthese_ops": "query-builder",
+    "compta": "query-builder",
+    "synthese_com": "query-builder",
+    "logistique": "query-builder",
+    "reference": "query-builder",
+    "synthese_fin": "query-builder",
+    "achats": "query-builder",
+    "synthese_rh": "query-builder",
+    "formation": "query-builder",
+    "recrutement": "query-builder"
+   }
+  },
+  "3": {
+   "download": {
+    "schemas": "full"
+   },
+   "view-data": "unrestricted",
+   "create-queries": "query-builder-and-native"
+  }
+ }
+}

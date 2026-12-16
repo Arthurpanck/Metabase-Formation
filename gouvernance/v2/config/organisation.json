@@ -1,0 +1,43 @@
+{
+  "_commentaire": "Organisation fictive du Groupe Altaïr pour tester le « Référentiel de gouvernance v2 » (proposition utilisateur). Chaque service a un schéma de données ; chaque direction a un schéma de vues de synthèse. Les effectifs servent à générer l'annuaire LDAP.",
+  "directions": {
+    "rh": {"libelle": "Direction RH", "synthese": "synthese_rh",
+      "directeurs": [["hroux", "Hélène", "Roux"]],
+      "referents_direction": [["abertin", "Antoine", "Bertin"]],
+      "services": {
+        "formation":   {"libelle": "Formation",   "schema": "formation",   "agents": 15, "referents": [["fmoreau", "Fanny", "Moreau"]],
+                        "personas": [["cdumas", "Camille", "Dumas"], ["ymartel", "Yanis", "Martel"]]},
+        "recrutement": {"libelle": "Recrutement", "schema": "recrutement", "agents": 12, "referents": [["nperrin", "Nadia", "Perrin"]],
+                        "personas": [["glopez", "Gaël", "Lopez"]]},
+        "paie":        {"libelle": "Paie",        "schema": "paie",        "agents": 8,  "referents": [["rgarnier", "Rémi", "Garnier"]],
+                        "connexion": "paie", "personas": []}
+      }},
+    "fin": {"libelle": "Direction financière", "synthese": "synthese_fin",
+      "directeurs": [["pdurand", "Pierre", "Durand"]],
+      "referents_direction": [["lchevalier", "Laure", "Chevalier"]],
+      "services": {
+        "cg":    {"libelle": "Contrôle de gestion", "schema": "cg",    "agents": 12, "referents": [["ivial", "Inès", "Vial"]], "personas": []},
+        "compta":{"libelle": "Comptabilité",        "schema": "compta","agents": 15, "referents": [["tbrun", "Thomas", "Brun"]], "personas": []}
+      }},
+    "com": {"libelle": "Direction commerciale", "synthese": "synthese_com",
+      "directeurs": [["mrobin", "Mathilde", "Robin"], ["oleclerc", "Olivier", "Leclerc"]],
+      "referents_direction": [["sgirard", "Stéphane", "Girard"]],
+      "services": {
+        "nord": {"libelle": "Ventes Nord", "schema": "ventes_nord", "agents": 25, "referents": [["cmercier", "Chloé", "Mercier"], ["bfaure", "Bastien", "Faure"]], "personas": []},
+        "sud":  {"libelle": "Ventes Sud",  "schema": "ventes_sud",  "agents": 25, "referents": [["egauthier", "Emma", "Gauthier"]], "personas": []}
+      }},
+    "ops": {"libelle": "Direction des opérations", "synthese": "synthese_ops",
+      "directeurs": [["vmasson", "Victor", "Masson"]],
+      "referents_direction": [],
+      "services": {
+        "logistique": {"libelle": "Logistique", "schema": "logistique", "agents": 20, "referents": [["kdupuis", "Kevin", "Dupuis"]], "personas": []},
+        "achats":     {"libelle": "Achats",     "schema": "achats",     "agents": 10, "referents": [], "personas": []}
+      }}
+  },
+  "equipe_data": [["skahn", "Sarah", "Kahn"], ["wbenoit", "William", "Benoit"], ["zhamel", "Zoé", "Hamel"]],
+  "multi_roles": {
+    "jroche": {"nom": ["Julie", "Roche"], "groupes": ["svc-rh-formation", "svc-rh-recrutement"], "motif": "mutation en cours de Formation vers Recrutement"},
+    "aperrot": {"nom": ["Arnaud", "Perrot"], "groupes": ["svc-com-nord", "ref-data-dir-ops"], "motif": "commercial Nord qui assure l'intérim de référent data Opérations"},
+    "hroux": {"groupes_en_plus": ["svc-rh-formation"], "motif": "la directrice RH est restée dans le groupe de son ancien service"}
+  }
+}

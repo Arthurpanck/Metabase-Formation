@@ -1,0 +1,152 @@
+[
+ {
+  "phase": "jour1",
+  "uid": "aperrot",
+  "action": "créer model",
+  "cible": "ops-achats/atelier/Modèles « [Travail] Achats – données »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "jour1",
+  "uid": "aperrot",
+  "action": "créer model",
+  "cible": "ops-achats/referentiel/Modèles « Achats – données »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "jour1",
+  "uid": "hroux",
+  "action": "créer question",
+  "cible": "rh-formation/atelier/Questions « Analyse hroux – Formation »",
+  "attendu": "refusé",
+  "obtenu": 200,
+  "detail": "",
+  "ecart": "FUITE (autorisé alors que la matrice l'interdit)"
+ },
+ {
+  "phase": "jour1",
+  "uid": "hroux",
+  "action": "exécuter",
+  "cible": "model 52 (rh-formation/referentiel/Modèles)",
+  "attendu": "refusé",
+  "obtenu": 200,
+  "detail": "",
+  "ecart": "FUITE (autorisé alors que la matrice l'interdit)"
+ },
+ {
+  "phase": "jour1",
+  "uid": "hroux",
+  "action": "exécuter",
+  "cible": "metric 60 (rh-formation/referentiel/Métriques)",
+  "attendu": "refusé",
+  "obtenu": 200,
+  "detail": "",
+  "ecart": "FUITE (autorisé alors que la matrice l'interdit)"
+ },
+ {
+  "phase": "jour1",
+  "uid": "hroux",
+  "action": "exécuter",
+  "cible": "question 73 (rh-formation/referentiel/Questions)",
+  "attendu": "refusé",
+  "obtenu": 200,
+  "detail": "",
+  "ecart": "FUITE (autorisé alors que la matrice l'interdit)"
+ },
+ {
+  "phase": "jour1",
+  "uid": "oleclerc",
+  "action": "carte de tableau de bord",
+  "cible": "69 (com-nord/referentiel/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n’avez pas les autorisations pour faire ça.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "jour1",
+  "uid": "vmasson",
+  "action": "carte de tableau de bord",
+  "cible": "72 (ops-logistique/referentiel/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n’avez pas les autorisations pour faire ça.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "jour1",
+  "uid": "pdurand",
+  "action": "carte de tableau de bord",
+  "cible": "68 (fin-cg/referentiel/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n’avez pas les autorisations pour faire ça.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "jour1",
+  "uid": "pdurand",
+  "action": "carte de tableau de bord",
+  "cible": "79 (fin-compta/referentiel/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n’avez pas les autorisations pour faire ça.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "jour1",
+  "uid": "mrobin",
+  "action": "carte de tableau de bord",
+  "cible": "69 (com-nord/referentiel/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n’avez pas les autorisations pour faire ça.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "jour1",
+  "uid": "oleclerc",
+  "action": "carte de tableau de bord",
+  "cible": "71 (com-sud/referentiel/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n’avez pas les autorisations pour faire ça.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "jour1",
+  "uid": "mrobin",
+  "action": "carte de tableau de bord",
+  "cible": "71 (com-sud/referentiel/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n’avez pas les autorisations pour faire ça.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "jour1",
+  "uid": "hroux",
+  "action": "carte de tableau de bord",
+  "cible": "74 (rh-recrutement/referentiel/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n’avez pas les autorisations pour faire ça.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "jour1",
+  "uid": "hroux",
+  "action": "carte de tableau de bord",
+  "cible": "70 (rh-paie/referentiel/Questions)",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous n’avez pas les autorisations pour faire ça.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ }
+]

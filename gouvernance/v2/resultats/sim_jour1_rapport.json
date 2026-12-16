@@ -1,0 +1,180 @@
+{
+ "connexions": {
+  "comptes": 164,
+  "connexions_ok": 164,
+  "echecs": [],
+  "duree_s": 5.1,
+  "groupes_differents": {}
+ },
+ "publications_services": [
+  {
+   "service": "rh-formation",
+   "publie_par": "fmoreau"
+  },
+  {
+   "service": "rh-recrutement",
+   "publie_par": "nperrin"
+  },
+  {
+   "service": "rh-paie",
+   "publie_par": "rgarnier"
+  },
+  {
+   "service": "fin-cg",
+   "publie_par": "ivial"
+  },
+  {
+   "service": "fin-compta",
+   "publie_par": "tbrun"
+  },
+  {
+   "service": "com-nord",
+   "publie_par": "cmercier"
+  },
+  {
+   "service": "com-sud",
+   "publie_par": "egauthier"
+  },
+  {
+   "service": "ops-logistique",
+   "publie_par": "kdupuis"
+  },
+  {
+   "service": "ops-achats",
+   "publie_par": "aperrot",
+   "echec": true
+  }
+ ],
+ "directeurs": [
+  [
+   {
+    "directeur": "hroux",
+    "tableau": "Direction RH – tableau de bord stratégique",
+    "cartes": [
+     {
+      "carte": 399,
+      "espace": "rh/Questions",
+      "ok": true,
+      "erreur": ""
+     },
+     {
+      "carte": 73,
+      "espace": "rh-formation/referentiel/Questions",
+      "ok": true,
+      "erreur": ""
+     },
+     {
+      "carte": 74,
+      "espace": "rh-recrutement/referentiel/Questions",
+      "ok": false,
+      "erreur": "Vous n’avez pas les autorisations pour faire ça."
+     },
+     {
+      "carte": 70,
+      "espace": "rh-paie/referentiel/Questions",
+      "ok": false,
+      "erreur": "Vous n’avez pas les autorisations pour faire ça."
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "directeur": "pdurand",
+    "tableau": "Direction financière – tableau de bord stratégique",
+    "cartes": [
+     {
+      "carte": 398,
+      "espace": "fin/Questions",
+      "ok": true,
+      "erreur": ""
+     },
+     {
+      "carte": 68,
+      "espace": "fin-cg/referentiel/Questions",
+      "ok": false,
+      "erreur": "Vous n’avez pas les autorisations pour faire ça."
+     },
+     {
+      "carte": 79,
+      "espace": "fin-compta/referentiel/Questions",
+      "ok": false,
+      "erreur": "Vous n’avez pas les autorisations pour faire ça."
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "directeur": "mrobin",
+    "tableau": "Direction commerciale – tableau de bord stratégique",
+    "cartes": [
+     {
+      "carte": 401,
+      "espace": "com/Questions",
+      "ok": true,
+      "erreur": ""
+     },
+     {
+      "carte": 69,
+      "espace": "com-nord/referentiel/Questions",
+      "ok": false,
+      "erreur": "Vous n’avez pas les autorisations pour faire ça."
+     },
+     {
+      "carte": 71,
+      "espace": "com-sud/referentiel/Questions",
+      "ok": false,
+      "erreur": "Vous n’avez pas les autorisations pour faire ça."
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "directeur": "oleclerc",
+    "tableau": "Direction commerciale – tableau de bord stratégique",
+    "cartes": [
+     {
+      "carte": 401,
+      "espace": "com/Questions",
+      "ok": true,
+      "erreur": ""
+     },
+     {
+      "carte": 69,
+      "espace": "com-nord/referentiel/Questions",
+      "ok": false,
+      "erreur": "Vous n’avez pas les autorisations pour faire ça."
+     },
+     {
+      "carte": 71,
+      "espace": "com-sud/referentiel/Questions",
+      "ok": false,
+      "erreur": "Vous n’avez pas les autorisations pour faire ça."
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "directeur": "vmasson",
+    "tableau": "Direction des opérations – tableau de bord stratégique",
+    "cartes": [
+     {
+      "carte": 400,
+      "espace": "ops/Questions",
+      "ok": true,
+      "erreur": ""
+     },
+     {
+      "carte": 72,
+      "espace": "ops-logistique/referentiel/Questions",
+      "ok": false,
+      "erreur": "Vous n’avez pas les autorisations pour faire ça."
+     }
+    ]
+   }
+  ]
+ ]
+}

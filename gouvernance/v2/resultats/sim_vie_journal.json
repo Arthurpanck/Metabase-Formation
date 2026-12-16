@@ -1,0 +1,298 @@
+[
+ {
+  "phase": "vie",
+  "uid": "cdumas",
+  "action": "modifier le modèle de travail de l'Atelier",
+  "cible": "47",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "cdumas",
+  "action": "mettre à la corbeille le modèle de l'Atelier",
+  "cible": "47",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "glopez",
+  "action": "modifier le modèle de travail de l'Atelier",
+  "cible": "48",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "glopez",
+  "action": "mettre à la corbeille le modèle de l'Atelier",
+  "cible": "48",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "msimon",
+  "action": "modifier le modèle de travail de l'Atelier",
+  "cible": "46",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "msimon",
+  "action": "mettre à la corbeille le modèle de l'Atelier",
+  "cible": "46",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "aweber",
+  "action": "modifier le modèle de travail de l'Atelier",
+  "cible": "45",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "aweber",
+  "action": "mettre à la corbeille le modèle de l'Atelier",
+  "cible": "45",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "mfournier",
+  "action": "modifier le modèle de travail de l'Atelier",
+  "cible": "50",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "mfournier",
+  "action": "mettre à la corbeille le modèle de l'Atelier",
+  "cible": "50",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "pbrunet",
+  "action": "modifier le modèle de travail de l'Atelier",
+  "cible": "51",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "pbrunet",
+  "action": "mettre à la corbeille le modèle de l'Atelier",
+  "cible": "51",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "bmartinez",
+  "action": "modifier le modèle de travail de l'Atelier",
+  "cible": "49",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "bmartinez",
+  "action": "mettre à la corbeille le modèle de l'Atelier",
+  "cible": "49",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "mroy",
+  "action": "modifier le modèle de travail de l'Atelier",
+  "cible": "44",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "mroy",
+  "action": "mettre à la corbeille le modèle de l'Atelier",
+  "cible": "44",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "abertin",
+  "action": "créer question",
+  "cible": "rh/Questions « Formation – copie pour la direction »",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "abertin",
+  "action": "créer question",
+  "cible": "rh/Questions « Formation – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "vie",
+  "uid": "abertin",
+  "action": "créer question",
+  "cible": "rh/Questions « Recrutement – copie pour la direction »",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "abertin",
+  "action": "créer question",
+  "cible": "rh/Questions « Recrutement – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "vie",
+  "uid": "abertin",
+  "action": "créer question",
+  "cible": "rh/Questions « Paie – copie pour la direction »",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "abertin",
+  "action": "créer question",
+  "cible": "rh/Questions « Paie – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "vie",
+  "uid": "lchevalier",
+  "action": "créer question",
+  "cible": "fin/Questions « Contrôle de gestion – copie pour la direction »",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "lchevalier",
+  "action": "créer question",
+  "cible": "fin/Questions « Contrôle de gestion – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "vie",
+  "uid": "lchevalier",
+  "action": "créer question",
+  "cible": "fin/Questions « Comptabilité – copie pour la direction »",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "lchevalier",
+  "action": "créer question",
+  "cible": "fin/Questions « Comptabilité – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "vie",
+  "uid": "sgirard",
+  "action": "créer question",
+  "cible": "com/Questions « Ventes Nord – copie pour la direction »",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "sgirard",
+  "action": "créer question",
+  "cible": "com/Questions « Ventes Nord – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "vie",
+  "uid": "sgirard",
+  "action": "créer question",
+  "cible": "com/Questions « Ventes Sud – copie pour la direction »",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "sgirard",
+  "action": "créer question",
+  "cible": "com/Questions « Ventes Sud – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "vie",
+  "uid": "aperrot",
+  "action": "créer question",
+  "cible": "ops/Questions « Logistique – copie pour la direction »",
+  "attendu": "autorisé",
+  "obtenu": 200,
+  "detail": ""
+ },
+ {
+  "phase": "vie",
+  "uid": "aperrot",
+  "action": "créer question",
+  "cible": "ops/Questions « Logistique – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ }
+]

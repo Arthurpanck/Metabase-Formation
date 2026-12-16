@@ -1,0 +1,2099 @@
+dn: uid=hroux,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: hroux
+cn: Hélène Roux
+givenName: Hélène
+sn: Roux
+mail: hroux@altair.local
+userPassword: Altair2026!
+title: Directeur·rice – Direction RH
+
+dn: uid=abertin,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: abertin
+cn: Antoine Bertin
+givenName: Antoine
+sn: Bertin
+mail: abertin@altair.local
+userPassword: Altair2026!
+title: Référent·e data de direction – Direction RH
+
+dn: uid=fmoreau,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: fmoreau
+cn: Fanny Moreau
+givenName: Fanny
+sn: Moreau
+mail: fmoreau@altair.local
+userPassword: Altair2026!
+title: Référent·e data – Formation
+
+dn: uid=cdumas,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: cdumas
+cn: Camille Dumas
+givenName: Camille
+sn: Dumas
+mail: cdumas@altair.local
+userPassword: Altair2026!
+title: Agent·e – Formation
+
+dn: uid=ymartel,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: ymartel
+cn: Yanis Martel
+givenName: Yanis
+sn: Martel
+mail: ymartel@altair.local
+userPassword: Altair2026!
+title: Agent·e – Formation
+
+dn: uid=claurent,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: claurent
+cn: Capucine Laurent
+givenName: Capucine
+sn: Laurent
+mail: claurent@altair.local
+userPassword: Altair2026!
+title: Agent·e – Formation
+
+dn: uid=rroger,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: rroger
+cn: Romane Roger
+givenName: Romane
+sn: Roger
+mail: rroger@altair.local
+userPassword: Altair2026!
+title: Agent·e – Formation
+
+dn: uid=bgerard,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: bgerard
+cn: Bérénice Gérard
+givenName: Bérénice
+sn: Gérard
+mail: bgerard@altair.local
+userPassword: Altair2026!
+title: Agent·e – Formation
+
+dn: uid=yvasseur,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: yvasseur
+cn: Yohan Vasseur
+givenName: Yohan
+sn: Vasseur
+mail: yvasseur@altair.local
+userPassword: Altair2026!
+title: Agent·e – Formation
+
+dn: uid=mweber,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: mweber
+cn: Margaux Weber
+givenName: Margaux
+sn: Weber
+mail: mweber@altair.local
+userPassword: Altair2026!
+title: Agent·e – Formation
+
+dn: uid=trenard,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: trenard
+cn: Théo Renard
+givenName: Théo
+sn: Renard
+mail: trenard@altair.local
+userPassword: Altair2026!
+title: Agent·e – Formation
+
+dn: uid=yolivier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: yolivier
+cn: Yasmine Olivier
+givenName: Yasmine
+sn: Olivier
+mail: yolivier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Formation
+
+dn: uid=earnaud,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: earnaud
+cn: Étienne Arnaud
+givenName: Étienne
+sn: Arnaud
+mail: earnaud@altair.local
+userPassword: Altair2026!
+title: Agent·e – Formation
+
+dn: uid=acollet,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: acollet
+cn: Aurélien Collet
+givenName: Aurélien
+sn: Collet
+mail: acollet@altair.local
+userPassword: Altair2026!
+title: Agent·e – Formation
+
+dn: uid=gclement,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: gclement
+cn: Guillaume Clément
+givenName: Guillaume
+sn: Clément
+mail: gclement@altair.local
+userPassword: Altair2026!
+title: Agent·e – Formation
+
+dn: uid=naubert,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: naubert
+cn: Nathan Aubert
+givenName: Nathan
+sn: Aubert
+mail: naubert@altair.local
+userPassword: Altair2026!
+title: Agent·e – Formation
+
+dn: uid=qlaurent,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: qlaurent
+cn: Quentin Laurent
+givenName: Quentin
+sn: Laurent
+mail: qlaurent@altair.local
+userPassword: Altair2026!
+title: Agent·e – Formation
+
+dn: uid=emeunier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: emeunier
+cn: Élodie Meunier
+givenName: Élodie
+sn: Meunier
+mail: emeunier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Formation
+
+dn: uid=nperrin,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: nperrin
+cn: Nadia Perrin
+givenName: Nadia
+sn: Perrin
+mail: nperrin@altair.local
+userPassword: Altair2026!
+title: Référent·e data – Recrutement
+
+dn: uid=glopez,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: glopez
+cn: Gaël Lopez
+givenName: Gaël
+sn: Lopez
+mail: glopez@altair.local
+userPassword: Altair2026!
+title: Agent·e – Recrutement
+
+dn: uid=flemaire,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: flemaire
+cn: Florence Lemaire
+givenName: Florence
+sn: Lemaire
+mail: flemaire@altair.local
+userPassword: Altair2026!
+title: Agent·e – Recrutement
+
+dn: uid=lmarie,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: lmarie
+cn: Laëtitia Marie
+givenName: Laëtitia
+sn: Marie
+mail: lmarie@altair.local
+userPassword: Altair2026!
+title: Agent·e – Recrutement
+
+dn: uid=scaron,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: scaron
+cn: Sacha Caron
+givenName: Sacha
+sn: Caron
+mail: scaron@altair.local
+userPassword: Altair2026!
+title: Agent·e – Recrutement
+
+dn: uid=jcharpentier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: jcharpentier
+cn: Juliette Charpentier
+givenName: Juliette
+sn: Charpentier
+mail: jcharpentier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Recrutement
+
+dn: uid=troy,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: troy
+cn: Tristan Roy
+givenName: Tristan
+sn: Roy
+mail: troy@altair.local
+userPassword: Altair2026!
+title: Agent·e – Recrutement
+
+dn: uid=hjacob,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: hjacob
+cn: Hugo Jacob
+givenName: Hugo
+sn: Jacob
+mail: hjacob@altair.local
+userPassword: Altair2026!
+title: Agent·e – Recrutement
+
+dn: uid=ndeschamps,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: ndeschamps
+cn: Noémie Deschamps
+givenName: Noémie
+sn: Deschamps
+mail: ndeschamps@altair.local
+userPassword: Altair2026!
+title: Agent·e – Recrutement
+
+dn: uid=vlambert,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: vlambert
+cn: Valérie Lambert
+givenName: Valérie
+sn: Lambert
+mail: vlambert@altair.local
+userPassword: Altair2026!
+title: Agent·e – Recrutement
+
+dn: uid=amarchand,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: amarchand
+cn: Alexis Marchand
+givenName: Alexis
+sn: Marchand
+mail: amarchand@altair.local
+userPassword: Altair2026!
+title: Agent·e – Recrutement
+
+dn: uid=lpicard,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: lpicard
+cn: Léa Picard
+givenName: Léa
+sn: Picard
+mail: lpicard@altair.local
+userPassword: Altair2026!
+title: Agent·e – Recrutement
+
+dn: uid=mcharpentier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: mcharpentier
+cn: Mathis Charpentier
+givenName: Mathis
+sn: Charpentier
+mail: mcharpentier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Recrutement
+
+dn: uid=rgarnier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: rgarnier
+cn: Rémi Garnier
+givenName: Rémi
+sn: Garnier
+mail: rgarnier@altair.local
+userPassword: Altair2026!
+title: Référent·e data – Paie
+
+dn: uid=msimon,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: msimon
+cn: Manon Simon
+givenName: Manon
+sn: Simon
+mail: msimon@altair.local
+userPassword: Altair2026!
+title: Agent·e – Paie
+
+dn: uid=rcollet,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: rcollet
+cn: Raphaël Collet
+givenName: Raphaël
+sn: Collet
+mail: rcollet@altair.local
+userPassword: Altair2026!
+title: Agent·e – Paie
+
+dn: uid=mriviere,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: mriviere
+cn: Mathis Riviere
+givenName: Mathis
+sn: Riviere
+mail: mriviere@altair.local
+userPassword: Altair2026!
+title: Agent·e – Paie
+
+dn: uid=yrenard,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: yrenard
+cn: Yohan Renard
+givenName: Yohan
+sn: Renard
+mail: yrenard@altair.local
+userPassword: Altair2026!
+title: Agent·e – Paie
+
+dn: uid=lrousseau,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: lrousseau
+cn: Lucie Rousseau
+givenName: Lucie
+sn: Rousseau
+mail: lrousseau@altair.local
+userPassword: Altair2026!
+title: Agent·e – Paie
+
+dn: uid=fmoulin,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: fmoulin
+cn: Florian Moulin
+givenName: Florian
+sn: Moulin
+mail: fmoulin@altair.local
+userPassword: Altair2026!
+title: Agent·e – Paie
+
+dn: uid=vpoirier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: vpoirier
+cn: Valentin Poirier
+givenName: Valentin
+sn: Poirier
+mail: vpoirier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Paie
+
+dn: uid=srolland,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: srolland
+cn: Sacha Rolland
+givenName: Sacha
+sn: Rolland
+mail: srolland@altair.local
+userPassword: Altair2026!
+title: Agent·e – Paie
+
+dn: uid=pdurand,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: pdurand
+cn: Pierre Durand
+givenName: Pierre
+sn: Durand
+mail: pdurand@altair.local
+userPassword: Altair2026!
+title: Directeur·rice – Direction financière
+
+dn: uid=lchevalier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: lchevalier
+cn: Laure Chevalier
+givenName: Laure
+sn: Chevalier
+mail: lchevalier@altair.local
+userPassword: Altair2026!
+title: Référent·e data de direction – Direction financière
+
+dn: uid=ivial,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: ivial
+cn: Inès Vial
+givenName: Inès
+sn: Vial
+mail: ivial@altair.local
+userPassword: Altair2026!
+title: Référent·e data – Contrôle de gestion
+
+dn: uid=aweber,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: aweber
+cn: Alexis Weber
+givenName: Alexis
+sn: Weber
+mail: aweber@altair.local
+userPassword: Altair2026!
+title: Agent·e – Contrôle de gestion
+
+dn: uid=edavid,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: edavid
+cn: Enzo David
+givenName: Enzo
+sn: David
+mail: edavid@altair.local
+userPassword: Altair2026!
+title: Agent·e – Contrôle de gestion
+
+dn: uid=arolland,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: arolland
+cn: André Rolland
+givenName: André
+sn: Rolland
+mail: arolland@altair.local
+userPassword: Altair2026!
+title: Agent·e – Contrôle de gestion
+
+dn: uid=bmuller,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: bmuller
+cn: Bérénice Muller
+givenName: Bérénice
+sn: Muller
+mail: bmuller@altair.local
+userPassword: Altair2026!
+title: Agent·e – Contrôle de gestion
+
+dn: uid=pdeschamps,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: pdeschamps
+cn: Pascal Deschamps
+givenName: Pascal
+sn: Deschamps
+mail: pdeschamps@altair.local
+userPassword: Altair2026!
+title: Agent·e – Contrôle de gestion
+
+dn: uid=pgermain,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: pgermain
+cn: Pauline Germain
+givenName: Pauline
+sn: Germain
+mail: pgermain@altair.local
+userPassword: Altair2026!
+title: Agent·e – Contrôle de gestion
+
+dn: uid=cpetit,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: cpetit
+cn: Capucine Petit
+givenName: Capucine
+sn: Petit
+mail: cpetit@altair.local
+userPassword: Altair2026!
+title: Agent·e – Contrôle de gestion
+
+dn: uid=pschmitt,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: pschmitt
+cn: Pascal Schmitt
+givenName: Pascal
+sn: Schmitt
+mail: pschmitt@altair.local
+userPassword: Altair2026!
+title: Agent·e – Contrôle de gestion
+
+dn: uid=fvasseur,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: fvasseur
+cn: Florence Vasseur
+givenName: Florence
+sn: Vasseur
+mail: fvasseur@altair.local
+userPassword: Altair2026!
+title: Agent·e – Contrôle de gestion
+
+dn: uid=mlambert,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: mlambert
+cn: Manon Lambert
+givenName: Manon
+sn: Lambert
+mail: mlambert@altair.local
+userPassword: Altair2026!
+title: Agent·e – Contrôle de gestion
+
+dn: uid=triviere,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: triviere
+cn: Théo Riviere
+givenName: Théo
+sn: Riviere
+mail: triviere@altair.local
+userPassword: Altair2026!
+title: Agent·e – Contrôle de gestion
+
+dn: uid=pmeyer,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: pmeyer
+cn: Pauline Meyer
+givenName: Pauline
+sn: Meyer
+mail: pmeyer@altair.local
+userPassword: Altair2026!
+title: Agent·e – Contrôle de gestion
+
+dn: uid=tbrun,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: tbrun
+cn: Thomas Brun
+givenName: Thomas
+sn: Brun
+mail: tbrun@altair.local
+userPassword: Altair2026!
+title: Référent·e data – Comptabilité
+
+dn: uid=mfournier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: mfournier
+cn: Maxime Fournier
+givenName: Maxime
+sn: Fournier
+mail: mfournier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Comptabilité
+
+dn: uid=hhenry,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: hhenry
+cn: Hugo Henry
+givenName: Hugo
+sn: Henry
+mail: hhenry@altair.local
+userPassword: Altair2026!
+title: Agent·e – Comptabilité
+
+dn: uid=abertrand,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: abertrand
+cn: Agathe Bertrand
+givenName: Agathe
+sn: Bertrand
+mail: abertrand@altair.local
+userPassword: Altair2026!
+title: Agent·e – Comptabilité
+
+dn: uid=cpetit2,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: cpetit2
+cn: Coralie Petit
+givenName: Coralie
+sn: Petit
+mail: cpetit2@altair.local
+userPassword: Altair2026!
+title: Agent·e – Comptabilité
+
+dn: uid=srenard,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: srenard
+cn: Samuel Renard
+givenName: Samuel
+sn: Renard
+mail: srenard@altair.local
+userPassword: Altair2026!
+title: Agent·e – Comptabilité
+
+dn: uid=lfournier2,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: lfournier2
+cn: Léa Fournier
+givenName: Léa
+sn: Fournier
+mail: lfournier2@altair.local
+userPassword: Altair2026!
+title: Agent·e – Comptabilité
+
+dn: uid=frenard,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: frenard
+cn: Florian Renard
+givenName: Florian
+sn: Renard
+mail: frenard@altair.local
+userPassword: Altair2026!
+title: Agent·e – Comptabilité
+
+dn: uid=oroger,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: oroger
+cn: Océane Roger
+givenName: Océane
+sn: Roger
+mail: oroger@altair.local
+userPassword: Altair2026!
+title: Agent·e – Comptabilité
+
+dn: uid=rnoel,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: rnoel
+cn: Raphaël Noël
+givenName: Raphaël
+sn: Noël
+mail: rnoel@altair.local
+userPassword: Altair2026!
+title: Agent·e – Comptabilité
+
+dn: uid=tbertrand,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: tbertrand
+cn: Tristan Bertrand
+givenName: Tristan
+sn: Bertrand
+mail: tbertrand@altair.local
+userPassword: Altair2026!
+title: Agent·e – Comptabilité
+
+dn: uid=hlaurent,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: hlaurent
+cn: Hugo Laurent
+givenName: Hugo
+sn: Laurent
+mail: hlaurent@altair.local
+userPassword: Altair2026!
+title: Agent·e – Comptabilité
+
+dn: uid=nclement,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: nclement
+cn: Noémie Clément
+givenName: Noémie
+sn: Clément
+mail: nclement@altair.local
+userPassword: Altair2026!
+title: Agent·e – Comptabilité
+
+dn: uid=mroger,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: mroger
+cn: Mélanie Roger
+givenName: Mélanie
+sn: Roger
+mail: mroger@altair.local
+userPassword: Altair2026!
+title: Agent·e – Comptabilité
+
+dn: uid=fparis,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: fparis
+cn: Florian Paris
+givenName: Florian
+sn: Paris
+mail: fparis@altair.local
+userPassword: Altair2026!
+title: Agent·e – Comptabilité
+
+dn: uid=dmuller,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: dmuller
+cn: Diane Muller
+givenName: Diane
+sn: Muller
+mail: dmuller@altair.local
+userPassword: Altair2026!
+title: Agent·e – Comptabilité
+
+dn: uid=mrobin,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: mrobin
+cn: Mathilde Robin
+givenName: Mathilde
+sn: Robin
+mail: mrobin@altair.local
+userPassword: Altair2026!
+title: Directeur·rice – Direction commerciale
+
+dn: uid=oleclerc,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: oleclerc
+cn: Olivier Leclerc
+givenName: Olivier
+sn: Leclerc
+mail: oleclerc@altair.local
+userPassword: Altair2026!
+title: Directeur·rice – Direction commerciale
+
+dn: uid=sgirard,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: sgirard
+cn: Stéphane Girard
+givenName: Stéphane
+sn: Girard
+mail: sgirard@altair.local
+userPassword: Altair2026!
+title: Référent·e data de direction – Direction commerciale
+
+dn: uid=cmercier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: cmercier
+cn: Chloé Mercier
+givenName: Chloé
+sn: Mercier
+mail: cmercier@altair.local
+userPassword: Altair2026!
+title: Référent·e data – Ventes Nord
+
+dn: uid=bfaure,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: bfaure
+cn: Bastien Faure
+givenName: Bastien
+sn: Faure
+mail: bfaure@altair.local
+userPassword: Altair2026!
+title: Référent·e data – Ventes Nord
+
+dn: uid=pbrunet,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: pbrunet
+cn: Pauline Brunet
+givenName: Pauline
+sn: Brunet
+mail: pbrunet@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=grenaud,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: grenaud
+cn: Gabriel Renaud
+givenName: Gabriel
+sn: Renaud
+mail: grenaud@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=lclement,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: lclement
+cn: Léo Clément
+givenName: Léo
+sn: Clément
+mail: lclement@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=dmichel,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: dmichel
+cn: Dylan Michel
+givenName: Dylan
+sn: Michel
+mail: dmichel@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=cparis,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: cparis
+cn: Clément Paris
+givenName: Clément
+sn: Paris
+mail: cparis@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=acharpentier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: acharpentier
+cn: Agathe Charpentier
+givenName: Agathe
+sn: Charpentier
+mail: acharpentier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=aparis,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: aparis
+cn: Adam Paris
+givenName: Adam
+sn: Paris
+mail: aparis@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=vschmitt,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: vschmitt
+cn: Vincent Schmitt
+givenName: Vincent
+sn: Schmitt
+mail: vschmitt@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=afournier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: afournier
+cn: Aurélien Fournier
+givenName: Aurélien
+sn: Fournier
+mail: afournier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=fcousin,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: fcousin
+cn: Fabien Cousin
+givenName: Fabien
+sn: Cousin
+mail: fcousin@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=aschmitt,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: aschmitt
+cn: Anaïs Schmitt
+givenName: Anaïs
+sn: Schmitt
+mail: aschmitt@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=gleroux,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: gleroux
+cn: Gabriel Leroux
+givenName: Gabriel
+sn: Leroux
+mail: gleroux@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=carnaud,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: carnaud
+cn: Coralie Arnaud
+givenName: Coralie
+sn: Arnaud
+mail: carnaud@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=jweber,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: jweber
+cn: Jade Weber
+givenName: Jade
+sn: Weber
+mail: jweber@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=qdenis,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: qdenis
+cn: Quentin Denis
+givenName: Quentin
+sn: Denis
+mail: qdenis@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=sgerard,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: sgerard
+cn: Sylvie Gérard
+givenName: Sylvie
+sn: Gérard
+mail: sgerard@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=pdavid,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: pdavid
+cn: Pascal David
+givenName: Pascal
+sn: David
+mail: pdavid@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=yriviere,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: yriviere
+cn: Yohan Riviere
+givenName: Yohan
+sn: Riviere
+mail: yriviere@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=hcarpentier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: hcarpentier
+cn: Hugo Carpentier
+givenName: Hugo
+sn: Carpentier
+mail: hcarpentier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=mdurand,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: mdurand
+cn: Margaux Durand
+givenName: Margaux
+sn: Durand
+mail: mdurand@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=clambert,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: clambert
+cn: Charlotte Lambert
+givenName: Charlotte
+sn: Lambert
+mail: clambert@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=rmichel,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: rmichel
+cn: Romane Michel
+givenName: Romane
+sn: Michel
+mail: rmichel@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=ldumont,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: ldumont
+cn: Louis Dumont
+givenName: Louis
+sn: Dumont
+mail: ldumont@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=sfournier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: sfournier
+cn: Samuel Fournier
+givenName: Samuel
+sn: Fournier
+mail: sfournier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=laubert,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: laubert
+cn: Lina Aubert
+givenName: Lina
+sn: Aubert
+mail: laubert@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Nord
+
+dn: uid=egauthier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: egauthier
+cn: Emma Gauthier
+givenName: Emma
+sn: Gauthier
+mail: egauthier@altair.local
+userPassword: Altair2026!
+title: Référent·e data – Ventes Sud
+
+dn: uid=bmartinez,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: bmartinez
+cn: Bérénice Martinez
+givenName: Bérénice
+sn: Martinez
+mail: bmartinez@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=abonnet,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: abonnet
+cn: Audrey Bonnet
+givenName: Audrey
+sn: Bonnet
+mail: abonnet@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=jleroux,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: jleroux
+cn: Justine Leroux
+givenName: Justine
+sn: Leroux
+mail: jleroux@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=abaron,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: abaron
+cn: Alexis Baron
+givenName: Alexis
+sn: Baron
+mail: abaron@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=spierre,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: spierre
+cn: Sacha Pierre
+givenName: Sacha
+sn: Pierre
+mail: spierre@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=jlacroix,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: jlacroix
+cn: Jérôme Lacroix
+givenName: Jérôme
+sn: Lacroix
+mail: jlacroix@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=nlebrun,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: nlebrun
+cn: Nathan Lebrun
+givenName: Nathan
+sn: Lebrun
+mail: nlebrun@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=crenaud,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: crenaud
+cn: Capucine Renaud
+givenName: Capucine
+sn: Renaud
+mail: crenaud@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=oweber,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: oweber
+cn: Océane Weber
+givenName: Océane
+sn: Weber
+mail: oweber@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=ddumont,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: ddumont
+cn: Delphine Dumont
+givenName: Delphine
+sn: Dumont
+mail: ddumont@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=yrolland,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: yrolland
+cn: Yasmine Rolland
+givenName: Yasmine
+sn: Rolland
+mail: yrolland@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=enoel,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: enoel
+cn: Élodie Noël
+givenName: Élodie
+sn: Noël
+mail: enoel@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=jpetit2,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: jpetit2
+cn: Juliette Petit
+givenName: Juliette
+sn: Petit
+mail: jpetit2@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=ygermain,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: ygermain
+cn: Yohan Germain
+givenName: Yohan
+sn: Germain
+mail: ygermain@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=asimon,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: asimon
+cn: Arthur Simon
+givenName: Arthur
+sn: Simon
+mail: asimon@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=mbertrand,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: mbertrand
+cn: Manon Bertrand
+givenName: Manon
+sn: Bertrand
+mail: mbertrand@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=efaure,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: efaure
+cn: Éloïse Faure
+givenName: Éloïse
+sn: Faure
+mail: efaure@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=aschmitt2,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: aschmitt2
+cn: Anaïs Schmitt
+givenName: Anaïs
+sn: Schmitt
+mail: aschmitt2@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=aparis2,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: aparis2
+cn: André Paris
+givenName: André
+sn: Paris
+mail: aparis2@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=dpoirier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: dpoirier
+cn: Dylan Poirier
+givenName: Dylan
+sn: Poirier
+mail: dpoirier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=adavid,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: adavid
+cn: Alice David
+givenName: Alice
+sn: David
+mail: adavid@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=sgarnier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: sgarnier
+cn: Sandrine Garnier
+givenName: Sandrine
+sn: Garnier
+mail: sgarnier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=sdenis,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: sdenis
+cn: Samuel Denis
+givenName: Samuel
+sn: Denis
+mail: sdenis@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=dfleury,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: dfleury
+cn: Damien Fleury
+givenName: Damien
+sn: Fleury
+mail: dfleury@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=lhenry,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: lhenry
+cn: Louis Henry
+givenName: Louis
+sn: Henry
+mail: lhenry@altair.local
+userPassword: Altair2026!
+title: Agent·e – Ventes Sud
+
+dn: uid=vmasson,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: vmasson
+cn: Victor Masson
+givenName: Victor
+sn: Masson
+mail: vmasson@altair.local
+userPassword: Altair2026!
+title: Directeur·rice – Direction des opérations
+
+dn: uid=kdupuis,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: kdupuis
+cn: Kevin Dupuis
+givenName: Kevin
+sn: Dupuis
+mail: kdupuis@altair.local
+userPassword: Altair2026!
+title: Référent·e data – Logistique
+
+dn: uid=mroy,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: mroy
+cn: Mathis Roy
+givenName: Mathis
+sn: Roy
+mail: mroy@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=mcarpentier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: mcarpentier
+cn: Margaux Carpentier
+givenName: Margaux
+sn: Carpentier
+mail: mcarpentier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=llambert,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: llambert
+cn: Louis Lambert
+givenName: Louis
+sn: Lambert
+mail: llambert@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=dlemaire,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: dlemaire
+cn: Diane Lemaire
+givenName: Diane
+sn: Lemaire
+mail: dlemaire@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=dguillot,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: dguillot
+cn: Denis Guillot
+givenName: Denis
+sn: Guillot
+mail: dguillot@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=orenaud,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: orenaud
+cn: Océane Renaud
+givenName: Océane
+sn: Renaud
+mail: orenaud@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=mjacob,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: mjacob
+cn: Margaux Jacob
+givenName: Margaux
+sn: Jacob
+mail: mjacob@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=ofaure,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: ofaure
+cn: Océane Faure
+givenName: Océane
+sn: Faure
+mail: ofaure@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=jrolland,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: jrolland
+cn: Jérôme Rolland
+givenName: Jérôme
+sn: Rolland
+mail: jrolland@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=polivier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: polivier
+cn: Pauline Olivier
+givenName: Pauline
+sn: Olivier
+mail: polivier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=crousseau,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: crousseau
+cn: Capucine Rousseau
+givenName: Capucine
+sn: Rousseau
+mail: crousseau@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=shuet,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: shuet
+cn: Sandrine Huet
+givenName: Sandrine
+sn: Huet
+mail: shuet@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=bgarnier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: bgarnier
+cn: Benoît Garnier
+givenName: Benoît
+sn: Garnier
+mail: bgarnier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=earnaud2,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: earnaud2
+cn: Estelle Arnaud
+givenName: Estelle
+sn: Arnaud
+mail: earnaud2@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=bpetit,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: bpetit
+cn: Baptiste Petit
+givenName: Baptiste
+sn: Petit
+mail: bpetit@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=jmichel,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: jmichel
+cn: Joseph Michel
+givenName: Joseph
+sn: Michel
+mail: jmichel@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=sfleury,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: sfleury
+cn: Sylvie Fleury
+givenName: Sylvie
+sn: Fleury
+mail: sfleury@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=aleroux,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: aleroux
+cn: Alexis Leroux
+givenName: Alexis
+sn: Leroux
+mail: aleroux@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=dleroux,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: dleroux
+cn: Damien Leroux
+givenName: Damien
+sn: Leroux
+mail: dleroux@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=tweber,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: tweber
+cn: Tristan Weber
+givenName: Tristan
+sn: Weber
+mail: tweber@altair.local
+userPassword: Altair2026!
+title: Agent·e – Logistique
+
+dn: uid=sgarnier2,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: sgarnier2
+cn: Simon Garnier
+givenName: Simon
+sn: Garnier
+mail: sgarnier2@altair.local
+userPassword: Altair2026!
+title: Agent·e – Achats
+
+dn: uid=chuet,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: chuet
+cn: Camille Huet
+givenName: Camille
+sn: Huet
+mail: chuet@altair.local
+userPassword: Altair2026!
+title: Agent·e – Achats
+
+dn: uid=tvidal,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: tvidal
+cn: Tristan Vidal
+givenName: Tristan
+sn: Vidal
+mail: tvidal@altair.local
+userPassword: Altair2026!
+title: Agent·e – Achats
+
+dn: uid=evidal,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: evidal
+cn: Émile Vidal
+givenName: Émile
+sn: Vidal
+mail: evidal@altair.local
+userPassword: Altair2026!
+title: Agent·e – Achats
+
+dn: uid=hvidal,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: hvidal
+cn: Hugo Vidal
+givenName: Hugo
+sn: Vidal
+mail: hvidal@altair.local
+userPassword: Altair2026!
+title: Agent·e – Achats
+
+dn: uid=gvasseur,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: gvasseur
+cn: Gabriel Vasseur
+givenName: Gabriel
+sn: Vasseur
+mail: gvasseur@altair.local
+userPassword: Altair2026!
+title: Agent·e – Achats
+
+dn: uid=cclement,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: cclement
+cn: Cédric Clément
+givenName: Cédric
+sn: Clément
+mail: cclement@altair.local
+userPassword: Altair2026!
+title: Agent·e – Achats
+
+dn: uid=fclement,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: fclement
+cn: Florian Clément
+givenName: Florian
+sn: Clément
+mail: fclement@altair.local
+userPassword: Altair2026!
+title: Agent·e – Achats
+
+dn: uid=mfabre,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: mfabre
+cn: Maxime Fabre
+givenName: Maxime
+sn: Fabre
+mail: mfabre@altair.local
+userPassword: Altair2026!
+title: Agent·e – Achats
+
+dn: uid=bbouvier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: bbouvier
+cn: Bérénice Bouvier
+givenName: Bérénice
+sn: Bouvier
+mail: bbouvier@altair.local
+userPassword: Altair2026!
+title: Agent·e – Achats
+
+dn: uid=skahn,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: skahn
+cn: Sarah Kahn
+givenName: Sarah
+sn: Kahn
+mail: skahn@altair.local
+userPassword: Altair2026!
+title: Équipe data – données de référence transversales
+
+dn: uid=wbenoit,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: wbenoit
+cn: William Benoit
+givenName: William
+sn: Benoit
+mail: wbenoit@altair.local
+userPassword: Altair2026!
+title: Équipe data – données de référence transversales
+
+dn: uid=zhamel,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: zhamel
+cn: Zoé Hamel
+givenName: Zoé
+sn: Hamel
+mail: zhamel@altair.local
+userPassword: Altair2026!
+title: Équipe data – données de référence transversales
+
+dn: uid=jroche,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: jroche
+cn: Julie Roche
+givenName: Julie
+sn: Roche
+mail: jroche@altair.local
+userPassword: Altair2026!
+title: Multi-rôles : mutation en cours de Formation vers Recrutement
+
+dn: uid=aperrot,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: aperrot
+cn: Arnaud Perrot
+givenName: Arnaud
+sn: Perrot
+mail: aperrot@altair.local
+userPassword: Altair2026!
+title: Multi-rôles : commercial Nord qui assure l'intérim de référent data Opérations
+
+dn: cn=directeurs-rh,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: directeurs-rh
+member: uid=hroux,ou=people,dc=altair,dc=local
+
+dn: cn=ref-data-dir-rh,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: ref-data-dir-rh
+member: uid=abertin,ou=people,dc=altair,dc=local
+
+dn: cn=ref-data-svc-rh-formation,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: ref-data-svc-rh-formation
+member: uid=fmoreau,ou=people,dc=altair,dc=local
+
+dn: cn=svc-rh-formation,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-rh-formation
+member: uid=fmoreau,ou=people,dc=altair,dc=local
+member: uid=cdumas,ou=people,dc=altair,dc=local
+member: uid=ymartel,ou=people,dc=altair,dc=local
+member: uid=claurent,ou=people,dc=altair,dc=local
+member: uid=rroger,ou=people,dc=altair,dc=local
+member: uid=bgerard,ou=people,dc=altair,dc=local
+member: uid=yvasseur,ou=people,dc=altair,dc=local
+member: uid=mweber,ou=people,dc=altair,dc=local
+member: uid=trenard,ou=people,dc=altair,dc=local
+member: uid=yolivier,ou=people,dc=altair,dc=local
+member: uid=earnaud,ou=people,dc=altair,dc=local
+member: uid=acollet,ou=people,dc=altair,dc=local
+member: uid=gclement,ou=people,dc=altair,dc=local
+member: uid=naubert,ou=people,dc=altair,dc=local
+member: uid=qlaurent,ou=people,dc=altair,dc=local
+member: uid=emeunier,ou=people,dc=altair,dc=local
+member: uid=jroche,ou=people,dc=altair,dc=local
+member: uid=hroux,ou=people,dc=altair,dc=local
+
+dn: cn=ref-data-svc-rh-recrutement,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: ref-data-svc-rh-recrutement
+member: uid=nperrin,ou=people,dc=altair,dc=local
+
+dn: cn=svc-rh-recrutement,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-rh-recrutement
+member: uid=nperrin,ou=people,dc=altair,dc=local
+member: uid=glopez,ou=people,dc=altair,dc=local
+member: uid=flemaire,ou=people,dc=altair,dc=local
+member: uid=lmarie,ou=people,dc=altair,dc=local
+member: uid=scaron,ou=people,dc=altair,dc=local
+member: uid=jcharpentier,ou=people,dc=altair,dc=local
+member: uid=troy,ou=people,dc=altair,dc=local
+member: uid=hjacob,ou=people,dc=altair,dc=local
+member: uid=ndeschamps,ou=people,dc=altair,dc=local
+member: uid=vlambert,ou=people,dc=altair,dc=local
+member: uid=amarchand,ou=people,dc=altair,dc=local
+member: uid=lpicard,ou=people,dc=altair,dc=local
+member: uid=mcharpentier,ou=people,dc=altair,dc=local
+member: uid=jroche,ou=people,dc=altair,dc=local
+
+dn: cn=ref-data-svc-rh-paie,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: ref-data-svc-rh-paie
+member: uid=rgarnier,ou=people,dc=altair,dc=local
+
+dn: cn=svc-rh-paie,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-rh-paie
+member: uid=rgarnier,ou=people,dc=altair,dc=local
+member: uid=msimon,ou=people,dc=altair,dc=local
+member: uid=rcollet,ou=people,dc=altair,dc=local
+member: uid=mriviere,ou=people,dc=altair,dc=local
+member: uid=yrenard,ou=people,dc=altair,dc=local
+member: uid=lrousseau,ou=people,dc=altair,dc=local
+member: uid=fmoulin,ou=people,dc=altair,dc=local
+member: uid=vpoirier,ou=people,dc=altair,dc=local
+member: uid=srolland,ou=people,dc=altair,dc=local
+
+dn: cn=directeurs-fin,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: directeurs-fin
+member: uid=pdurand,ou=people,dc=altair,dc=local
+
+dn: cn=ref-data-dir-fin,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: ref-data-dir-fin
+member: uid=lchevalier,ou=people,dc=altair,dc=local
+
+dn: cn=ref-data-svc-fin-cg,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: ref-data-svc-fin-cg
+member: uid=ivial,ou=people,dc=altair,dc=local
+
+dn: cn=svc-fin-cg,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-fin-cg
+member: uid=ivial,ou=people,dc=altair,dc=local
+member: uid=aweber,ou=people,dc=altair,dc=local
+member: uid=edavid,ou=people,dc=altair,dc=local
+member: uid=arolland,ou=people,dc=altair,dc=local
+member: uid=bmuller,ou=people,dc=altair,dc=local
+member: uid=pdeschamps,ou=people,dc=altair,dc=local
+member: uid=pgermain,ou=people,dc=altair,dc=local
+member: uid=cpetit,ou=people,dc=altair,dc=local
+member: uid=pschmitt,ou=people,dc=altair,dc=local
+member: uid=fvasseur,ou=people,dc=altair,dc=local
+member: uid=mlambert,ou=people,dc=altair,dc=local
+member: uid=triviere,ou=people,dc=altair,dc=local
+member: uid=pmeyer,ou=people,dc=altair,dc=local
+
+dn: cn=ref-data-svc-fin-compta,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: ref-data-svc-fin-compta
+member: uid=tbrun,ou=people,dc=altair,dc=local
+
+dn: cn=svc-fin-compta,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-fin-compta
+member: uid=tbrun,ou=people,dc=altair,dc=local
+member: uid=mfournier,ou=people,dc=altair,dc=local
+member: uid=hhenry,ou=people,dc=altair,dc=local
+member: uid=abertrand,ou=people,dc=altair,dc=local
+member: uid=cpetit2,ou=people,dc=altair,dc=local
+member: uid=srenard,ou=people,dc=altair,dc=local
+member: uid=lfournier2,ou=people,dc=altair,dc=local
+member: uid=frenard,ou=people,dc=altair,dc=local
+member: uid=oroger,ou=people,dc=altair,dc=local
+member: uid=rnoel,ou=people,dc=altair,dc=local
+member: uid=tbertrand,ou=people,dc=altair,dc=local
+member: uid=hlaurent,ou=people,dc=altair,dc=local
+member: uid=nclement,ou=people,dc=altair,dc=local
+member: uid=mroger,ou=people,dc=altair,dc=local
+member: uid=fparis,ou=people,dc=altair,dc=local
+member: uid=dmuller,ou=people,dc=altair,dc=local
+
+dn: cn=directeurs-com,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: directeurs-com
+member: uid=mrobin,ou=people,dc=altair,dc=local
+member: uid=oleclerc,ou=people,dc=altair,dc=local
+
+dn: cn=ref-data-dir-com,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: ref-data-dir-com
+member: uid=sgirard,ou=people,dc=altair,dc=local
+
+dn: cn=ref-data-svc-com-nord,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: ref-data-svc-com-nord
+member: uid=cmercier,ou=people,dc=altair,dc=local
+member: uid=bfaure,ou=people,dc=altair,dc=local
+
+dn: cn=svc-com-nord,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-com-nord
+member: uid=cmercier,ou=people,dc=altair,dc=local
+member: uid=bfaure,ou=people,dc=altair,dc=local
+member: uid=pbrunet,ou=people,dc=altair,dc=local
+member: uid=grenaud,ou=people,dc=altair,dc=local
+member: uid=lclement,ou=people,dc=altair,dc=local
+member: uid=dmichel,ou=people,dc=altair,dc=local
+member: uid=cparis,ou=people,dc=altair,dc=local
+member: uid=acharpentier,ou=people,dc=altair,dc=local
+member: uid=aparis,ou=people,dc=altair,dc=local
+member: uid=vschmitt,ou=people,dc=altair,dc=local
+member: uid=afournier,ou=people,dc=altair,dc=local
+member: uid=fcousin,ou=people,dc=altair,dc=local
+member: uid=aschmitt,ou=people,dc=altair,dc=local
+member: uid=gleroux,ou=people,dc=altair,dc=local
+member: uid=carnaud,ou=people,dc=altair,dc=local
+member: uid=jweber,ou=people,dc=altair,dc=local
+member: uid=qdenis,ou=people,dc=altair,dc=local
+member: uid=sgerard,ou=people,dc=altair,dc=local
+member: uid=pdavid,ou=people,dc=altair,dc=local
+member: uid=yriviere,ou=people,dc=altair,dc=local
+member: uid=hcarpentier,ou=people,dc=altair,dc=local
+member: uid=mdurand,ou=people,dc=altair,dc=local
+member: uid=clambert,ou=people,dc=altair,dc=local
+member: uid=rmichel,ou=people,dc=altair,dc=local
+member: uid=ldumont,ou=people,dc=altair,dc=local
+member: uid=sfournier,ou=people,dc=altair,dc=local
+member: uid=laubert,ou=people,dc=altair,dc=local
+member: uid=aperrot,ou=people,dc=altair,dc=local
+
+dn: cn=ref-data-svc-com-sud,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: ref-data-svc-com-sud
+member: uid=egauthier,ou=people,dc=altair,dc=local
+
+dn: cn=svc-com-sud,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-com-sud
+member: uid=egauthier,ou=people,dc=altair,dc=local
+member: uid=bmartinez,ou=people,dc=altair,dc=local
+member: uid=abonnet,ou=people,dc=altair,dc=local
+member: uid=jleroux,ou=people,dc=altair,dc=local
+member: uid=abaron,ou=people,dc=altair,dc=local
+member: uid=spierre,ou=people,dc=altair,dc=local
+member: uid=jlacroix,ou=people,dc=altair,dc=local
+member: uid=nlebrun,ou=people,dc=altair,dc=local
+member: uid=crenaud,ou=people,dc=altair,dc=local
+member: uid=oweber,ou=people,dc=altair,dc=local
+member: uid=ddumont,ou=people,dc=altair,dc=local
+member: uid=yrolland,ou=people,dc=altair,dc=local
+member: uid=enoel,ou=people,dc=altair,dc=local
+member: uid=jpetit2,ou=people,dc=altair,dc=local
+member: uid=ygermain,ou=people,dc=altair,dc=local
+member: uid=asimon,ou=people,dc=altair,dc=local
+member: uid=mbertrand,ou=people,dc=altair,dc=local
+member: uid=efaure,ou=people,dc=altair,dc=local
+member: uid=aschmitt2,ou=people,dc=altair,dc=local
+member: uid=aparis2,ou=people,dc=altair,dc=local
+member: uid=dpoirier,ou=people,dc=altair,dc=local
+member: uid=adavid,ou=people,dc=altair,dc=local
+member: uid=sgarnier,ou=people,dc=altair,dc=local
+member: uid=sdenis,ou=people,dc=altair,dc=local
+member: uid=dfleury,ou=people,dc=altair,dc=local
+member: uid=lhenry,ou=people,dc=altair,dc=local
+
+dn: cn=directeurs-ops,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: directeurs-ops
+member: uid=vmasson,ou=people,dc=altair,dc=local
+
+dn: cn=ref-data-dir-ops,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: ref-data-dir-ops
+member: uid=aperrot,ou=people,dc=altair,dc=local
+
+dn: cn=ref-data-svc-ops-logistique,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: ref-data-svc-ops-logistique
+member: uid=kdupuis,ou=people,dc=altair,dc=local
+
+dn: cn=svc-ops-logistique,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-ops-logistique
+member: uid=kdupuis,ou=people,dc=altair,dc=local
+member: uid=mroy,ou=people,dc=altair,dc=local
+member: uid=mcarpentier,ou=people,dc=altair,dc=local
+member: uid=llambert,ou=people,dc=altair,dc=local
+member: uid=dlemaire,ou=people,dc=altair,dc=local
+member: uid=dguillot,ou=people,dc=altair,dc=local
+member: uid=orenaud,ou=people,dc=altair,dc=local
+member: uid=mjacob,ou=people,dc=altair,dc=local
+member: uid=ofaure,ou=people,dc=altair,dc=local
+member: uid=jrolland,ou=people,dc=altair,dc=local
+member: uid=polivier,ou=people,dc=altair,dc=local
+member: uid=crousseau,ou=people,dc=altair,dc=local
+member: uid=shuet,ou=people,dc=altair,dc=local
+member: uid=bgarnier,ou=people,dc=altair,dc=local
+member: uid=earnaud2,ou=people,dc=altair,dc=local
+member: uid=bpetit,ou=people,dc=altair,dc=local
+member: uid=jmichel,ou=people,dc=altair,dc=local
+member: uid=sfleury,ou=people,dc=altair,dc=local
+member: uid=aleroux,ou=people,dc=altair,dc=local
+member: uid=dleroux,ou=people,dc=altair,dc=local
+member: uid=tweber,ou=people,dc=altair,dc=local
+
+dn: cn=ref-data-svc-ops-achats,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: ref-data-svc-ops-achats
+member: uid=placeholder,ou=people,dc=altair,dc=local
+
+dn: cn=svc-ops-achats,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-ops-achats
+member: uid=sgarnier2,ou=people,dc=altair,dc=local
+member: uid=chuet,ou=people,dc=altair,dc=local
+member: uid=tvidal,ou=people,dc=altair,dc=local
+member: uid=evidal,ou=people,dc=altair,dc=local
+member: uid=hvidal,ou=people,dc=altair,dc=local
+member: uid=gvasseur,ou=people,dc=altair,dc=local
+member: uid=cclement,ou=people,dc=altair,dc=local
+member: uid=fclement,ou=people,dc=altair,dc=local
+member: uid=mfabre,ou=people,dc=altair,dc=local
+member: uid=bbouvier,ou=people,dc=altair,dc=local
+
+dn: cn=equipe-data,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: equipe-data
+member: uid=skahn,ou=people,dc=altair,dc=local
+member: uid=wbenoit,ou=people,dc=altair,dc=local
+member: uid=zhamel,ou=people,dc=altair,dc=local
+
+dn: cn=rattachement-dir-rh,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: rattachement-dir-rh
+member: uid=hroux,ou=people,dc=altair,dc=local
+member: uid=abertin,ou=people,dc=altair,dc=local
+member: uid=fmoreau,ou=people,dc=altair,dc=local
+member: uid=cdumas,ou=people,dc=altair,dc=local
+member: uid=ymartel,ou=people,dc=altair,dc=local
+member: uid=claurent,ou=people,dc=altair,dc=local
+member: uid=rroger,ou=people,dc=altair,dc=local
+member: uid=bgerard,ou=people,dc=altair,dc=local
+member: uid=yvasseur,ou=people,dc=altair,dc=local
+member: uid=mweber,ou=people,dc=altair,dc=local
+member: uid=trenard,ou=people,dc=altair,dc=local
+member: uid=yolivier,ou=people,dc=altair,dc=local
+member: uid=earnaud,ou=people,dc=altair,dc=local
+member: uid=acollet,ou=people,dc=altair,dc=local
+member: uid=gclement,ou=people,dc=altair,dc=local
+member: uid=naubert,ou=people,dc=altair,dc=local
+member: uid=qlaurent,ou=people,dc=altair,dc=local
+member: uid=emeunier,ou=people,dc=altair,dc=local
+member: uid=nperrin,ou=people,dc=altair,dc=local
+member: uid=glopez,ou=people,dc=altair,dc=local
+member: uid=flemaire,ou=people,dc=altair,dc=local
+member: uid=lmarie,ou=people,dc=altair,dc=local
+member: uid=scaron,ou=people,dc=altair,dc=local
+member: uid=jcharpentier,ou=people,dc=altair,dc=local
+member: uid=troy,ou=people,dc=altair,dc=local
+member: uid=hjacob,ou=people,dc=altair,dc=local
+member: uid=ndeschamps,ou=people,dc=altair,dc=local
+member: uid=vlambert,ou=people,dc=altair,dc=local
+member: uid=amarchand,ou=people,dc=altair,dc=local
+member: uid=lpicard,ou=people,dc=altair,dc=local
+member: uid=mcharpentier,ou=people,dc=altair,dc=local
+member: uid=rgarnier,ou=people,dc=altair,dc=local
+member: uid=msimon,ou=people,dc=altair,dc=local
+member: uid=rcollet,ou=people,dc=altair,dc=local
+member: uid=mriviere,ou=people,dc=altair,dc=local
+member: uid=yrenard,ou=people,dc=altair,dc=local
+member: uid=lrousseau,ou=people,dc=altair,dc=local
+member: uid=fmoulin,ou=people,dc=altair,dc=local
+member: uid=vpoirier,ou=people,dc=altair,dc=local
+member: uid=srolland,ou=people,dc=altair,dc=local
+
+dn: cn=rattachement-dir-fin,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: rattachement-dir-fin
+member: uid=pdurand,ou=people,dc=altair,dc=local
+member: uid=lchevalier,ou=people,dc=altair,dc=local
+member: uid=ivial,ou=people,dc=altair,dc=local
+member: uid=aweber,ou=people,dc=altair,dc=local
+member: uid=edavid,ou=people,dc=altair,dc=local
+member: uid=arolland,ou=people,dc=altair,dc=local
+member: uid=bmuller,ou=people,dc=altair,dc=local
+member: uid=pdeschamps,ou=people,dc=altair,dc=local
+member: uid=pgermain,ou=people,dc=altair,dc=local
+member: uid=cpetit,ou=people,dc=altair,dc=local
+member: uid=pschmitt,ou=people,dc=altair,dc=local
+member: uid=fvasseur,ou=people,dc=altair,dc=local
+member: uid=mlambert,ou=people,dc=altair,dc=local
+member: uid=triviere,ou=people,dc=altair,dc=local
+member: uid=pmeyer,ou=people,dc=altair,dc=local
+member: uid=tbrun,ou=people,dc=altair,dc=local
+member: uid=mfournier,ou=people,dc=altair,dc=local
+member: uid=hhenry,ou=people,dc=altair,dc=local
+member: uid=abertrand,ou=people,dc=altair,dc=local
+member: uid=cpetit2,ou=people,dc=altair,dc=local
+member: uid=srenard,ou=people,dc=altair,dc=local
+member: uid=lfournier2,ou=people,dc=altair,dc=local
+member: uid=frenard,ou=people,dc=altair,dc=local
+member: uid=oroger,ou=people,dc=altair,dc=local
+member: uid=rnoel,ou=people,dc=altair,dc=local
+member: uid=tbertrand,ou=people,dc=altair,dc=local
+member: uid=hlaurent,ou=people,dc=altair,dc=local
+member: uid=nclement,ou=people,dc=altair,dc=local
+member: uid=mroger,ou=people,dc=altair,dc=local
+member: uid=fparis,ou=people,dc=altair,dc=local
+member: uid=dmuller,ou=people,dc=altair,dc=local
+
+dn: cn=rattachement-dir-com,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: rattachement-dir-com
+member: uid=mrobin,ou=people,dc=altair,dc=local
+member: uid=oleclerc,ou=people,dc=altair,dc=local
+member: uid=sgirard,ou=people,dc=altair,dc=local
+member: uid=cmercier,ou=people,dc=altair,dc=local
+member: uid=bfaure,ou=people,dc=altair,dc=local
+member: uid=pbrunet,ou=people,dc=altair,dc=local
+member: uid=grenaud,ou=people,dc=altair,dc=local
+member: uid=lclement,ou=people,dc=altair,dc=local
+member: uid=dmichel,ou=people,dc=altair,dc=local
+member: uid=cparis,ou=people,dc=altair,dc=local
+member: uid=acharpentier,ou=people,dc=altair,dc=local
+member: uid=aparis,ou=people,dc=altair,dc=local
+member: uid=vschmitt,ou=people,dc=altair,dc=local
+member: uid=afournier,ou=people,dc=altair,dc=local
+member: uid=fcousin,ou=people,dc=altair,dc=local
+member: uid=aschmitt,ou=people,dc=altair,dc=local
+member: uid=gleroux,ou=people,dc=altair,dc=local
+member: uid=carnaud,ou=people,dc=altair,dc=local
+member: uid=jweber,ou=people,dc=altair,dc=local
+member: uid=qdenis,ou=people,dc=altair,dc=local
+member: uid=sgerard,ou=people,dc=altair,dc=local
+member: uid=pdavid,ou=people,dc=altair,dc=local
+member: uid=yriviere,ou=people,dc=altair,dc=local
+member: uid=hcarpentier,ou=people,dc=altair,dc=local
+member: uid=mdurand,ou=people,dc=altair,dc=local
+member: uid=clambert,ou=people,dc=altair,dc=local
+member: uid=rmichel,ou=people,dc=altair,dc=local
+member: uid=ldumont,ou=people,dc=altair,dc=local
+member: uid=sfournier,ou=people,dc=altair,dc=local
+member: uid=laubert,ou=people,dc=altair,dc=local
+member: uid=egauthier,ou=people,dc=altair,dc=local
+member: uid=bmartinez,ou=people,dc=altair,dc=local
+member: uid=abonnet,ou=people,dc=altair,dc=local
+member: uid=jleroux,ou=people,dc=altair,dc=local
+member: uid=abaron,ou=people,dc=altair,dc=local
+member: uid=spierre,ou=people,dc=altair,dc=local
+member: uid=jlacroix,ou=people,dc=altair,dc=local
+member: uid=nlebrun,ou=people,dc=altair,dc=local
+member: uid=crenaud,ou=people,dc=altair,dc=local
+member: uid=oweber,ou=people,dc=altair,dc=local
+member: uid=ddumont,ou=people,dc=altair,dc=local
+member: uid=yrolland,ou=people,dc=altair,dc=local
+member: uid=enoel,ou=people,dc=altair,dc=local
+member: uid=jpetit2,ou=people,dc=altair,dc=local
+member: uid=ygermain,ou=people,dc=altair,dc=local
+member: uid=asimon,ou=people,dc=altair,dc=local
+member: uid=mbertrand,ou=people,dc=altair,dc=local
+member: uid=efaure,ou=people,dc=altair,dc=local
+member: uid=aschmitt2,ou=people,dc=altair,dc=local
+member: uid=aparis2,ou=people,dc=altair,dc=local
+member: uid=dpoirier,ou=people,dc=altair,dc=local
+member: uid=adavid,ou=people,dc=altair,dc=local
+member: uid=sgarnier,ou=people,dc=altair,dc=local
+member: uid=sdenis,ou=people,dc=altair,dc=local
+member: uid=dfleury,ou=people,dc=altair,dc=local
+member: uid=lhenry,ou=people,dc=altair,dc=local
+
+dn: cn=rattachement-dir-ops,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: rattachement-dir-ops
+member: uid=vmasson,ou=people,dc=altair,dc=local
+member: uid=kdupuis,ou=people,dc=altair,dc=local
+member: uid=mroy,ou=people,dc=altair,dc=local
+member: uid=mcarpentier,ou=people,dc=altair,dc=local
+member: uid=llambert,ou=people,dc=altair,dc=local
+member: uid=dlemaire,ou=people,dc=altair,dc=local
+member: uid=dguillot,ou=people,dc=altair,dc=local
+member: uid=orenaud,ou=people,dc=altair,dc=local
+member: uid=mjacob,ou=people,dc=altair,dc=local
+member: uid=ofaure,ou=people,dc=altair,dc=local
+member: uid=jrolland,ou=people,dc=altair,dc=local
+member: uid=polivier,ou=people,dc=altair,dc=local
+member: uid=crousseau,ou=people,dc=altair,dc=local
+member: uid=shuet,ou=people,dc=altair,dc=local
+member: uid=bgarnier,ou=people,dc=altair,dc=local
+member: uid=earnaud2,ou=people,dc=altair,dc=local
+member: uid=bpetit,ou=people,dc=altair,dc=local
+member: uid=jmichel,ou=people,dc=altair,dc=local
+member: uid=sfleury,ou=people,dc=altair,dc=local
+member: uid=aleroux,ou=people,dc=altair,dc=local
+member: uid=dleroux,ou=people,dc=altair,dc=local
+member: uid=tweber,ou=people,dc=altair,dc=local
+member: uid=sgarnier2,ou=people,dc=altair,dc=local
+member: uid=chuet,ou=people,dc=altair,dc=local
+member: uid=tvidal,ou=people,dc=altair,dc=local
+member: uid=evidal,ou=people,dc=altair,dc=local
+member: uid=hvidal,ou=people,dc=altair,dc=local
+member: uid=gvasseur,ou=people,dc=altair,dc=local
+member: uid=cclement,ou=people,dc=altair,dc=local
+member: uid=fclement,ou=people,dc=altair,dc=local
+member: uid=mfabre,ou=people,dc=altair,dc=local
+member: uid=bbouvier,ou=people,dc=altair,dc=local

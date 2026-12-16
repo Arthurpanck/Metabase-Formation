@@ -1,0 +1,197 @@
+{
+ "referentiel_branche_sur_atelier": [
+  {
+   "service": "rh-formation",
+   "agent": "cdumas",
+   "question_referentiel": 76,
+   "avant": 49,
+   "apres_modif": 10,
+   "apres_corbeille": 10
+  },
+  {
+   "service": "rh-recrutement",
+   "agent": "glopez",
+   "question_referentiel": 82,
+   "avant": 49,
+   "apres_modif": 10,
+   "apres_corbeille": 10
+  },
+  {
+   "service": "rh-paie",
+   "agent": "msimon",
+   "question_referentiel": 75,
+   "avant": 50,
+   "apres_modif": 10,
+   "apres_corbeille": 10
+  },
+  {
+   "service": "fin-cg",
+   "agent": "aweber",
+   "question_referentiel": 78,
+   "avant": 48,
+   "apres_modif": 10,
+   "apres_corbeille": 10
+  },
+  {
+   "service": "fin-compta",
+   "agent": "mfournier",
+   "question_referentiel": 83,
+   "avant": 6000,
+   "apres_modif": 10,
+   "apres_corbeille": 10
+  },
+  {
+   "service": "com-nord",
+   "agent": "pbrunet",
+   "question_referentiel": 81,
+   "avant": 5000,
+   "apres_modif": 10,
+   "apres_corbeille": 10
+  },
+  {
+   "service": "com-sud",
+   "agent": "bmartinez",
+   "question_referentiel": 80,
+   "avant": 4800,
+   "apres_modif": 10,
+   "apres_corbeille": 10
+  },
+  {
+   "service": "ops-logistique",
+   "agent": "mroy",
+   "question_referentiel": 77,
+   "avant": 7000,
+   "apres_modif": 10,
+   "apres_corbeille": 10
+  }
+ ],
+ "atelier_partage": [
+  {
+   "service": "rh-formation",
+   "par": "cdumas",
+   "renommer": 200,
+   "deplacer_dans_sa_collection_perso": 200,
+   "auteur_voit_encore_son_travail": 403,
+   "corbeille": 200,
+   "suppression_definitive": 204,
+   "auteur_retrouve_apres_suppression": 404
+  },
+  {
+   "service": "rh-recrutement",
+   "par": "flemaire",
+   "renommer": 200,
+   "deplacer_dans_sa_collection_perso": 200,
+   "auteur_voit_encore_son_travail": 403,
+   "corbeille": 200,
+   "suppression_definitive": 204,
+   "auteur_retrouve_apres_suppression": 404
+  },
+  {
+   "service": "rh-paie",
+   "par": "msimon",
+   "renommer": 200,
+   "deplacer_dans_sa_collection_perso": 200,
+   "auteur_voit_encore_son_travail": 403,
+   "corbeille": 200,
+   "suppression_definitive": 204,
+   "auteur_retrouve_apres_suppression": 404
+  },
+  {
+   "service": "fin-cg",
+   "par": "aweber",
+   "renommer": 200,
+   "deplacer_dans_sa_collection_perso": 200,
+   "auteur_voit_encore_son_travail": 403,
+   "corbeille": 200,
+   "suppression_definitive": 204,
+   "auteur_retrouve_apres_suppression": 404
+  },
+  {
+   "service": "fin-compta",
+   "par": "mfournier",
+   "renommer": 200,
+   "deplacer_dans_sa_collection_perso": 200,
+   "auteur_voit_encore_son_travail": 403,
+   "corbeille": 200,
+   "suppression_definitive": 204,
+   "auteur_retrouve_apres_suppression": 404
+  }
+ ],
+ "correctifs_tableaux_direction": [
+  {
+   "direction": "rh",
+   "service": "rh-formation",
+   "copie_de_la_question": 197,
+   "copie_sur_la_table": "création refusée (pas de droit sur les données du service)"
+  },
+  {
+   "direction": "rh",
+   "service": "rh-recrutement",
+   "copie_de_la_question": "ERREUR 403 : Vous n'avez pas les autorisations nécessaires pour voir la carte 54.",
+   "copie_sur_la_table": "création refusée (pas de droit sur les données du service)"
+  },
+  {
+   "direction": "rh",
+   "service": "rh-paie",
+   "copie_de_la_question": "ERREUR 403 : Vous n'avez pas les autorisations nécessaires pour voir la carte 55.",
+   "copie_sur_la_table": "création refusée (pas de droit sur les données du service)"
+  },
+  {
+   "direction": "fin",
+   "service": "fin-cg",
+   "copie_de_la_question": "ERREUR 403 : Vous n'avez pas les autorisations nécessaires pour voir la carte 58.",
+   "copie_sur_la_table": "création refusée (pas de droit sur les données du service)"
+  },
+  {
+   "direction": "fin",
+   "service": "fin-compta",
+   "copie_de_la_question": "ERREUR 403 : Vous n'avez pas les autorisations nécessaires pour voir la carte 56.",
+   "copie_sur_la_table": "création refusée (pas de droit sur les données du service)"
+  },
+  {
+   "direction": "com",
+   "service": "com-nord",
+   "copie_de_la_question": "ERREUR 403 : Vous n'avez pas les autorisations nécessaires pour voir la carte 59.",
+   "copie_sur_la_table": "création refusée (pas de droit sur les données du service)"
+  },
+  {
+   "direction": "com",
+   "service": "com-sud",
+   "copie_de_la_question": "ERREUR 403 : Vous n'avez pas les autorisations nécessaires pour voir la carte 57.",
+   "copie_sur_la_table": "création refusée (pas de droit sur les données du service)"
+  },
+  {
+   "direction": "ops",
+   "service": "ops-logistique",
+   "copie_de_la_question": "ERREUR 403 : Vous n'avez pas les autorisations nécessaires pour voir la carte 53.",
+   "copie_sur_la_table": "création refusée (pas de droit sur les données du service)"
+  }
+ ],
+ "annuaire": {
+  "jroche_mutee_session_ouverte_formation": 202,
+  "hroux_retiree_du_groupe_formation_session_ouverte": 202,
+  "partant_session_ouverte": {
+   "bmartinez": 202,
+   "abonnet": 202,
+   "jleroux": 202
+  },
+  "ancienne_referente_ecrit_encore_session_ouverte": 200,
+  "jroche_apres_reconnexion_formation": 403,
+  "jroche_apres_reconnexion_recrutement": 202,
+  "hroux_apres_reconnexion_formation": 403,
+  "ancienne_referente_apres_reconnexion_ecrit": 403,
+  "nouveau_referent_apres_reconnexion_ecrit": 200,
+  "partant_reconnexion": {
+   "bmartinez": false,
+   "abonnet": false,
+   "jleroux": false
+  },
+  "arrivant_premiere_connexion_recrutement": 202
+ },
+ "nouveau_service_heritage": {
+  "collection": 271,
+  "directrice_voit_le_nouveau_service": 200,
+  "referent_direction_ecrit_dans_le_nouveau_service": 200,
+  "agents_formation_voient": 403
+ }
+}

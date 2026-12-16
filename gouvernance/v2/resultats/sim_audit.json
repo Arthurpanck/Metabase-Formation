@@ -1,0 +1,811 @@
+{
+ "droits_en_surplus": [
+  {
+   "uid": "glopez",
+   "collection": "rh-recrutement/referentiel",
+   "effectif": "write",
+   "voulu": "read"
+  },
+  {
+   "uid": "glopez",
+   "collection": "rh-recrutement/referentiel/Modèles",
+   "effectif": "write",
+   "voulu": "read"
+  },
+  {
+   "uid": "glopez",
+   "collection": "rh-recrutement/referentiel/Questions",
+   "effectif": "write",
+   "voulu": "read"
+  },
+  {
+   "uid": "glopez",
+   "collection": "rh-recrutement/referentiel/Métriques",
+   "effectif": "write",
+   "voulu": "read"
+  }
+ ],
+ "dependances_entre_espaces": [
+  {
+   "carte": 294,
+   "nom": "Analyse abaron (sur brouillon)",
+   "espace": "com-sud/atelier/Questions",
+   "source": 280,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 27
+  },
+  {
+   "carte": 292,
+   "nom": "Analyse abonnet (sur brouillon)",
+   "espace": "com-sud/atelier/Questions",
+   "source": 279,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 27
+  },
+  {
+   "carte": 131,
+   "nom": "Analyse acollet (sur brouillon)",
+   "espace": "rh-formation/atelier/Questions",
+   "source": 102,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 18
+  },
+  {
+   "carte": 248,
+   "nom": "Analyse afournier (sur brouillon)",
+   "espace": "com-nord/atelier/Questions",
+   "source": 237,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 29
+  },
+  {
+   "carte": 322,
+   "nom": "Analyse aparis2 (sur brouillon)",
+   "espace": "com-sud/atelier/Questions",
+   "source": 314,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 27
+  },
+  {
+   "carte": 391,
+   "nom": "Analyse aperrot (sur brouillon)",
+   "espace": "com-nord/atelier/Questions",
+   "source": 385,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 29
+  },
+  {
+   "carte": 177,
+   "nom": "Analyse bmuller (sur brouillon)",
+   "espace": "fin-cg/atelier/Questions",
+   "source": 161,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 14
+  },
+  {
+   "carte": 263,
+   "nom": "Analyse carnaud (sur brouillon)",
+   "espace": "com-nord/atelier/Questions",
+   "source": 243,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 29
+  },
+  {
+   "carte": 122,
+   "nom": "Analyse claurent (sur brouillon)",
+   "espace": "rh-formation/atelier/Questions",
+   "source": 93,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 18
+  },
+  {
+   "carte": 225,
+   "nom": "Analyse cmercier (sur brouillon)",
+   "espace": "com-nord/atelier/Questions",
+   "source": 207,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 29
+  },
+  {
+   "carte": 175,
+   "nom": "Analyse cpetit (sur brouillon)",
+   "espace": "fin-cg/atelier/Questions",
+   "source": 156,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 14
+  },
+  {
+   "carte": 297,
+   "nom": "Analyse crenaud (sur brouillon)",
+   "espace": "com-sud/atelier/Questions",
+   "source": 284,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 27
+  },
+  {
+   "carte": 364,
+   "nom": "Analyse dleroux (sur brouillon)",
+   "espace": "ops-logistique/atelier/Questions",
+   "source": 355,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 22
+  },
+  {
+   "carte": 223,
+   "nom": "Analyse dmuller (sur brouillon)",
+   "espace": "fin-compta/atelier/Questions",
+   "source": 210,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 17
+  },
+  {
+   "carte": 319,
+   "nom": "Analyse dpoirier (sur brouillon)",
+   "espace": "com-sud/atelier/Questions",
+   "source": 305,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 27
+  },
+  {
+   "carte": 317,
+   "nom": "Analyse efaure (sur brouillon)",
+   "espace": "com-sud/atelier/Questions",
+   "source": 300,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 27
+  },
+  {
+   "carte": 275,
+   "nom": "Analyse egauthier (sur brouillon)",
+   "espace": "com-sud/atelier/Questions",
+   "source": 269,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 27
+  },
+  {
+   "carte": 384,
+   "nom": "Analyse fclement (sur brouillon)",
+   "espace": "ops-achats/atelier/Questions",
+   "source": 379,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 11
+  },
+  {
+   "carte": 253,
+   "nom": "Analyse fcousin (sur brouillon)",
+   "espace": "com-nord/atelier/Questions",
+   "source": 239,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 29
+  },
+  {
+   "carte": 129,
+   "nom": "Analyse gclement (sur brouillon)",
+   "espace": "rh-formation/atelier/Questions",
+   "source": 105,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 18
+  },
+  {
+   "carte": 257,
+   "nom": "Analyse gleroux (sur brouillon)",
+   "espace": "com-nord/atelier/Questions",
+   "source": 242,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 29
+  },
+  {
+   "carte": 108,
+   "nom": "Analyse glopez (sur brouillon) (revu par flemaire)",
+   "espace": "rh-recrutement/atelier/Questions",
+   "source": 95,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 15
+  },
+  {
+   "carte": 227,
+   "nom": "Analyse grenaud (sur brouillon)",
+   "espace": "com-nord/atelier/Questions",
+   "source": 222,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 29
+  },
+  {
+   "carte": 265,
+   "nom": "Analyse hcarpentier (sur brouillon)",
+   "espace": "com-nord/atelier/Questions",
+   "source": 252,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 29
+  },
+  {
+   "carte": 214,
+   "nom": "Analyse hhenry (sur brouillon)",
+   "espace": "fin-compta/atelier/Questions",
+   "source": 185,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 17
+  },
+  {
+   "carte": 137,
+   "nom": "Analyse hjacob (sur brouillon)",
+   "espace": "rh-recrutement/atelier/Questions",
+   "source": 132,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 15
+  },
+  {
+   "carte": 389,
+   "nom": "Analyse jroche (sur brouillon)",
+   "espace": "rh-formation/atelier/Questions",
+   "source": 383,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 18
+  },
+  {
+   "carte": 255,
+   "nom": "Analyse jweber (sur brouillon)",
+   "espace": "com-nord/atelier/Questions",
+   "source": 236,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 29
+  },
+  {
+   "carte": 329,
+   "nom": "Analyse kdupuis (sur brouillon)",
+   "espace": "ops-logistique/atelier/Questions",
+   "source": 326,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 22
+  },
+  {
+   "carte": 274,
+   "nom": "Analyse laubert (sur brouillon)",
+   "espace": "com-nord/atelier/Questions",
+   "source": 270,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 29
+  },
+  {
+   "carte": 231,
+   "nom": "Analyse lclement (sur brouillon)",
+   "espace": "com-nord/atelier/Questions",
+   "source": 228,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 29
+  },
+  {
+   "carte": 325,
+   "nom": "Analyse lhenry (sur brouillon)",
+   "espace": "com-sud/atelier/Questions",
+   "source": 324,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 27
+  },
+  {
+   "carte": 307,
+   "nom": "Analyse mbertrand (sur brouillon)",
+   "espace": "com-sud/atelier/Questions",
+   "source": 299,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 27
+  },
+  {
+   "carte": 262,
+   "nom": "Analyse mdurand (sur brouillon)",
+   "espace": "com-nord/atelier/Questions",
+   "source": 245,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 29
+  },
+  {
+   "carte": 150,
+   "nom": "Analyse ndeschamps (sur brouillon)",
+   "espace": "rh-recrutement/atelier/Questions",
+   "source": 134,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 15
+  },
+  {
+   "carte": 296,
+   "nom": "Analyse nlebrun (sur brouillon)",
+   "espace": "com-sud/atelier/Questions",
+   "source": 285,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 27
+  },
+  {
+   "carte": 351,
+   "nom": "Analyse ofaure (sur brouillon)",
+   "espace": "ops-logistique/atelier/Questions",
+   "source": 338,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 22
+  },
+  {
+   "carte": 308,
+   "nom": "Analyse oweber (sur brouillon)",
+   "espace": "com-sud/atelier/Questions",
+   "source": 291,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 27
+  },
+  {
+   "carte": 226,
+   "nom": "Analyse pbrunet (sur brouillon)",
+   "espace": "com-nord/atelier/Questions",
+   "source": 219,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 29
+  },
+  {
+   "carte": 174,
+   "nom": "Analyse pgermain (sur brouillon)",
+   "espace": "fin-cg/atelier/Questions",
+   "source": 152,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 14
+  },
+  {
+   "carte": 206,
+   "nom": "Analyse pmeyer (sur brouillon)",
+   "espace": "fin-cg/atelier/Questions",
+   "source": 190,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 14
+  },
+  {
+   "carte": 213,
+   "nom": "Analyse rnoel (sur brouillon)",
+   "espace": "fin-compta/atelier/Questions",
+   "source": 195,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 17
+  },
+  {
+   "carte": 363,
+   "nom": "Analyse sfleury (sur brouillon)",
+   "espace": "ops-logistique/atelier/Questions",
+   "source": 353,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 22
+  },
+  {
+   "carte": 273,
+   "nom": "Analyse sfournier (sur brouillon)",
+   "espace": "com-nord/atelier/Questions",
+   "source": 267,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 29
+  },
+  {
+   "carte": 320,
+   "nom": "Analyse sgarnier (sur brouillon)",
+   "espace": "com-sud/atelier/Questions",
+   "source": 311,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 27
+  },
+  {
+   "carte": 261,
+   "nom": "Analyse sgerard (sur brouillon)",
+   "espace": "com-nord/atelier/Questions",
+   "source": 238,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 29
+  },
+  {
+   "carte": 168,
+   "nom": "Analyse srolland (sur brouillon)",
+   "espace": "rh-paie/atelier/Questions",
+   "source": 148,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 10
+  },
+  {
+   "carte": 119,
+   "nom": "Analyse trenard (sur brouillon)",
+   "espace": "rh-formation/atelier/Questions",
+   "source": 87,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 18
+  },
+  {
+   "carte": 374,
+   "nom": "Analyse tvidal (sur brouillon)",
+   "espace": "ops-achats/atelier/Questions",
+   "source": 370,
+   "espace_source": "perso",
+   "archivee_source": false,
+   "lecteurs_bloques": 11
+  },
+  {
+   "carte": 409,
+   "nom": "Comptabilité – copie pour la direction",
+   "espace": "fin/Questions",
+   "source": 56,
+   "espace_source": "fin-compta/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 1
+  },
+  {
+   "carte": 79,
+   "nom": "Comptabilité – par journal",
+   "espace": "fin-compta/referentiel/Questions",
+   "source": 56,
+   "espace_source": "fin-compta/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 83,
+   "nom": "Comptabilité – total (version atelier)",
+   "espace": "fin-compta/referentiel/Questions",
+   "source": 50,
+   "espace_source": "fin-compta/atelier/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 67,
+   "nom": "Comptabilité – volume",
+   "espace": "fin-compta/referentiel/Métriques",
+   "source": 56,
+   "espace_source": "fin-compta/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 408,
+   "nom": "Contrôle de gestion – copie pour la direction",
+   "espace": "fin/Questions",
+   "source": 58,
+   "espace_source": "fin-cg/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 1
+  },
+  {
+   "carte": 68,
+   "nom": "Contrôle de gestion – par direction",
+   "espace": "fin-cg/referentiel/Questions",
+   "source": 58,
+   "espace_source": "fin-cg/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 78,
+   "nom": "Contrôle de gestion – total (version atelier)",
+   "espace": "fin-cg/referentiel/Questions",
+   "source": 45,
+   "espace_source": "fin-cg/atelier/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 66,
+   "nom": "Contrôle de gestion – volume",
+   "espace": "fin-cg/referentiel/Métriques",
+   "source": 58,
+   "espace_source": "fin-cg/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 401,
+   "nom": "Direction commerciale – indicateur clé",
+   "espace": "com/Questions",
+   "source": 397,
+   "espace_source": "com/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 400,
+   "nom": "Direction des opérations – indicateur clé",
+   "espace": "ops/Questions",
+   "source": 394,
+   "espace_source": "ops/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 398,
+   "nom": "Direction financière – indicateur clé",
+   "espace": "fin/Questions",
+   "source": 395,
+   "espace_source": "fin/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 399,
+   "nom": "Direction RH – indicateur clé",
+   "espace": "rh/Questions",
+   "source": 396,
+   "espace_source": "rh/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 405,
+   "nom": "Formation – copie pour la direction",
+   "espace": "rh/Questions",
+   "source": 52,
+   "espace_source": "rh-formation/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 1
+  },
+  {
+   "carte": 73,
+   "nom": "Formation – par present",
+   "espace": "rh-formation/referentiel/Questions",
+   "source": 52,
+   "espace_source": "rh-formation/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 76,
+   "nom": "Formation – total (version atelier)",
+   "espace": "rh-formation/referentiel/Questions",
+   "source": 47,
+   "espace_source": "rh-formation/atelier/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 60,
+   "nom": "Formation – volume",
+   "espace": "rh-formation/referentiel/Métriques",
+   "source": 52,
+   "espace_source": "rh-formation/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 412,
+   "nom": "Logistique – copie pour la direction",
+   "espace": "ops/Questions",
+   "source": 53,
+   "espace_source": "ops-logistique/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 1
+  },
+  {
+   "carte": 72,
+   "nom": "Logistique – par entrepot",
+   "espace": "ops-logistique/referentiel/Questions",
+   "source": 53,
+   "espace_source": "ops-logistique/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 77,
+   "nom": "Logistique – total (version atelier)",
+   "espace": "ops-logistique/referentiel/Questions",
+   "source": 44,
+   "espace_source": "ops-logistique/atelier/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 61,
+   "nom": "Logistique – volume",
+   "espace": "ops-logistique/referentiel/Métriques",
+   "source": 53,
+   "espace_source": "ops-logistique/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 43,
+   "nom": "Nombre de directions",
+   "espace": "transverse/Métriques",
+   "source": 42,
+   "espace_source": "transverse/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 407,
+   "nom": "Paie – copie pour la direction",
+   "espace": "rh/Questions",
+   "source": 55,
+   "espace_source": "rh-paie/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 1
+  },
+  {
+   "carte": 70,
+   "nom": "Paie – par direction",
+   "espace": "rh-paie/referentiel/Questions",
+   "source": 55,
+   "espace_source": "rh-paie/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 75,
+   "nom": "Paie – total (version atelier)",
+   "espace": "rh-paie/referentiel/Questions",
+   "source": 46,
+   "espace_source": "rh-paie/atelier/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 64,
+   "nom": "Paie – volume",
+   "espace": "rh-paie/referentiel/Métriques",
+   "source": 55,
+   "espace_source": "rh-paie/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 406,
+   "nom": "Recrutement – copie pour la direction",
+   "espace": "rh/Questions",
+   "source": 54,
+   "espace_source": "rh-recrutement/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 1
+  },
+  {
+   "carte": 74,
+   "nom": "Recrutement – par etape",
+   "espace": "rh-recrutement/referentiel/Questions",
+   "source": 54,
+   "espace_source": "rh-recrutement/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 82,
+   "nom": "Recrutement – total (version atelier)",
+   "espace": "rh-recrutement/referentiel/Questions",
+   "source": 48,
+   "espace_source": "rh-recrutement/atelier/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 65,
+   "nom": "Recrutement – volume",
+   "espace": "rh-recrutement/referentiel/Métriques",
+   "source": 54,
+   "espace_source": "rh-recrutement/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 410,
+   "nom": "Ventes Nord – copie pour la direction",
+   "espace": "com/Questions",
+   "source": 59,
+   "espace_source": "com-nord/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 2
+  },
+  {
+   "carte": 69,
+   "nom": "Ventes Nord – par produit",
+   "espace": "com-nord/referentiel/Questions",
+   "source": 59,
+   "espace_source": "com-nord/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 81,
+   "nom": "Ventes Nord – total (version atelier)",
+   "espace": "com-nord/referentiel/Questions",
+   "source": 51,
+   "espace_source": "com-nord/atelier/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 62,
+   "nom": "Ventes Nord – volume",
+   "espace": "com-nord/referentiel/Métriques",
+   "source": 59,
+   "espace_source": "com-nord/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 411,
+   "nom": "Ventes Sud – copie pour la direction",
+   "espace": "com/Questions",
+   "source": 57,
+   "espace_source": "com-sud/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 2
+  },
+  {
+   "carte": 71,
+   "nom": "Ventes Sud – par produit",
+   "espace": "com-sud/referentiel/Questions",
+   "source": 57,
+   "espace_source": "com-sud/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 80,
+   "nom": "Ventes Sud – total (version atelier)",
+   "espace": "com-sud/referentiel/Questions",
+   "source": 49,
+   "espace_source": "com-sud/atelier/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  },
+  {
+   "carte": 63,
+   "nom": "Ventes Sud – volume",
+   "espace": "com-sud/referentiel/Métriques",
+   "source": 57,
+   "espace_source": "com-sud/referentiel/Modèles",
+   "archivee_source": false,
+   "lecteurs_bloques": 0
+  }
+ ],
+ "volumes": {
+  "Modèles": 24,
+  "Questions": 184,
+  "perso": 160,
+  "Métriques": 9
+ },
+ "nb_cartes": 377
+}

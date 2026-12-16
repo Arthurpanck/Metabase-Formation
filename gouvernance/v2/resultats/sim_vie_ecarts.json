@@ -1,0 +1,82 @@
+[
+ {
+  "phase": "vie",
+  "uid": "abertin",
+  "action": "créer question",
+  "cible": "rh/Questions « Formation – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "vie",
+  "uid": "abertin",
+  "action": "créer question",
+  "cible": "rh/Questions « Recrutement – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "vie",
+  "uid": "abertin",
+  "action": "créer question",
+  "cible": "rh/Questions « Paie – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "vie",
+  "uid": "lchevalier",
+  "action": "créer question",
+  "cible": "fin/Questions « Contrôle de gestion – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "vie",
+  "uid": "lchevalier",
+  "action": "créer question",
+  "cible": "fin/Questions « Comptabilité – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "vie",
+  "uid": "sgirard",
+  "action": "créer question",
+  "cible": "com/Questions « Ventes Nord – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "vie",
+  "uid": "sgirard",
+  "action": "créer question",
+  "cible": "com/Questions « Ventes Sud – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ },
+ {
+  "phase": "vie",
+  "uid": "aperrot",
+  "action": "créer question",
+  "cible": "ops/Questions « Logistique – sur la table »",
+  "attendu": "autorisé",
+  "obtenu": 403,
+  "detail": "Vous ne pouvez pas enregistrer cette Question car vous n’avez pas les autorisations pour exécuter sa requête.",
+  "ecart": "BLOCAGE (refusé alors que la matrice l'autorise)"
+ }
+]

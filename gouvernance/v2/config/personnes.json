@@ -1,0 +1,1893 @@
+{
+ "personnes": {
+  "hroux": {
+   "nom": "Hélène Roux",
+   "titre": "Directeur·rice – Direction RH",
+   "direction": "rh",
+   "service": null,
+   "roles": [
+    "directeur:rh",
+    "agent:rh-formation"
+   ],
+   "multi": "la directrice RH est restée dans le groupe de son ancien service"
+  },
+  "abertin": {
+   "nom": "Antoine Bertin",
+   "titre": "Référent·e data de direction – Direction RH",
+   "direction": "rh",
+   "service": null,
+   "roles": [
+    "ref_dir:rh"
+   ]
+  },
+  "fmoreau": {
+   "nom": "Fanny Moreau",
+   "titre": "Référent·e data – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation",
+    "ref_svc:rh-formation"
+   ]
+  },
+  "cdumas": {
+   "nom": "Camille Dumas",
+   "titre": "Agent·e – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation"
+   ]
+  },
+  "ymartel": {
+   "nom": "Yanis Martel",
+   "titre": "Agent·e – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation"
+   ]
+  },
+  "claurent": {
+   "nom": "Capucine Laurent",
+   "titre": "Agent·e – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation"
+   ]
+  },
+  "rroger": {
+   "nom": "Romane Roger",
+   "titre": "Agent·e – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation"
+   ]
+  },
+  "bgerard": {
+   "nom": "Bérénice Gérard",
+   "titre": "Agent·e – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation"
+   ]
+  },
+  "yvasseur": {
+   "nom": "Yohan Vasseur",
+   "titre": "Agent·e – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation"
+   ]
+  },
+  "mweber": {
+   "nom": "Margaux Weber",
+   "titre": "Agent·e – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation"
+   ]
+  },
+  "trenard": {
+   "nom": "Théo Renard",
+   "titre": "Agent·e – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation"
+   ]
+  },
+  "yolivier": {
+   "nom": "Yasmine Olivier",
+   "titre": "Agent·e – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation"
+   ]
+  },
+  "earnaud": {
+   "nom": "Étienne Arnaud",
+   "titre": "Agent·e – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation"
+   ]
+  },
+  "acollet": {
+   "nom": "Aurélien Collet",
+   "titre": "Agent·e – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation"
+   ]
+  },
+  "gclement": {
+   "nom": "Guillaume Clément",
+   "titre": "Agent·e – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation"
+   ]
+  },
+  "naubert": {
+   "nom": "Nathan Aubert",
+   "titre": "Agent·e – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation"
+   ]
+  },
+  "qlaurent": {
+   "nom": "Quentin Laurent",
+   "titre": "Agent·e – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation"
+   ]
+  },
+  "emeunier": {
+   "nom": "Élodie Meunier",
+   "titre": "Agent·e – Formation",
+   "direction": "rh",
+   "service": "formation",
+   "roles": [
+    "agent:rh-formation"
+   ]
+  },
+  "nperrin": {
+   "nom": "Nadia Perrin",
+   "titre": "Référent·e data – Recrutement",
+   "direction": "rh",
+   "service": "recrutement",
+   "roles": [
+    "agent:rh-recrutement",
+    "ref_svc:rh-recrutement"
+   ]
+  },
+  "glopez": {
+   "nom": "Gaël Lopez",
+   "titre": "Agent·e – Recrutement",
+   "direction": "rh",
+   "service": "recrutement",
+   "roles": [
+    "agent:rh-recrutement"
+   ]
+  },
+  "flemaire": {
+   "nom": "Florence Lemaire",
+   "titre": "Agent·e – Recrutement",
+   "direction": "rh",
+   "service": "recrutement",
+   "roles": [
+    "agent:rh-recrutement"
+   ]
+  },
+  "lmarie": {
+   "nom": "Laëtitia Marie",
+   "titre": "Agent·e – Recrutement",
+   "direction": "rh",
+   "service": "recrutement",
+   "roles": [
+    "agent:rh-recrutement"
+   ]
+  },
+  "scaron": {
+   "nom": "Sacha Caron",
+   "titre": "Agent·e – Recrutement",
+   "direction": "rh",
+   "service": "recrutement",
+   "roles": [
+    "agent:rh-recrutement"
+   ]
+  },
+  "jcharpentier": {
+   "nom": "Juliette Charpentier",
+   "titre": "Agent·e – Recrutement",
+   "direction": "rh",
+   "service": "recrutement",
+   "roles": [
+    "agent:rh-recrutement"
+   ]
+  },
+  "troy": {
+   "nom": "Tristan Roy",
+   "titre": "Agent·e – Recrutement",
+   "direction": "rh",
+   "service": "recrutement",
+   "roles": [
+    "agent:rh-recrutement"
+   ]
+  },
+  "hjacob": {
+   "nom": "Hugo Jacob",
+   "titre": "Agent·e – Recrutement",
+   "direction": "rh",
+   "service": "recrutement",
+   "roles": [
+    "agent:rh-recrutement"
+   ]
+  },
+  "ndeschamps": {
+   "nom": "Noémie Deschamps",
+   "titre": "Agent·e – Recrutement",
+   "direction": "rh",
+   "service": "recrutement",
+   "roles": [
+    "agent:rh-recrutement"
+   ]
+  },
+  "vlambert": {
+   "nom": "Valérie Lambert",
+   "titre": "Agent·e – Recrutement",
+   "direction": "rh",
+   "service": "recrutement",
+   "roles": [
+    "agent:rh-recrutement"
+   ]
+  },
+  "amarchand": {
+   "nom": "Alexis Marchand",
+   "titre": "Agent·e – Recrutement",
+   "direction": "rh",
+   "service": "recrutement",
+   "roles": [
+    "agent:rh-recrutement"
+   ]
+  },
+  "lpicard": {
+   "nom": "Léa Picard",
+   "titre": "Agent·e – Recrutement",
+   "direction": "rh",
+   "service": "recrutement",
+   "roles": [
+    "agent:rh-recrutement"
+   ]
+  },
+  "mcharpentier": {
+   "nom": "Mathis Charpentier",
+   "titre": "Agent·e – Recrutement",
+   "direction": "rh",
+   "service": "recrutement",
+   "roles": [
+    "agent:rh-recrutement"
+   ]
+  },
+  "rgarnier": {
+   "nom": "Rémi Garnier",
+   "titre": "Référent·e data – Paie",
+   "direction": "rh",
+   "service": "paie",
+   "roles": [
+    "agent:rh-paie",
+    "ref_svc:rh-paie"
+   ]
+  },
+  "msimon": {
+   "nom": "Manon Simon",
+   "titre": "Agent·e – Paie",
+   "direction": "rh",
+   "service": "paie",
+   "roles": [
+    "agent:rh-paie"
+   ]
+  },
+  "rcollet": {
+   "nom": "Raphaël Collet",
+   "titre": "Agent·e – Paie",
+   "direction": "rh",
+   "service": "paie",
+   "roles": [
+    "agent:rh-paie"
+   ]
+  },
+  "mriviere": {
+   "nom": "Mathis Riviere",
+   "titre": "Agent·e – Paie",
+   "direction": "rh",
+   "service": "paie",
+   "roles": [
+    "agent:rh-paie"
+   ]
+  },
+  "yrenard": {
+   "nom": "Yohan Renard",
+   "titre": "Agent·e – Paie",
+   "direction": "rh",
+   "service": "paie",
+   "roles": [
+    "agent:rh-paie"
+   ]
+  },
+  "lrousseau": {
+   "nom": "Lucie Rousseau",
+   "titre": "Agent·e – Paie",
+   "direction": "rh",
+   "service": "paie",
+   "roles": [
+    "agent:rh-paie"
+   ]
+  },
+  "fmoulin": {
+   "nom": "Florian Moulin",
+   "titre": "Agent·e – Paie",
+   "direction": "rh",
+   "service": "paie",
+   "roles": [
+    "agent:rh-paie"
+   ]
+  },
+  "vpoirier": {
+   "nom": "Valentin Poirier",
+   "titre": "Agent·e – Paie",
+   "direction": "rh",
+   "service": "paie",
+   "roles": [
+    "agent:rh-paie"
+   ]
+  },
+  "srolland": {
+   "nom": "Sacha Rolland",
+   "titre": "Agent·e – Paie",
+   "direction": "rh",
+   "service": "paie",
+   "roles": [
+    "agent:rh-paie"
+   ]
+  },
+  "pdurand": {
+   "nom": "Pierre Durand",
+   "titre": "Directeur·rice – Direction financière",
+   "direction": "fin",
+   "service": null,
+   "roles": [
+    "directeur:fin"
+   ]
+  },
+  "lchevalier": {
+   "nom": "Laure Chevalier",
+   "titre": "Référent·e data de direction – Direction financière",
+   "direction": "fin",
+   "service": null,
+   "roles": [
+    "ref_dir:fin"
+   ]
+  },
+  "ivial": {
+   "nom": "Inès Vial",
+   "titre": "Référent·e data – Contrôle de gestion",
+   "direction": "fin",
+   "service": "cg",
+   "roles": [
+    "agent:fin-cg",
+    "ref_svc:fin-cg"
+   ]
+  },
+  "aweber": {
+   "nom": "Alexis Weber",
+   "titre": "Agent·e – Contrôle de gestion",
+   "direction": "fin",
+   "service": "cg",
+   "roles": [
+    "agent:fin-cg"
+   ]
+  },
+  "edavid": {
+   "nom": "Enzo David",
+   "titre": "Agent·e – Contrôle de gestion",
+   "direction": "fin",
+   "service": "cg",
+   "roles": [
+    "agent:fin-cg"
+   ]
+  },
+  "arolland": {
+   "nom": "André Rolland",
+   "titre": "Agent·e – Contrôle de gestion",
+   "direction": "fin",
+   "service": "cg",
+   "roles": [
+    "agent:fin-cg"
+   ]
+  },
+  "bmuller": {
+   "nom": "Bérénice Muller",
+   "titre": "Agent·e – Contrôle de gestion",
+   "direction": "fin",
+   "service": "cg",
+   "roles": [
+    "agent:fin-cg"
+   ]
+  },
+  "pdeschamps": {
+   "nom": "Pascal Deschamps",
+   "titre": "Agent·e – Contrôle de gestion",
+   "direction": "fin",
+   "service": "cg",
+   "roles": [
+    "agent:fin-cg"
+   ]
+  },
+  "pgermain": {
+   "nom": "Pauline Germain",
+   "titre": "Agent·e – Contrôle de gestion",
+   "direction": "fin",
+   "service": "cg",
+   "roles": [
+    "agent:fin-cg"
+   ]
+  },
+  "cpetit": {
+   "nom": "Capucine Petit",
+   "titre": "Agent·e – Contrôle de gestion",
+   "direction": "fin",
+   "service": "cg",
+   "roles": [
+    "agent:fin-cg"
+   ]
+  },
+  "pschmitt": {
+   "nom": "Pascal Schmitt",
+   "titre": "Agent·e – Contrôle de gestion",
+   "direction": "fin",
+   "service": "cg",
+   "roles": [
+    "agent:fin-cg"
+   ]
+  },
+  "fvasseur": {
+   "nom": "Florence Vasseur",
+   "titre": "Agent·e – Contrôle de gestion",
+   "direction": "fin",
+   "service": "cg",
+   "roles": [
+    "agent:fin-cg"
+   ]
+  },
+  "mlambert": {
+   "nom": "Manon Lambert",
+   "titre": "Agent·e – Contrôle de gestion",
+   "direction": "fin",
+   "service": "cg",
+   "roles": [
+    "agent:fin-cg"
+   ]
+  },
+  "triviere": {
+   "nom": "Théo Riviere",
+   "titre": "Agent·e – Contrôle de gestion",
+   "direction": "fin",
+   "service": "cg",
+   "roles": [
+    "agent:fin-cg"
+   ]
+  },
+  "pmeyer": {
+   "nom": "Pauline Meyer",
+   "titre": "Agent·e – Contrôle de gestion",
+   "direction": "fin",
+   "service": "cg",
+   "roles": [
+    "agent:fin-cg"
+   ]
+  },
+  "tbrun": {
+   "nom": "Thomas Brun",
+   "titre": "Référent·e data – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta",
+    "ref_svc:fin-compta"
+   ]
+  },
+  "mfournier": {
+   "nom": "Maxime Fournier",
+   "titre": "Agent·e – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta"
+   ]
+  },
+  "hhenry": {
+   "nom": "Hugo Henry",
+   "titre": "Agent·e – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta"
+   ]
+  },
+  "abertrand": {
+   "nom": "Agathe Bertrand",
+   "titre": "Agent·e – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta"
+   ]
+  },
+  "cpetit2": {
+   "nom": "Coralie Petit",
+   "titre": "Agent·e – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta"
+   ]
+  },
+  "srenard": {
+   "nom": "Samuel Renard",
+   "titre": "Agent·e – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta"
+   ]
+  },
+  "lfournier2": {
+   "nom": "Léa Fournier",
+   "titre": "Agent·e – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta"
+   ]
+  },
+  "frenard": {
+   "nom": "Florian Renard",
+   "titre": "Agent·e – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta"
+   ]
+  },
+  "oroger": {
+   "nom": "Océane Roger",
+   "titre": "Agent·e – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta"
+   ]
+  },
+  "rnoel": {
+   "nom": "Raphaël Noël",
+   "titre": "Agent·e – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta"
+   ]
+  },
+  "tbertrand": {
+   "nom": "Tristan Bertrand",
+   "titre": "Agent·e – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta"
+   ]
+  },
+  "hlaurent": {
+   "nom": "Hugo Laurent",
+   "titre": "Agent·e – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta"
+   ]
+  },
+  "nclement": {
+   "nom": "Noémie Clément",
+   "titre": "Agent·e – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta"
+   ]
+  },
+  "mroger": {
+   "nom": "Mélanie Roger",
+   "titre": "Agent·e – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta"
+   ]
+  },
+  "fparis": {
+   "nom": "Florian Paris",
+   "titre": "Agent·e – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta"
+   ]
+  },
+  "dmuller": {
+   "nom": "Diane Muller",
+   "titre": "Agent·e – Comptabilité",
+   "direction": "fin",
+   "service": "compta",
+   "roles": [
+    "agent:fin-compta"
+   ]
+  },
+  "mrobin": {
+   "nom": "Mathilde Robin",
+   "titre": "Directeur·rice – Direction commerciale",
+   "direction": "com",
+   "service": null,
+   "roles": [
+    "directeur:com"
+   ]
+  },
+  "oleclerc": {
+   "nom": "Olivier Leclerc",
+   "titre": "Directeur·rice – Direction commerciale",
+   "direction": "com",
+   "service": null,
+   "roles": [
+    "directeur:com"
+   ]
+  },
+  "sgirard": {
+   "nom": "Stéphane Girard",
+   "titre": "Référent·e data de direction – Direction commerciale",
+   "direction": "com",
+   "service": null,
+   "roles": [
+    "ref_dir:com"
+   ]
+  },
+  "cmercier": {
+   "nom": "Chloé Mercier",
+   "titre": "Référent·e data – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord",
+    "ref_svc:com-nord"
+   ]
+  },
+  "bfaure": {
+   "nom": "Bastien Faure",
+   "titre": "Référent·e data – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord",
+    "ref_svc:com-nord"
+   ]
+  },
+  "pbrunet": {
+   "nom": "Pauline Brunet",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "grenaud": {
+   "nom": "Gabriel Renaud",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "lclement": {
+   "nom": "Léo Clément",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "dmichel": {
+   "nom": "Dylan Michel",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "cparis": {
+   "nom": "Clément Paris",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "acharpentier": {
+   "nom": "Agathe Charpentier",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "aparis": {
+   "nom": "Adam Paris",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "vschmitt": {
+   "nom": "Vincent Schmitt",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "afournier": {
+   "nom": "Aurélien Fournier",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "fcousin": {
+   "nom": "Fabien Cousin",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "aschmitt": {
+   "nom": "Anaïs Schmitt",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "gleroux": {
+   "nom": "Gabriel Leroux",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "carnaud": {
+   "nom": "Coralie Arnaud",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "jweber": {
+   "nom": "Jade Weber",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "qdenis": {
+   "nom": "Quentin Denis",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "sgerard": {
+   "nom": "Sylvie Gérard",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "pdavid": {
+   "nom": "Pascal David",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "yriviere": {
+   "nom": "Yohan Riviere",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "hcarpentier": {
+   "nom": "Hugo Carpentier",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "mdurand": {
+   "nom": "Margaux Durand",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "clambert": {
+   "nom": "Charlotte Lambert",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "rmichel": {
+   "nom": "Romane Michel",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "ldumont": {
+   "nom": "Louis Dumont",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "sfournier": {
+   "nom": "Samuel Fournier",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "laubert": {
+   "nom": "Lina Aubert",
+   "titre": "Agent·e – Ventes Nord",
+   "direction": "com",
+   "service": "nord",
+   "roles": [
+    "agent:com-nord"
+   ]
+  },
+  "egauthier": {
+   "nom": "Emma Gauthier",
+   "titre": "Référent·e data – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud",
+    "ref_svc:com-sud"
+   ]
+  },
+  "bmartinez": {
+   "nom": "Bérénice Martinez",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "abonnet": {
+   "nom": "Audrey Bonnet",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "jleroux": {
+   "nom": "Justine Leroux",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "abaron": {
+   "nom": "Alexis Baron",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "spierre": {
+   "nom": "Sacha Pierre",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "jlacroix": {
+   "nom": "Jérôme Lacroix",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "nlebrun": {
+   "nom": "Nathan Lebrun",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "crenaud": {
+   "nom": "Capucine Renaud",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "oweber": {
+   "nom": "Océane Weber",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "ddumont": {
+   "nom": "Delphine Dumont",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "yrolland": {
+   "nom": "Yasmine Rolland",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "enoel": {
+   "nom": "Élodie Noël",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "jpetit2": {
+   "nom": "Juliette Petit",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "ygermain": {
+   "nom": "Yohan Germain",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "asimon": {
+   "nom": "Arthur Simon",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "mbertrand": {
+   "nom": "Manon Bertrand",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "efaure": {
+   "nom": "Éloïse Faure",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "aschmitt2": {
+   "nom": "Anaïs Schmitt",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "aparis2": {
+   "nom": "André Paris",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "dpoirier": {
+   "nom": "Dylan Poirier",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "adavid": {
+   "nom": "Alice David",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "sgarnier": {
+   "nom": "Sandrine Garnier",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "sdenis": {
+   "nom": "Samuel Denis",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "dfleury": {
+   "nom": "Damien Fleury",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "lhenry": {
+   "nom": "Louis Henry",
+   "titre": "Agent·e – Ventes Sud",
+   "direction": "com",
+   "service": "sud",
+   "roles": [
+    "agent:com-sud"
+   ]
+  },
+  "vmasson": {
+   "nom": "Victor Masson",
+   "titre": "Directeur·rice – Direction des opérations",
+   "direction": "ops",
+   "service": null,
+   "roles": [
+    "directeur:ops"
+   ]
+  },
+  "kdupuis": {
+   "nom": "Kevin Dupuis",
+   "titre": "Référent·e data – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique",
+    "ref_svc:ops-logistique"
+   ]
+  },
+  "mroy": {
+   "nom": "Mathis Roy",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "mcarpentier": {
+   "nom": "Margaux Carpentier",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "llambert": {
+   "nom": "Louis Lambert",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "dlemaire": {
+   "nom": "Diane Lemaire",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "dguillot": {
+   "nom": "Denis Guillot",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "orenaud": {
+   "nom": "Océane Renaud",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "mjacob": {
+   "nom": "Margaux Jacob",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "ofaure": {
+   "nom": "Océane Faure",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "jrolland": {
+   "nom": "Jérôme Rolland",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "polivier": {
+   "nom": "Pauline Olivier",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "crousseau": {
+   "nom": "Capucine Rousseau",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "shuet": {
+   "nom": "Sandrine Huet",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "bgarnier": {
+   "nom": "Benoît Garnier",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "earnaud2": {
+   "nom": "Estelle Arnaud",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "bpetit": {
+   "nom": "Baptiste Petit",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "jmichel": {
+   "nom": "Joseph Michel",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "sfleury": {
+   "nom": "Sylvie Fleury",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "aleroux": {
+   "nom": "Alexis Leroux",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "dleroux": {
+   "nom": "Damien Leroux",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "tweber": {
+   "nom": "Tristan Weber",
+   "titre": "Agent·e – Logistique",
+   "direction": "ops",
+   "service": "logistique",
+   "roles": [
+    "agent:ops-logistique"
+   ]
+  },
+  "sgarnier2": {
+   "nom": "Simon Garnier",
+   "titre": "Agent·e – Achats",
+   "direction": "ops",
+   "service": "achats",
+   "roles": [
+    "agent:ops-achats"
+   ]
+  },
+  "chuet": {
+   "nom": "Camille Huet",
+   "titre": "Agent·e – Achats",
+   "direction": "ops",
+   "service": "achats",
+   "roles": [
+    "agent:ops-achats"
+   ]
+  },
+  "tvidal": {
+   "nom": "Tristan Vidal",
+   "titre": "Agent·e – Achats",
+   "direction": "ops",
+   "service": "achats",
+   "roles": [
+    "agent:ops-achats"
+   ]
+  },
+  "evidal": {
+   "nom": "Émile Vidal",
+   "titre": "Agent·e – Achats",
+   "direction": "ops",
+   "service": "achats",
+   "roles": [
+    "agent:ops-achats"
+   ]
+  },
+  "hvidal": {
+   "nom": "Hugo Vidal",
+   "titre": "Agent·e – Achats",
+   "direction": "ops",
+   "service": "achats",
+   "roles": [
+    "agent:ops-achats"
+   ]
+  },
+  "gvasseur": {
+   "nom": "Gabriel Vasseur",
+   "titre": "Agent·e – Achats",
+   "direction": "ops",
+   "service": "achats",
+   "roles": [
+    "agent:ops-achats"
+   ]
+  },
+  "cclement": {
+   "nom": "Cédric Clément",
+   "titre": "Agent·e – Achats",
+   "direction": "ops",
+   "service": "achats",
+   "roles": [
+    "agent:ops-achats"
+   ]
+  },
+  "fclement": {
+   "nom": "Florian Clément",
+   "titre": "Agent·e – Achats",
+   "direction": "ops",
+   "service": "achats",
+   "roles": [
+    "agent:ops-achats"
+   ]
+  },
+  "mfabre": {
+   "nom": "Maxime Fabre",
+   "titre": "Agent·e – Achats",
+   "direction": "ops",
+   "service": "achats",
+   "roles": [
+    "agent:ops-achats"
+   ]
+  },
+  "bbouvier": {
+   "nom": "Bérénice Bouvier",
+   "titre": "Agent·e – Achats",
+   "direction": "ops",
+   "service": "achats",
+   "roles": [
+    "agent:ops-achats"
+   ]
+  },
+  "skahn": {
+   "nom": "Sarah Kahn",
+   "titre": "Équipe data – données de référence transversales",
+   "direction": null,
+   "service": null,
+   "roles": [
+    "data"
+   ]
+  },
+  "wbenoit": {
+   "nom": "William Benoit",
+   "titre": "Équipe data – données de référence transversales",
+   "direction": null,
+   "service": null,
+   "roles": [
+    "data"
+   ]
+  },
+  "zhamel": {
+   "nom": "Zoé Hamel",
+   "titre": "Équipe data – données de référence transversales",
+   "direction": null,
+   "service": null,
+   "roles": [
+    "data"
+   ]
+  },
+  "jroche": {
+   "nom": "Julie Roche",
+   "titre": "Multi-rôles : mutation en cours de Formation vers Recrutement",
+   "direction": null,
+   "service": null,
+   "roles": [
+    "agent:rh-formation",
+    "agent:rh-recrutement"
+   ],
+   "multi": "mutation en cours de Formation vers Recrutement"
+  },
+  "aperrot": {
+   "nom": "Arnaud Perrot",
+   "titre": "Multi-rôles : commercial Nord qui assure l'intérim de référent data Opérations",
+   "direction": null,
+   "service": null,
+   "roles": [
+    "agent:com-nord",
+    "ref_dir:ops"
+   ],
+   "multi": "commercial Nord qui assure l'intérim de référent data Opérations"
+  }
+ },
+ "groupes": {
+  "directeurs-rh": [
+   "hroux"
+  ],
+  "ref-data-dir-rh": [
+   "abertin"
+  ],
+  "ref-data-svc-rh-formation": [
+   "fmoreau"
+  ],
+  "svc-rh-formation": [
+   "fmoreau",
+   "cdumas",
+   "ymartel",
+   "claurent",
+   "rroger",
+   "bgerard",
+   "yvasseur",
+   "mweber",
+   "trenard",
+   "yolivier",
+   "earnaud",
+   "acollet",
+   "gclement",
+   "naubert",
+   "qlaurent",
+   "emeunier",
+   "jroche",
+   "hroux"
+  ],
+  "ref-data-svc-rh-recrutement": [
+   "nperrin"
+  ],
+  "svc-rh-recrutement": [
+   "nperrin",
+   "glopez",
+   "flemaire",
+   "lmarie",
+   "scaron",
+   "jcharpentier",
+   "troy",
+   "hjacob",
+   "ndeschamps",
+   "vlambert",
+   "amarchand",
+   "lpicard",
+   "mcharpentier",
+   "jroche"
+  ],
+  "ref-data-svc-rh-paie": [
+   "rgarnier"
+  ],
+  "svc-rh-paie": [
+   "rgarnier",
+   "msimon",
+   "rcollet",
+   "mriviere",
+   "yrenard",
+   "lrousseau",
+   "fmoulin",
+   "vpoirier",
+   "srolland"
+  ],
+  "directeurs-fin": [
+   "pdurand"
+  ],
+  "ref-data-dir-fin": [
+   "lchevalier"
+  ],
+  "ref-data-svc-fin-cg": [
+   "ivial"
+  ],
+  "svc-fin-cg": [
+   "ivial",
+   "aweber",
+   "edavid",
+   "arolland",
+   "bmuller",
+   "pdeschamps",
+   "pgermain",
+   "cpetit",
+   "pschmitt",
+   "fvasseur",
+   "mlambert",
+   "triviere",
+   "pmeyer"
+  ],
+  "ref-data-svc-fin-compta": [
+   "tbrun"
+  ],
+  "svc-fin-compta": [
+   "tbrun",
+   "mfournier",
+   "hhenry",
+   "abertrand",
+   "cpetit2",
+   "srenard",
+   "lfournier2",
+   "frenard",
+   "oroger",
+   "rnoel",
+   "tbertrand",
+   "hlaurent",
+   "nclement",
+   "mroger",
+   "fparis",
+   "dmuller"
+  ],
+  "directeurs-com": [
+   "mrobin",
+   "oleclerc"
+  ],
+  "ref-data-dir-com": [
+   "sgirard"
+  ],
+  "ref-data-svc-com-nord": [
+   "cmercier",
+   "bfaure"
+  ],
+  "svc-com-nord": [
+   "cmercier",
+   "bfaure",
+   "pbrunet",
+   "grenaud",
+   "lclement",
+   "dmichel",
+   "cparis",
+   "acharpentier",
+   "aparis",
+   "vschmitt",
+   "afournier",
+   "fcousin",
+   "aschmitt",
+   "gleroux",
+   "carnaud",
+   "jweber",
+   "qdenis",
+   "sgerard",
+   "pdavid",
+   "yriviere",
+   "hcarpentier",
+   "mdurand",
+   "clambert",
+   "rmichel",
+   "ldumont",
+   "sfournier",
+   "laubert",
+   "aperrot"
+  ],
+  "ref-data-svc-com-sud": [
+   "egauthier"
+  ],
+  "svc-com-sud": [
+   "egauthier",
+   "bmartinez",
+   "abonnet",
+   "jleroux",
+   "abaron",
+   "spierre",
+   "jlacroix",
+   "nlebrun",
+   "crenaud",
+   "oweber",
+   "ddumont",
+   "yrolland",
+   "enoel",
+   "jpetit2",
+   "ygermain",
+   "asimon",
+   "mbertrand",
+   "efaure",
+   "aschmitt2",
+   "aparis2",
+   "dpoirier",
+   "adavid",
+   "sgarnier",
+   "sdenis",
+   "dfleury",
+   "lhenry"
+  ],
+  "directeurs-ops": [
+   "vmasson"
+  ],
+  "ref-data-dir-ops": [
+   "aperrot"
+  ],
+  "ref-data-svc-ops-logistique": [
+   "kdupuis"
+  ],
+  "svc-ops-logistique": [
+   "kdupuis",
+   "mroy",
+   "mcarpentier",
+   "llambert",
+   "dlemaire",
+   "dguillot",
+   "orenaud",
+   "mjacob",
+   "ofaure",
+   "jrolland",
+   "polivier",
+   "crousseau",
+   "shuet",
+   "bgarnier",
+   "earnaud2",
+   "bpetit",
+   "jmichel",
+   "sfleury",
+   "aleroux",
+   "dleroux",
+   "tweber"
+  ],
+  "ref-data-svc-ops-achats": [],
+  "svc-ops-achats": [
+   "sgarnier2",
+   "chuet",
+   "tvidal",
+   "evidal",
+   "hvidal",
+   "gvasseur",
+   "cclement",
+   "fclement",
+   "mfabre",
+   "bbouvier"
+  ],
+  "equipe-data": [
+   "skahn",
+   "wbenoit",
+   "zhamel"
+  ],
+  "rattachement-dir-rh": [
+   "hroux",
+   "abertin",
+   "fmoreau",
+   "cdumas",
+   "ymartel",
+   "claurent",
+   "rroger",
+   "bgerard",
+   "yvasseur",
+   "mweber",
+   "trenard",
+   "yolivier",
+   "earnaud",
+   "acollet",
+   "gclement",
+   "naubert",
+   "qlaurent",
+   "emeunier",
+   "nperrin",
+   "glopez",
+   "flemaire",
+   "lmarie",
+   "scaron",
+   "jcharpentier",
+   "troy",
+   "hjacob",
+   "ndeschamps",
+   "vlambert",
+   "amarchand",
+   "lpicard",
+   "mcharpentier",
+   "rgarnier",
+   "msimon",
+   "rcollet",
+   "mriviere",
+   "yrenard",
+   "lrousseau",
+   "fmoulin",
+   "vpoirier",
+   "srolland"
+  ],
+  "rattachement-dir-fin": [
+   "pdurand",
+   "lchevalier",
+   "ivial",
+   "aweber",
+   "edavid",
+   "arolland",
+   "bmuller",
+   "pdeschamps",
+   "pgermain",
+   "cpetit",
+   "pschmitt",
+   "fvasseur",
+   "mlambert",
+   "triviere",
+   "pmeyer",
+   "tbrun",
+   "mfournier",
+   "hhenry",
+   "abertrand",
+   "cpetit2",
+   "srenard",
+   "lfournier2",
+   "frenard",
+   "oroger",
+   "rnoel",
+   "tbertrand",
+   "hlaurent",
+   "nclement",
+   "mroger",
+   "fparis",
+   "dmuller"
+  ],
+  "rattachement-dir-com": [
+   "mrobin",
+   "oleclerc",
+   "sgirard",
+   "cmercier",
+   "bfaure",
+   "pbrunet",
+   "grenaud",
+   "lclement",
+   "dmichel",
+   "cparis",
+   "acharpentier",
+   "aparis",
+   "vschmitt",
+   "afournier",
+   "fcousin",
+   "aschmitt",
+   "gleroux",
+   "carnaud",
+   "jweber",
+   "qdenis",
+   "sgerard",
+   "pdavid",
+   "yriviere",
+   "hcarpentier",
+   "mdurand",
+   "clambert",
+   "rmichel",
+   "ldumont",
+   "sfournier",
+   "laubert",
+   "egauthier",
+   "bmartinez",
+   "abonnet",
+   "jleroux",
+   "abaron",
+   "spierre",
+   "jlacroix",
+   "nlebrun",
+   "crenaud",
+   "oweber",
+   "ddumont",
+   "yrolland",
+   "enoel",
+   "jpetit2",
+   "ygermain",
+   "asimon",
+   "mbertrand",
+   "efaure",
+   "aschmitt2",
+   "aparis2",
+   "dpoirier",
+   "adavid",
+   "sgarnier",
+   "sdenis",
+   "dfleury",
+   "lhenry"
+  ],
+  "rattachement-dir-ops": [
+   "vmasson",
+   "kdupuis",
+   "mroy",
+   "mcarpentier",
+   "llambert",
+   "dlemaire",
+   "dguillot",
+   "orenaud",
+   "mjacob",
+   "ofaure",
+   "jrolland",
+   "polivier",
+   "crousseau",
+   "shuet",
+   "bgarnier",
+   "earnaud2",
+   "bpetit",
+   "jmichel",
+   "sfleury",
+   "aleroux",
+   "dleroux",
+   "tweber",
+   "sgarnier2",
+   "chuet",
+   "tvidal",
+   "evidal",
+   "hvidal",
+   "gvasseur",
+   "cclement",
+   "fclement",
+   "mfabre",
+   "bbouvier"
+  ]
+ }
+}
