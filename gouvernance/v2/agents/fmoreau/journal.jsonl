@@ -90,3 +90,7 @@
 {"t": "15:05:39", "user": "fmoreau", "cmd": "archive", "args": ["card", "2429"], "status": 200, "summary": "ok"}
 {"t": "15:05:40", "user": "fmoreau", "cmd": "dup", "args": ["52", "15", "Formation – données (travail)"], "status": 200, "summary": "{\"card_id\": 2534, \"collection_id\": 15}"}
 {"t": "15:05:40", "user": "fmoreau", "cmd": "items", "args": ["15"], "status": 200, "summary": "[\"dataset 2534 « Formation – données (travail) » (par fmoreau@altair.local)\", \"dataset 47 « [Travail] Formation – données » (par cdumas@altair.local)\"]"}
+{"t": "15:05:50", "user": "fmoreau", "cmd": "items", "args": ["18"], "status": 200, "summary": "[\"dashboard 3 « Formation – suivi » (par fmoreau@altair.local)\", \"collection 21 « Métriques »\", \"collection 19 « Modèles »\", \"collection 20 « Questions »\"]"}
+{"t": "15:05:50", "user": "fmoreau", "cmd": "items", "args": ["20"], "status": 200, "summary": "[\"card 73 « Formation – par present » (par fmoreau@altair.local)\", \"card 2022 « Formation – total » (par fmoreau@altair.local)\"]"}
+{"t": "15:05:50", "user": "fmoreau", "cmd": "items", "args": ["21"], "status": 200, "summary": "[\"metric 60 « Formation – volume » (par fmoreau@altair.local)\"]"}
+{"t": "15:05:50", "user": "fmoreau", "cmd": "catalogue", "args": [], "status": 404, "summary": "catalogue introuvable"}

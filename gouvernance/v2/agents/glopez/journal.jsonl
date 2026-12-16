@@ -109,3 +109,7 @@
 {"t": "15:05:45", "user": "glopez", "cmd": "items", "args": ["43"], "status": 403, "summary": "Vous n’avez pas les autorisations pour faire ça."}
 {"t": "15:05:45", "user": "glopez", "cmd": "items", "args": ["44"], "status": 403, "summary": "Vous n’avez pas les autorisations pour faire ça."}
 {"t": "15:05:45", "user": "glopez", "cmd": "items", "args": ["45"], "status": 403, "summary": "Vous n’avez pas les autorisations pour faire ça."}
+{"t": "15:05:51", "user": "glopez", "cmd": "show", "args": ["dataset", "40"], "status": 200, "summary": "{\"id\": 40, \"name\": \"Effectifs par direction (référence)\", \"description\": null, \"collection_id\": 6, \"type\": \"model\", \"archived\": false, \"can_write\": false, \"creator_id\": 164}"}
+{"t": "15:05:51", "user": "glopez", "cmd": "run", "args": ["40"], "status": 202, "summary": "{\"colonnes\": [\"direction\", \"effectif\"], \"lignes\": [[\"RH\", 38], [\"FIN\", 30], [\"COM\", 58], [\"OPS\", 33]], \"nb_lignes\": 4}"}
+{"t": "15:05:51", "user": "glopez", "cmd": "items", "args": ["27"], "status": 200, "summary": "[\"collection 30 « Métriques »\", \"collection 28 « Modèles »\", \"collection 29 « Questions »\", \"dashboard 8 « Recrutement – suivi » (par nperrin@altair.local)\", \"dashboard 20 « Recrutement – tableau de bord du service » (par glopez@altair.local)\"]"}
+{"t": "15:05:51", "user": "glopez", "cmd": "items", "args": ["28"], "status": 200, "summary": "[\"dataset 54 « Recrutement – données » (par nperrin@altair.local)\", \"dataset 1353 « Recrutement – postes » (par glopez@altair.local)\"]"}
