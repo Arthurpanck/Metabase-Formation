@@ -3,7 +3,7 @@
 window.CONFIG = {
   /* Adresse du Metabase des agents. « Ouvrir Metabase » ouvre toujours le même onglet nommé « metabase ».
      Si elle est vide, le site la demande une fois et la garde dans le navigateur. */
-  metabase_url: "https://metabase.projets.erasme.org/",
+  metabase_url: "https://metabase-dtz-dev.air.grandlyon.fr/",
 
   /* Dossier de la documentation française, relatif à la racine du site. */
   doc_racine: "doc/",
