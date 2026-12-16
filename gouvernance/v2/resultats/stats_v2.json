@@ -1,0 +1,134 @@
+{
+ "phases": {
+  "amendement": {
+   "actions": 21,
+   "attendu_autorise": 21,
+   "autorise_ok": 21
+  },
+  "jour1": {
+   "actions": 1141,
+   "attendu_autorise": 1137,
+   "autorise_ok": 1126,
+   "blocage": 11,
+   "attendu_refuse": 4,
+   "fuite": 4
+  },
+  "sonde": {
+   "actions": 3608,
+   "attendu_refuse": 2645,
+   "refus_ok": 2643,
+   "attendu_autorise": 307,
+   "autorise_ok": 275,
+   "blocage": 32,
+   "fuite": 2,
+   "recherches": 656,
+   "fuite_recherche": 1
+  },
+  "vie": {
+   "actions": 32,
+   "attendu_autorise": 32,
+   "autorise_ok": 24,
+   "blocage": 8
+  }
+ },
+ "par_action": {
+  "exécuter": {
+   "n": 1729,
+   "ecarts": 36
+  },
+  "lien direct (ouvrir)": {
+   "n": 984,
+   "ecarts": 1
+  },
+  "recherche": {
+   "n": 656,
+   "ecarts": 1
+  },
+  "créer question": {
+   "n": 519,
+   "ecarts": 9
+  },
+  "lien direct tableau de bord": {
+   "n": 328
+  },
+  "lien direct brouillon d'un autre": {
+   "n": 164
+  },
+  "parcourir collection": {
+   "n": 164
+  },
+  "requête libre": {
+   "n": 164
+  },
+  "créer model": {
+   "n": 26,
+   "ecarts": 2
+  },
+  "carte de tableau de bord": {
+   "n": 15,
+   "ecarts": 9
+  },
+  "créer tableau de bord": {
+   "n": 12
+  },
+  "carte de tableau de bord (corrigé)": {
+   "n": 11
+  },
+  "créer metric": {
+   "n": 9
+  },
+  "modifier le modèle de travail de l'Atelier": {
+   "n": 8
+  },
+  "mettre à la corbeille le modèle de l'Atelier": {
+   "n": 8
+  },
+  "ouvrir tableau de bord": {
+   "n": 5
+  }
+ },
+ "agents": {
+  "cdumas": {
+   "actions": 45,
+   "refus": 1,
+   "ecritures": 3
+  },
+  "abertin": {
+   "actions": 71,
+   "refus": 0,
+   "ecritures": 0
+  },
+  "hroux": {
+   "actions": 56,
+   "refus": 24,
+   "ecritures": 0
+  },
+  "aperrot": {
+   "actions": 43,
+   "refus": 2,
+   "ecritures": 2
+  },
+  "glopez": {
+   "actions": 42,
+   "refus": 1,
+   "ecritures": 4
+  },
+  "fmoreau": {
+   "actions": 56,
+   "refus": 0,
+   "ecritures": 0
+  }
+ },
+ "total": {
+  "actions": 4802,
+  "attendu_autorise": 1497,
+  "autorise_ok": 1446,
+  "blocage": 51,
+  "attendu_refuse": 2649,
+  "fuite": 6,
+  "refus_ok": 2643,
+  "recherches": 656,
+  "fuite_recherche": 1
+ },
+ "comptes_distincts": 164
+}
