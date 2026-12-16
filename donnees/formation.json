@@ -1461,7 +1461,7 @@
     {
      "titre": "Filtrer les données résumées",
      "objectif": "Dans l'éditeur de « Chiffre d'affaires par catégorie », ajoute après le résumé un filtre qui ne garde que les catégories dont la Somme de Total dépasse 400 000. Compte les catégories qui restent.",
-     "pourquoi": "Filtrer après le résumé, c'est garder seulement les groupes qui comptent : ici, les catégories à plus de 400 000 $ de ventes.",
+     "pourquoi": "Filtrer après le résumé, c'est garder seulement les groupes qui comptent : ici, les catégories à plus de 400 000 € de ventes.",
      "depart": "La question « Chiffre d'affaires par catégorie » de la mission 1, ouverte (dans ta collection personnelle). Si tu l'as sautée : nouvelle question sur Orders, « Résumer » avec « Somme de » Total, regroupé par Product → Category, puis « Visualiser ».",
      "video_t": "3:26",
      "etapes": [
@@ -22358,7 +22358,7 @@
    "missions": [
     {
      "titre": "Filtrer deux catégories avec IN",
-     "objectif": "Dans PRODUCTS, garde les produits des catégories Doohickey et Gadget qui coûtent moins de 30 $ (PRICE < 30), avec IN. Compte les lignes obtenues.",
+     "objectif": "Dans PRODUCTS, garde les produits des catégories Doohickey et Gadget qui coûtent moins de 30 € (PRICE < 30), avec IN. Compte les lignes obtenues.",
      "pourquoi": "Un filtre précis évite de tirer des conclusions sur des lignes qui ne te concernent pas.",
      "depart": "Une question neuve.",
      "video_t": "0:26",
@@ -22870,7 +22870,7 @@
    "missions": [
     {
      "titre": "Garder les grosses catégories avec HAVING",
-     "objectif": "En SQL, calcule le chiffre d'affaires (somme de TOTAL) par catégorie de produit et ne garde que les catégories qui dépassent 400 000 $, triées de la plus forte à la plus faible.",
+     "objectif": "En SQL, calcule le chiffre d'affaires (somme de TOTAL) par catégorie de produit et ne garde que les catégories qui dépassent 400 000 €, triées de la plus forte à la plus faible.",
      "pourquoi": "La direction veut savoir quelles catégories portent l'entreprise : filtrer sur une somme demande HAVING, pas WHERE.",
      "depart": "Une question neuve.",
      "video_t": "2:26",
@@ -22956,7 +22956,7 @@
      ],
      "reponse": {
       "type": "nombre",
-      "question": "Combien de catégories dépassent 400 000 $ ?",
+      "question": "Combien de catégories dépassent 400 000 € ?",
       "attendu": "2"
      },
      "erreurs": {
@@ -23032,7 +23032,7 @@
       {
        "texte": "Ajoute et teste l'étape 2",
        "clics": "Clique dans l'éditeur. Appuie sur Ctrl + A pour sélectionner toute la requête déjà écrite. Colle la nouvelle requête complète à sa place (bouton « Copier » ci-dessous, puis Ctrl + V) :\n-- Quels produits rapportent plus que la moyenne des produits ?\nWITH ca_produit AS (\n  SELECT PRODUCT_ID, SUM(TOTAL) AS CA\n  FROM ORDERS\n  GROUP BY PRODUCT_ID\n)\n,\nmoyenne AS (\n  SELECT AVG(CA) AS CA_MOYEN\n  FROM ca_produit\n)\nSELECT * FROM moyenne Appuie sur Ctrl + Entrée pour exécuter la requête (ou clique sur le bouton d'exécution, en bas à droite de l'éditeur). Sous l'éditeur, lis la seule valeur affichée, sous CA_MOYEN.",
-       "voir": "une seule ligne : la moyenne par produit, environ 7 553 $ (« 7,553.11 » sur notre Metabase).",
+       "voir": "une seule ligne : la moyenne par produit, environ 7 553 € (« 7,553.11 » sur notre Metabase).",
        "piege": "L'éditeur ferme tout seul chaque parenthèse « ( » que tu ouvres. Après ta saisie, une « ) » en trop reste tout en bas de la requête, et l'exécution affiche « syntax error » près de « ) » : efface cette dernière parenthèse.",
        "t": 275,
        "phase": 8,
@@ -24903,7 +24903,7 @@
    "missions": [
     {
      "titre": "Créer ton extrait grosses commandes",
-     "objectif": "Écris une requête qui compte par catégorie les commandes de plus de 100 $ (ORDERS.TOTAL > 100), transforme la condition en extrait SQL nommé « grosses commandes » suivi de tes initiales (par exemple « grosses commandes AM »), puis enregistre la question sous « Grosses commandes par catégorie ».",
+     "objectif": "Écris une requête qui compte par catégorie les commandes de plus de 100 € (ORDERS.TOTAL > 100), transforme la condition en extrait SQL nommé « grosses commandes » suivi de tes initiales (par exemple « grosses commandes AM »), puis enregistre la question sous « Grosses commandes par catégorie ».",
      "pourquoi": "La définition d'une « grosse commande » est une règle métier : écrite une fois, elle sera la même partout. Les extraits sont partagés par tous les agents de ton Metabase : tes initiales dans le nom évitent de prendre ou de modifier celui d'un collègue.",
      "depart": "Une question neuve.",
      "video_t": "0:44",
@@ -24967,7 +24967,7 @@
       },
       {
        "texte": "Nomme et sauvegarde l'extrait",
-       "clics": "Dans la fenêtre « Créez votre nouvel extrait de code », clique dans le champ sous « Donnez un nom à votre extrait de code » (exemple grisé « Clients actuels »). Tape « grosses commandes », une espace, puis tes initiales en majuscules (par exemple « grosses commandes AM »). Clique dans le champ sous « Ajouter une description ». Tape « Commandes de plus de 100 $ » (c'est facultatif). En bas à droite de la fenêtre, clique sur « Sauvegarder ».",
+       "clics": "Dans la fenêtre « Créez votre nouvel extrait de code », clique dans le champ sous « Donnez un nom à votre extrait de code » (exemple grisé « Clients actuels »). Tape « grosses commandes », une espace, puis tes initiales en majuscules (par exemple « grosses commandes AM »). Clique dans le champ sous « Ajouter une description ». Tape « Commandes de plus de 100 € » (c'est facultatif). En bas à droite de la fenêtre, clique sur « Sauvegarder ».",
        "voir": "dans l'éditeur, la balise {{snippet: grosses commandes AM}} (avec tes initiales) à la place de la condition. Le panneau de droite ne change pas.",
        "piege": "« Un extrait de code portant ce nom existe déjà » ? Les extraits sont communs à tout ton Metabase et un collègue a les mêmes initiales que toi : ajoute une lettre de plus (par exemple « grosses commandes AMA ») et garde ce nom pour la suite.",
        "t": 49,
@@ -24982,7 +24982,7 @@
         "Dans la fenêtre « Créez votre nouvel extrait de code », clique dans le champ sous « Donnez un nom à votre extrait de code » (exemple grisé « Clients actuels »).",
         "Tape « grosses commandes », une espace, puis tes initiales en majuscules (par exemple « grosses commandes AM »).",
         "Clique dans le champ sous « Ajouter une description ».",
-        "Tape « Commandes de plus de 100 $ » (c'est facultatif).",
+        "Tape « Commandes de plus de 100 € » (c'est facultatif).",
         "En bas à droite de la fenêtre, clique sur « Sauvegarder »."
        ]
       },
@@ -25165,7 +25165,7 @@
     },
     {
      "titre": "Changer la règle une seule fois",
-     "objectif": "La règle change : une grosse commande dépasse désormais 120 $. Modifie une seule fois ton extrait (« grosses commandes » suivi de tes initiales), puis vérifie que « Nombre de grosses commandes » et « Grosses commandes par catégorie » ont suivi.",
+     "objectif": "La règle change : une grosse commande dépasse désormais 120 €. Modifie une seule fois ton extrait (« grosses commandes » suivi de tes initiales), puis vérifie que « Nombre de grosses commandes » et « Grosses commandes par catégorie » ont suivi.",
      "pourquoi": "Quand une définition métier change, la corriger à un seul endroit évite les chiffres contradictoires.",
      "depart": "Les deux questions des missions 1 et 2, et ton extrait « grosses commandes » suivi de tes initiales. Sinon : refais ces deux missions.",
      "video_t": "1:25",
@@ -25261,7 +25261,7 @@
       "attendu": 1
      },
      "erreurs": {
-      "0": "C'était le classement avec 100 $. Vérifie que l'extrait est bien sauvegardé avec 120, puis relance la question.",
+      "0": "C'était le classement avec 100 €. Vérifie que l'extrait est bien sauvegardé avec 120, puis relance la question.",
       "2": "Doohickey reste dernière. Relis la 2e ligne du tableau."
      },
      "verifie": true,
